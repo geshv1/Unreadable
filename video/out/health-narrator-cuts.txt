@@ -1,4 +1,4 @@
-health-narrator — scene transitions (46.545s @ 30fps)
+health-narrator — scene transitions (56.499999999999986s @ 30fps)
 
 00:00.00  frame   0  healthy
 00:03.31  frame  99  sick
@@ -20,7 +20,11 @@ health-narrator — scene transitions (46.545s @ 30fps)
 00:35.24  frame 1057  daily
 00:36.81  frame 1104  notice
 00:40.06  frame 1202  protect
-00:42.08  frame 1262  cta
+00:42.08  frame 1263  better
+00:43.90  frame 1317  mind
+00:45.89  frame 1377  body
+00:46.83  frame 1405  pull
+00:50.07  frame 1502  cta
 
 Cuts (whoosh starts ~0.16s before, bass hit on the cut):
   00:03.31  (3.31s, frame 99)  -> sick
@@ -42,4 +46,8 @@ Cuts (whoosh starts ~0.16s before, bass hit on the cut):
   00:35.24  (35.24s, frame 1057)  -> daily
   00:36.81  (36.81s, frame 1104)  -> notice
   00:40.06  (40.06s, frame 1202)  -> protect
-  00:42.08  (42.08s, frame 1262)  -> cta
+  00:42.09  (42.09s, frame 1263)  -> better
+  00:43.90  (43.90s, frame 1317)  -> mind
+  00:45.89  (45.89s, frame 1377)  -> body
+  00:46.83  (46.83s, frame 1405)  -> pull
+  00:50.07  (50.07s, frame 1502)  -> cta
