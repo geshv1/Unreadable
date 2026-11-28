@@ -23,7 +23,7 @@ V.EPISODE = {
   narrationY: 420,
   transition: { type: 'fade', pre: 0.08, post: 0.08 },
   assets: { cover: 'assets/cover-unreadable.jpg' },
-  voiceover: { file: 'assets/vo/health-brian1.mp3', at: VO, gain: 0 },
+  voiceover: { file: 'assets/vo/health-brian-final.wav', at: VO, gain: 0 },
 
   // scene cuts land 0.1 s before each phrase (Brian take 1, measured)
   scenes: [
@@ -46,8 +46,12 @@ V.EPISODE = {
     { id: 'four', dur: 3.843, set: 'stage', action: 'h_four', cam: { zoom: [0.84, 0.86], y: 207 } },
     { id: 'daily', dur: 1.571, set: 'stage', action: 'h_daily', cam: { zoom: [0.84, 0.88], y: 207 } },
     { id: 'notice', dur: 3.248, set: 'stage', action: 'h_notice', cam: { zoom: [0.84, 0.9], y: 207 } },
-    { id: 'protect', dur: 2.017, set: 'stage', action: 'h_protect', cam: { zoom: [0.86, 0.98], y: 207 } },
-    { id: 'cta', dur: 4.469, set: 'stage', action: 'h_cta', cam: { zoom: [0.84, 0.8], y: 207 } },
+    { id: 'protect', dur: 2.026, set: 'stage', action: 'h_protect', cam: { zoom: [0.86, 0.98], y: 207 } },
+    { id: 'better', dur: 1.817, set: 'stage', action: 'h_better', cam: { zoom: [0.86, 0.92], y: 207 } },
+    { id: 'mind', dur: 1.989, set: 'stage', action: 'h_mind', cam: { zoom: [0.84, 0.9], y: 207 } },
+    { id: 'body', dur: 0.937, set: 'stage', action: 'h_body', cam: { zoom: [0.86, 0.9], y: 207 } },
+    { id: 'pull', dur: 3.244, set: 'stage', action: 'h_pull', cam: { zoom: [0.82, 0.88], y: 207 } },
+    { id: 'cta', dur: 6.428, set: 'stage', action: 'h_cta', cam: { zoom: [0.84, 0.8], y: 207 } },
   ],
 
   // captions: a different typographic treatment per line (engine/narration.js V.captionStyles)
@@ -77,8 +81,13 @@ V.EPISODE = {
     { at: VO + 36.361, span: 1.507, text: "Because you don't notice health…", red: ['health…'], style: 'serif' },
     { at: VO + 38.185, span: 0.837, text: "until it's gone.", red: ['gone.'], style: 'whisper', fade: true, lower: true },
     { at: VO + 39.609, span: 1.537, text: 'Protect it while you still have it.', red: ['Protect'], style: 'karaoke' },
-    { at: VO + 41.626, span: 1.416, text: 'Learn to be unreadable.', red: ['unreadable.'], style: 'redact' },
-    { at: VO + 43.471, span: 0.774, text: 'Link in bio.', end: 46.545, style: 'pop', size: 60 },
+    { at: VO + 41.635, span: 1.629, text: 'And what better way to be healthy,', red: ['healthy,'], style: 'underline' },
+    { at: VO + 43.4525, span: 1.658, text: 'than first strengthening your mind,', red: ['mind,'], style: 'stack' },
+    { at: VO + 45.4415, span: 0.663, text: 'your body,', red: ['body,'], style: 'giant', size: 140 },
+    { at: VO + 46.3778, span: 2.703, text: 'and protecting yourself from people that try to pull you down?', red: ['down?'], style: 'karaoke', size: 54 },
+    { at: VO + 49.6219, span: 1.496, text: 'How to Become Unreadable.', red: ['Unreadable.'], style: 'redact' },
+    { at: VO + 51.5114, span: 1.858, text: 'Plus a free personality quiz.', red: ['quiz.'], style: 'pop', size: 64 },
+    { at: VO + 53.709, span: 0.741, text: 'Link in bio.', style: 'outline', size: 96, end: 56.5 },
   ],
 
   // ── SOUND — minimal and physical, under the voice

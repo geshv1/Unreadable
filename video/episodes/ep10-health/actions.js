@@ -628,17 +628,152 @@
     };
   };
 
-  // ─────────────────────────────── 21 · CTA — learn to be unreadable
-  V.actions.h_cta = function (tl, sc) {
-    const n = host(tl, sc, { x: 230, s: 1.08, gesture: V.frontGesture(tl, [[0, 'present']]), look: [0.4, 0], beam: 0.9 });
+  // ─────────────────────────────── 21 · AND WHAT BETTER WAY TO BE HEALTHY — the narrator, warm and open
+  V.actions.h_better = function (tl, sc) {
+    const n = host(tl, sc, { gesture: V.frontGesture(tl, [[0, 'explain'], [0.95, 'palms']]), s: kf(tl, [[0, 1.16], [1.8, 1.24]], ease.inOut), beamWarm: 0.4 });
     return {
       figs: [n],
-      back(g) { bg(g, '#120c14', '#1e0c16', '#2a0c14'); ground(g, '#1a0a10', '#060204'); V.geo(g, 'ring', 640, 930, 330, tl * 0.2, 'rgba(224,52,74,1)', 0.35, 4); },
+      back(g) {
+        bg(g, '#0c2a2a', '#103a30', '#0a1e18'); ground(g, '#0c221c', '#030a08');
+        glow(g, 540, 980, 560, 'rgba(127,224,160,0.16)');
+        V.geo(g, 'ring', 540, 1010, 330, tl * 0.2, 'rgba(127,224,160,1)', 0.3, 4);
+        V.geo(g, 'triangle', 170 + Math.sin(tl * 1.3) * 10, 800, 34, tl * 0.5, '#7fe0a0', 0.6);
+        V.geo(g, 'circle', 900, 860 + Math.sin(tl * 1.6) * 10, 18, 0, '#F2C14E', 0.7, 5);
+        pool(g, 540, 'rgba(200,255,220,0.28)');
+      },
+    };
+  };
+
+  // ─────────────────────────────── 22 · …FIRST STRENGTHENING YOUR MIND — the brain lights up, the meter fills
+  function brain(g, x, y, s, t, k) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    g.shadowColor = '#c08cff'; g.shadowBlur = 30 * k;
+    g.fillStyle = '#f2b7c8'; g.strokeStyle = '#16171c'; g.lineWidth = 5;
+    for (const sx of [-1, 1]) {
+      g.beginPath(); g.moveTo(0, -78); g.bezierCurveTo(sx * 60, -96, sx * 118, -60, sx * 112, -6); g.bezierCurveTo(sx * 124, 40, sx * 86, 78, sx * 40, 72); g.bezierCurveTo(sx * 18, 84, 0, 70, 0, 60); g.closePath(); g.fill(); g.stroke();
+    }
+    g.shadowBlur = 0; g.strokeStyle = 'rgba(22,23,28,0.7)'; g.lineWidth = 4; g.lineCap = 'round';
+    for (const sx of [-1, 1]) for (const [a, b2, c, d] of [[20, -50, 70, -40], [30, -10, 90, 0], [24, 30, 70, 40], [60, -70, 90, -30]]) { g.beginPath(); g.moveTo(sx * a, b2); g.quadraticCurveTo(sx * (a + c) / 2, b2 - 16, sx * c, d); g.stroke(); }
+    g.restore();
+    // firing synapses
+    const r = V.rng(12);
+    for (let i = 0; i < 14; i++) { const px = x + (r() - 0.5) * 220 * s, py = y + (r() - 0.6) * 150 * s, on = Math.sin(t * 7 + i * 1.7) > 0.4; if (on && k > 0.3) glow(g, px, py, 26, 'rgba(255,240,200,0.9)'); }
+  }
+  const MINDWORDS = [['FOCUS', 200, 820], ['DISCIPLINE', 880, 860], ['CALM', 230, 1180]];
+  V.actions.h_mind = function (tl) {
+    const k = ease.out(seg(tl, 0.05, 0.4)), lift = Math.sin(tl * 2.4) * 10;
+    return {
+      figs: [],
+      back(g) {
+        bg(g, '#120c34', '#1c1048', '#0a0620'); ground(g, '#120a2c', '#040210');
+        glow(g, 540, 980, 560, `rgba(192,140,255,${0.24 * k})`);
+        for (let i = 0; i < 3; i++) { const u = ((tl * 0.8 + i / 3) % 1); g.save(); g.globalAlpha = (1 - u) * 0.5 * k; g.strokeStyle = '#c08cff'; g.lineWidth = 4; g.beginPath(); g.ellipse(540, 990, 160 + u * 380, (160 + u * 380) * 0.8, 0, 0, 6.283); g.stroke(); g.restore(); }
+      },
       front(g) {
-        V.bookCover(g, V.img.cover, 640, 930, 560, V.pop(tl, 0.2), -0.04 + Math.sin(tl * 1.5) * 0.01);
-        if (tl > 1.0) {
-          const k = V.pop(tl - 1.0, 0.16);
-          g.save(); g.translate(640, 1290); g.scale(k, k);
+        brain(g, 540, 990 + lift, 1.9 * (0.8 + 0.2 * V.pop(tl, 0.2)), tl, k);
+        MINDWORDS.forEach(([w, x, y], i) => { const kk = V.pop(tl - 0.35 - i * 0.22, 0.16); if (kk <= 0) return;
+          g.save(); g.translate(x, y + Math.sin(tl * 2 + i) * 8); g.scale(kk, kk); g.font = `700 26px ${V.FONT.sans}`; g.letterSpacing = '5px'; const tw = g.measureText(w).width;
+          g.fillStyle = 'rgba(14,10,30,0.9)'; g.strokeStyle = '#c08cff'; g.lineWidth = 3; V.roundRect(g, -tw / 2 - 22, -28, tw + 44, 56, 28); g.fill(); g.stroke(); g.restore();
+          text(g, w, x + 3, y + Math.sin(tl * 2 + i) * 8, 26 * kk, '#F4F5F7', { ls: '5px', weight: 700 }); });
+        V.labelMeter(g, 330, 1330, 420, 'MIND', 0.12 + 0.86 * ease.inOut(seg(tl, 0.2, 1.8)), '#c08cff');
+      },
+    };
+  };
+
+  // ─────────────────────────────── 23 · YOUR BODY — one clean overhead press
+  V.actions.h_body = function (tl) {
+    const me = ME({ x: 470, face: 1, s: 1.05, pose: V.shift(poseAt(tl, [[0, PO.liftChest], [0.42, PO.press]]), tl < 0.42 ? Math.sin(tl * 40) * 0.8 : 0, 0), expr: tl < 0.4 ? 'strain' : 'focus' });
+    return {
+      figs: [me],
+      back(g) {
+        bg(g, '#2a0d12', '#1c090d', '#0a0406'); ground(g, '#22100f', '#070303', 'rgba(224,52,74,0.35)');
+        g.save(); g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 10; for (const x of [140, 860]) { g.beginPath(); g.moveTo(x, 700); g.lineTo(x, F); g.stroke(); } g.beginPath(); g.moveTo(140, 760); g.lineTo(860, 760); g.stroke(); g.restore();
+        glow(g, 470, 1000, 480, 'rgba(224,52,74,0.18)');
+        pool(g, 470, 'rgba(255,200,180,0.3)');
+      },
+      front(g) { V.barbell(g, V.figPoint(me, 'hF'), 0.4, tl); V.labelMeter(g, 330, 1330, 420, 'BODY', 0.15 + 0.8 * ease.out(seg(tl, 0.05, 0.8)), V.COL.red); },
+    };
+  };
+
+  // ─────────────────────────────── 24 · PROTECTING YOURSELF FROM PEOPLE THAT PULL YOU DOWN — the leashes burn off
+  const PULLER = Object.assign({}, PO.stand, { C: [-9, -85], P: [-4, -55], hB: [20, -72], hF: [26, -74], fB: [-20, -5], fF: [12, -5], hd: [-2, 0] });
+  const DOUBTS = [["YOU CAN'T.", 150, 800], ['BE REALISTIC.', 900, 840], ['WHO DO YOU THINK YOU ARE?', 540, 720]];
+  V.actions.h_pull = function (tl) {
+    const FREE = 0.55, BACK = 2.25;
+    const rise = ease.inOut(seg(tl, FREE, FREE + 0.4));
+    const mePose = tl < FREE ? V.lerpPose(PO.stand, PO.kneel, ease.out(seg(tl, 0, 0.3))) : tl < FREE + 0.4 ? V.lerpPose(PO.kneel, PO.stand, rise) : V.lerpPose(PO.stand, PO.cross, ease.inOut(seg(tl, 1.0, 1.3)));
+    const me = ME({ x: 540, pose: V.shift(mePose, tl < FREE ? Math.sin(tl * 30) * 0.6 : 0, 0), expr: tl < FREE ? 'strain' : 'focus', beam: 0.8 });
+    const back = ease.inOut(seg(tl, BACK, BACK + 0.5));
+    const SH = [[170, 1], [300, 1], [900, -1]].map(([x, face], i) => V.X({ kind: 'shadow', x: x - face * back * 60, face, s: 0.9 - (i === 1 ? 0.1 : 0), depth: i === 1 ? 'back' : undefined,
+      pose: tl < FREE + 0.1 ? V.shift(PULLER, Math.sin(tl * 9 + i) * 1.2, 0) : V.lerpPose(PULLER, PO.stumble, ease.out(seg(tl, FREE + 0.1, FREE + 0.4)) * (1 - seg(tl, 1.2, 1.6)) ), tint: 0, noReflect: true }));
+    const neck = V.figPoint(me, 'neck');
+    const shieldK = V.pop(tl - FREE, 0.2);
+    return {
+      figs: [...SH, me],
+      shake: tl > FREE && tl < FREE + 0.1 ? 6 : 0,
+      back(g) {
+        bg(g, '#16101a', '#120a12', '#070407'); ground(g, '#140c12', '#050204');
+        glow(g, 540, 1050, 500, `rgba(224,52,74,${0.16 * (1 - rise)})`);
+        if (rise > 0) glow(g, 540, 1050, 520, `rgba(255,240,220,${0.16 * rise})`);
+      },
+      front(g) {
+        SH.forEach((f, i) => { const h = V.figPoint(f, 'hF');
+          if (tl < FREE) V.leash(g, h, neck, 40, 1, 16);
+          else if (tl < FREE + 0.7) V.leashDissolve(g, h, neck, ease.out(seg(tl, FREE, FREE + 0.7)), 4 + i); });
+        if (shieldK > 0) {
+          g.save(); g.globalAlpha = 0.9 * (1 - back * 0.4); g.strokeStyle = '#F4F5F7'; g.lineWidth = 5; g.shadowColor = '#ffffff'; g.shadowBlur = 24;
+          g.beginPath(); g.ellipse(540, F - 10, 230 * shieldK, 520 * shieldK, 0, Math.PI, 2 * Math.PI); g.stroke(); g.restore();
+          g.save(); g.globalAlpha = 0.07; g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(540, F - 10, 230 * shieldK, 520 * shieldK, 0, Math.PI, 2 * Math.PI); g.fill(); g.restore();
+        }
+        // their words bounce off the shield
+        DOUBTS.forEach(([w, x, y], i) => {
+          const at = 0.95 + i * 0.32, u = seg(tl, at, at + 0.75); if (u <= 0) return;
+          const kk = V.pop(tl - at, 0.14), hit = ease.out(seg(u, 0.35, 1)), dir = x < 540 ? -1 : x > 540 ? 1 : 0;
+          const px = V.lerp(x, x + dir * 60, hit), py = y - hit * 40 + (dir === 0 ? -hit * 10 : 0);
+          g.save(); g.globalAlpha = 1 - ease.in(seg(u, 0.55, 1)); g.translate(px, py); g.scale(kk, kk); g.rotate(dir * hit * 0.2);
+          g.font = `800 34px ${V.FONT.sans}`; g.letterSpacing = '2px'; const tw = g.measureText(w).width;
+          g.fillStyle = 'rgba(8,8,10,0.92)'; g.strokeStyle = V.COL.red; g.lineWidth = 3; V.roundRect(g, -tw / 2 - 22, -34, tw + 44, 68, 12); g.fill(); g.stroke();
+          g.fillStyle = '#ff8090'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(w, 2, 2); g.restore();
+        });
+      },
+    };
+  };
+
+  // ─────────────────────────────── 25 · CTA — the book, then the free quiz, then the link
+  function quizCard(g, x, y, k, t) {
+    if (k <= 0) return;
+    g.save(); g.translate(x, y); g.scale(k, k); g.rotate(0.035);
+    g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 40; g.fillStyle = '#121318'; V.roundRect(g, -140, -200, 280, 400, 18); g.fill(); g.shadowBlur = 0;
+    g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 3; g.stroke();
+    g.save(); g.beginPath(); V.roundRect(g, -140, -200, 280, 400, 18); g.clip(); g.fillStyle = V.COL.red; g.fillRect(-140, -200, 280, 58); g.restore();
+    text(g, 'FREE', 0, -170, 26, '#fff', { ls: '8px' });
+    text(g, 'Personality', 0, -110, 40, '#F4F5F7', { font: '"Cormorant Garamond", serif', weight: 'italic 600' });
+    text(g, 'Quiz', 0, -70, 40, '#F4F5F7', { font: '"Cormorant Garamond", serif', weight: 'italic 600' });
+    const pick = Math.floor(t * 1.4) % 3;
+    ['Reactive', 'Steady', 'Unreadable'].forEach((o, i) => {
+      const yy = -10 + i * 58, on = i === pick;
+      g.fillStyle = on ? 'rgba(224,52,74,0.16)' : 'rgba(255,255,255,0.05)'; g.strokeStyle = on ? V.COL.red : 'rgba(255,255,255,0.25)'; g.lineWidth = 2.5;
+      V.roundRect(g, -112, yy - 22, 224, 44, 10); g.fill(); g.stroke();
+      g.beginPath(); g.arc(-86, yy, 9, 0, 6.283); g.stroke(); if (on) { g.fillStyle = V.COL.red; g.beginPath(); g.arc(-86, yy, 5, 0, 6.283); g.fill(); }
+      text(g, o, -64, yy + 1, 22, '#E8EAEE', { align: 'left', weight: 600 });
+    });
+    g.fillStyle = 'rgba(255,255,255,0.12)'; V.roundRect(g, -56, 160, 112, 30, 15); g.fill();
+    text(g, '2 MIN', 0, 176, 18, '#C9CBD3', { ls: '4px', weight: 700 });
+    g.restore();
+  }
+  V.actions.h_cta = function (tl, sc) {
+    const QUIZ = 1.9, LINK = 4.1;
+    const slide = ease.inOut(seg(tl, QUIZ - 0.1, QUIZ + 0.3));
+    const n = host(tl, sc, { x: V.lerp(230, 180, slide), s: V.lerp(1.08, 1.0, slide), gesture: V.frontGesture(tl, [[0, 'present'], [LINK - 0.05, 'point']]), point: kf(tl, [[0, 0], [LINK - 0.05, 0], [LINK + 0.2, 1]], ease.inOut), look: tl < LINK ? [0.4, 0] : [0, 0], beam: 0.9 });
+    return {
+      figs: [n],
+      back(g) { bg(g, '#120c14', '#1e0c16', '#2a0c14'); ground(g, '#1a0a10', '#060204'); V.geo(g, 'ring', V.lerp(640, 660, slide), 930, 330, tl * 0.2, 'rgba(224,52,74,1)', 0.35, 4); },
+      front(g) {
+        V.bookCover(g, V.img.cover, V.lerp(640, 500, slide), V.lerp(930, 940, slide), V.lerp(560, 470, slide), V.pop(tl, 0.2), -0.04 + Math.sin(tl * 1.5) * 0.01);
+        if (tl > QUIZ) { const kk = V.pop(tl - QUIZ, 0.2); text(g, '+', 676, 940, 70 * kk, V.COL.red, { font: V.FONT.serif, weight: 400 }); quizCard(g, 840, 950, 0.92 * kk, tl - QUIZ); }
+        if (tl > LINK) {
+          const k = V.pop(tl - LINK, 0.16);
+          g.save(); g.translate(640, 1300); g.scale(k, k);
           g.fillStyle = '#F4F5F7'; V.roundRect(g, -190, -38, 380, 76, 38); g.fill();
           g.fillStyle = '#0d0e12'; g.font = `800 32px ${V.FONT.sans}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.letterSpacing = '5px';
           g.fillText('LINK IN BIO →', 4, 2); g.restore();
