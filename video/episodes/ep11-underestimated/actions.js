@@ -30,17 +30,20 @@
   const headOf = (f) => V.figPoint(f, 'H');
 
   // ── a dim lounge full of people talking (drawn soft, as depth of field)
+  const LCACHE = {};
   const LOUNGE = [[60, 1, 'talkA'], [190, -1, 'sip'], [330, 1, 'talkB'], [760, -1, 'talkA'], [890, 1, 'sip'], [1010, -1, 'talkB']];
   function lounge(g, tl, blur) {
     bg(g, '#120e16', '#1a1218', '#0b080b'); ground(g, '#140e10', '#050304');
     for (const x of [140, 540, 940]) { glow(g, x, 640, 260, 'rgba(255,190,120,0.16)'); g.save(); g.strokeStyle = 'rgba(255,200,140,0.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, 520); g.lineTo(x, 610); g.stroke(); g.fillStyle = 'rgba(255,210,150,0.8)'; g.beginPath(); g.arc(x, 622, 12, 0, 6.283); g.fill(); g.restore(); }
-    g.save(); g.filter = `blur(${blur}px)`;
-    LOUNGE.forEach(([x, face, p], i) => {
-      const f = THEY({ x, face, s: 0.78, y: F - 40, tint: 0.45, pose: V.breathe(PO[p] || PO.stand, tl, 1.2, 2.2 + i * 0.3, i), noReflect: true });
-      V.drawFigure(g, f);
-      if (p === 'sip') V.glass(g, V.figPoint(f, 'hF'));
-    });
-    g.restore();
+    // the crowd is soft-focus: blur it once into an offscreen layer (a per-frame canvas blur is far too slow)
+    const key = 'lounge' + blur;
+    if (!LCACHE[key]) {
+      const c = V.makeCanvas(950, 430), x = c.getContext('2d');
+      x.scale(0.5, 0.5); x.translate(400, -560); x.filter = `blur(${blur * 2}px)`;
+      LOUNGE.forEach(([lx, face, p], i) => { const f = THEY({ x: lx, face, s: 0.78, y: F - 40, tint: 0.45, pose: PO[p] || PO.stand, noReflect: true }); V.drawFigure(x, f); if (p === 'sip') V.glass(x, V.figPoint(f, 'hF')); });
+      LCACHE[key] = c;
+    }
+    g.drawImage(LCACHE[key], -400, 560 - Math.sin(tl * 2.2) * 1.5, 1900, 860);
     g.fillStyle = lin(g, 1100, F, ['rgba(0,0,0,0)', 'rgba(0,0,0,0.55)']); g.fillRect(-400, 1100, 1900, 320);
   }
 
