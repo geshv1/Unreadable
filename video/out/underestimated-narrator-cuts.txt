@@ -1,0 +1,33 @@
+underestimated-narrator — scene transitions (40.2s @ 30fps)
+
+00:00.00  frame   0  hook
+00:02.91  frame  87  hook-close
+00:04.89  frame 147  laugh
+00:06.51  frame 195  lucky
+00:08.00  frame 240  iceberg
+00:10.22  frame 307  quiet
+00:12.23  frame 367  game
+00:15.97  frame 479  beat
+00:19.30  frame 579  cards
+00:21.04  frame 631  next-move
+00:23.01  frame 690  tricks
+00:26.28  frame 788  believe
+00:28.70  frame 861  strategy
+00:31.46  frame 944  results
+00:34.23  frame 1027  cta
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:02.91  (2.91s, frame 87)  -> hook-close
+  00:04.89  (4.89s, frame 147)  -> laugh
+  00:06.51  (6.51s, frame 195)  -> lucky
+  00:08.00  (8.00s, frame 240)  -> iceberg
+  00:10.22  (10.22s, frame 307)  -> quiet
+  00:12.23  (12.23s, frame 367)  -> game
+  00:15.97  (15.97s, frame 479)  -> beat
+  00:19.30  (19.30s, frame 579)  -> cards
+  00:21.04  (21.04s, frame 631)  -> next-move
+  00:23.01  (23.01s, frame 690)  -> tricks
+  00:26.28  (26.28s, frame 788)  -> believe
+  00:28.70  (28.70s, frame 861)  -> strategy
+  00:31.46  (31.46s, frame 944)  -> results
+  00:34.23  (34.23s, frame 1027)  -> cta
