@@ -20,6 +20,13 @@
     count: { L: [-14, -84], R: [16, -86] },
     cuff: { L: [-6, -70], R: [-2, -72] },          // adjusting a sleeve: composed, unhurried
     steeple: { L: [-5, -78], R: [5, -78] },         // fingertips together at the chest
+    shh: { L: [-18, -39], R: [1, -93] },            // index finger to the lips (use f.finger = 1)
+    temple: { L: [-18, -39], R: [16, -110] },       // finger to the temple: 'think'
+    chin: { L: [-6, -66], R: [3, -92] },            // hand at the chin, other arm across: weighing you up
+    hips: { L: [-24, -57], R: [24, -57] },          // hands on hips: settled, unbothered
+    fold: { L: [13, -73], R: [-13, -71] },          // arms folded
+    hold: { L: [-18, -39], R: [24, -72] },          // forearm out, palm up: holding something toward you
+    lowPalm: { L: [-30, -60], R: [30, -60] },       // calm-down: palms low and open
   };
   // keys = [[t, name], ...]. Human timing: each change eases in with a small overshoot and settles (0.42 s);
   // the screen-left hand follows a beat later (secondary motion) instead of moving in lockstep.
@@ -133,7 +140,11 @@
       circle(g, tip, 2.6 + p * 3.6, '#ffffff');
       g.globalAlpha = 0.35; circle(g, [tip[0], tip[1] + 0.8], 1.3 + p * 1.6, '#c9cbd3', null); g.globalAlpha = 1;
       g.strokeStyle = OL; g.lineWidth = 1.1; g.beginPath(); g.arc(G.hR[0] + r * 0.25, G.hR[1] + r * 0.15, r * 0.55, 0.3, 2.2); g.stroke();   // curled fingers
-    } else circle(g, G.hR, 5.8 + J, pal.fist);
+    } else {
+      const fg = f.finger || 0;
+      if (fg > 0.05) { const tip = [G.hR[0] - 0.5, G.hR[1] - 4 - 6.5 * fg]; g.lineCap = 'round'; line(g, G.hR, tip, OL, 5.6); line(g, G.hR, tip, '#ffffff', 3.4); }
+      circle(g, G.hR, 5.8 + J, pal.fist);
+    }
     g.restore();
   };
 
@@ -155,20 +166,25 @@
     const ink = '#101116', lx = (f.look ? f.look[0] : 0) * 1.4, ly = (f.look ? f.look[1] : 0) * 1;
     const blink = f.blink == null ? 1 : f.blink, br = f.brow || 0;
     g.fillStyle = ink; g.strokeStyle = ink; g.lineCap = 'round';
+    const turn = f.yaw || 0, narrow = f.narrow || 0;
     for (const sx of [-1, 1]) {
-      g.save(); g.translate(sx * 5.2 + lx, 2 + ly); g.scale(1, blink);
+      g.save(); g.translate(sx * 5.2 * (1 - Math.abs(turn) * 0.12) + lx + turn * 2.4, 2 + ly); g.scale(1, blink * (1 - 0.42 * narrow));
       g.beginPath(); g.ellipse(0, 0, 1.9, 2.3, 0, 0, 6.283); g.fill();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(-0.6, -0.8, 0.6, 0, 6.283); g.fill();
       g.restore(); g.fillStyle = ink;
+      if (narrow > 0.05) { g.lineWidth = 1.3; g.beginPath(); g.moveTo(sx * 5.2 + turn * 2.4 - 2.6, 0.4 - narrow * 0.6); g.lineTo(sx * 5.2 + turn * 2.4 + 2.6, 0.4 - narrow * 0.6); g.stroke(); }
+      const one = f.browUp === sx ? 1.8 : 0;
       // brows: raise with emphasis, slight inner tilt when serious
       if (f.firm) { // serious but composed: straight, slightly lowered brows
-        g.lineWidth = 1.8; g.beginPath(); g.moveTo(sx * 2.4, -2.9 - br * 0.8); g.lineTo(sx * 7.8, -3.3 - br * 0.8); g.stroke();
+        g.lineWidth = 1.8; g.beginPath(); g.moveTo(sx * 2.4 + turn * 2, -2.9 - br * 0.8 - one); g.lineTo(sx * 7.8 + turn * 2, -3.3 - br * 0.8 - one * 1.3); g.stroke();
       } else if (f.calm) { // composed: level brows, inner ends slightly raised (open, confident, not hostile)
-        g.lineWidth = 1.6; g.beginPath(); g.moveTo(sx * 2.6, -3.7 - br * 1.5); g.quadraticCurveTo(sx * 5.2, -4.4 - br * 1.5, sx * 7.8, -3.4 - br * 1.1); g.stroke();
+        g.lineWidth = 1.6; g.beginPath(); g.moveTo(sx * 2.6 + turn * 2, -3.7 - br * 1.5 - one); g.quadraticCurveTo(sx * 5.2 + turn * 2, -4.4 - br * 1.5 - one * 1.4, sx * 7.8 + turn * 2, -3.4 - br * 1.1 - one); g.stroke();
       } else { g.lineWidth = f.serious ? 1.9 : 1.5; g.beginPath(); g.moveTo(sx * 2.6, -2.6 - br * 1.2 + (f.serious ? 1.6 : 0)); g.lineTo(sx * 7.8, -3.6 - br * 1.6 - (f.serious ? 0.6 : 0)); g.stroke(); }
     }
     const m = f.mouth || 0;
-    if (m > 0.05) { g.beginPath(); g.ellipse(0, 8.6, 3 + m * 0.6, 0.7 + m * (f.calm ? 1.8 : 2.8), 0, 0, 6.283); g.fillStyle = '#3a0d14'; g.fill(); g.lineWidth = 1.1; g.stroke(); }
+    const mx = (f.yaw || 0) * 1.8, wide = f.mouthW == null ? 1 : f.mouthW;
+    if (m > 0.05) { g.beginPath(); g.ellipse(mx, 8.6, (3 + m * 0.6) * wide, 0.7 + m * (f.calm ? 1.8 : 2.8), (f.smirk || 0) * -0.12, 0, 6.283); g.fillStyle = '#3a0d14'; g.fill(); g.lineWidth = 1.1; g.stroke(); }
+    else if (f.smirk) { const k = f.smirk; g.lineWidth = 1.4; g.beginPath(); g.moveTo(mx - 3.4, 8.5); g.quadraticCurveTo(mx + 0.6, 9.2 + k * 0.4, mx + 3.8, 8.3 - k * 1.9); g.stroke(); g.lineWidth = 1; g.beginPath(); g.moveTo(mx + 3.5, 8.6 - k * 1.8); g.lineTo(mx + 4.3, 7.4 - k * 2); g.stroke(); }
     else if (f.smile) { g.lineWidth = 1.4; g.beginPath(); g.moveTo(-3.6, 7.6); g.quadraticCurveTo(0, 10.2, 3.6, 7.6); g.stroke(); }
     else { g.lineWidth = 1.4; g.beginPath(); g.moveTo(-3, 8.4); g.lineTo(3, 8.4); g.stroke(); }
     g.restore();
@@ -183,6 +199,8 @@
     const blink = ((t + 0.7) % 3.1) < 0.11 ? 0.12 : 1;
     return {
       t, mouth, blink, brow: 0.2 + 0.55 * emph, calm: true, smile: mouth === 0,
+      look: [V.hash(Math.floor((t + 0.3) / 1.35), 21) * 0.35, V.hash(Math.floor((t + 0.3) / 1.35), 22) * 0.15],
+      mouthW: 0.85 + 0.3 * Math.abs(Math.sin(t * 5.3)),
       nod: mouth * 0.5 + emph * 1.1 + Math.sin(t * 2.1) * 0.3,
       breath: 0.8 + 0.8 * Math.sin(t * 2.4),
       sway: Math.sin(t * 0.9) * 1.6,
