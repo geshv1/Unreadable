@@ -31,6 +31,9 @@ The text system, spotlights (they follow each character's x), labels, swipe tran
 Episode options: `zoom` (camera, <1 = zoomed out), `vignette` (black edges, 0–1), `transition` (`{type:'fade'}` or swipe),
 `fadeIn` (seconds of fade up from black at the start). Scene option: `zoom: [from, to]` animates the camera over the scene.
 
+## Narrator style (default format)
+See `briefs/narrator-style.md` — the house format for new videos (template: `episodes/ep11-underestimated/`).
+
 ## Saved brief
 `briefs/next-same-day.md`: "Same day. Different control." (one continuous day with CONTROL meters), not built yet.
 
