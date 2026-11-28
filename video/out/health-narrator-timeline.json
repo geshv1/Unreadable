@@ -1,6 +1,6 @@
 {
  "title": "health-narrator",
- "duration": 46.545,
+ "duration": 56.499999999999986,
  "fps": 30,
  "cuts": [
   {
@@ -80,7 +80,23 @@
    "scene": "protect"
   },
   {
-   "t": 42.076,
+   "t": 42.085,
+   "scene": "better"
+  },
+  {
+   "t": 43.902,
+   "scene": "mind"
+  },
+  {
+   "t": 45.891,
+   "scene": "body"
+  },
+  {
+   "t": 46.828,
+   "scene": "pull"
+  },
+  {
+   "t": 50.072,
    "scene": "cta"
   }
  ],
@@ -123,7 +139,7 @@
   }
  ],
  "voiceover": {
-  "file": "assets/vo/health-brian1.mp3",
+  "file": "assets/vo/health-brian-final.wav",
   "at": 0.55,
   "gain": 0
  },
@@ -226,12 +242,32 @@
   {
    "id": "protect",
    "start": 40.059,
-   "end": 42.076
+   "end": 42.084999999999994
+  },
+  {
+   "id": "better",
+   "start": 42.084999999999994,
+   "end": 43.901999999999994
+  },
+  {
+   "id": "mind",
+   "start": 43.901999999999994,
+   "end": 45.89099999999999
+  },
+  {
+   "id": "body",
+   "start": 45.89099999999999,
+   "end": 46.82799999999999
+  },
+  {
+   "id": "pull",
+   "start": 46.82799999999999,
+   "end": 50.07199999999999
   },
   {
    "id": "cta",
-   "start": 42.076,
-   "end": 46.545
+   "start": 50.07199999999999,
+   "end": 56.499999999999986
   }
  ]
 }
