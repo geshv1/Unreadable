@@ -1,0 +1,45 @@
+health-narrator — scene transitions (46.545s @ 30fps)
+
+00:00.00  frame   0  healthy
+00:03.31  frame  99  sick
+00:05.57  frame 167  money
+00:07.88  frame 236  followers
+00:09.07  frame 272  car
+00:10.37  frame 311  sick-week
+00:12.42  frame 373  list
+00:14.32  frame 430  trade
+00:16.45  frame 493  breathe
+00:17.92  frame 538  sleep
+00:19.58  frame 587  walk
+00:21.35  frame 640  one
+00:22.89  frame 687  zeros
+00:25.23  frame 757  lose
+00:28.17  frame 845  miracle
+00:29.69  frame 891  basics
+00:31.40  frame 942  four
+00:35.24  frame 1057  daily
+00:36.81  frame 1104  notice
+00:40.06  frame 1202  protect
+00:42.08  frame 1262  cta
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:03.31  (3.31s, frame 99)  -> sick
+  00:05.57  (5.57s, frame 167)  -> money
+  00:07.88  (7.88s, frame 236)  -> followers
+  00:09.07  (9.07s, frame 272)  -> car
+  00:10.37  (10.37s, frame 311)  -> sick-week
+  00:12.42  (12.42s, frame 373)  -> list
+  00:14.32  (14.32s, frame 430)  -> trade
+  00:16.45  (16.45s, frame 493)  -> breathe
+  00:17.92  (17.92s, frame 538)  -> sleep
+  00:19.58  (19.58s, frame 587)  -> walk
+  00:21.35  (21.35s, frame 640)  -> one
+  00:22.89  (22.89s, frame 687)  -> zeros
+  00:25.23  (25.23s, frame 757)  -> lose
+  00:28.17  (28.17s, frame 845)  -> miracle
+  00:29.69  (29.69s, frame 891)  -> basics
+  00:31.40  (31.40s, frame 942)  -> four
+  00:35.24  (35.24s, frame 1057)  -> daily
+  00:36.81  (36.81s, frame 1104)  -> notice
+  00:40.06  (40.06s, frame 1202)  -> protect
+  00:42.08  (42.08s, frame 1262)  -> cta

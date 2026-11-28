@@ -1,0 +1,6 @@
+health-narrator — sound-effect cues (4)
+
+ 15.28s  frame 458  bump         -9.0 dB  the heart lands on the scale
+ 26.09s  frame 783  bump         -9.0 dB  the one falls
+ 27.43s  frame 823  bump         -6.0 dB  zero lands
+  0.55s  voiceover  assets/vo/health-brian1.mp3
