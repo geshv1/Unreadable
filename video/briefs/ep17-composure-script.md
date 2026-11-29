@@ -58,7 +58,10 @@ Search each name in **Voice Library**, then add it to My Voices.
 | **A2** | "The Unreadable." | Deeper and slower than A1. Total control. | 1.1 s |
 
 ## 5 · THE UNREADABLE (~5 s · the same two scenes)
-**The ring:** the same jab, and the partner's "Too slow." is reused from S1. He breathes out, slips the next jab and lands one clean counter. *(He says nothing.)*
+**The ring:** the same jab, and the partner's "Too slow." is reused from S1. He breathes out and slips the next jab. Then he lands one clean counter and says U2 calmly while the partner staggers.
+| File | Who | Line | Delivery | Target |
+|---|---|---|---|---|
+| **U2** | UNREADABLE | "Breathe first. Then move." | Low, unhurried, almost to himself. No strain, no taunt. | 1.1 s |
 
 **The office:** the laptop dies. He closes it calmly and draws the plan on the glass wall, and the boss nods.
 | File | Who | Line | Delivery | Target |
@@ -72,5 +75,5 @@ Search each name in **Voice Library**, then add it to My Voices.
 | **N4** | "Who are you really, when no one's watching? Take the free quiz from my bio and find out." | Lean toward the viewer. A real question, then a warm, confident close. | 4.5 s |
 
 ---
-**Files to send (11):** N1, N2, A1, S1, R1, B1, R2, A2, U1, N3, N4. S1 is recorded once and used in both ring scenes.
-**Total ≈ 25 s.** If a line runs long, I tighten the pauses around it rather than speeding up the voices.
+**Files to send (12):** N1, N2, A1, S1, R1, B1, R2, A2, U1, U2, N3, N4. S1 is recorded once and used in both ring scenes.
+**Total ≈ 25 s** (U2 fits by trimming the silent beats in the ring). If a line runs long, I tighten the pauses around it rather than speeding up the voices.
