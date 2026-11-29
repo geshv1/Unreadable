@@ -1,0 +1,436 @@
+{
+ "title": "composure",
+ "duration": 25.022000000000002,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 2.224,
+   "scene": "two-ways"
+  },
+  {
+   "t": 4.714,
+   "scene": "card-r"
+  },
+  {
+   "t": 5.825,
+   "scene": "ring-r"
+  },
+  {
+   "t": 8.352,
+   "scene": "office-r"
+  },
+  {
+   "t": 10.787,
+   "scene": "card-u"
+  },
+  {
+   "t": 12.283,
+   "scene": "ring-u"
+  },
+  {
+   "t": 15.654,
+   "scene": "office-u"
+  },
+  {
+   "t": 18.534,
+   "scene": "panic"
+  },
+  {
+   "t": 20.563,
+   "scene": "cta"
+  }
+ ],
+ "sfx": [
+  {
+   "scene": "pressure",
+   "at": 0,
+   "id": "air",
+   "gain": -15,
+   "args": {
+    "seed": 41,
+    "d": 2.3,
+    "peak": 0.8,
+    "lo": 40,
+    "hi": 260
+   },
+   "t": 0
+  },
+  {
+   "scene": "pressure",
+   "at": 1.486,
+   "id": "bump",
+   "gain": -6,
+   "args": {
+    "seed": 42,
+    "heavy": 1.6
+   },
+   "t": 1.486
+  },
+  {
+   "scene": "two-ways",
+   "at": 0.02,
+   "id": "air",
+   "gain": -20,
+   "args": {
+    "seed": 43,
+    "d": 2.4,
+    "peak": 0.5,
+    "lo": 50,
+    "hi": 400
+   },
+   "t": 2.244
+  },
+  {
+   "scene": "card-r",
+   "at": 0.08,
+   "id": "bump",
+   "gain": -4,
+   "args": {
+    "seed": 44,
+    "heavy": 1.8
+   },
+   "t": 4.794
+  },
+  {
+   "scene": "card-r",
+   "at": 0.08,
+   "id": "air",
+   "gain": -12,
+   "args": {
+    "seed": 45,
+    "d": 1.1,
+    "peak": 0.05,
+    "lo": 30,
+    "hi": 180
+   },
+   "t": 4.794
+  },
+  {
+   "scene": "ring-r",
+   "at": 0.12,
+   "id": "punch",
+   "gain": -6,
+   "args": {
+    "seed": 46,
+    "pan": 0.1
+   },
+   "t": 5.945
+  },
+  {
+   "scene": "ring-r",
+   "at": 1.491,
+   "id": "scuff",
+   "gain": -12,
+   "args": {
+    "seed": 47
+   },
+   "t": 7.316
+  },
+  {
+   "scene": "ring-r",
+   "at": 1.761,
+   "id": "scuff",
+   "gain": -14,
+   "args": {
+    "seed": 48
+   },
+   "t": 7.586
+  },
+  {
+   "scene": "ring-r",
+   "at": 2.247,
+   "id": "punch",
+   "gain": -2,
+   "args": {
+    "seed": 49,
+    "pan": -0.1
+   },
+   "t": 8.072
+  },
+  {
+   "scene": "ring-r",
+   "at": 2.407,
+   "id": "bump",
+   "gain": -9,
+   "args": {
+    "seed": 50,
+    "heavy": 1.2
+   },
+   "t": 8.232
+  },
+  {
+   "scene": "office-r",
+   "at": 0.16,
+   "id": "tick",
+   "gain": -16,
+   "args": {
+    "seed": 51
+   },
+   "t": 8.512
+  },
+  {
+   "scene": "office-r",
+   "at": 1.673,
+   "id": "bump",
+   "gain": -5,
+   "args": {
+    "seed": 52,
+    "heavy": 1.4
+   },
+   "t": 10.025
+  },
+  {
+   "scene": "office-r",
+   "at": 1.693,
+   "id": "phone_down",
+   "gain": -10,
+   "args": {
+    "seed": 53
+   },
+   "t": 10.045
+  },
+  {
+   "scene": "card-u",
+   "at": 0.08,
+   "id": "bump",
+   "gain": -4,
+   "args": {
+    "seed": 54,
+    "heavy": 2
+   },
+   "t": 10.867
+  },
+  {
+   "scene": "card-u",
+   "at": 0.08,
+   "id": "air",
+   "gain": -11,
+   "args": {
+    "seed": 55,
+    "d": 1.5,
+    "peak": 0.05,
+    "lo": 28,
+    "hi": 150
+   },
+   "t": 10.867
+  },
+  {
+   "scene": "ring-u",
+   "at": 0.08,
+   "id": "bump",
+   "gain": -11,
+   "args": {
+    "seed": 56,
+    "heavy": 0.8
+   },
+   "t": 12.363
+  },
+  {
+   "scene": "ring-u",
+   "at": 1.311,
+   "id": "air",
+   "gain": -15,
+   "args": {
+    "seed": 57,
+    "d": 0.9,
+    "peak": 0.3,
+    "lo": 300,
+    "hi": 2400
+   },
+   "t": 13.594
+  },
+  {
+   "scene": "ring-u",
+   "at": 2.928,
+   "id": "punch",
+   "gain": -1,
+   "args": {
+    "seed": 58,
+    "pan": 0.15
+   },
+   "t": 15.211
+  },
+  {
+   "scene": "office-u",
+   "at": 0.1,
+   "id": "tick",
+   "gain": -16,
+   "args": {
+    "seed": 59
+   },
+   "t": 15.754
+  },
+  {
+   "scene": "office-u",
+   "at": 1.485,
+   "id": "phone_down",
+   "gain": -14,
+   "args": {
+    "seed": 60
+   },
+   "t": 17.139
+  },
+  {
+   "scene": "office-u",
+   "at": 2.337,
+   "id": "page_flip",
+   "gain": -22,
+   "args": {
+    "seed": 61,
+    "d": 0.12
+   },
+   "t": 17.991
+  },
+  {
+   "scene": "office-u",
+   "at": 2.497,
+   "id": "page_flip",
+   "gain": -22,
+   "args": {
+    "seed": 62,
+    "d": 0.12
+   },
+   "t": 18.151
+  },
+  {
+   "scene": "office-u",
+   "at": 2.657,
+   "id": "page_flip",
+   "gain": -22,
+   "args": {
+    "seed": 63,
+    "d": 0.12
+   },
+   "t": 18.311
+  },
+  {
+   "scene": "office-u",
+   "at": 2.817,
+   "id": "page_flip",
+   "gain": -22,
+   "args": {
+    "seed": 64,
+    "d": 0.12
+   },
+   "t": 18.471
+  },
+  {
+   "scene": "panic",
+   "at": 0.05,
+   "id": "bump",
+   "gain": -10,
+   "args": {
+    "seed": 66,
+    "heavy": 0.9
+   },
+   "t": 18.584
+  },
+  {
+   "scene": "panic",
+   "at": 0.42,
+   "id": "bump",
+   "gain": -12,
+   "args": {
+    "seed": 67,
+    "heavy": 0.8
+   },
+   "t": 18.954
+  },
+  {
+   "scene": "panic",
+   "at": 1.317,
+   "id": "bump",
+   "gain": -6,
+   "args": {
+    "seed": 68,
+    "heavy": 1.5
+   },
+   "t": 19.851
+  },
+  {
+   "scene": "cta",
+   "at": 0.05,
+   "id": "air",
+   "gain": -18,
+   "args": {
+    "seed": 69,
+    "d": 2,
+    "peak": 0.6,
+    "lo": 40,
+    "hi": 300
+   },
+   "t": 20.613
+  },
+  {
+   "scene": "cta",
+   "at": 2.12,
+   "id": "phone_down",
+   "gain": -12,
+   "args": {
+    "seed": 70
+   },
+   "t": 22.683
+  }
+ ],
+ "voiceover": {
+  "file": "episodes/ep17-composure/vo/composure-final.wav",
+  "at": 0,
+  "gain": 0
+ },
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "pressure",
+   "start": 0,
+   "end": 2.224
+  },
+  {
+   "id": "two-ways",
+   "start": 2.224,
+   "end": 4.714
+  },
+  {
+   "id": "card-r",
+   "start": 4.714,
+   "end": 5.825
+  },
+  {
+   "id": "ring-r",
+   "start": 5.825,
+   "end": 8.352
+  },
+  {
+   "id": "office-r",
+   "start": 8.352,
+   "end": 10.787
+  },
+  {
+   "id": "card-u",
+   "start": 10.787,
+   "end": 12.283000000000001
+  },
+  {
+   "id": "ring-u",
+   "start": 12.283000000000001,
+   "end": 15.654000000000002
+  },
+  {
+   "id": "office-u",
+   "start": 15.654000000000002,
+   "end": 18.534000000000002
+  },
+  {
+   "id": "panic",
+   "start": 18.534000000000002,
+   "end": 20.563000000000002
+  },
+  {
+   "id": "cta",
+   "start": 20.563000000000002,
+   "end": 25.022000000000002
+  }
+ ]
+}
