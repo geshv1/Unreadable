@@ -28,6 +28,16 @@
     g.fillStyle = o.color || '#F4F5F7'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 2, 2); g.restore();
   }
   const headOf = (f) => V.figPoint(f, 'H');
+  // exact word timing (scene-relative) from the voiceover's per-word timestamps: W(sc, 'word', nth, end?)
+  const norm = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+  const W = (sc, word, n = 0, end = false) => {
+    const ws = V.narrationWords(V.ep); let k = 0;
+    for (let i = 0; i < ws.length; i++) {
+      const w = ws[i]; if (w.t < sc.start - 0.3 || w.t > sc.start + sc.dur + 0.3) continue;
+      if (norm(w.w) === word && k++ === n) { if (!end) return w.t - sc.start; const nx = ws[i + 1]; return (nx && nx.phrase === w.phrase ? nx.t : Math.min(w.end, w.t + 0.55)) - sc.start; }
+    }
+    throw new Error(`word '${word}' not found in scene ${sc.id}`);
+  };
 
   // ── a dim lounge full of people talking (drawn soft, as depth of field)
   const LCACHE = {};
@@ -49,30 +59,33 @@
 
   // ─────────────────────────────── 1 · THE MOST DANGEROUS PERSON IN THE ROOM… — arms folded, he takes the room in
   V.actions.u_hook = function (tl, sc) {
+    const ROOM = W(sc, 'room');
     const n = host(tl, sc, {
-      gesture: V.frontGesture(tl, [[0, 'fold'], [1.55, 'lowPalm']]),
+      gesture: V.frontGesture(tl, [[0, 'fold'], [ROOM, 'lowPalm']]),
       firm: true, smile: false, narrow: kf(tl, [[0, 0.5], [1.2, 0.2], [2.0, 0.35]], ease.inOut),
       yaw: kf(tl, [[0, -0.6], [0.5, -0.6], [0.9, 0], [2.9, 0]], ease.inOut),
-      look: tl < 0.7 ? [-0.7, 0] : [0, 0], browUp: tl > 1.15 && tl < 2.1 ? 1 : 0,
+      look: tl < 0.7 ? [-0.7, 0] : [0, 0], browUp: tl > ROOM - 0.1 ? 1 : 0,
       s: kf(tl, [[0, 1.16], [2.9, 1.22]], ease.inOut),
     });
     return { figs: [n], back(g) { lounge(g, tl, 3); pool(g, 540, 'rgba(255,214,170,0.3)'); } };
   };
   // ─────────────────────────────── 2 · …IS THE ONE THEY UNDERESTIMATE — punch-in close-up, the point, the smirk
   V.actions.u_hookClose = function (tl, sc) {
-    const gesture = V.frontGesture(tl, [[0, 'lowPalm'], [0.12, 'point'], [1.18, 'idle']]);
-    const point = kf(tl, [[0, 0], [0.12, 0], [0.36, 1], [1.05, 1], [1.32, 0]], ease.inOut);
-    const smirk = ease.out(seg(tl, 1.16, 1.4));
+    const ONE = W(sc, 'one'), UE = W(sc, 'underestimate', 0, true);
+    const gesture = V.frontGesture(tl, [[0, 'lowPalm'], [ONE - 0.22, 'point'], [UE - 0.08, 'idle']]);
+    const point = kf(tl, [[0, 0], [ONE - 0.22, 0], [ONE + 0.04, 1], [UE - 0.2, 1], [UE + 0.08, 0]], ease.inOut);
+    const smirk = ease.out(seg(tl, UE - 0.04, UE + 0.2));
     const n = host(tl, sc, { gesture, point, firm: true, smile: false, smirk, narrow: 0.35 + smirk * 0.2, browUp: smirk > 0.5 ? -1 : 0, headTilt: -0.05 * smirk });
     if (smirk > 0.3) n.mouth = 0;
     return { figs: [n], back(g) { lounge(g, tl + 2.5, 7); pool(g, 540, 'rgba(255,214,170,0.35)'); } };
   };
 
   // ─────────────────────────────── 3 · THEY LAUGH AT YOUR PLANS — the board, the room laughing
-  V.actions.u_laugh = function (tl) {
+  V.actions.u_laugh = function (tl, sc) {
+    const LAUGH = W(sc, 'laugh');
     const me = ME({ x: 610, face: -1, pose: poseAt(tl, [[0, PO.present], [1.1, PO.present], [1.4, PO.stand]]), expr: tl < 1.1 ? 'neutral' : 'focus' });
     const crew = [[70, 'laugh'], [200, 'laugh'], [350, 'point']].map(([x, e], i) => THEY({ x, face: 1, s: 0.92, expr: e === 'point' ? 'sneer' : 'laugh',
-      pose: e === 'point' ? PO.point : V.shift(i ? PO.clap : PO.bend, 0, -Math.abs(Math.sin(tl * 9 + i)) * 2.4), depth: i === 1 ? 'back' : undefined }));
+      pose: e === 'point' ? (tl < LAUGH ? PO.stand : PO.point) : V.shift(tl < LAUGH - 0.05 ? PO.stand : i ? PO.clap : PO.bend, 0, -Math.abs(Math.sin(tl * 9 + i)) * 2.4 * (tl > LAUGH ? 1 : 0)), depth: i === 1 ? 'back' : undefined }));
     return {
       figs: [...crew, me],
       back(g) {
@@ -89,16 +102,17 @@
         pool(g, 560, 'rgba(255,255,255,0.18)');
       },
       front(g) {
-        crew.forEach((f, i) => { if (i === 2) return; const h = headOf(f); const ph = (tl * 3 + i * 0.5) % 1; text(g, 'HA', h[0] + 30 + ph * 40, h[1] - 60 - ph * 70, 34, '#F4F5F7', { alpha: Math.sin(ph * Math.PI) * 0.9, rot: -0.2 }); });
+        crew.forEach((f, i) => { if (i === 2 || tl < LAUGH) return; const h = headOf(f); const ph = ((tl - LAUGH) * 3 + i * 0.5) % 1; text(g, 'HA', h[0] + 30 + ph * 40, h[1] - 60 - ph * 70, 34, '#F4F5F7', { alpha: Math.sin(ph * Math.PI) * 0.9, rot: -0.2 }); });
       },
     };
   };
 
   // ─────────────────────────────── 4 · THEY CALL YOU LUCKY — 777, and the whispers
-  V.actions.u_lucky = function (tl) {
+  V.actions.u_lucky = function (tl, sc) {
+    const CALL = W(sc, 'call'), LUCKY = W(sc, 'lucky'), LE = W(sc, 'lucky', 0, true);
     const me = ME({ x: 480, face: 1, pose: poseAt(tl, [[0, PO.stand], [0.4, PO.cross]]), expr: 'neutral' });
     const a = THEY({ x: 110, face: 1, s: 0.9, pose: PO.shrug, expr: 'sneer' }), b = THEY({ x: 290, face: -1, s: 0.86, pose: PO.talkA, depth: 'back', tint: 0.2 });
-    const win = tl > 0.35 ? 0.6 + 0.4 * Math.sin(tl * 12) : 0;
+    const win = tl > CALL ? 0.6 + 0.4 * Math.sin(tl * 12) : 0;
     return {
       figs: [b, a, me],
       back(g) {
@@ -106,17 +120,18 @@
         glow(g, 760, 900, 420, `rgba(242,193,78,${0.12 + 0.12 * win})`);
         g.save(); g.fillStyle = 'rgba(242,193,78,0.07)'; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(-60 + i * 200, 620, 40, 0, 6.283); g.fill(); } g.restore();
       },
-      mid(g) { V.slotMachine(g, 760, tl, tl < 0.35, [0, 0, 0], win, 0); },
+      mid(g) { V.slotMachine(g, 760, tl, tl < CALL, [0, 0, 0], win, 0); },
       front(g) {
-        const h = headOf(a); pill(g, 'LUCKY.', h[0] + 30, h[1] - 120, V.pop(tl - 0.45, 0.16), { line: V.COL.red, color: '#ff8090' });
-        const h2 = headOf(b); pill(g, 'PURE LUCK.', h2[0] + 40, h2[1] - 210, V.pop(tl - 0.8, 0.16), { size: 24 });
+        const h = headOf(a); pill(g, 'LUCKY.', h[0] + 30, h[1] - 120, V.pop(tl - LUCKY, 0.16), { line: V.COL.red, color: '#ff8090' });
+        const h2 = headOf(b); pill(g, 'PURE LUCK.', h2[0] + 40, h2[1] - 210, V.pop(tl - LE, 0.16), { size: 24 });
       },
     };
   };
 
   // ─────────────────────────────── 5 · THEY THINK THEY'VE SEEN EVERYTHING YOU'VE GOT — the iceberg
-  V.actions.u_iceberg = function (tl) {
-    const SEA = 900, reveal = ease.inOut(seg(tl, 0.6, 1.6));
+  V.actions.u_iceberg = function (tl, sc) {
+    const EV = W(sc, 'everything'), GOT = W(sc, 'got');
+    const SEA = 900, reveal = ease.inOut(seg(tl, EV - 0.1, EV + 0.55));
     const me = ME({ x: 540, y: SEA - 118, s: 0.34, pose: V.breathe(PO.stand, tl, 1, 2), noReflect: true });
     return {
       figs: [me],
@@ -140,7 +155,7 @@
       front(g) {
         g.save(); g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 2; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(680, SEA - 50); g.lineTo(800, SEA - 110); g.stroke(); g.restore();
         text(g, 'WHAT THEY SEE', 870, SEA - 118, 24, '#C9CBD3', { ls: '5px', alpha: V.clamp(tl / 0.3) });
-        const k = V.pop(tl - 1.25, 0.18);
+        const k = V.pop(tl - GOT, 0.18);
         if (k > 0) { g.save(); g.translate(540, 1270); g.scale(k, k); text(g, "WHAT YOU'VE GOT", 0, 0, 38, V.COL.red, { ls: '7px' }); g.restore(); }
       },
     };
@@ -148,12 +163,12 @@
 
   // ─────────────────────────────── 6 · GOOD. STAY QUIET. — the smirk, then a finger to the lips
   V.actions.u_quiet = function (tl, sc) {
-    const SH = 0.55;
-    const gesture = V.frontGesture(tl, [[0, 'hips'], [SH, 'shh']]);
-    const smirk = tl < SH + 0.1 ? ease.out(seg(tl, 0.05, 0.3)) : 0.6;
-    const finger = ease.out(seg(tl, SH + 0.15, SH + 0.4));
-    const n = host(tl, sc, { gesture, finger, smirk, smile: false, narrow: 0.25 + 0.2 * finger, nod: Math.sin(seg(tl, 0.1, 0.5) * Math.PI) * 2.2, s: 1.24 });
-    if (tl < 0.55 || finger > 0.5) n.mouth = finger > 0.5 ? 0 : n.mouth;
+    const GOOD = W(sc, 'good'), GE = W(sc, 'good', 0, true), QU = W(sc, 'quiet');
+    const gesture = V.frontGesture(tl, [[0, 'hips'], [QU - 0.32, 'shh']]);
+    const smirk = tl < QU ? ease.out(seg(tl, GE - 0.05, GE + 0.15)) : 0.6;
+    const finger = ease.out(seg(tl, QU - 0.12, QU + 0.12));
+    const n = host(tl, sc, { gesture, finger, smirk, smile: false, narrow: 0.25 + 0.2 * finger, nod: Math.sin(seg(tl, GOOD, GOOD + 0.4) * Math.PI) * 2.2, s: 1.24 });
+    if (finger > 0.5) n.mouth = 0;
     return {
       figs: [n],
       back(g) {
@@ -208,8 +223,8 @@
     const p = [bp(c, r), bp(c + 1, r), bp(c + 1, r + 1), bp(c, r + 1)];
     g.save(); g.globalAlpha = a; g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 20; g.beginPath(); p.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); g.fill(); g.restore();
   }
-  V.actions.u_game = function (tl) {
-    const RULE = 1.35, WEAK = 2.28;
+  V.actions.u_game = function (tl, sc) {
+    const RULE = W(sc, 'rule'), WEAK = W(sc, 'weakness');
     const pieces = (g, extra) => {
       const all = [...THEIRS.map((p) => [...p, true]), ...MINE.map((p) => [...p, false])].sort((a, b) => a[1] - b[1]);
       all.forEach(([c, r, k, d], i) => piece(g, c, r, k, d, { k: V.pop(tl - 0.05 - i * 0.04, 0.14) }));
@@ -230,10 +245,10 @@
   };
 
   // ─────────────────────────────── 8 · THEN BEAT THEM AT IT… WITHOUT EVER RAISING YOUR VOICE — the quiet checkmate
-  V.actions.u_beat = function (tl) {
-    const MOVE = 0.25, MATE = 0.9;
+  V.actions.u_beat = function (tl, sc) {
+    const MOVE = W(sc, 'beat') - 0.15, MATE = W(sc, 'it', 0, true), CALM = W(sc, 'without');
     const reach = tl < MOVE ? 0 : tl < MATE ? ease.inOut(seg(tl, MOVE, MOVE + 0.3)) * (1 - ease.inOut(seg(tl, MATE - 0.1, MATE + 0.2))) : 0;
-    const mePose = tl < 1.3 ? V.lerpPose(PO.stand, V.set(PO.place, 'hF', [40, -62]), reach) : V.lerpPose(PO.stand, PO.cross, ease.inOut(seg(tl, 1.3, 1.6)));
+    const mePose = tl < CALM ? V.lerpPose(PO.stand, V.set(PO.place, 'hF', [40, -62]), reach) : V.lerpPose(PO.stand, PO.cross, ease.inOut(seg(tl, CALM, CALM + 0.3)));
     const me = ME({ x: 330, face: 1, pose: mePose, expr: tl < MATE ? 'focus' : 'neutral', beam: 0.4 });
     const opp = THEY({ x: 760, face: -1, pose: tl < MATE + 0.1 ? PO.stand : poseAt(tl, [[MATE + 0.1, PO.flinch], [MATE + 0.5, PO.facepalm]]), expr: tl < MATE ? 'sneer' : 'shock' });
     const qx = V.lerp(470, 600, ease.inOut(seg(tl, MOVE + 0.1, MATE - 0.1))), kingRot = ease.in(seg(tl, MATE, MATE + 0.3)) * 1.45;
@@ -268,8 +283,9 @@
   }
   V.actions.u_cards = function (tl, sc) {
     const gesture = V.frontGesture(tl, [[0, 'hold']]);
-    const glance = tl > 0.35 && tl < 0.95;
-    const n = host(tl, sc, { gesture, look: glance ? [0.7, 0.9] : [0, 0], smirk: tl > 1.0 ? ease.out(seg(tl, 1.0, 1.3)) : 0, smile: false, narrow: 0.3, headTilt: glance ? 0.06 : 0, nod: glance ? 1.5 : 0 });
+    const SHOW = W(sc, 'show'), CARDS = W(sc, 'cards'), CE = W(sc, 'cards', 0, true);
+    const glance = tl > SHOW && tl < CARDS + 0.1;
+    const n = host(tl, sc, { gesture, look: glance ? [0.7, 0.9] : [0, 0], smirk: tl > CE - 0.05 ? ease.out(seg(tl, CE - 0.05, CE + 0.2)) : 0, smile: false, narrow: 0.3, headTilt: glance ? 0.06 : 0, nod: glance ? 1.5 : 0 });
     if (tl > 1.05) n.mouth = 0;
     return {
       figs: [n],
@@ -279,7 +295,7 @@
         g.save(); for (let i = 0; i < 4; i++) { const x = 150 + i * 30, y = F - 10 - i * 14; g.fillStyle = i % 2 ? '#e8eaee' : V.COL.red; g.beginPath(); g.ellipse(x - 40, y, 44, 12, 0, 0, 6.283); g.fill(); g.strokeStyle = '#16171c'; g.lineWidth = 3; g.stroke(); } g.restore();
         pool(g, 540, 'rgba(200,255,220,0.25)');
       },
-      front(g) { cardFan(g, V.frontPoint(n, 'hR'), tl, ease.inOut(seg(tl, 0.35, 0.6)) * (1 - ease.inOut(seg(tl, 0.9, 1.1)))); },
+      front(g) { cardFan(g, V.frontPoint(n, 'hR'), tl, ease.inOut(seg(tl, SHOW, SHOW + 0.25)) * (1 - ease.inOut(seg(tl, CARDS, CARDS + 0.2)))); },
     };
   };
 
@@ -305,16 +321,16 @@
   };
 
   // ─────────────────────────────── 11 · THE MOMENT THEY KNOW YOUR TRICKS… THEY KNOW HOW TO STOP YOU — they read your playbook
-  V.actions.u_tricks = function (tl) {
-    const JAB = 1.95, HIT = 2.2;
+  V.actions.u_tricks = function (tl, sc) {
+    const STOP = W(sc, 'stop'), JAB = STOP - 0.14, HIT = STOP + 0.12, KNOW = W(sc, 'they', 1);
     const me = V.R({ x: 380, face: 1, beam: 0.6, pose: tl < JAB ? V.shift(PO.guard, 0, -Math.abs(Math.sin(tl * 7)) * 2) : poseAt(tl, [[JAB, PO.jab], [HIT, PO.stumble], [2.9, PO.guard]]), expr: tl < HIT ? 'focus' : 'shock' });
-    const opp = V.X({ kind: 'other', x: 710, face: -1, pose: tl < 1.6 ? PO.read : poseAt(tl, [[1.6, PO.guard], [JAB, PO.slip], [HIT - 0.05, PO.cross2], [2.6, PO.guard]]), expr: tl < 1.6 ? 'focus' : 'sneer' });
+    const opp = V.X({ kind: 'other', x: 710, face: -1, pose: tl < KNOW ? PO.read : poseAt(tl, [[KNOW, PO.guard], [JAB, PO.slip], [HIT - 0.05, PO.cross2], [2.6, PO.guard]]), expr: tl < KNOW ? 'focus' : 'sneer' });
     return {
       figs: [me, opp],
       shake: tl > HIT && tl < HIT + 0.14 ? 9 : 0,
       back(g) { bg(g, '#160c10', '#12090d', '#070406'); glow(g, 540, 860, 520, 'rgba(224,52,74,0.12)'); },
       front(g) {
-        if (tl < 1.65) {
+        if (tl < KNOW + 0.05) {
           const h = V.figPoint(opp, 'hF');
           g.save(); g.translate(h[0] - 10, h[1] - 20); g.rotate(0.12); g.scale(1.15, 1.15);
           g.fillStyle = '#f4f5f7'; g.strokeStyle = '#16171c'; g.lineWidth = 4; V.roundRect(g, -70, -48, 140, 92, 6); g.fill(); g.stroke();
@@ -331,8 +347,8 @@
 
   // ─────────────────────────────── 12 · BELIEVE IN YOURSELF WHEN NO ONE ELSE DOES — the climb, their backs turned
   const STEPS = 5, SW = 130, SH2 = 70, SX = 300;
-  V.actions.u_believe = function (tl) {
-    const u = ease.inOut(seg(tl, 0.05, 2.3)), pos = u * (STEPS - 0.5), st = Math.floor(pos), frac = pos - st;
+  V.actions.u_believe = function (tl, sc) {
+    const u = ease.inOut(seg(tl, 0.05, W(sc, 'does', 0, true))), pos = u * (STEPS - 0.5), st = Math.floor(pos), frac = pos - st;
     const x = SX + 40 + pos * SW, y = F - SH2 * Math.min(STEPS, st + ease.inOut(V.clamp((frac - 0.55) / 0.45)));
     const me = ME({ x, y, face: 1, pose: V.walkPose(tl * 7, PO.stand, 9), expr: 'focus', noReflect: true });
     const crew = [[120, -1, PO.cross], [240, -1, PO.stand], [0, -1, PO.phone]].map(([cx, face, p]) => THEY({ x: cx, face, s: 0.86, pose: p, tint: 0.35 }));
@@ -351,10 +367,10 @@
 
   // ─────────────────────────────── 13 · THAT'S NOT ARROGANCE. THAT'S STRATEGY. — palms down, then the finger to the temple
   V.actions.u_strategy = function (tl, sc) {
-    const STR = 1.37;
+    const STR = W(sc, 'strategy'), NOT = W(sc, 'not'), ARR = W(sc, 'arrogance', 0, true);
     const gesture = V.frontGesture(tl, [[0, 'lowPalm'], [STR - 0.1, 'temple']]);
     const finger = ease.out(seg(tl, STR, STR + 0.25));
-    const shake = tl > 0.25 && tl < 1.2 ? Math.sin((tl - 0.25) * 12) * 0.05 * (1 - seg(tl, 0.8, 1.2)) : 0;
+    const shake = tl > NOT && tl < ARR ? Math.sin((tl - NOT) * 12) * 0.05 * (1 - seg(tl, ARR - 0.3, ARR)) : 0;
     const n = host(tl, sc, { gesture, finger, headTilt: shake + finger * -0.05, browUp: finger > 0.5 ? 1 : 0, smirk: finger > 0.5 && n0mouth(tl) ? 0.6 : 0, narrow: finger * 0.3, s: kf(tl, [[0, 1.2], [2.7, 1.28]], ease.inOut) });
     return {
       figs: [n],
@@ -371,8 +387,8 @@
   const n0mouth = (tl) => tl > 2.3;
 
   // ─────────────────────────────── 14 · LET THEM TALK. LET YOUR RESULTS ANSWER. — their noise, your podium
-  V.actions.u_results = function (tl) {
-    const ANS = 1.3, rise = ease.out(seg(tl, ANS, ANS + 0.35)), PH = 170 * rise;
+  V.actions.u_results = function (tl, sc) {
+    const ANS = W(sc, 'results') - 0.05, rise = ease.out(seg(tl, ANS, ANS + 0.35)), PH = 170 * rise;
     const me = ME({ x: 760, y: F - PH, face: -1, pose: tl < ANS + 0.2 ? PO.stand : V.lerpPose(PO.stand, PO.cheer, ease.out(seg(tl, ANS + 0.2, ANS + 0.5))), expr: tl < ANS ? 'neutral' : 'proud', beam: 1, beamWarm: 0.8 });
     const crew = [[90, 'talkA'], [220, 'talkB'], [340, 'point']].map(([x, p], i) => THEY({ x, face: 1, s: 0.88, pose: tl < ANS + 0.3 ? V.breathe(PO[p], tl, 1.5, 9, i) : PO.stand, expr: tl < ANS + 0.3 ? 'sneer' : 'shock' }));
     const WORDS = ['blah blah', 'never', 'who?', 'lucky', 'give up'];
@@ -387,6 +403,42 @@
         crew.forEach((f, i) => { const h = headOf(f); for (let j = 0; j < 2; j++) { const at = 0.05 + (i * 2 + j) * 0.13, pop = V.pop(tl - at, 0.14), gone = ease.in(seg(tl, ANS + 0.25 + i * 0.05, ANS + 0.45 + i * 0.05)); if (gone >= 1) continue;
           pill(g, WORDS[(i * 2 + j) % WORDS.length], h[0] + 40 + j * 70, h[1] - 100 - j * 80 - (i % 2) * 30, pop * (1 - gone), { size: 22, alpha: 1 - gone }); } });
         if (tl > ANS + 0.3) { const h = V.figPoint(me, 'hF'); glow(g, h[0], h[1] - 30, 160, 'rgba(242,193,78,0.4)'); V.icon(g, 'trophy', h[0], h[1] - 30, 1.1); }
+      },
+    };
+  };
+
+  // ─────────────────────────────── 15 · YOU WONDER HOW TO ACHIEVE ALL OF THAT? — the whole video circles him, he asks you
+  function glyph(g, kind, x, y, k) {
+    if (k <= 0) return;
+    g.save(); g.translate(x, y); g.scale(k, k);
+    g.fillStyle = 'rgba(14,15,20,0.9)'; g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 62, 0, 6.283); g.fill(); g.stroke();
+    g.lineWidth = 4; g.strokeStyle = '#16171c';
+    if (kind === 'ice') { g.fillStyle = '#cfe6f5'; g.beginPath(); g.moveTo(-34, 6); g.lineTo(-8, -26); g.lineTo(4, -32); g.lineTo(34, 6); g.closePath(); g.fill(); g.fillStyle = 'rgba(111,166,204,0.8)'; g.beginPath(); g.moveTo(-34, 6); g.lineTo(34, 6); g.lineTo(20, 34); g.lineTo(-22, 34); g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-44, 6); g.lineTo(44, 6); g.stroke(); }
+    else if (kind === 'king') { g.fillStyle = '#f2f3f6'; g.beginPath(); g.moveTo(-16, 32); g.quadraticCurveTo(-8, 0, -7, -14); g.lineTo(7, -14); g.quadraticCurveTo(8, 0, 16, 32); g.closePath(); g.fill(); g.stroke(); g.beginPath(); g.arc(0, -22, 10, 0, 6.283); g.fill(); g.stroke(); g.beginPath(); g.moveTo(0, -44); g.lineTo(0, -32); g.moveTo(-6, -38); g.lineTo(6, -38); g.stroke(); }
+    else if (kind === 'card') { g.rotate(-0.15); g.fillStyle = '#7d1422'; g.strokeStyle = '#f4f5f7'; g.lineWidth = 3; V.roundRect(g, -22, -32, 44, 64, 5); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-14, -24); g.lineTo(14, 24); g.moveTo(14, -24); g.lineTo(-14, 24); g.stroke(); }
+    else if (kind === 'shh') { g.fillStyle = '#F4F5F7'; g.beginPath(); g.arc(0, 4, 26, 0, 6.283); g.fill(); g.stroke(); g.lineWidth = 6; g.strokeStyle = V.COL.red; g.beginPath(); g.moveTo(0, -18); g.lineTo(0, 22); g.stroke(); }
+    else V.icon(g, kind, 0, 0, 0.62);
+    g.restore();
+  }
+  const ORBIT = ['ice', 'king', 'card', 'trophy'], SPOTS = [[150, 880], [930, 880], [170, 1160], [910, 1160]];
+  V.actions.u_wonder = function (tl, sc) {
+    const ALL = W(sc, 'all'), THAT = W(sc, 'that', 0, true);
+    const n = host(tl, sc, { gesture: V.frontGesture(tl, [[0, 'chin'], [ALL - 0.15, 'palms']]), browUp: 1, headTilt: 0.07 * Math.sin(seg(tl, 0, 0.5) * Math.PI / 2), yaw: kf(tl, [[0, 0.3], [0.6, 0]], ease.inOut), smile: false, s: kf(tl, [[0, 1.16], [2.1, 1.24]], ease.inOut) });
+    if (tl > THAT) n.smirk = ease.out(seg(tl, THAT, THAT + 0.2));
+    return {
+      figs: [n],
+      back(g) {
+        bg(g, '#12101c', '#191526', '#0a0810'); ground(g, '#110e18', '#040306');
+        glow(g, 540, 960, 560, 'rgba(200,180,255,0.14)');
+        V.geo(g, 'ring', 540, 1000, 380, tl * 0.25, 'rgba(255,255,255,0.6)', 0.25, 3);
+        pool(g, 540, 'rgba(230,220,255,0.28)');
+      },
+      front(g) {
+        ORBIT.forEach((kind, i) => {
+          const at = (i / ORBIT.length) * Math.max(0.6, ALL - 0.1), [x0, y0] = SPOTS[i];
+          const x = x0 + Math.sin(tl * 1.3 + i) * 10, y = y0 + Math.cos(tl * 1.6 + i * 2) * 10;
+          glyph(g, kind, x, y, 0.95 * V.pop(tl - at, 0.16) * (1 + (tl > ALL && tl < THAT ? 0.06 * Math.sin((tl - ALL) * 14) : 0)));
+        });
       },
     };
   };
@@ -414,7 +466,7 @@
     g.restore();
   }
   V.actions.u_cta = function (tl, sc) {
-    const QUIZ = 1.7, LINK = 3.64;
+    const QUIZ = W(sc, 'plus'), LINK = W(sc, 'link');
     const slide = ease.inOut(seg(tl, QUIZ - 0.1, QUIZ + 0.3));
     const n = host(tl, sc, { x: V.lerp(230, 180, slide), s: V.lerp(1.08, 1.0, slide), gesture: V.frontGesture(tl, [[0, 'present'], [LINK - 0.05, 'point']]), point: kf(tl, [[0, 0], [LINK - 0.05, 0], [LINK + 0.2, 1]], ease.inOut), look: tl < LINK ? [0.4, 0] : [0, 0], beam: 0.9 });
     return {
