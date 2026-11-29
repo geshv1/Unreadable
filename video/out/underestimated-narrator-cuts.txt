@@ -1,35 +1,35 @@
-underestimated-narrator — scene transitions (43.605999999999995s @ 30fps)
+underestimated-narrator — scene transitions (43.169000000000004s @ 30fps)
 
 00:00.00  frame   0  hook
-00:02.27  frame  68  hook-close
-00:04.02  frame 120  laugh
-00:05.71  frame 171  lucky
-00:07.20  frame 216  iceberg
-00:09.75  frame 292  quiet
-00:11.59  frame 348  game
-00:15.39  frame 462  beat
-00:19.00  frame 570  cards
-00:20.85  frame 626  next-move
-00:22.86  frame 686  tricks
-00:26.49  frame 795  believe
-00:28.94  frame 868  strategy
-00:31.59  frame 948  results
-00:34.76  frame 1043  wonder
-00:36.86  frame 1106  cta
+00:02.05  frame  62  hook-close
+00:03.74  frame 112  laugh
+00:05.44  frame 163  lucky
+00:06.93  frame 208  iceberg
+00:09.48  frame 284  quiet
+00:11.32  frame 340  game
+00:14.96  frame 449  beat
+00:18.57  frame 557  cards
+00:20.42  frame 612  next-move
+00:22.42  frame 673  tricks
+00:26.06  frame 782  believe
+00:28.50  frame 855  strategy
+00:31.16  frame 935  results
+00:34.33  frame 1030  wonder
+00:36.43  frame 1093  cta
 
 Cuts (whoosh starts ~0.16s before, bass hit on the cut):
-  00:02.27  (2.27s, frame 68)  -> hook-close
-  00:04.02  (4.02s, frame 120)  -> laugh
-  00:05.71  (5.71s, frame 171)  -> lucky
-  00:07.20  (7.20s, frame 216)  -> iceberg
-  00:09.75  (9.75s, frame 292)  -> quiet
-  00:11.59  (11.59s, frame 348)  -> game
-  00:15.39  (15.39s, frame 462)  -> beat
-  00:19.00  (19.00s, frame 570)  -> cards
-  00:20.85  (20.85s, frame 626)  -> next-move
-  00:22.86  (22.86s, frame 686)  -> tricks
-  00:26.49  (26.49s, frame 795)  -> believe
-  00:28.94  (28.94s, frame 868)  -> strategy
-  00:31.59  (31.59s, frame 948)  -> results
-  00:34.76  (34.76s, frame 1043)  -> wonder
-  00:36.87  (36.87s, frame 1106)  -> cta
+  00:02.05  (2.05s, frame 62)  -> hook-close
+  00:03.74  (3.74s, frame 112)  -> laugh
+  00:05.43  (5.43s, frame 163)  -> lucky
+  00:06.93  (6.93s, frame 208)  -> iceberg
+  00:09.48  (9.48s, frame 284)  -> quiet
+  00:11.32  (11.32s, frame 340)  -> game
+  00:14.96  (14.96s, frame 449)  -> beat
+  00:18.57  (18.57s, frame 557)  -> cards
+  00:20.41  (20.41s, frame 612)  -> next-move
+  00:22.42  (22.42s, frame 673)  -> tricks
+  00:26.06  (26.06s, frame 782)  -> believe
+  00:28.50  (28.50s, frame 855)  -> strategy
+  00:31.16  (31.16s, frame 935)  -> results
+  00:34.33  (34.33s, frame 1030)  -> wonder
+  00:36.43  (36.43s, frame 1093)  -> cta

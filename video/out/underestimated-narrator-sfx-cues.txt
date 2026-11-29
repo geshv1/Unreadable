@@ -1,6 +1,6 @@
 underestimated-narrator — sound-effect cues (4)
 
- 16.65s  frame 500  bump        -12.0 dB  the king falls
- 25.93s  frame 778  punch        -7.0 dB  the counter lands
- 33.34s  frame 1000  bump         -9.0 dB  podium
+ 16.21s  frame 486  bump        -12.0 dB  the king falls
+ 25.14s  frame 754  punch        -7.0 dB  the counter lands
+ 33.17s  frame 995  bump         -9.0 dB  podium
   0.45s  voiceover  assets/vo/under-brian-final.wav
