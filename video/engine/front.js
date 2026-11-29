@@ -27,6 +27,8 @@
     fold: { L: [13, -73], R: [-13, -71] },          // arms folded
     hold: { L: [-18, -39], R: [24, -72] },          // forearm out, palm up: holding something toward you
     lowPalm: { L: [-30, -60], R: [30, -60] },       // calm-down: palms low and open
+    one: { L: [-18, -39], R: [23, -93] },            // index finger up beside the chest: 'one' / 'first' (use f.finger = 1)
+    chop: { L: [-18, -39], R: [17, -68] },           // flat hand cutting forward: measured emphasis
   };
   // keys = [[t, name], ...]. Human timing: each change eases in with a small overshoot and settles (0.42 s);
   // the screen-left hand follows a beat later (secondary motion) instead of moving in lockstep.
@@ -142,7 +144,10 @@
       g.strokeStyle = OL; g.lineWidth = 1.1; g.beginPath(); g.arc(G.hR[0] + r * 0.25, G.hR[1] + r * 0.15, r * 0.55, 0.3, 2.2); g.stroke();   // curled fingers
     } else {
       const fg = f.finger || 0;
-      if (fg > 0.05) { const tip = [G.hR[0] - 0.5, G.hR[1] - 4 - 6.5 * fg]; g.lineCap = 'round'; line(g, G.hR, tip, OL, 5.6); line(g, G.hR, tip, '#ffffff', 3.4); }
+      if (fg > 0.05) {   // index finger (on the thumb side of the fist, slightly angled in) + a small thumb tucked across
+        const b0 = [G.hR[0] - 2.2, G.hR[1] - 2], tip = [b0[0] - 1.6 * fg, b0[1] - 2 - 6.8 * fg]; g.lineCap = 'round'; line(g, b0, tip, OL, 5.6); line(g, b0, tip, '#ffffff', 3.4);
+        circle(g, G.hR, 5.8 + J, pal.fist); g.strokeStyle = OL; g.lineWidth = 1.2; g.beginPath(); g.moveTo(G.hR[0] - 4, G.hR[1] + 1); g.quadraticCurveTo(G.hR[0], G.hR[1] + 3, G.hR[0] + 3, G.hR[1] - 0.5); g.stroke(); g.restore(); return;
+      }
       circle(g, G.hR, 5.8 + J, pal.fist);
     }
     g.restore();
