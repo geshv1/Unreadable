@@ -1,0 +1,17 @@
+{
+"words": [
+{
+"text": "Come",
+"type": "word",
+"start": 0.161,
+"end": 0.847
+},
+{
+"text": "on!",
+"type": "word",
+"start": 0.867,
+"end": 0.907
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}
