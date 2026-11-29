@@ -4,23 +4,23 @@
  "fps": 30,
  "cuts": [
   {
-   "t": 2.54,
+   "t": 2.577,
    "scene": "s2-scared"
   },
   {
-   "t": 6.41,
+   "t": 6.447,
    "scene": "s3a-hide"
   },
   {
-   "t": 7.35,
+   "t": 7.387,
    "scene": "s3b-safe"
   },
   {
-   "t": 8.28,
+   "t": 8.317,
    "scene": "s3c-blend"
   },
   {
-   "t": 9.17,
+   "t": 9.207,
    "scene": "s4-years"
   },
   {
@@ -28,27 +28,27 @@
    "scene": "s5-pause"
   },
   {
-   "t": 12.84,
+   "t": 12.877,
    "scene": "s6-watching"
   },
   {
-   "t": 13.85,
+   "t": 13.887,
    "scene": "s7-burning"
   },
   {
-   "t": 15.28,
+   "t": 15.317,
    "scene": "s8-know"
   },
   {
-   "t": 21.21,
+   "t": 21.247,
    "scene": "s9-show"
   },
   {
-   "t": 23.12,
+   "t": 23.157,
    "scene": "s10-missing"
   },
   {
-   "t": 26.6,
+   "t": 26.637,
    "scene": "s11-quiz"
   }
  ],
@@ -60,7 +60,7 @@
    "gain": -22,
    "args": {
     "seed": 30,
-    "d": 2.49,
+    "d": 2.53,
     "density": 10
    },
    "t": 0
@@ -75,11 +75,11 @@
     "d": 1.6,
     "density": 7
    },
-   "t": 2.69
+   "t": 2.727
   },
   {
    "scene": "s4-years",
-   "at": 0.07,
+   "at": 0.033,
    "id": "page_flip",
    "gain": -19,
    "args": {
@@ -90,7 +90,7 @@
   },
   {
    "scene": "s4-years",
-   "at": 0.257,
+   "at": 0.22,
    "id": "page_flip",
    "gain": -19,
    "args": {
@@ -101,7 +101,7 @@
   },
   {
    "scene": "s4-years",
-   "at": 0.443,
+   "at": 0.406,
    "id": "page_flip",
    "gain": -19,
    "args": {
@@ -112,7 +112,7 @@
   },
   {
    "scene": "s4-years",
-   "at": 0.63,
+   "at": 0.593,
    "id": "page_flip",
    "gain": -19,
    "args": {
@@ -123,7 +123,7 @@
   },
   {
    "scene": "s4-years",
-   "at": 0.817,
+   "at": 0.78,
    "id": "page_flip",
    "gain": -19,
    "args": {
@@ -134,7 +134,7 @@
   },
   {
    "scene": "s4-years",
-   "at": 1.003,
+   "at": 0.966,
    "id": "page_flip",
    "gain": -19,
    "args": {
@@ -145,7 +145,7 @@
   },
   {
    "scene": "s4-years",
-   "at": 1.414,
+   "at": 1.377,
    "id": "ember",
    "gain": -26,
    "args": {
@@ -158,12 +158,12 @@
   },
   {
    "scene": "s7-burning",
-   "at": 0.314,
+   "at": 0.277,
    "id": "ember",
    "gain": -19,
    "args": {
     "seed": 37,
-    "d": 1.07,
+    "d": 1.1,
     "density": 14
    },
    "t": 14.164
@@ -178,11 +178,11 @@
     "d": 5.83,
     "density": 8
    },
-   "t": 15.33
+   "t": 15.367
   },
   {
    "scene": "s9-show",
-   "at": 0.91,
+   "at": 0.873,
    "id": "air",
    "gain": -9,
    "args": {
@@ -194,7 +194,7 @@
   },
   {
    "scene": "s10-missing",
-   "at": 2.76,
+   "at": 2.723,
    "id": "ember",
    "gain": -23,
    "args": {
@@ -218,66 +218,66 @@
   {
    "id": "s1-gift",
    "start": 0,
-   "end": 2.54
+   "end": 2.577
   },
   {
    "id": "s2-scared",
-   "start": 2.54,
-   "end": 6.41
+   "start": 2.577,
+   "end": 6.447
   },
   {
    "id": "s3a-hide",
-   "start": 6.41,
-   "end": 7.35
+   "start": 6.447,
+   "end": 7.3870000000000005
   },
   {
    "id": "s3b-safe",
-   "start": 7.35,
-   "end": 8.28
+   "start": 7.3870000000000005,
+   "end": 8.317
   },
   {
    "id": "s3c-blend",
-   "start": 8.28,
-   "end": 9.17
+   "start": 8.317,
+   "end": 9.207
   },
   {
    "id": "s4-years",
-   "start": 9.17,
-   "end": 12.01
+   "start": 9.207,
+   "end": 12.010000000000002
   },
   {
    "id": "s5-pause",
-   "start": 12.01,
-   "end": 12.84
+   "start": 12.010000000000002,
+   "end": 12.877000000000002
   },
   {
    "id": "s6-watching",
-   "start": 12.84,
-   "end": 13.85
+   "start": 12.877000000000002,
+   "end": 13.887000000000002
   },
   {
    "id": "s7-burning",
-   "start": 13.85,
-   "end": 15.28
+   "start": 13.887000000000002,
+   "end": 15.317000000000002
   },
   {
    "id": "s8-know",
-   "start": 15.28,
-   "end": 21.21
+   "start": 15.317000000000002,
+   "end": 21.247
   },
   {
    "id": "s9-show",
-   "start": 21.21,
-   "end": 23.12
+   "start": 21.247,
+   "end": 23.157
   },
   {
    "id": "s10-missing",
-   "start": 23.12,
-   "end": 26.6
+   "start": 23.157,
+   "end": 26.637
   },
   {
    "id": "s11-quiz",
-   "start": 26.6,
+   "start": 26.637,
    "end": 34.54
   }
  ]
