@@ -1,188 +1,204 @@
 {
  "title": "talent",
- "duration": 34.54,
+ "duration": 32.874,
  "fps": 30,
  "cuts": [
   {
-   "t": 2.577,
-   "scene": "s2-scared"
+   "t": 1.268,
+   "scene": "unopened"
   },
   {
-   "t": 6.447,
-   "scene": "s3a-hide"
+   "t": 2.589,
+   "scene": "can"
   },
   {
-   "t": 7.387,
-   "scene": "s3b-safe"
+   "t": 3.869,
+   "scene": "watched"
   },
   {
-   "t": 8.317,
-   "scene": "s3c-blend"
+   "t": 6.41,
+   "scene": "hide"
   },
   {
-   "t": 9.207,
-   "scene": "s4-years"
+   "t": 7.37,
+   "scene": "safe"
   },
   {
-   "t": 12.01,
-   "scene": "s5-pause"
+   "t": 8.331,
+   "scene": "blend"
   },
   {
-   "t": 12.877,
-   "scene": "s6-watching"
+   "t": 9.191,
+   "scene": "years"
   },
   {
-   "t": 13.887,
-   "scene": "s7-burning"
+   "t": 10.211,
+   "scene": "out"
   },
   {
-   "t": 15.317,
-   "scene": "s8-know"
+   "t": 11.735,
+   "scene": "pause"
   },
   {
-   "t": 21.247,
-   "scene": "s9-show"
+   "t": 12.712,
+   "scene": "watching"
   },
   {
-   "t": 23.157,
-   "scene": "s10-missing"
+   "t": 14.153,
+   "scene": "burning"
   },
   {
-   "t": 26.637,
-   "scene": "s11-quiz"
+   "t": 16.014,
+   "scene": "know"
+  },
+  {
+   "t": 17.474,
+   "scene": "unpaid"
+  },
+  {
+   "t": 20.035,
+   "scene": "protect"
+  },
+  {
+   "t": 21.196,
+   "scene": "show"
+  },
+  {
+   "t": 21.856,
+   "scene": "world"
+  },
+  {
+   "t": 23.857,
+   "scene": "missing"
+  },
+  {
+   "t": 25.138,
+   "scene": "not-sure"
+  },
+  {
+   "t": 26.679,
+   "scene": "quiz"
   }
  ],
  "sfx": [
   {
-   "scene": "s1-gift",
+   "scene": "gift",
    "at": 0,
    "id": "ember",
    "gain": -22,
    "args": {
     "seed": 30,
-    "d": 2.53,
+    "d": 1.22,
     "density": 10
    },
    "t": 0
   },
   {
-   "scene": "s2-scared",
-   "at": 0.15,
-   "id": "ember",
-   "gain": -25,
-   "args": {
-    "seed": 33,
-    "d": 1.6,
-    "density": 7
-   },
-   "t": 2.727
-  },
-  {
-   "scene": "s4-years",
+   "scene": "years",
    "at": 0.033,
    "id": "page_flip",
    "gain": -19,
    "args": {
     "seed": 40,
-    "d": 0.2
+    "d": 0.18
    },
-   "t": 9.24
+   "t": 9.224
   },
   {
-   "scene": "s4-years",
-   "at": 0.22,
+   "scene": "years",
+   "at": 0.153,
    "id": "page_flip",
    "gain": -19,
    "args": {
     "seed": 41,
-    "d": 0.2
+    "d": 0.18
    },
-   "t": 9.427
+   "t": 9.344
   },
   {
-   "scene": "s4-years",
-   "at": 0.406,
+   "scene": "years",
+   "at": 0.273,
    "id": "page_flip",
    "gain": -19,
    "args": {
     "seed": 42,
-    "d": 0.2
+    "d": 0.18
    },
-   "t": 9.613
+   "t": 9.464
   },
   {
-   "scene": "s4-years",
-   "at": 0.593,
+   "scene": "years",
+   "at": 0.393,
    "id": "page_flip",
    "gain": -19,
    "args": {
     "seed": 43,
-    "d": 0.2
+    "d": 0.18
    },
-   "t": 9.8
+   "t": 9.584
   },
   {
-   "scene": "s4-years",
-   "at": 0.78,
+   "scene": "years",
+   "at": 0.513,
    "id": "page_flip",
    "gain": -19,
    "args": {
     "seed": 44,
-    "d": 0.2
+    "d": 0.18
    },
-   "t": 9.987
+   "t": 9.704
   },
   {
-   "scene": "s4-years",
-   "at": 0.966,
+   "scene": "years",
+   "at": 0.633,
    "id": "page_flip",
    "gain": -19,
    "args": {
     "seed": 45,
-    "d": 0.2
+    "d": 0.18
    },
-   "t": 10.173
+   "t": 9.824
   },
   {
-   "scene": "s4-years",
-   "at": 1.377,
+   "scene": "out",
+   "at": 0.314,
    "id": "ember",
    "gain": -26,
    "args": {
     "seed": 36,
-    "d": 0.6,
+    "d": 0.55,
     "density": 5,
     "hiss": 0.05
    },
-   "t": 10.584
+   "t": 10.525
   },
   {
-   "scene": "s7-burning",
-   "at": 0.277,
+   "scene": "burning",
+   "at": 0.524,
    "id": "ember",
    "gain": -19,
    "args": {
     "seed": 37,
-    "d": 1.1,
+    "d": 1.29,
     "density": 14
    },
-   "t": 14.164
+   "t": 14.677
   },
   {
-   "scene": "s8-know",
+   "scene": "know",
    "at": 0.05,
    "id": "ember",
-   "gain": -25,
+   "gain": -26,
    "args": {
     "seed": 38,
-    "d": 5.83,
+    "d": 1.36,
     "density": 8
    },
-   "t": 15.367
+   "t": 16.064
   },
   {
-   "scene": "s9-show",
-   "at": 0.873,
+   "scene": "show",
+   "at": -0.267,
    "id": "air",
    "gain": -9,
    "args": {
@@ -190,19 +206,19 @@
     "d": 1.3,
     "peak": 0.34
    },
-   "t": 22.12
+   "t": 20.929
   },
   {
-   "scene": "s10-missing",
-   "at": 2.723,
+   "scene": "missing",
+   "at": 0.584,
    "id": "ember",
    "gain": -23,
    "args": {
     "seed": 39,
-    "d": 1.4,
+    "d": 1.2,
     "density": 12
    },
-   "t": 25.88
+   "t": 24.441
   }
  ],
  "voiceover": {
@@ -216,69 +232,104 @@
  },
  "scenes": [
   {
-   "id": "s1-gift",
+   "id": "gift",
    "start": 0,
-   "end": 2.577
+   "end": 1.268
   },
   {
-   "id": "s2-scared",
-   "start": 2.577,
-   "end": 6.447
+   "id": "unopened",
+   "start": 1.268,
+   "end": 2.589
   },
   {
-   "id": "s3a-hide",
-   "start": 6.447,
-   "end": 7.3870000000000005
+   "id": "can",
+   "start": 2.589,
+   "end": 3.8689999999999998
   },
   {
-   "id": "s3b-safe",
-   "start": 7.3870000000000005,
-   "end": 8.317
+   "id": "watched",
+   "start": 3.8689999999999998,
+   "end": 6.41
   },
   {
-   "id": "s3c-blend",
-   "start": 8.317,
-   "end": 9.207
+   "id": "hide",
+   "start": 6.41,
+   "end": 7.37
   },
   {
-   "id": "s4-years",
-   "start": 9.207,
-   "end": 12.010000000000002
+   "id": "safe",
+   "start": 7.37,
+   "end": 8.331
   },
   {
-   "id": "s5-pause",
-   "start": 12.010000000000002,
-   "end": 12.877000000000002
+   "id": "blend",
+   "start": 8.331,
+   "end": 9.190999999999999
   },
   {
-   "id": "s6-watching",
-   "start": 12.877000000000002,
-   "end": 13.887000000000002
+   "id": "years",
+   "start": 9.190999999999999,
+   "end": 10.210999999999999
   },
   {
-   "id": "s7-burning",
-   "start": 13.887000000000002,
-   "end": 15.317000000000002
+   "id": "out",
+   "start": 10.210999999999999,
+   "end": 11.735
   },
   {
-   "id": "s8-know",
-   "start": 15.317000000000002,
-   "end": 21.247
+   "id": "pause",
+   "start": 11.735,
+   "end": 12.712
   },
   {
-   "id": "s9-show",
-   "start": 21.247,
-   "end": 23.157
+   "id": "watching",
+   "start": 12.712,
+   "end": 14.153
   },
   {
-   "id": "s10-missing",
-   "start": 23.157,
-   "end": 26.637
+   "id": "burning",
+   "start": 14.153,
+   "end": 16.014
   },
   {
-   "id": "s11-quiz",
-   "start": 26.637,
-   "end": 34.54
+   "id": "know",
+   "start": 16.014,
+   "end": 17.474
+  },
+  {
+   "id": "unpaid",
+   "start": 17.474,
+   "end": 20.035
+  },
+  {
+   "id": "protect",
+   "start": 20.035,
+   "end": 21.196
+  },
+  {
+   "id": "show",
+   "start": 21.196,
+   "end": 21.856
+  },
+  {
+   "id": "world",
+   "start": 21.856,
+   "end": 23.857000000000003
+  },
+  {
+   "id": "missing",
+   "start": 23.857000000000003,
+   "end": 25.138
+  },
+  {
+   "id": "not-sure",
+   "start": 25.138,
+   "end": 26.679000000000002
+  },
+  {
+   "id": "quiz",
+   "start": 26.679000000000002,
+   "end": 32.874
   }
  ]
 }
