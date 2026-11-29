@@ -32,7 +32,7 @@ f0 = frames([0])[0]; cap = (f0[250:560, 80:940].max(2) > 0.55).sum(); gold0 = hs
 report('Frame 0: caption on screen, scene lit', cap > 1500 and gold0 > 50, f'{cap} caption px (line 1 shown from frame 0 as hollow caps), {gold0} gold px of lit gifts')
 
 # 2 · caption sync, verified against the FINAL audio
-ph = [(float(m.group(1)), json.loads(m.group(2)), m.group(3)) for m in re.finditer(r"\{ at: ([0-9.]+), times: (\[[^\]]*\]), text: ['\"](.*?)['\"]", src)]
+ph = [(float(m.group(1)), json.loads(m.group(2)), m.group(4)) for m in re.finditer(r"\{ at: ([0-9.]+), times: (\[[^\]]*\]), text: (['\"])(.*?)\3", src)]
 shown = [round((a + t) * FPS) for a, ts, _ in ph for t in ts]
 lines = '/tmp/talent-final-lines.txt'; open(lines, 'w').write('\n'.join(t for _, _, t in ph) + '\n')
 wav = '/tmp/talent-final-audio.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', MP4, '-vn', '-ac', '1', wav], check=True)

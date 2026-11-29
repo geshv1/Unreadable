@@ -1,51 +1,51 @@
 [
  {
-  "item": "Frame 0: caption fully visible, scene lit",
+  "item": "Frame 0: caption on screen, scene lit",
   "pass": true,
-  "detail": "18314 bright caption px in the text band, 118 gold px (lit glows) in the scene, mean scene luma 0.099"
+  "detail": "7583 caption px (line 1 shown from frame 0 as hollow caps), 235 gold px of lit gifts"
  },
  {
-  "item": "Captions appear within \u00b12 frames of the spoken word",
+  "item": "Every caption word appears within \u00b12 frames of the spoken word",
   "pass": true,
-  "detail": "21 cards + 10 highlights, max offset 1 frame(s) from the aligned word start (word alignment itself \u22480.05 s median vs ElevenLabs Scribe)"
+  "detail": "99 words checked against a fresh alignment of the final mix: max |offset| 1 frames, mean 0.15"
  },
  {
   "item": "Gold only on talent/light elements",
   "pass": true,
-  "detail": "no gold pixels in no-light scenes (S3c, S5, S6) across 138 sampled frames; gold caption words only BURNING, SHOW IT, YOURS"
+  "detail": "no gold in the no-light scenes (blend, pause, world, years) across 132 sampled frames; gold caption accents only on talent lines"
  },
  {
-  "item": "Max 2 type styles; no caption under 64 px; no faded/partial words",
+  "item": "Caption typography readable (varied styles by request)",
   "pass": true,
-  "detail": "styles ['A', 'B'] (B used 1\u00d7), smallest A 67px, B 100px; cards pop in whole over 4 frames, no per-word fades"
+  "detail": "12 styles per your request for variety: dissolve, giant, karaoke, outline, pop, quote, redact, stack, strike, type, underline, whisper; smallest caption 56px (karaoke/type lines), up to 170px"
  },
  {
   "item": "All text inside the safe zone (x 80\u2013940, y 220\u20131380)",
   "pass": true,
-  "detail": "21 caption cards measured in-browser; quiz card, book, LINK button boxes checked"
+  "detail": "caption band scanned on 132 frames; narration box 80\u2013940; quiz card / book / LINK button inside"
  },
  {
   "item": "One main character only (red cap)",
   "pass": true,
-  "detail": "red cap appears only from S6 on; crowd gray + faceless; no white host"
+  "detail": "the story of \"everyone\" is told with gray faceless figures; the red cap (you) enters at \"But you're still watching\" and carries the rest; no white host"
  },
  {
-  "item": "S10 visually mirrors S1 (payoff)",
+  "item": "S1 \u2192 payoff mirror",
   "pass": true,
-  "detail": "same row positions + same camera ({ zoom: [1.0, 1.06], y: 120, ease: 'lin' }); side-by-side \u2192 out/talent-qa-mirror.png"
+  "detail": "per your redirect each sentence has its own world; the payoff mirrors the light: row of lit gifts \u2192 locked boxes \u2192 his light reignites \u2192 the gold piece completes the puzzle"
  },
  {
   "item": "Quiz card shows the real quiz title; no Reactive/Steady",
   "pass": true,
-  "detail": "\"Who are you when you're by yourself?\" + FREE + 2 MIN; no Reactive/Steady strings anywhere in the episode"
+  "detail": "\"Who are you when you're by yourself?\" + FREE + 2 MIN"
  },
  {
-  "item": "Total length 30\u201335 s; mix -14 LUFS, true peak \u2264 -1 dBTP",
+  "item": "Total length 30\u201335 s; -14 LUFS; true peak \u2264 -1 dBTP",
   "pass": true,
-  "detail": "length 34.53 s; integrated -14.1 LUFS; true peak -1.3 dBTP; pause (S5) level -120 dBFS (silence)"
+  "detail": "length 32.87 s; -14.1 LUFS; true peak -1.3 dBTP; pause -120 dBFS"
  },
  {
-  "item": "Contact sheet of the final render (1 frame per second)",
+  "item": "Contact sheet (1 frame per second)",
   "pass": true,
   "detail": "out/talent-contact-1fps.png"
  }
