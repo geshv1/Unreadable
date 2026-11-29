@@ -1,37 +1,37 @@
-one-thing-narrator — scene transitions (46.58200000000001s @ 30fps)
+one-thing-narrator — scene transitions (42.091s @ 30fps)
 
 00:00.00  frame   0  hook
-00:03.02  frame  91  hook-close
-00:04.98  frame 149  budget
-00:06.66  frame 200  split
-00:09.76  frame 293  switch
-00:12.55  frame 377  residue
-00:14.71  frame 441  half-power
-00:17.63  frame 529  one-thing
-00:19.73  frame 592  target
-00:21.98  frame 659  compound
-00:24.25  frame 727  average
-00:27.09  frame 813  rare
-00:28.52  frame 856  percentile
-00:31.74  frame 952  leverage
-00:35.15  frame 1055  one-at-a-time
-00:37.74  frame 1132  wonder
-00:39.84  frame 1195  cta
+00:02.02  frame  61  hook-close
+00:03.68  frame 110  budget
+00:05.14  frame 154  split
+00:08.34  frame 250  switch
+00:11.15  frame 335  residue
+00:13.59  frame 408  half-power
+00:16.18  frame 485  one-thing
+00:17.92  frame 537  target
+00:20.04  frame 601  compound
+00:22.34  frame 670  average
+00:24.74  frame 742  rare
+00:26.09  frame 783  percentile
+00:29.37  frame 881  leverage
+00:32.42  frame 973  one-at-a-time
+00:34.81  frame 1044  wonder
+00:36.64  frame 1099  cta
 
 Cuts (whoosh starts ~0.16s before, bass hit on the cut):
-  00:03.02  (3.02s, frame 91)  -> hook-close
-  00:04.98  (4.98s, frame 149)  -> budget
-  00:06.66  (6.66s, frame 200)  -> split
-  00:09.76  (9.76s, frame 293)  -> switch
-  00:12.55  (12.55s, frame 377)  -> residue
-  00:14.71  (14.71s, frame 441)  -> half-power
-  00:17.63  (17.63s, frame 529)  -> one-thing
-  00:19.73  (19.73s, frame 592)  -> target
-  00:21.98  (21.98s, frame 659)  -> compound
-  00:24.25  (24.25s, frame 727)  -> average
-  00:27.09  (27.09s, frame 813)  -> rare
-  00:28.52  (28.52s, frame 856)  -> percentile
-  00:31.74  (31.74s, frame 952)  -> leverage
-  00:35.15  (35.15s, frame 1055)  -> one-at-a-time
-  00:37.74  (37.74s, frame 1132)  -> wonder
-  00:39.84  (39.84s, frame 1195)  -> cta
+  00:02.02  (2.02s, frame 61)  -> hook-close
+  00:03.68  (3.68s, frame 110)  -> budget
+  00:05.14  (5.14s, frame 154)  -> split
+  00:08.34  (8.34s, frame 250)  -> switch
+  00:11.15  (11.15s, frame 335)  -> residue
+  00:13.59  (13.59s, frame 408)  -> half-power
+  00:16.18  (16.18s, frame 485)  -> one-thing
+  00:17.91  (17.91s, frame 537)  -> target
+  00:20.04  (20.04s, frame 601)  -> compound
+  00:22.34  (22.34s, frame 670)  -> average
+  00:24.74  (24.74s, frame 742)  -> rare
+  00:26.09  (26.09s, frame 783)  -> percentile
+  00:29.37  (29.37s, frame 881)  -> leverage
+  00:32.42  (32.42s, frame 973)  -> one-at-a-time
+  00:34.81  (34.81s, frame 1044)  -> wonder
+  00:36.64  (36.64s, frame 1099)  -> cta
