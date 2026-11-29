@@ -1,0 +1,11 @@
+cine-test — scene transitions (16.8s @ 30fps)
+
+00:00.00  frame   0  lounge
+00:04.40  frame 132  reactive
+00:08.60  frame 258  steady
+00:13.00  frame 390  question
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:04.40  (4.40s, frame 132)  -> reactive
+  00:08.60  (8.60s, frame 258)  -> steady
+  00:13.00  (13.00s, frame 390)  -> question
