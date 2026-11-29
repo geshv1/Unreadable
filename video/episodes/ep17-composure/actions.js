@@ -29,7 +29,8 @@
       if (d.scene !== sc.id || t < d.at || t >= d.end) continue;
       const fx = figs[d.who]; if (fx == null) continue;
       const u = t - d.at, k = V.clamp(u / (4 / 30)), out = V.clamp((d.end - t) / 0.1), a = Math.min(k, out);
-      const sx = V.clamp(fx, 270, 810);   // fixed per speaker so the line never smears with the camera or motion blur
+      const z = sc.cam && sc.cam.zoom ? (sc.cam.zoom[0] + sc.cam.zoom[1]) / 2 : 1;
+      const sx = V.clamp(540 + (fx - 540) * z, 270, 810);   // speaker's home x at the scene's base zoom: fixed, so the line never smears
       const [label, col] = WHO[d.who];
       g.save(); g.globalAlpha = a; g.translate(sx, 1408 + (1 - ease.out(k)) * 10);
       g.font = `400 62px ${V.FONT.serif}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
@@ -184,7 +185,7 @@
       figs: [o, r], shake: (tl > JAB && tl < JAB + 0.08 ? 4 : 0) + (tl > HIT && tl < HIT + 0.16 ? 12 : 0), cam: { z: punch(tl, HIT, 0.1, 0.4) * punch(tl, ROAR, 0.04, 0.3) },
       back(g) { gym(g, tl); },
       front(g) { impactAt(g, r, tl, HIT); if (tl > JAB - 0.02 && tl < JAB + 0.2) { const h = V.figPoint(r, 'H'); g.save(); g.translate(h[0], h[1]); g.scale(0.4, 0.4); V.impact(g, 0, 0, (tl - JAB) / 0.2); g.restore(); } },
-      overlay(g) { flash(g, tl, HIT, '255,255,255', 0.25); sub(g, sc, tl, { reactive: 380, partner: 720 }); },
+      overlay(g) { flash(g, tl, HIT, '255,255,255', 0.25); sub(g, sc, tl, { reactive: 360, partner: 740 }); },
     };
   };
 
@@ -245,7 +246,7 @@
       figs: [b, r], shake: tl > SLAM && tl < SLAM + 0.14 ? 8 : 0, cam: { z: punch(tl, SLAM, 0.06, 0.35) },
       back(g) { office(g, tl, on); },
       mid(g) { deskLaptop(g, DESK, tl < SLAM - 0.04 ? 1 : 0, on); },
-      overlay(g) { sub(g, sc, tl, { reactive: 500, boss: 840 }); },
+      overlay(g) { sub(g, sc, tl, { reactive: 520, boss: 880 }); },
     };
   };
 
@@ -275,7 +276,7 @@
       },
       overlay(g) {
         if (slow > 0) { g.save(); g.globalAlpha = 0.5 * slow; g.fillStyle = lin(g, 0, 0, 0, V.H, ['rgba(0,10,30,0.6)', 'rgba(0,0,0,0)', 'rgba(0,10,30,0.6)']); g.fillRect(0, 0, V.W, V.H); g.restore(); }
-        flash(g, tl, HIT, '255,255,255', 0.28); sub(g, sc, tl, { steady: 380, partner: 700 });
+        flash(g, tl, HIT, '255,255,255', 0.28); sub(g, sc, tl, { steady: 370, partner: 690 });
       },
     };
   };
@@ -300,7 +301,7 @@
       figs: [b, st], cam: { z: 1 + 0.03 * ease.inOut(seg(tl, LET, sc.dur)) },
       back(g) { office(g, tl, on, draw); },
       mid(g) { deskLaptop(g, DESK, lid, on); },
-      overlay(g) { sub(g, sc, tl, { steady: 470, boss: 840 }); },
+      overlay(g) { sub(g, sc, tl, { steady: 470, boss: 880 }); },
     };
   };
 

@@ -15,16 +15,16 @@ V.EPISODE = {
   voiceover: { file: 'episodes/ep17-composure/vo/composure-final.wav', at: 0, gain: 0 },
   loudness: { lufs: -14, tp: -1.5 },
   scenes: [
-    { id: 'pressure', dur: 2.224, set: 'stage', action: 'z_pressure', cam: { zoom: [1.0, 1.14], y: 150, ease: 'inOut' } },   // 0.00s
-    { id: 'two-ways', dur: 2.49, set: 'stage', action: 'z_twoWays', cam: { zoom: [0.95, 1.0], y: 140, ease: 'inOut' } },   // 2.22s
+    { id: 'pressure', dur: 2.224, set: 'stage', action: 'z_pressure', cam: { zoom: [0.92, 1.049], y: 150, ease: 'inOut' } },   // 0.00s
+    { id: 'two-ways', dur: 2.49, set: 'stage', action: 'z_twoWays', cam: { zoom: [0.874, 0.92], y: 140, ease: 'inOut' } },   // 2.22s
     { id: 'card-r', dur: 1.111, set: 'stage', action: 'z_cardR', fadeIn: 0.12 },   // 4.71s
-    { id: 'ring-r', dur: 2.527, set: 'stage', action: 'z_ringR', cam: { zoom: [0.95, 1.0], y: 130, ease: 'inOut' } },   // 5.83s
-    { id: 'office-r', dur: 2.435, set: 'stage', action: 'z_officeR', cam: { zoom: [0.92, 0.97], y: 130, ease: 'inOut' } },   // 8.35s
+    { id: 'ring-r', dur: 2.527, set: 'stage', action: 'z_ringR', cam: { zoom: [0.874, 0.92], y: 130, ease: 'inOut' } },   // 5.83s
+    { id: 'office-r', dur: 2.435, set: 'stage', action: 'z_officeR', cam: { zoom: [0.846, 0.892], y: 130, ease: 'inOut' } },   // 8.35s
     { id: 'card-u', dur: 1.496, set: 'stage', action: 'z_cardU', fadeIn: 0.12 },   // 10.79s
-    { id: 'ring-u', dur: 3.371, set: 'stage', action: 'z_ringU', cam: { zoom: [0.95, 1.0], y: 130, ease: 'inOut' } },   // 12.28s
-    { id: 'office-u', dur: 2.88, set: 'stage', action: 'z_officeU', cam: { zoom: [0.92, 0.97], y: 130, ease: 'inOut' } },   // 15.65s
-    { id: 'panic', dur: 2.029, set: 'stage', action: 'z_panic', cam: { zoom: [1.02, 1.1], y: 150, ease: 'inOut' } },   // 18.53s
-    { id: 'cta', dur: 4.459, set: 'stage', action: 'z_cta', cam: { zoom: [1.0, 1.05], y: 140, ease: 'inOut' } },   // 20.56s
+    { id: 'ring-u', dur: 3.371, set: 'stage', action: 'z_ringU', cam: { zoom: [0.874, 0.92], y: 130, ease: 'inOut' } },   // 12.28s
+    { id: 'office-u', dur: 2.88, set: 'stage', action: 'z_officeU', cam: { zoom: [0.846, 0.892], y: 130, ease: 'inOut' } },   // 15.65s
+    { id: 'panic', dur: 2.029, set: 'stage', action: 'z_panic', cam: { zoom: [0.938, 1.012], y: 150, ease: 'inOut' } },   // 18.53s
+    { id: 'cta', dur: 4.459, set: 'stage', action: 'z_cta', cam: { zoom: [0.92, 0.966], y: 140, ease: 'inOut' } },   // 20.56s
   ],
   narration: [
     { at: 0.0, times: [0.058, 0.387, 0.676, 0.985], text: "Pressure doesn't change you.", red: ["Pressure"], style: 'outline', size: 74, accent: '#E5212B' },

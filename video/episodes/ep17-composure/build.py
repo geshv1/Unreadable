@@ -41,16 +41,16 @@ WHO = {'S1': 'partner', 'R1': 'reactive', 'B1': 'boss', 'R2': 'reactive', 'U1': 
 
 # scenes: id, action, [(cue id, clip, scene-relative at)], tail after the last word, extra
 SCENES = [
-    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.12, {'cam': "{ zoom: [1.0, 1.14], y: 150, ease: 'inOut' }"}),
-    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.08)], 0.14, {'cam': "{ zoom: [0.95, 1.0], y: 140, ease: 'inOut' }"}),
+    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.12, {'cam': "{ zoom: [0.92, 1.049], y: 150, ease: 'inOut' }"}),
+    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.08)], 0.14, {'cam': "{ zoom: [0.874, 0.92], y: 140, ease: 'inOut' }"}),
     ('card-r', 'z_cardR', [('A1', 'A1', 0.10)], 0.10, {'fadeIn': 0.12}),
-    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.28), ('R1', 'R1', 1.36)], 0.34, {'cam': "{ zoom: [0.95, 1.0], y: 130, ease: 'inOut' }"}),
-    ('office-r', 'z_officeR', [('B1a', 'B1', 0.34), ('R2', 'R2', 1.12)], 0.32, {'cam': "{ zoom: [0.92, 0.97], y: 130, ease: 'inOut' }"}),
+    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.28), ('R1', 'R1', 1.36)], 0.34, {'cam': "{ zoom: [0.874, 0.92], y: 130, ease: 'inOut' }"}),
+    ('office-r', 'z_officeR', [('B1a', 'B1', 0.34), ('R2', 'R2', 1.12)], 0.32, {'cam': "{ zoom: [0.846, 0.892], y: 130, ease: 'inOut' }"}),
     ('card-u', 'z_cardU', [('A2', 'A2', 0.10)], 0.10, {'fadeIn': 0.12}),
-    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.16), ('U2', 'U2', 1.30)], 0.24, {'cam': "{ zoom: [0.95, 1.0], y: 130, ease: 'inOut' }"}),
-    ('office-u', 'z_officeU', [('B1b', 'B1', 0.22), ('U1', 'U1', 1.06)], 0.22, {'cam': "{ zoom: [0.92, 0.97], y: 130, ease: 'inOut' }"}),
-    ('panic', 'z_panic', [('N3', 'N3', 0.08)], 0.16, {'cam': "{ zoom: [1.02, 1.1], y: 150, ease: 'inOut' }"}),
-    ('cta', 'z_cta', [('N4', 'N4', 0.08)], 0.42, {'cam': "{ zoom: [1.0, 1.05], y: 140, ease: 'inOut' }"}),
+    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.16), ('U2', 'U2', 1.30)], 0.24, {'cam': "{ zoom: [0.874, 0.92], y: 130, ease: 'inOut' }"}),
+    ('office-u', 'z_officeU', [('B1b', 'B1', 0.22), ('U1', 'U1', 1.06)], 0.22, {'cam': "{ zoom: [0.846, 0.892], y: 130, ease: 'inOut' }"}),
+    ('panic', 'z_panic', [('N3', 'N3', 0.08)], 0.16, {'cam': "{ zoom: [0.938, 1.012], y: 150, ease: 'inOut' }"}),
+    ('cta', 'z_cta', [('N4', 'N4', 0.08)], 0.42, {'cam': "{ zoom: [0.92, 0.966], y: 140, ease: 'inOut' }"}),
 ]
 # narrator captions: (cue, word range, text, red words, style, accent)
 NARR = [
