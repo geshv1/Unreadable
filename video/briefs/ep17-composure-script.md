@@ -12,15 +12,19 @@ No crowds, no extras.
 - About 0.3 s of silence at the start and end of each file; I trim it. Say each line exactly as written: the punctuation is the timing.
 - Stay **at or under the target length** for each line.
 
-## Cast (6 voices)
-| Who | Voice direction |
-|---|---|
-| **NARRATOR** (the jacked host) | Brian, as before. Confident, low, unhurried. Talks *to* the viewer. |
-| **ANNOUNCER** (title cards) | The deepest voice you have: trailer-style, slow, controlled, authoritative. |
-| **REACTIVE** (red cap) | Young, hot-headed, fast, with breath in his voice. |
-| **UNREADABLE** (Steady) | Low, calm, measured, almost amused. Not the narrator's voice. |
-| **SPARRING PARTNER** | Cocky. |
-| **BOSS** | Stern, clipped. |
+## Cast (6 voices) · ElevenLabs voice + settings
+| Who | ElevenLabs voice (voice ID) | Backup | Model / settings |
+|---|---|---|---|
+| **NARRATOR** (jacked host) | **Brian – Deep, Resonant and Comforting** (`nPczCjzI2devNBz1zQrb`) | — | Multilingual v2 · stability 50 · similarity 80 · style 15 · speed 1.0 |
+| **ANNOUNCER** (title cards) | **Titan – Cinematic Trailer Voice** (`ZGgk7KqsgEdrlwJ93DA8`) | Don – Movie Trailers (`JJCR1UICgHnHljtvu5uF`) | Multilingual v2 · stability 60 · style 30 · speed 0.9 |
+| **REACTIVE** (red cap) | **Jett – Gritty, Spunky Young Hero** (`6IwYbsNENZgAB1dtBZDp`) | Harry – Fierce Warrior (`SOYHLrjzK2X1ezoPC6cr`) | **Eleven v3**, with tags: `[angry][shouting] Come on!` · `[panicked] Are you serious?!` |
+| **UNREADABLE** (Steady) | **Adam – Brooding, Dark, Tough American** (`IRHApOXLvnW57QJPQH2P`) | Edward – British, Dark, Low (`goT3UYdM9bhm0n2lmKQx`) | Multilingual v2 · stability 65 · style 10 · speed 0.95 (calm, no tags) |
+| **SPARRING PARTNER** | **Callum – Husky Trickster** (`N2lVS1w4EtoT3dr4eOWO`) | — | Eleven v3 · `[smug] Too slow.` |
+| **BOSS** | **Atlas Pro – Corporate** (`NgBYGKDDq2Z8Hnhatgma`) | Typical Josh (`GttLHvAanVsdyJN0LBjc`) | Multilingual v2 · stability 55 · `They're waiting.` |
+
+Search each name in **Voice Library**, then add it to My Voices.
+- **Reactive and the sparring partner use Eleven v3**, because the audio tags sell the emotion.
+- **The calm voices use Multilingual v2:** steady and clean, with no tags, so they never whisper.
 
 ---
 
