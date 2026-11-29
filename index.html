@@ -149,6 +149,18 @@ main{flex:1}
 .mail .btn{padding:16px 24px;flex:none}
 .mail small{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
 .mail .mail-ok{margin:16px 0 0;color:var(--ink);font-weight:600}
+/* "where should I send it?" step */
+.send{text-align:center}
+.send h1{font-size:clamp(46px,11.5vw,84px);margin:22px 0 0}
+.send .lede{margin-top:26px}
+.send-form{display:grid;gap:12px;max-width:440px;margin:0 auto}
+.send-form input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--surface);border:1px solid #222228;border-radius:999px;padding:18px 22px;outline:none;text-align:center}
+.send-form input:focus{border-color:var(--red-soft)}
+.send-form input[aria-invalid="true"]{border-color:var(--red-soft)}
+.send-form .btn{width:100%}
+.send-form small{font-size:13px;color:var(--muted);line-height:1.45;margin-top:4px}
+.send .ghost{margin-top:18px}
+.sent{margin:0 0 18px;padding:14px 18px;border:1px solid #1f3a26;background:#07120a;border-radius:14px;font-size:15px;color:#cfe8d4}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 footer{padding:28px 0 calc(34px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
@@ -208,9 +220,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </section>
 
+<!-- SEND: after the last question, offer to email the result (only shown when the Kit form is set in config.js) -->
+<section class="screen send center" id="send" hidden>
+  <div class="wrap">
+    <div class="eyebrow">Your result is ready</div>
+    <h1>Where should I <span class="r">send it?</span></h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">Your type, what people use against you and how to fix it, straight to your inbox. Keep it, read it again when you need it.</p>
+    <form class="send-form" id="sendForm" novalidate>
+      <label class="sr" for="sendInput">Your email</label>
+      <input type="email" id="sendInput" name="email_address" placeholder="Your email" autocomplete="email" inputmode="email" required>
+      <button class="btn" id="sendBtn" type="submit">Send my result <span aria-hidden="true">→</span></button>
+      <small id="sendNote">You'll get your result, the book that fixes it and my training tips. No spam. Unsubscribe anytime.</small>
+    </form>
+    <button class="btn ghost" id="sendSkip" type="button">No thanks, just show me</button>
+  </div>
+</section>
+
 <!-- RESULT -->
 <section class="screen" id="result" hidden>
   <div class="wrap">
+    <p class="sent" id="sent" role="status" hidden></p>
     <div class="card" id="card">
       <div class="eyebrow">The type of guy I am</div>
       <h1 class="type" id="rType" tabindex="-1"></h1>
@@ -395,7 +425,7 @@ function score(picks){
 
 /* ===== App ===== */
 const $ = id => document.getElementById(id);
-const screens = { intro: $("intro"), quiz: $("quiz"), result: $("result") };
+const screens = { intro: $("intro"), quiz: $("quiz"), send: $("send"), result: $("result") };
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let picks = new Array(QUESTIONS.length).fill(null);
 let orders = [];
@@ -496,6 +526,13 @@ function finish(){
     ? "Tied with " + tiedWith.join(" & ") + ". My most honest answers decided it."
     : "Based on all 10 of my answers";
 
+  // Ask where to send the result first, unless no email list is connected or he already signed up
+  if (window.KIT_FORM_ID && !subscribed()) { show("send"); return; }
+  showResult();
+}
+
+function showResult(){
+  const bd = $("bd");
   show("result");
   fitType();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitType);
@@ -512,39 +549,56 @@ $("back").addEventListener("click", () => {
 });
 $("retake").addEventListener("click", () => {
   picks = new Array(QUESTIONS.length).fill(null); orders = []; cur = 0;
+  $("sent").hidden = true;
   show("quiz"); render();
 });
 
-// Email capture: sends the address (and type of guy) to the Kit form set in config.js
-(function(){
-  const form = $("mail"), input = $("mailInput"), btn = $("mailBtn");
-  if (!window.KIT_FORM_ID) return;          // no list connected yet: keep the box hidden
-  form.hidden = false;
+// Email: sends the address and the type of guy to the Kit form set in config.js.
+// Kit then emails the result and the book offer (that email is set up in Kit, see KIT-SETUP.md).
+function subscribed(){ try { return localStorage.getItem("gMail") === "1"; } catch(e){ return false; } }
+const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function subscribe(email, spot){
+  const fd = new FormData();
+  fd.append("email_address", email);
+  if (lastType) fd.append("fields[guy_type]", TYPES[lastType].name);
+  return fetch("https://app.kit.com/forms/" + encodeURIComponent(window.KIT_FORM_ID) + "/subscriptions", { method: "POST", mode: "no-cors", body: fd })
+    .then(() => {
+      store("gMail", "1");
+      track("email-signup", { type: lastType ? TYPES[lastType].name : "", spot });
+    });
+}
+function emailForm(form, input, btn, note, label, onDone){
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!EMAIL_OK.test(email)) {
       input.setAttribute("aria-invalid", "true"); input.focus();
-      $("mailNote").textContent = "That email doesn't look right. Check it and try again.";
+      note.textContent = "That email doesn't look right. Check it and try again.";
       return;
     }
     input.removeAttribute("aria-invalid");
     btn.disabled = true; btn.firstChild.textContent = "Sending ";
-    const fd = new FormData();
-    fd.append("email_address", email);
-    if (lastType) fd.append("fields[guy_type]", TYPES[lastType].name);
-    try {
-      await fetch("https://app.kit.com/forms/" + encodeURIComponent(window.KIT_FORM_ID) + "/subscriptions", { method: "POST", mode: "no-cors", body: fd });
-      form.querySelector(".mail-row").hidden = true;
-      $("mailNote").hidden = true;
-      $("mailOk").hidden = false;
-      track("email-signup", lastType ? { type: TYPES[lastType].name } : undefined);
-    } catch (err) {
-      btn.disabled = false; btn.firstChild.textContent = "Send it ";
-      $("mailNote").textContent = "Couldn't send. Check your connection and try again.";
-    }
+    try { await subscribe(email, form.id); onDone(email); }
+    catch (err) { note.textContent = "Couldn't send. Check your connection and try again."; }
+    btn.disabled = false; btn.firstChild.textContent = label;
   });
-})();
+}
+if (window.KIT_FORM_ID) {
+  // 1) right after the quiz
+  emailForm($("sendForm"), $("sendInput"), $("sendBtn"), $("sendNote"), "Send my result ", email => {
+    const s = $("sent"); s.textContent = "Sent to " + email + ". Check your inbox (and spam, just in case)."; s.hidden = false;
+    $("mail").hidden = true;
+    showResult();
+  });
+  $("sendSkip").addEventListener("click", () => { track("email-skip"); $("mail").hidden = false; showResult(); });
+  // 2) second chance at the bottom of the result, for anyone who skipped
+  emailForm($("mail"), $("mailInput"), $("mailBtn"), $("mailNote"), "Send it ", () => {
+    $("mail").querySelector(".mail-row").hidden = true;
+    $("mailNote").hidden = true;
+    $("mailOk").hidden = false;
+  });
+  if (!subscribed()) $("mail").hidden = false;
+}
 
 // Share: native share sheet if the browser has one, otherwise copy the link
 $("share").addEventListener("click", async () => {
