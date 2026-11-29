@@ -34,14 +34,23 @@
     var url = new URL(a.href, location.href);
     var file = fileOf(url);
     if (!file) return;                                   // outside link (checkout, TikTok): leave it alone
-    if (file === currentPage() && url.search === location.search) return;  // same page, just a #jump
     e.preventDefault();
+    if (file === currentPage() && url.search === location.search) {
+      // Same page, just a #jump. TikTok blocks even this as a "new page" on book.html,
+      // so scroll by hand and update the address bar without navigating.
+      var id = decodeURIComponent(url.hash.slice(1));
+      var el = id ? document.getElementById(id) : null;
+      if (url.hash !== location.hash) history.pushState({ page: file }, "", url.href);
+      if (el) el.scrollIntoView(); else if (!id) window.scrollTo(0, 0);
+      return;
+    }
     swap(url, file, true);
   });
 
   window.addEventListener("popstate", function(){
     var url = new URL(location.href), file = fileOf(url);
     if (file && file !== currentPage()) swap(url, file, false);
+    else toHash();                                         // back/forward between #jumps on the same page
   });
 
   // After a swap the browser doesn't jump to #book by itself
