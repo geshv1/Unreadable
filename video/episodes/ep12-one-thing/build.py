@@ -1,9 +1,9 @@
 """Build Ep. 12's voiceover + timing, then write episode.js.
 
-    python3 video/episodes/ep12-one-thing/build.py            # uses the real VO if assets/vo/one-thing-main.mp3 (+ .words.json) exist,
+    python3 video/episodes/ep12-one-thing/build.py            # uses the real VO if assets/vo/one-thing-full.mp3 (+ .words.json) exist,
                                                                 # otherwise ESTIMATED word times (silent preview build)
 
-Word times come from ElevenLabs Scribe (<audio>.words.json). Phrases that run on without a pause stay one audio piece
+Word times: <audio>.words.json — from ElevenLabs Scribe, or from tools/align.py (script + waveform, ≈0.05 s median error). Phrases that run on without a pause stay one audio piece
 (no splice → no repeated slivers). Pauses are tightened, then the read is sped up 5% with presence EQ + light compression.
 Every animation in actions.js is keyed to spoken words via W(sc, 'word'), so it follows the timing automatically.
 """
@@ -91,16 +91,17 @@ def estimate(texts):
 
 
 def main():
-    main_mp3 = os.path.join(VOD, 'one-thing-main.mp3')
-    real = os.path.exists(main_mp3) and os.path.exists(main_mp3.replace('.mp3', '.words.json'))
-    cta_src = load(os.path.join(VOD, 'under-cta-turbo.mp3'))
-    cta_words = json.load(open(os.path.join(VOD, 'under-cta-turbo.words.json')))['words']
-    if real:
-        P = phrases(json.load(open(main_mp3.replace('.mp3', '.words.json')))['words'], MAIN, load(main_mp3))
-    else:
-        P = estimate(MAIN)
-    P += phrases(cta_words, CTA, cta_src)
     ALL = MAIN + CTA
+    full = os.path.join(VOD, 'one-thing-full.mp3')            # the whole read (incl. CTA) in one take — preferred
+    main_mp3 = os.path.join(VOD, 'one-thing-main.mp3')
+    real = os.path.exists(full.replace('.mp3', '.words.json')) or os.path.exists(main_mp3.replace('.mp3', '.words.json'))
+    if os.path.exists(full.replace('.mp3', '.words.json')):
+        P = phrases(json.load(open(full.replace('.mp3', '.words.json')))['words'], ALL, load(full))
+    else:
+        cta_src = load(os.path.join(VOD, 'under-cta-turbo.mp3'))
+        cta_words = json.load(open(os.path.join(VOD, 'under-cta-turbo.words.json')))['words']
+        P = phrases(json.load(open(main_mp3.replace('.mp3', '.words.json')))['words'], MAIN, load(main_mp3)) if real else estimate(MAIN)
+        P += phrases(cta_words, CTA, cta_src)
     JOIN = {i for i in range(len(P) - 1) if P[i]['src'] is not None and P[i]['src'] is P[i + 1]['src'] and P[i]['e'] > P[i + 1]['s']}
     out, t, res, i = [np.zeros(int(0.03 * SR))], 0.03, [], 0
     while i < len(P):
