@@ -3,597 +3,609 @@
 {
 "text": "Everyone",
 "type": "word",
-"start": 0.06,
-"end": 0.403
+"start": 0.14,
+"end": 0.48
 },
 {
 "text": "has",
 "type": "word",
-"start": 0.403,
-"end": 0.56
+"start": 0.54,
+"end": 0.64
 },
 {
 "text": "a",
 "type": "word",
-"start": 0.56,
-"end": 0.711
+"start": 0.72,
+"end": 0.74
 },
 {
 "text": "gift.",
 "type": "word",
-"start": 0.711,
-"end": 0.94
+"start": 0.781,
+"end": 0.981
 },
 {
 "text": "Almost",
 "type": "word",
-"start": 1.4,
-"end": 1.608
+"start": 1.421,
+"end": 1.661
 },
 {
 "text": "no",
 "type": "word",
-"start": 1.608,
-"end": 1.735
+"start": 1.721,
+"end": 1.781
 },
 {
 "text": "one",
 "type": "word",
-"start": 1.735,
-"end": 1.935
+"start": 1.881,
+"end": 1.941
 },
 {
 "text": "uses",
 "type": "word",
-"start": 1.935,
-"end": 2.138
+"start": 2.041,
+"end": 2.221
 },
 {
 "text": "it.",
 "type": "word",
-"start": 2.138,
-"end": 2.32
+"start": 2.302,
+"end": 2.342
 },
 {
 "text": "Not",
 "type": "word",
-"start": 2.73,
-"end": 2.907
+"start": 2.742,
+"end": 2.862
 },
 {
 "text": "because",
 "type": "word",
-"start": 2.907,
-"end": 3.195
+"start": 2.902,
+"end": 3.182
 },
 {
 "text": "they",
 "type": "word",
-"start": 3.195,
-"end": 3.376
+"start": 3.222,
+"end": 3.322
 },
 {
 "text": "can't.",
 "type": "word",
-"start": 3.376,
-"end": 3.64
+"start": 3.382,
+"end": 3.622
 },
 {
 "text": "Because",
 "type": "word",
-"start": 4.2,
-"end": 4.53
+"start": 4.203,
+"end": 4.463
 },
 {
 "text": "showing",
 "type": "word",
-"start": 4.53,
-"end": 4.86
+"start": 4.543,
+"end": 4.863
 },
 {
 "text": "it",
 "type": "word",
-"start": 4.86,
-"end": 5.058
+"start": 4.923,
+"end": 4.963
 },
 {
 "text": "means",
 "type": "word",
-"start": 5.058,
-"end": 5.27
+"start": 5.063,
+"end": 5.263
 },
 {
 "text": "people",
 "type": "word",
-"start": 5.27,
-"end": 5.486
+"start": 5.344,
+"end": 5.564
 },
 {
 "text": "can",
 "type": "word",
-"start": 5.486,
-"end": 5.689
+"start": 5.624,
+"end": 5.724
 },
 {
 "text": "watch",
 "type": "word",
-"start": 5.689,
-"end": 5.901
+"start": 5.804,
+"end": 5.964
 },
 {
 "text": "you",
 "type": "word",
-"start": 5.901,
+"start": 6.004,
 "end": 6.104
 },
 {
 "text": "fail.",
 "type": "word",
-"start": 6.104,
-"end": 6.4
+"start": 6.144,
+"end": 6.344
 },
 {
 "text": "So",
 "type": "word",
-"start": 6.88,
-"end": 7.004
+"start": 6.905,
+"end": 6.965
 },
 {
 "text": "they",
 "type": "word",
-"start": 7.004,
-"end": 7.133
+"start": 7.045,
+"end": 7.145
 },
 {
 "text": "hide",
 "type": "word",
-"start": 7.133,
-"end": 7.263
+"start": 7.185,
+"end": 7.365
 },
 {
 "text": "it.",
 "type": "word",
-"start": 7.263,
-"end": 7.44
+"start": 7.405,
+"end": 7.465
 },
 {
 "text": "Play",
 "type": "word",
-"start": 7.96,
-"end": 8.122
+"start": 7.965,
+"end": 8.125
 },
 {
 "text": "it",
 "type": "word",
-"start": 8.122,
-"end": 8.278
+"start": 8.185,
+"end": 8.225
 },
 {
 "text": "safe.",
 "type": "word",
-"start": 8.278,
-"end": 8.51
+"start": 8.306,
+"end": 8.526
 },
 {
 "text": "Blend",
 "type": "word",
-"start": 9.05,
-"end": 9.302
+"start": 9.046,
+"end": 9.306
 },
 {
 "text": "in.",
 "type": "word",
-"start": 9.302,
-"end": 9.64
+"start": 9.446,
+"end": 9.506
 },
 {
 "text": "Years",
 "type": "word",
-"start": 9.94,
-"end": 10.273
+"start": 9.987,
+"end": 10.227
 },
 {
 "text": "pass.",
 "type": "word",
-"start": 10.273,
-"end": 10.74
+"start": 10.307,
+"end": 10.607
 },
 {
 "text": "And",
 "type": "word",
-"start": 11.06,
-"end": 11.226
+"start": 11.067,
+"end": 11.127
 },
 {
 "text": "the",
 "type": "word",
-"start": 11.226,
-"end": 11.391
+"start": 11.167,
+"end": 11.247
 },
 {
 "text": "light",
 "type": "word",
-"start": 11.391,
-"end": 11.564
+"start": 11.308,
+"end": 11.488
 },
 {
 "text": "just",
 "type": "word",
-"start": 11.564,
-"end": 11.734
+"start": 11.568,
+"end": 11.708
 },
 {
 "text": "goes",
 "type": "word",
-"start": 11.734,
-"end": 11.903
+"start": 11.748,
+"end": 11.928
 },
 {
 "text": "out.",
 "type": "word",
-"start": 11.903,
-"end": 12.14
+"start": 12.048,
+"end": 12.128
+},
+{
+"text": "One's",
+"type": "word",
+"start": 12.969,
+"end": 13.109
+},
+{
+"text": "pause.",
+"type": "word",
+"start": 13.169,
+"end": 13.429
 },
 {
 "text": "But",
 "type": "word",
-"start": 12.87,
-"end": 12.986
+"start": 14.069,
+"end": 14.169
 },
 {
 "text": "you're",
 "type": "word",
-"start": 12.986,
-"end": 13.109
+"start": 14.209,
+"end": 14.39
 },
 {
 "text": "still",
 "type": "word",
-"start": 13.109,
-"end": 13.23
+"start": 14.47,
+"end": 14.69
 },
 {
 "text": "watching.",
 "type": "word",
-"start": 13.23,
-"end": 13.5
+"start": 14.77,
+"end": 15.11
 },
 {
 "text": "Which",
 "type": "word",
-"start": 14.08,
-"end": 14.227
+"start": 15.61,
+"end": 15.75
 },
 {
 "text": "means",
 "type": "word",
-"start": 14.227,
-"end": 14.374
+"start": 15.831,
+"end": 16.091
 },
 {
 "text": "yours",
 "type": "word",
-"start": 14.374,
-"end": 14.521
+"start": 16.151,
+"end": 16.391
 },
 {
 "text": "is",
 "type": "word",
-"start": 14.521,
-"end": 14.658
+"start": 16.471,
+"end": 16.511
 },
 {
 "text": "still",
 "type": "word",
-"start": 14.658,
-"end": 14.805
+"start": 16.571,
+"end": 16.751
 },
 {
 "text": "burning.",
 "type": "word",
-"start": 14.805,
-"end": 15.13
+"start": 16.811,
+"end": 17.071
 },
 {
 "text": "You",
 "type": "word",
-"start": 15.61,
-"end": 15.804
+"start": 17.532,
+"end": 17.612
 },
 {
 "text": "already",
 "type": "word",
-"start": 15.804,
-"end": 16.223
+"start": 17.732,
+"end": 18.032
 },
 {
 "text": "know",
 "type": "word",
-"start": 16.223,
-"end": 16.421
+"start": 18.072,
+"end": 18.172
 },
 {
 "text": "what",
 "type": "word",
-"start": 16.421,
-"end": 16.619
+"start": 18.212,
+"end": 18.312
 },
 {
 "text": "it",
 "type": "word",
-"start": 16.619,
-"end": 16.809
+"start": 18.372,
+"end": 18.412
 },
 {
 "text": "is.",
 "type": "word",
-"start": 16.809,
-"end": 17.08
+"start": 18.472,
+"end": 18.592
 },
 {
 "text": "The",
 "type": "word",
-"start": 17.51,
-"end": 17.806
+"start": 19.053,
+"end": 19.153
 },
 {
 "text": "thing",
 "type": "word",
-"start": 17.806,
-"end": 18.114
+"start": 19.213,
+"end": 19.393
 },
 {
 "text": "you'd",
 "type": "word",
-"start": 18.114,
-"end": 18.422
+"start": 19.453,
+"end": 19.633
 },
 {
 "text": "do",
 "type": "word",
-"start": 18.422,
-"end": 19.05
+"start": 19.713,
+"end": 19.853
 },
 {
 "text": "even",
 "type": "word",
-"start": 19.05,
-"end": 19.563
+"start": 20.213,
+"end": 20.374
 },
 {
 "text": "if",
 "type": "word",
-"start": 19.563,
-"end": 19.852
+"start": 20.434,
+"end": 20.474
 },
 {
 "text": "nobody",
 "type": "word",
-"start": 19.852,
-"end": 20.485
+"start": 20.574,
+"end": 20.834
 },
 {
 "text": "paid",
 "type": "word",
-"start": 20.485,
-"end": 20.787
+"start": 20.914,
+"end": 21.074
 },
 {
 "text": "you.",
 "type": "word",
-"start": 20.787,
-"end": 21.21
+"start": 21.134,
+"end": 21.214
 },
 {
 "text": "Stop",
 "type": "word",
-"start": 21.69,
-"end": 21.874
+"start": 21.754,
+"end": 21.935
 },
 {
 "text": "protecting",
 "type": "word",
-"start": 21.874,
-"end": 22.277
+"start": 21.995,
+"end": 22.455
 },
 {
 "text": "it.",
 "type": "word",
-"start": 22.277,
-"end": 22.53
+"start": 22.475,
+"end": 22.515
 },
 {
 "text": "Show",
 "type": "word",
-"start": 22.83,
-"end": 22.995
+"start": 22.975,
+"end": 23.115
 },
 {
 "text": "it.",
 "type": "word",
-"start": 22.995,
-"end": 23.22
+"start": 23.195,
+"end": 23.235
 },
 {
 "text": "The",
 "type": "word",
-"start": 23.69,
-"end": 23.886
+"start": 23.736,
+"end": 23.816
 },
 {
 "text": "world",
 "type": "word",
-"start": 23.886,
-"end": 24.091
+"start": 23.876,
+"end": 24.096
 },
 {
 "text": "has",
 "type": "word",
-"start": 24.091,
-"end": 24.288
+"start": 24.176,
+"end": 24.296
 },
 {
 "text": "enough",
 "type": "word",
-"start": 24.288,
-"end": 24.603
+"start": 24.376,
+"end": 24.556
 },
 {
 "text": "people",
 "type": "word",
-"start": 24.603,
-"end": 24.812
+"start": 24.616,
+"end": 24.856
 },
 {
 "text": "blending",
 "type": "word",
-"start": 24.812,
-"end": 25.135
+"start": 24.917,
+"end": 25.217
 },
 {
 "text": "in.",
 "type": "word",
-"start": 25.135,
-"end": 25.41
+"start": 25.297,
+"end": 25.337
 },
 {
 "text": "It's",
 "type": "word",
-"start": 25.82,
-"end": 26.067
+"start": 25.877,
+"end": 25.997
 },
 {
 "text": "missing",
 "type": "word",
-"start": 26.067,
-"end": 26.46
+"start": 26.117,
+"end": 26.418
 },
 {
 "text": "yours.",
 "type": "word",
-"start": 26.46,
-"end": 26.82
+"start": 26.478,
+"end": 26.758
 },
 {
 "text": "Not",
 "type": "word",
-"start": 27.42,
-"end": 27.609
+"start": 27.498,
+"end": 27.618
 },
 {
 "text": "sure",
 "type": "word",
-"start": 27.609,
-"end": 27.803
+"start": 27.698,
+"end": 27.858
 },
 {
 "text": "what",
 "type": "word",
-"start": 27.803,
-"end": 27.996
+"start": 27.899,
+"end": 28.019
 },
 {
 "text": "yours",
 "type": "word",
-"start": 27.996,
-"end": 28.194
+"start": 28.059,
+"end": 28.279
 },
 {
 "text": "is",
 "type": "word",
-"start": 28.194,
-"end": 28.379
+"start": 28.379,
+"end": 28.439
 },
 {
 "text": "yet?",
 "type": "word",
-"start": 28.379,
-"end": 28.65
+"start": 28.479,
+"end": 28.639
 },
 {
 "text": "Take",
 "type": "word",
-"start": 29.25,
-"end": 29.455
+"start": 29.259,
+"end": 29.42
 },
 {
 "text": "the",
 "type": "word",
-"start": 29.455,
-"end": 29.656
+"start": 29.46,
+"end": 29.52
 },
 {
 "text": "free",
 "type": "word",
-"start": 29.656,
-"end": 29.861
+"start": 29.58,
+"end": 29.72
 },
 {
 "text": "quiz:",
 "type": "word",
-"start": 29.861,
-"end": 30.07
+"start": 29.76,
+"end": 30.02
 },
 {
 "text": "Who",
 "type": "word",
-"start": 30.59,
-"end": 30.745
+"start": 30.62,
+"end": 30.72
 },
 {
 "text": "are",
 "type": "word",
-"start": 30.745,
-"end": 30.985
+"start": 30.84,
+"end": 30.941
 },
 {
 "text": "you",
 "type": "word",
-"start": 30.985,
-"end": 31.14
+"start": 31.001,
+"end": 31.101
 },
 {
 "text": "when",
 "type": "word",
-"start": 31.14,
-"end": 31.299
+"start": 31.181,
+"end": 31.281
 },
 {
 "text": "you're",
 "type": "word",
-"start": 31.299,
-"end": 31.465
+"start": 31.321,
+"end": 31.481
 },
 {
 "text": "by",
 "type": "word",
-"start": 31.465,
-"end": 31.617
+"start": 31.501,
+"end": 31.601
 },
 {
 "text": "yourself?",
 "type": "word",
-"start": 31.617,
-"end": 31.98
+"start": 31.661,
+"end": 32.001
 },
 {
 "text": "Link",
 "type": "word",
-"start": 32.69,
-"end": 32.904
+"start": 32.742,
+"end": 32.902
 },
 {
 "text": "in",
 "type": "word",
-"start": 32.904,
-"end": 33.11
+"start": 32.962,
+"end": 33.042
 },
 {
 "text": "bio.",
 "type": "word",
-"start": 33.11,
-"end": 33.41
+"start": 33.102,
+"end": 33.382
 }
 ],
-"source": "tools/align.py"
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
 }
