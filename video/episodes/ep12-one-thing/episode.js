@@ -2,7 +2,7 @@
    Ten things at 10% vs one thing at 100%: attention residue, compounding reps, rarity, leverage, sequencing.
    Narrator format (see briefs/narrator-style.md). Voice: ElevenLabs "Brian", turbo v2.5, word-synced via Scribe.
    REAL voiceover timing. */
-const VO = 0.45;
+const VO = 0.12;
 V.EPISODE = {
   id: 'ep12-one-thing',
   series: 'Same age. Same city.',
@@ -11,15 +11,15 @@ V.EPISODE = {
   title: 'one-thing-narrator',
   fps: 30, width: 1080, height: 1920,
   vignette: 0.85, stars: false, dust: false, grid: false, labels: false, grain: 0.05, zoom: 0.84,
-  fadeIn: 0.12, fadeOut: 0.4,
+  fadeIn: 0, fadeOut: 0.4,
   panel: { top: 560, bottom: 1330, feather: 70 },
   narrationY: 420,
   transition: { type: 'fade', pre: 0.08, post: 0.08 },
   assets: { cover: 'assets/cover-unreadable.jpg' },
   voiceover: { file: 'assets/vo/one-thing-final.wav', at: VO, gain: 0 },
   scenes: [
-    { id: 'hook', dur: 2.353, set: 'stage', action: 'o_hook', cam: { zoom: [0.86, 1.22], y: [207, 30], ease: 'inOut' } },
-    { id: 'hook-close', cut: 'hard', dur: 1.654, set: 'stage', action: 'o_hookClose', cam: { zoom: [1.42, 1.5], y: -60 } },
+    { id: 'hook', dur: 2.023, set: 'stage', action: 'o_hook', cam: { zoom: [0.94, 1.3], y: [150, 0], ease: 'out' } },
+    { id: 'hook-close', cut: 'hard', dur: 1.654, set: 'stage', action: 'o_hookClose', cam: { zoom: [1.56, 1.62], y: -95 } },
     { id: 'budget', dur: 1.467, set: 'stage', action: 'o_budget', cam: { zoom: [0.86, 0.9], y: 207 } },
     { id: 'split', dur: 3.2, set: 'stage', action: 'o_split', cam: { zoom: [0.82, 0.84], y: 207 } },
     { id: 'switch', dur: 2.809, set: 'stage', action: 'o_switch', cam: { zoom: [0.84, 0.86], y: 207 } },
@@ -58,7 +58,7 @@ V.EPISODE = {
     { at: VO + 34.79, times: [0.0, 0.147, 0.383, 0.53, 0.674, 0.913, 1.06, 1.204], text: 'You wonder how to achieve all of that?', red: ['that?'], style: 'quote' },
     { at: VO + 36.619, times: [0.0, 0.17, 0.336, 0.608], text: 'How to Become Unreadable,', red: ['Unreadable,'], style: 'redact' },
     { at: VO + 37.962, times: [0.0, 0.186, 0.36, 0.547, 1.153], text: 'plus a free personality quiz.', red: ['quiz.'], style: 'pop', size: 64 },
-    { at: VO + 39.809, times: [0.0, 0.21, 0.41], text: 'Link in bio!', style: 'outline', size: 96, end: 42.421 },
+    { at: VO + 39.809, times: [0.0, 0.21, 0.41], text: 'Link in bio!', style: 'outline', size: 96, end: 42.091 },
   ],
   sfx: [],
 };

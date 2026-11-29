@@ -12,7 +12,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VOD = os.path.join(HERE, '..', '..', 'assets', 'vo')
-SR, TEMPO, VO, LEAD = 44100, 1.05, 0.45, 0.1
+SR, TEMPO, VO, LEAD = 44100, 1.05, 0.12, 0.1     # VO 0.12: he speaks on the first beat
 
 # (text, red words, caption style)
 MAIN = [
@@ -45,8 +45,8 @@ CTA = [
 EXTRA = {1: 0.45, 6: 0.34, 12: 0.4, 17: 0.45, 18: 0.32, 19: 0.18, 20: 0.34}
 # scenes: (id, first phrase index, action, cam, extra)
 SCENES = [
-    ('hook', 0, 'o_hook', "{ zoom: [0.86, 1.22], y: [207, 30], ease: 'inOut' }", ''),
-    ('hook-close', 1, 'o_hookClose', "{ zoom: [1.42, 1.5], y: -60 }", "cut: 'hard', "),
+    ('hook', 0, 'o_hook', "{ zoom: [0.94, 1.3], y: [150, 0], ease: 'out' }", ''),   # fast push-in that settles
+    ('hook-close', 1, 'o_hookClose', "{ zoom: [1.56, 1.62], y: -95 }", "cut: 'hard', "),
     ('budget', 2, 'o_budget', "{ zoom: [0.86, 0.9], y: 207 }", ''),
     ('split', 3, 'o_split', "{ zoom: [0.82, 0.84], y: 207 }", ''),
     ('switch', 4, 'o_switch', "{ zoom: [0.84, 0.86], y: 207 }", ''),
@@ -148,7 +148,7 @@ V.EPISODE = {{
   title: 'one-thing-narrator',
   fps: 30, width: 1080, height: 1920,
   vignette: 0.85, stars: false, dust: false, grid: false, labels: false, grain: 0.05, zoom: 0.84,
-  fadeIn: 0.12, fadeOut: 0.4,
+  fadeIn: 0, fadeOut: 0.4,
   panel: {{ top: 560, bottom: 1330, feather: 70 }},
   narrationY: 420,
   transition: {{ type: 'fade', pre: 0.08, post: 0.08 }},

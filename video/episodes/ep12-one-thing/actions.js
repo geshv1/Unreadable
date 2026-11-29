@@ -38,7 +38,7 @@
   // ─────────────────────────────── 1 · YOU WANNA BE THE BEST AT WHAT YOU DO? — slow push-in, finger on the viewer, dead serious
   V.actions.o_hook = function (tl, sc) {
     const YOU = W(sc, 'you'), BEST = W(sc, 'best'), DO = W(sc, 'do', 0, true);
-    const point = kf(tl, [[0, 0.35], [YOU + 0.18, 1], [DO + 0.4, 1]], ease.inOut);
+    const point = kf(tl, [[0, 0.85], [YOU + 0.12, 1], [DO + 0.4, 1]], ease.out);   // already on you from frame one
     const n = host(tl, sc, {
       gesture: V.frontGesture(tl, [[0, 'point']]), point, firm: true, smile: false, calm: true,
       narrow: kf(tl, [[0, 0.15], [BEST, 0.3], [BEST + 0.5, 0.2]], ease.inOut), brow: 0.15 + 0.4 * Math.sin(V.clamp((tl - BEST) / 0.5) * Math.PI),
