@@ -1,0 +1,164 @@
+{
+ "title": "one-thing-narrator",
+ "duration": 46.58200000000001,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 3.02,
+   "scene": "hook-close"
+  },
+  {
+   "t": 4.979,
+   "scene": "budget"
+  },
+  {
+   "t": 6.655,
+   "scene": "split"
+  },
+  {
+   "t": 9.759,
+   "scene": "switch"
+  },
+  {
+   "t": 12.55,
+   "scene": "residue"
+  },
+  {
+   "t": 14.712,
+   "scene": "half-power"
+  },
+  {
+   "t": 17.626,
+   "scene": "one-thing"
+  },
+  {
+   "t": 19.731,
+   "scene": "target"
+  },
+  {
+   "t": 21.978,
+   "scene": "compound"
+  },
+  {
+   "t": 24.245,
+   "scene": "average"
+  },
+  {
+   "t": 27.093,
+   "scene": "rare"
+  },
+  {
+   "t": 28.521,
+   "scene": "percentile"
+  },
+  {
+   "t": 31.74,
+   "scene": "leverage"
+  },
+  {
+   "t": 35.15,
+   "scene": "one-at-a-time"
+  },
+  {
+   "t": 37.74,
+   "scene": "wonder"
+  },
+  {
+   "t": 39.841,
+   "scene": "cta"
+  }
+ ],
+ "sfx": [],
+ "voiceover": {
+  "file": "assets/vo/one-thing-final.wav",
+  "at": 0.45,
+  "gain": 0
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 3.02
+  },
+  {
+   "id": "hook-close",
+   "start": 3.02,
+   "end": 4.979
+  },
+  {
+   "id": "budget",
+   "start": 4.979,
+   "end": 6.655
+  },
+  {
+   "id": "split",
+   "start": 6.655,
+   "end": 9.759
+  },
+  {
+   "id": "switch",
+   "start": 9.759,
+   "end": 12.55
+  },
+  {
+   "id": "residue",
+   "start": 12.55,
+   "end": 14.712
+  },
+  {
+   "id": "half-power",
+   "start": 14.712,
+   "end": 17.626
+  },
+  {
+   "id": "one-thing",
+   "start": 17.626,
+   "end": 19.731
+  },
+  {
+   "id": "target",
+   "start": 19.731,
+   "end": 21.978
+  },
+  {
+   "id": "compound",
+   "start": 21.978,
+   "end": 24.245
+  },
+  {
+   "id": "average",
+   "start": 24.245,
+   "end": 27.093
+  },
+  {
+   "id": "rare",
+   "start": 27.093,
+   "end": 28.521
+  },
+  {
+   "id": "percentile",
+   "start": 28.521,
+   "end": 31.740000000000002
+  },
+  {
+   "id": "leverage",
+   "start": 31.740000000000002,
+   "end": 35.150000000000006
+  },
+  {
+   "id": "one-at-a-time",
+   "start": 35.150000000000006,
+   "end": 37.74000000000001
+  },
+  {
+   "id": "wonder",
+   "start": 37.74000000000001,
+   "end": 39.84100000000001
+  },
+  {
+   "id": "cta",
+   "start": 39.84100000000001,
+   "end": 46.58200000000001
+  }
+ ]
+}
