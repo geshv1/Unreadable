@@ -60,7 +60,11 @@ The first 2 scenes are always the narrator.
   - `redact`: the key word is hidden under a bar, then revealed (secrets, "unreadable")
 
 ## Voice and sound
-- ElevenLabs, voice **Brian** (`nPczCjzI2devNBz1zQrb`), model `eleven_v4`, with audio tags such as [quiet, intense], [calm, serious], [warm, confident].
+- ElevenLabs, voice **Brian** (`nPczCjzI2devNBz1zQrb`).
+- **The read must be confident and energetic, never whispery.** Don't use [quiet]/[intense]/[whisper] style tags.
+  - With `eleven_v4`, use tags like [confident, energetic] or [warm, confident].
+  - `eleven_turbo_v2_5` (about half the credits) gives a clean, confident read with no tags. Drive the energy with punctuation (short sentences, "!").
+- Pace: a little fast. Tighten pauses to ≤ 0.36 s, but keep a ~0.45 s beat after the hook and before the CTA. Then `atempo=1.05`, plus light presence EQ and compression (see the Ep. 11 voiceover build).
 - Measure phrase times with `ffmpeg silencedetect=noise=-38dB:d=0.15`, then map phrases to segments 1:1.
 - Sound effects are minimal, physical and mature only: a few thuds or punches under the voice. **No synth whooshes, beeps or bells.**
 
