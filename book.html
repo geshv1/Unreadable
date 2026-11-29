@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="book.html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://geshv1.github.io/completefighter/cover.jpg">
 <meta name="theme-color" content="#030304">
 <script src="config.js"></script>
+<script src="router.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -655,6 +656,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </footer>
 
 <script>
+(function(){ // scoped, so the page can be swapped in again without clashing names
 /* Settings (checkout link, analytics, email list) are in config.js */
 const GUMROAD_URL = window.GUMROAD_URL || "";
 const BUY_URL = GUMROAD_URL
@@ -750,6 +752,7 @@ if (GUMROAD_URL) {
   document.getElementById("quizlink").textContent = "Want to retake the quiz? →";
   document.getElementById("hook").hidden = true;
   document.getElementById("topquiz").textContent = "Retake quiz";
+})();
 })();
 </script>
 </body>
