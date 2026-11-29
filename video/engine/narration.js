@@ -243,7 +243,46 @@
       } else { g.globalAlpha = (0.16 + 0.84 * E().out(u)) * fade; shadow(g, u > 0); g.fillStyle = '#F4F5F7'; g.fillText(w.txt, w.x, w.y + (1 - E().out(u)) * 8); }
     }
   };
+  S.none = () => {};   // narration kept only for word timing (captions drawn by V.drawCaptions)
   V.captionStyles = S;
+
+  // ── caption cards: episode.captions = [{ at, end, lines: ['LINE 1', 'LINE 2'], style: 'A'|'B', size, color,
+  //      hl: [{ words: ['NO', 'ONE'], at, color }] }]
+  //   A = bold uppercase sans (min 64 px), B = serif italic 600. The whole card pops in over 4 frames (scale 0.92→1, opacity 0→1);
+  //   a highlighted word switches colour exactly at its spoken time (with a 3-frame 6% punch). Fits inside ep.captionBox.
+  V.drawCaptions = function (g, t) {
+    const ep = V.ep, box = ep.captionBox || { x0: 80, x1: 940, cy: 420 }, cx = (box.x0 + box.x1) / 2, maxW = box.x1 - box.x0;
+    for (const c of ep.captions) {
+      if (t < c.at || t >= c.end) continue;
+      const k = c.at <= 0 ? 1 : V.clamp((t - c.at) / (4 / 30)), sc0 = 0.92 + 0.08 * k;   // a card at frame 0 is fully there on frame 0
+      const B = c.style === 'B';
+      let size = c.size || (B ? 96 : 76);
+      const font = (sz) => (B ? `italic 600 ${sz}px ${SERIF}` : `800 ${sz}px ${SANS}`);
+      g.save(); g.textBaseline = 'alphabetic'; g.letterSpacing = B ? '0px' : '1px';
+      g.font = font(size);
+      const widest = Math.max(...c.lines.map((l) => g.measureText(l).width));
+      if (widest > maxW) { size = Math.max(B ? 80 : 64, Math.floor(size * maxW / widest)); g.font = font(size); }
+      const lh = size * (B ? 1.05 : 1.08), y0 = box.cy - (c.lines.length - 1) * lh / 2 + size * 0.35;
+      g.translate(cx, box.cy); g.scale(sc0, sc0); g.translate(-cx, -box.cy); g.globalAlpha = k;
+      const sp = g.measureText(' ').width;
+      c.lines.forEach((line, li) => {
+        const words = line.split(' '), ws = words.map((w) => g.measureText(w).width);
+        let x = cx - (ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1)) / 2;
+        const y = y0 + li * lh;
+        words.forEach((w, wi) => {
+          const bare = w.replace(/[.,!?:]+$/, '');
+          const h = (c.hl || []).find((h) => h.words.includes(bare) && (h.line == null || h.line === li));
+          const on = h && t >= h.at;
+          const punch = on ? 1 + 0.06 * Math.sin(V.clamp((t - h.at) / (3 / 30)) * Math.PI) : 1;
+          g.save(); g.translate(x + ws[wi] / 2, y - size * 0.35); g.scale(punch, punch);
+          g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 14;
+          g.fillStyle = on ? h.color : (c.color || '#F4F5F7'); g.fillText(w, -ws[wi] / 2, size * 0.35); g.restore();
+          x += ws[wi] + sp;
+        });
+      });
+      g.restore();
+    }
+  };
 
   V.drawNarration = function (g, t) {
     const ep = V.ep;

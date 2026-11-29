@@ -99,6 +99,7 @@
       g.restore();
     }
     if (ep.narration) V.drawNarration(g, t); else V.drawText(g, sc, tl, sc.start > 0);
+    if (ep.captions && !sc.noCaption) V.drawCaptions(g, t);   // scene-authored caption cards (instant line pop + spoken-word highlights)
     if (st.overlay) st.overlay(g);
     drawTransition(g, t);
     // opening fade from black (episode.fadeIn seconds) and closing fade to black (episode.fadeOut)
@@ -112,6 +113,7 @@
   // Cut transitions. type 'fade': quick dip to black (fade out `pre`, fade in `post`). type 'swipe': red band.
   function drawTransition(g, t) {
     const tr = V.ep.transition || { pre: 0.16, post: 0.08 };
+    if (tr.type === 'cut') return;   // hard cuts only
     if (tr.type === 'fade') {
       for (const c of V.ep.cuts) {
         const k = V.ep.scenes.findIndex((s) => s.id === c.scene);

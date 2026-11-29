@@ -1,0 +1,128 @@
+{
+ "title": "talent",
+ "duration": 34.54,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 2.54,
+   "scene": "s2-scared"
+  },
+  {
+   "t": 6.41,
+   "scene": "s3a-hide"
+  },
+  {
+   "t": 7.35,
+   "scene": "s3b-safe"
+  },
+  {
+   "t": 8.28,
+   "scene": "s3c-blend"
+  },
+  {
+   "t": 9.17,
+   "scene": "s4-years"
+  },
+  {
+   "t": 12.01,
+   "scene": "s5-pause"
+  },
+  {
+   "t": 12.84,
+   "scene": "s6-watching"
+  },
+  {
+   "t": 13.85,
+   "scene": "s7-burning"
+  },
+  {
+   "t": 15.28,
+   "scene": "s8-know"
+  },
+  {
+   "t": 21.21,
+   "scene": "s9-show"
+  },
+  {
+   "t": 23.12,
+   "scene": "s10-missing"
+  },
+  {
+   "t": 26.6,
+   "scene": "s11-quiz"
+  }
+ ],
+ "sfx": [],
+ "voiceover": {
+  "file": "assets/vo/talent-final.wav",
+  "at": 0,
+  "gain": 0
+ },
+ "scenes": [
+  {
+   "id": "s1-gift",
+   "start": 0,
+   "end": 2.54
+  },
+  {
+   "id": "s2-scared",
+   "start": 2.54,
+   "end": 6.41
+  },
+  {
+   "id": "s3a-hide",
+   "start": 6.41,
+   "end": 7.35
+  },
+  {
+   "id": "s3b-safe",
+   "start": 7.35,
+   "end": 8.28
+  },
+  {
+   "id": "s3c-blend",
+   "start": 8.28,
+   "end": 9.17
+  },
+  {
+   "id": "s4-years",
+   "start": 9.17,
+   "end": 12.01
+  },
+  {
+   "id": "s5-pause",
+   "start": 12.01,
+   "end": 12.84
+  },
+  {
+   "id": "s6-watching",
+   "start": 12.84,
+   "end": 13.85
+  },
+  {
+   "id": "s7-burning",
+   "start": 13.85,
+   "end": 15.28
+  },
+  {
+   "id": "s8-know",
+   "start": 15.28,
+   "end": 21.21
+  },
+  {
+   "id": "s9-show",
+   "start": 21.21,
+   "end": 23.12
+  },
+  {
+   "id": "s10-missing",
+   "start": 23.12,
+   "end": 26.6
+  },
+  {
+   "id": "s11-quiz",
+   "start": 26.6,
+   "end": 34.54
+  }
+ ]
+}
