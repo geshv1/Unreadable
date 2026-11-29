@@ -1,0 +1,33 @@
+composure — sound-effect cues (31)
+
+  0.00s  frame   0  air         -15.0 dB  
+  1.49s  frame  45  bump         -6.0 dB  
+  2.24s  frame  67  air         -20.0 dB  
+  4.79s  frame 144  bump         -4.0 dB  
+  4.79s  frame 144  air         -12.0 dB  
+  5.95s  frame 178  punch        -6.0 dB  
+  7.32s  frame 219  scuff       -12.0 dB  
+  7.59s  frame 228  scuff       -14.0 dB  
+  8.07s  frame 242  punch        -2.0 dB  
+  8.23s  frame 247  bump         -9.0 dB  
+  8.51s  frame 255  tick        -16.0 dB  
+ 10.03s  frame 301  bump         -5.0 dB  
+ 10.04s  frame 301  phone_down  -10.0 dB  
+ 10.87s  frame 326  bump         -4.0 dB  
+ 10.87s  frame 326  air         -11.0 dB  
+ 12.36s  frame 371  bump        -11.0 dB  
+ 13.59s  frame 408  air         -15.0 dB  
+ 15.21s  frame 456  punch        -1.0 dB  
+ 15.75s  frame 473  tick        -16.0 dB  
+ 17.14s  frame 514  phone_down  -14.0 dB  
+ 17.99s  frame 540  page_flip   -22.0 dB  
+ 18.15s  frame 545  page_flip   -22.0 dB  
+ 18.31s  frame 549  page_flip   -22.0 dB  
+ 18.47s  frame 554  page_flip   -22.0 dB  
+ 18.58s  frame 558  bump        -10.0 dB  
+ 18.95s  frame 569  bump        -12.0 dB  
+ 19.85s  frame 596  bump         -6.0 dB  
+ 20.61s  frame 618  air         -18.0 dB  
+ 22.68s  frame 680  phone_down  -12.0 dB  
+  0.00s  voiceover  episodes/ep17-composure/vo/composure-final.wav
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -15.69 LUFS, -1.01 dBTP)
