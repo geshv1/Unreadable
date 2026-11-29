@@ -50,19 +50,19 @@
   // ─────────────────────────────── 1 · THE MOST DANGEROUS PERSON IN THE ROOM… — arms folded, he takes the room in
   V.actions.u_hook = function (tl, sc) {
     const n = host(tl, sc, {
-      gesture: V.frontGesture(tl, [[0, 'fold'], [1.9, 'lowPalm']]),
-      firm: true, smile: false, narrow: kf(tl, [[0, 0.5], [1.4, 0.2], [2.2, 0.35]], ease.inOut),
+      gesture: V.frontGesture(tl, [[0, 'fold'], [1.55, 'lowPalm']]),
+      firm: true, smile: false, narrow: kf(tl, [[0, 0.5], [1.2, 0.2], [2.0, 0.35]], ease.inOut),
       yaw: kf(tl, [[0, -0.6], [0.5, -0.6], [0.9, 0], [2.9, 0]], ease.inOut),
-      look: tl < 0.7 ? [-0.7, 0] : [0, 0], browUp: tl > 1.5 && tl < 2.4 ? 1 : 0,
+      look: tl < 0.7 ? [-0.7, 0] : [0, 0], browUp: tl > 1.15 && tl < 2.1 ? 1 : 0,
       s: kf(tl, [[0, 1.16], [2.9, 1.22]], ease.inOut),
     });
     return { figs: [n], back(g) { lounge(g, tl, 3); pool(g, 540, 'rgba(255,214,170,0.3)'); } };
   };
   // ─────────────────────────────── 2 · …IS THE ONE THEY UNDERESTIMATE — punch-in close-up, the point, the smirk
   V.actions.u_hookClose = function (tl, sc) {
-    const gesture = V.frontGesture(tl, [[0, 'lowPalm'], [0.12, 'point'], [1.35, 'idle']]);
-    const point = kf(tl, [[0, 0], [0.12, 0], [0.38, 1], [1.2, 1], [1.5, 0]], ease.inOut);
-    const smirk = ease.out(seg(tl, 1.35, 1.6));
+    const gesture = V.frontGesture(tl, [[0, 'lowPalm'], [0.12, 'point'], [1.18, 'idle']]);
+    const point = kf(tl, [[0, 0], [0.12, 0], [0.36, 1], [1.05, 1], [1.32, 0]], ease.inOut);
+    const smirk = ease.out(seg(tl, 1.16, 1.4));
     const n = host(tl, sc, { gesture, point, firm: true, smile: false, smirk, narrow: 0.35 + smirk * 0.2, browUp: smirk > 0.5 ? -1 : 0, headTilt: -0.05 * smirk });
     if (smirk > 0.3) n.mouth = 0;
     return { figs: [n], back(g) { lounge(g, tl + 2.5, 7); pool(g, 540, 'rgba(255,214,170,0.35)'); } };
@@ -148,7 +148,7 @@
 
   // ─────────────────────────────── 6 · GOOD. STAY QUIET. — the smirk, then a finger to the lips
   V.actions.u_quiet = function (tl, sc) {
-    const SH = 0.9;
+    const SH = 0.55;
     const gesture = V.frontGesture(tl, [[0, 'hips'], [SH, 'shh']]);
     const smirk = tl < SH + 0.1 ? ease.out(seg(tl, 0.05, 0.3)) : 0.6;
     const finger = ease.out(seg(tl, SH + 0.15, SH + 0.4));
@@ -209,7 +209,7 @@
     g.save(); g.globalAlpha = a; g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 20; g.beginPath(); p.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); g.fill(); g.restore();
   }
   V.actions.u_game = function (tl) {
-    const RULE = 1.44, WEAK = 2.48;
+    const RULE = 1.35, WEAK = 2.28;
     const pieces = (g, extra) => {
       const all = [...THEIRS.map((p) => [...p, true]), ...MINE.map((p) => [...p, false])].sort((a, b) => a[1] - b[1]);
       all.forEach(([c, r, k, d], i) => piece(g, c, r, k, d, { k: V.pop(tl - 0.05 - i * 0.04, 0.14) }));
@@ -351,7 +351,7 @@
 
   // ─────────────────────────────── 13 · THAT'S NOT ARROGANCE. THAT'S STRATEGY. — palms down, then the finger to the temple
   V.actions.u_strategy = function (tl, sc) {
-    const STR = 1.47;
+    const STR = 1.37;
     const gesture = V.frontGesture(tl, [[0, 'lowPalm'], [STR - 0.1, 'temple']]);
     const finger = ease.out(seg(tl, STR, STR + 0.25));
     const shake = tl > 0.25 && tl < 1.2 ? Math.sin((tl - 0.25) * 12) * 0.05 * (1 - seg(tl, 0.8, 1.2)) : 0;
@@ -372,7 +372,7 @@
 
   // ─────────────────────────────── 14 · LET THEM TALK. LET YOUR RESULTS ANSWER. — their noise, your podium
   V.actions.u_results = function (tl) {
-    const ANS = 1.22, rise = ease.out(seg(tl, ANS, ANS + 0.35)), PH = 170 * rise;
+    const ANS = 1.3, rise = ease.out(seg(tl, ANS, ANS + 0.35)), PH = 170 * rise;
     const me = ME({ x: 760, y: F - PH, face: -1, pose: tl < ANS + 0.2 ? PO.stand : V.lerpPose(PO.stand, PO.cheer, ease.out(seg(tl, ANS + 0.2, ANS + 0.5))), expr: tl < ANS ? 'neutral' : 'proud', beam: 1, beamWarm: 0.8 });
     const crew = [[90, 'talkA'], [220, 'talkB'], [340, 'point']].map(([x, p], i) => THEY({ x, face: 1, s: 0.88, pose: tl < ANS + 0.3 ? V.breathe(PO[p], tl, 1.5, 9, i) : PO.stand, expr: tl < ANS + 0.3 ? 'sneer' : 'shock' }));
     const WORDS = ['blah blah', 'never', 'who?', 'lucky', 'give up'];
@@ -414,7 +414,7 @@
     g.restore();
   }
   V.actions.u_cta = function (tl, sc) {
-    const QUIZ = 1.7, LINK = 3.66;
+    const QUIZ = 1.7, LINK = 3.64;
     const slide = ease.inOut(seg(tl, QUIZ - 0.1, QUIZ + 0.3));
     const n = host(tl, sc, { x: V.lerp(230, 180, slide), s: V.lerp(1.08, 1.0, slide), gesture: V.frontGesture(tl, [[0, 'present'], [LINK - 0.05, 'point']]), point: kf(tl, [[0, 0], [LINK - 0.05, 0], [LINK + 0.2, 1]], ease.inOut), look: tl < LINK ? [0.4, 0] : [0, 0], beam: 0.9 });
     return {
