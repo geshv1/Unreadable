@@ -1,70 +1,70 @@
 {
  "title": "one-thing-narrator",
- "duration": 46.58200000000001,
+ "duration": 42.421,
  "fps": 30,
  "cuts": [
   {
-   "t": 3.02,
+   "t": 2.353,
    "scene": "hook-close"
   },
   {
-   "t": 4.979,
+   "t": 4.007,
    "scene": "budget"
   },
   {
-   "t": 6.655,
+   "t": 5.474,
    "scene": "split"
   },
   {
-   "t": 9.759,
+   "t": 8.674,
    "scene": "switch"
   },
   {
-   "t": 12.55,
+   "t": 11.483,
    "scene": "residue"
   },
   {
-   "t": 14.712,
+   "t": 13.921,
    "scene": "half-power"
   },
   {
-   "t": 17.626,
+   "t": 16.512,
    "scene": "one-thing"
   },
   {
-   "t": 19.731,
+   "t": 18.245,
    "scene": "target"
   },
   {
-   "t": 21.978,
+   "t": 20.369,
    "scene": "compound"
   },
   {
-   "t": 24.245,
+   "t": 22.674,
    "scene": "average"
   },
   {
-   "t": 27.093,
+   "t": 25.074,
    "scene": "rare"
   },
   {
-   "t": 28.521,
+   "t": 26.417,
    "scene": "percentile"
   },
   {
-   "t": 31.74,
+   "t": 29.702,
    "scene": "leverage"
   },
   {
-   "t": 35.15,
+   "t": 32.75,
    "scene": "one-at-a-time"
   },
   {
-   "t": 37.74,
+   "t": 35.14,
    "scene": "wonder"
   },
   {
-   "t": 39.841,
+   "t": 36.969,
    "scene": "cta"
   }
  ],
@@ -78,87 +78,87 @@
   {
    "id": "hook",
    "start": 0,
-   "end": 3.02
+   "end": 2.353
   },
   {
    "id": "hook-close",
-   "start": 3.02,
-   "end": 4.979
+   "start": 2.353,
+   "end": 4.007
   },
   {
    "id": "budget",
-   "start": 4.979,
-   "end": 6.655
+   "start": 4.007,
+   "end": 5.474
   },
   {
    "id": "split",
-   "start": 6.655,
-   "end": 9.759
+   "start": 5.474,
+   "end": 8.674
   },
   {
    "id": "switch",
-   "start": 9.759,
-   "end": 12.55
+   "start": 8.674,
+   "end": 11.483
   },
   {
    "id": "residue",
-   "start": 12.55,
-   "end": 14.712
+   "start": 11.483,
+   "end": 13.921000000000001
   },
   {
    "id": "half-power",
-   "start": 14.712,
-   "end": 17.626
+   "start": 13.921000000000001,
+   "end": 16.512
   },
   {
    "id": "one-thing",
-   "start": 17.626,
-   "end": 19.731
+   "start": 16.512,
+   "end": 18.245
   },
   {
    "id": "target",
-   "start": 19.731,
-   "end": 21.978
+   "start": 18.245,
+   "end": 20.369
   },
   {
    "id": "compound",
-   "start": 21.978,
-   "end": 24.245
+   "start": 20.369,
+   "end": 22.674
   },
   {
    "id": "average",
-   "start": 24.245,
-   "end": 27.093
+   "start": 22.674,
+   "end": 25.073999999999998
   },
   {
    "id": "rare",
-   "start": 27.093,
-   "end": 28.521
+   "start": 25.073999999999998,
+   "end": 26.416999999999998
   },
   {
    "id": "percentile",
-   "start": 28.521,
-   "end": 31.740000000000002
+   "start": 26.416999999999998,
+   "end": 29.701999999999998
   },
   {
    "id": "leverage",
-   "start": 31.740000000000002,
-   "end": 35.150000000000006
+   "start": 29.701999999999998,
+   "end": 32.75
   },
   {
    "id": "one-at-a-time",
-   "start": 35.150000000000006,
-   "end": 37.74000000000001
+   "start": 32.75,
+   "end": 35.14
   },
   {
    "id": "wonder",
-   "start": 37.74000000000001,
-   "end": 39.84100000000001
+   "start": 35.14,
+   "end": 36.969
   },
   {
    "id": "cta",
-   "start": 39.84100000000001,
-   "end": 46.58200000000001
+   "start": 36.969,
+   "end": 42.421
   }
  ]
 }
