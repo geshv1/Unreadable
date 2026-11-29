@@ -11,7 +11,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VOD = os.path.join(HERE, '..', '..', 'assets', 'vo')
-SR, GAP, PAUSE, HOLD, CUT = 44100, 0.26, 1.35, 2.5, 0.07   # GAP is padding-exclusive: real silence between lines ≈ GAP + 0.12 s
+SR, GAP, PAUSE, HOLD, CUT = 44100, 0.26, 1.35, 2.5, 1 / 30   # CUT: scenes + caption cards land one frame before the word   # GAP is padding-exclusive: real silence between lines ≈ GAP + 0.12 s
 RED, GOLD = '#E5212B', '#F5B942'
 
 LINES = [
