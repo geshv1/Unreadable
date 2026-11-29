@@ -384,6 +384,7 @@
   }
   V.drawFigure = function (g, f) {
     if (f.front) return V.drawFront(g, f);           // front-facing narrator rig
+    if (f.outfit) return V.drawCine(g, f);            // cinematic clothed rig (engine/cine.js)
     let pal = V.PAL[f.kind] || V.PAL.other;
     BW = f.jacked ? { arm: 1.55, fore: 1.35, leg: 1.25, torso: 1.3 } : { arm: 1, fore: 1, leg: 1, torso: 1 };
     if (f.tint) pal = tinted(pal, Math.round(f.tint * 50) / 50);

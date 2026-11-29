@@ -256,15 +256,15 @@
     for (const c of ep.captions) {
       if (t < c.at || t >= c.end) continue;
       const k = c.at <= 0 ? 1 : V.clamp((t - c.at) / (4 / 30)), sc0 = 0.92 + 0.08 * k;   // a card at frame 0 is fully there on frame 0
-      const B = c.style === 'B';
+      const B = c.style === 'B', SUB = c.style === 'S';   // S = film subtitle (upright serif)
       let size = c.size || (B ? 96 : 76);
-      const font = (sz) => (B ? `italic 600 ${sz}px ${SERIF}` : `800 ${sz}px ${SANS}`);
+      const font = (sz) => (SUB ? `400 ${sz}px "Instrument Serif", serif` : B ? `italic 600 ${sz}px ${SERIF}` : `800 ${sz}px ${SANS}`);
       g.save(); g.textBaseline = 'alphabetic'; g.letterSpacing = B ? '0px' : '1px';
       g.font = font(size);
       const widest = Math.max(...c.lines.map((l) => g.measureText(l).width));
-      if (widest > maxW) { size = Math.max(B ? 80 : 64, Math.floor(size * maxW / widest)); g.font = font(size); }
-      const lh = size * (B ? 1.05 : 1.08), y0 = box.cy - (c.lines.length - 1) * lh / 2 + size * 0.35;
-      g.translate(cx, box.cy); g.scale(sc0, sc0); g.translate(-cx, -box.cy); g.globalAlpha = k;
+      if (widest > maxW) { size = Math.max(SUB ? 52 : B ? 80 : 64, Math.floor(size * maxW / widest)); g.font = font(size); }
+      const cy0 = c.cy || box.cy, lh = size * (B || SUB ? 1.05 : 1.08), y0 = cy0 - (c.lines.length - 1) * lh / 2 + size * 0.35;
+      g.translate(cx, cy0); g.scale(sc0, sc0); g.translate(-cx, -cy0); g.globalAlpha = k * (c.end - t < 0.12 ? (c.end - t) / 0.12 : 1);
       const sp = g.measureText(' ').width;
       c.lines.forEach((line, li) => {
         const words = line.split(' '), ws = words.map((w) => g.measureText(w).width);

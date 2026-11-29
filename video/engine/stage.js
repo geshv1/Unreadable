@@ -98,6 +98,7 @@
   // ---- shadows + reflections
   let refCanvas = null;
   V.drawReflections = function (g, figs) {
+    figs = figs.filter((f) => !f.outfit);
     const h = H - V.FLOOR;
     if (!refCanvas) refCanvas = V.makeCanvas(W, h);
     const x = refCanvas.getContext('2d');
