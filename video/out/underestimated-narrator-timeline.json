@@ -1,69 +1,73 @@
 {
  "title": "underestimated-narrator",
- "duration": 37.577999999999996,
+ "duration": 43.605999999999995,
  "fps": 30,
  "cuts": [
   {
-   "t": 2.207,
+   "t": 2.266,
    "scene": "hook-close"
   },
   {
-   "t": 3.679,
+   "t": 4.016,
    "scene": "laugh"
   },
   {
-   "t": 5.265,
+   "t": 5.708,
    "scene": "lucky"
   },
   {
-   "t": 6.601,
+   "t": 7.2,
    "scene": "iceberg"
   },
   {
-   "t": 8.86,
+   "t": 9.749,
    "scene": "quiet"
   },
   {
-   "t": 10.462,
+   "t": 11.59,
    "scene": "game"
   },
   {
-   "t": 13.894,
+   "t": 15.392,
    "scene": "beat"
   },
   {
-   "t": 17.275,
+   "t": 19.005,
    "scene": "cards"
   },
   {
-   "t": 18.975,
+   "t": 20.852,
    "scene": "next-move"
   },
   {
-   "t": 20.823,
+   "t": 22.859,
    "scene": "tricks"
   },
   {
-   "t": 24.097,
+   "t": 26.494,
    "scene": "believe"
   },
   {
-   "t": 26.368,
+   "t": 28.938,
    "scene": "strategy"
   },
   {
-   "t": 28.81,
+   "t": 31.592,
    "scene": "results"
   },
   {
-   "t": 31.679,
+   "t": 34.764,
+   "scene": "wonder"
+  },
+  {
+   "t": 36.865,
    "scene": "cta"
   }
  ],
  "sfx": [
   {
    "scene": "beat",
-   "at": 0.92,
+   "at": 1.26,
    "id": "bump",
    "gain": -12,
    "args": {
@@ -71,19 +75,19 @@
     "heavy": 0.6
    },
    "note": "the king falls",
-   "t": 14.814
+   "t": 16.652
   },
   {
    "scene": "tricks",
-   "at": 2.2,
+   "at": 3.07,
    "id": "punch",
    "gain": -7,
    "note": "the counter lands",
-   "t": 23.023
+   "t": 25.929
   },
   {
    "scene": "results",
-   "at": 1.38,
+   "at": 1.75,
    "id": "bump",
    "gain": -9,
    "args": {
@@ -91,11 +95,11 @@
     "heavy": 1
    },
    "note": "podium",
-   "t": 30.19
+   "t": 33.342
   }
  ],
  "voiceover": {
-  "file": "assets/vo/under-brian-energetic.wav",
+  "file": "assets/vo/under-brian-final.wav",
   "at": 0.45,
   "gain": 0
  },
@@ -103,77 +107,82 @@
   {
    "id": "hook",
    "start": 0,
-   "end": 2.207
+   "end": 2.266
   },
   {
    "id": "hook-close",
-   "start": 2.207,
-   "end": 3.679
+   "start": 2.266,
+   "end": 4.016
   },
   {
    "id": "laugh",
-   "start": 3.679,
-   "end": 5.265
+   "start": 4.016,
+   "end": 5.708
   },
   {
    "id": "lucky",
-   "start": 5.265,
-   "end": 6.601
+   "start": 5.708,
+   "end": 7.2
   },
   {
    "id": "iceberg",
-   "start": 6.601,
-   "end": 8.86
+   "start": 7.2,
+   "end": 9.749
   },
   {
    "id": "quiet",
-   "start": 8.86,
-   "end": 10.462
+   "start": 9.749,
+   "end": 11.59
   },
   {
    "id": "game",
-   "start": 10.462,
-   "end": 13.894
+   "start": 11.59,
+   "end": 15.392
   },
   {
    "id": "beat",
-   "start": 13.894,
-   "end": 17.275
+   "start": 15.392,
+   "end": 19.005
   },
   {
    "id": "cards",
-   "start": 17.275,
-   "end": 18.974999999999998
+   "start": 19.005,
+   "end": 20.852
   },
   {
    "id": "next-move",
-   "start": 18.974999999999998,
-   "end": 20.822999999999997
+   "start": 20.852,
+   "end": 22.859
   },
   {
    "id": "tricks",
-   "start": 20.822999999999997,
-   "end": 24.096999999999998
+   "start": 22.859,
+   "end": 26.494
   },
   {
    "id": "believe",
-   "start": 24.096999999999998,
-   "end": 26.368
+   "start": 26.494,
+   "end": 28.938
   },
   {
    "id": "strategy",
-   "start": 26.368,
-   "end": 28.81
+   "start": 28.938,
+   "end": 31.592
   },
   {
    "id": "results",
-   "start": 28.81,
-   "end": 31.679
+   "start": 31.592,
+   "end": 34.763999999999996
+  },
+  {
+   "id": "wonder",
+   "start": 34.763999999999996,
+   "end": 36.864999999999995
   },
   {
    "id": "cta",
-   "start": 31.679,
-   "end": 37.577999999999996
+   "start": 36.864999999999995,
+   "end": 43.605999999999995
   }
  ]
 }
