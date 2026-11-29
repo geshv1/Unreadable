@@ -75,9 +75,12 @@ The first 2 scenes are always the narrator.
 - Copy `u_cta` from Ep. 11 and set `QUIZ`/`LINK` to the measured phrase times.
 
 ## Workflow
+0. If the user records the VO themselves, give them the full narration with punctuation and the settings (Brian, Multilingual v2 or Turbo v2.5, stability 45–50, similarity 75–80, style 15–25, speaker boost, speed 1.0). Template build script: `episodes/ep12-one-thing/build.py`.
 1. Write the script (about 100 words, 20–25 short phrases), then generate the Brian VO.
 2. Download the voiceover from `elevenlabsusercontent.com`.
    **Sync to exact words:** run ElevenLabs Scribe (`creative_transcribe_audio`, `connect_from` = the speech node; it costs 0 credits) to get per-word timestamps.
+   Scribe is free only on audio generated in the account. **For an uploaded take** (e.g. one the user made), it costs credits, so use `python3 video/tools/align.py <audio> <lines.txt> <audio>.words.json` instead.
+   That aligner uses the known script plus the waveform; tested against Scribe it is ≈0.05 s median and 0.14 s at p90. Read one script line per file line, with the punctuation exactly as spoken.
    Build the tightened voiceover in Python (phrase cuts, then gaps, then `atempo`), mapping every word time through the edit. Write each phrase as `{at, times:[...]}`.
    Phrases read without a real pause (their padded audio would overlap) must stay **one continuous audio piece**. Never splice them, or a sliver of audio repeats (see `build_vo` logic: `JOIN`).
    In `actions.js`, key every animation beat to a spoken word with `W(sc, 'word', nth, end?)` (see Ep. 11), never to hand-typed seconds.
