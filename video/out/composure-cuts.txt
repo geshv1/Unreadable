@@ -1,0 +1,23 @@
+composure — scene transitions (25.022000000000002s @ 30fps)
+
+00:00.00  frame   0  pressure
+00:02.22  frame  67  two-ways
+00:04.71  frame 141  card-r
+00:05.83  frame 175  ring-r
+00:08.35  frame 251  office-r
+00:10.79  frame 324  card-u
+00:12.28  frame 368  ring-u
+00:15.65  frame 470  office-u
+00:18.53  frame 556  panic
+00:20.56  frame 617  cta
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:02.22  (2.22s, frame 67)  -> two-ways
+  00:04.71  (4.71s, frame 141)  -> card-r
+  00:05.83  (5.83s, frame 175)  -> ring-r
+  00:08.35  (8.35s, frame 251)  -> office-r
+  00:10.79  (10.79s, frame 324)  -> card-u
+  00:12.28  (12.28s, frame 368)  -> ring-u
+  00:15.65  (15.65s, frame 470)  -> office-u
+  00:18.53  (18.53s, frame 556)  -> panic
+  00:20.56  (20.56s, frame 617)  -> cta
