@@ -402,8 +402,52 @@ def city(seed=21, d=3.5):
     return norm(st, 0.9)
 
 
+
+# ── natural textures (noise-based, no tones): embers, a low air whoosh, paper page flips
+def ember(seed=30, d=2.0, density=9.0, hiss=0.12, pan=0.0):
+    """Wood/ember crackle: sparse random pops (Poisson), each a tiny band-limited burst, over a faint warm hiss."""
+    r = np.random.default_rng(seed); n = int(round(d * SR)); out = np.zeros(n)
+    t = 0.0
+    while True:
+        t += r.exponential(1.0 / density)
+        if t >= d - 0.02: break
+        L = int(r.uniform(0.002, 0.009) * SR); i = int(t * SR)
+        burst = r.standard_normal(L) * np.exp(-np.linspace(0, 6, L)) * np.exp(r.normal(-0.4, 0.6))
+        out[i:i + L] += burst[:max(0, min(L, n - i))]
+    out = bp(out, 1400, 9000, 2) + 0.35 * bp(out, 300, 1400, 2)
+    bed = lp(brown(d, seed + 1), 700) * hiss
+    x = out + bed / (np.abs(bed).max() + 1e-9) * hiss
+    w = np.minimum(1, np.minimum(np.linspace(0, d / 0.25, n), np.linspace(d / 0.35, 0, n)))
+    return room(stereo(norm(x * w, 0.9), pan), rt=0.25, mix=0.1)
+
+
+def air(seed=31, d=1.2, peak=0.38, lo=70, hi=1100, pan=0.0):
+    """A low, soft rush of air (flare / big movement): band-passed pink noise, the band opens and closes with the swell."""
+    r = np.random.default_rng(seed); n = int(round(d * SR)); x = pink(d, seed)
+    env_ = np.interp(np.arange(n) / SR, [0, peak * 0.8, peak, d * 0.55, d], [0, 0.6, 1.0, 0.35, 0]) ** 1.4
+    blocks = 24; out = np.zeros(n); edges = np.linspace(0, n, blocks + 1).astype(int)
+    for b in range(blocks):
+        a, z = edges[b], edges[b + 1]; u = env_[a:z].mean()
+        out[a:z] = bp(x, lo, lo + (hi - lo) * (0.25 + 0.75 * u), 2)[a:z]
+    sub = lp(brown(d, seed + 3), 90) * 0.6
+    y = (out + sub) * env_
+    return room(stereo(norm(y, 0.9), pan), rt=0.5, mix=0.18, tone=3000)
+
+
+def page_flip(seed=32, d=0.22, pan=0.0):
+    """One paper page turning: a fluttery high noise sweep (paper edge), ending in a soft slap."""
+    r = np.random.default_rng(seed); n = int(round(d * SR)); t = np.arange(n) / SR
+    flutter = 0.55 + 0.45 * np.abs(np.sin(2 * np.pi * r.uniform(28, 46) * t + r.uniform(0, 6)))
+    e = np.interp(t, [0, 0.03, d * 0.7, d], [0, 1, 0.5, 0])
+    x = bp(white(d, seed), 1800, 9500, 2) * flutter * e
+    slap = np.zeros(n); k = int(d * 0.78 * SR); L = int(0.03 * SR)
+    slap[k:k + L] = lp(white(0.03, seed + 1), 1800)[:max(0, min(L, n - k))] * np.exp(-np.linspace(0, 5, min(L, n - k)))
+    return room(stereo(norm(x + 0.8 * slap, 0.9), pan), rt=0.2, mix=0.08)
+
+
 LIB = {
     'whoosh': whoosh, 'swing': swing, 'punch': punch, 'bump': bump, 'leash_on': leash_on, 'yank': yank,
     'notify': notify, 'typing': typing, 'send': send, 'phone_down': phone_down, 'scan': scan, 'confirm': confirm,
     'glitch': glitch, 'tick': tick, 'plop': plop, 'hop': hop, 'squeak': squeak, 'scuff': scuff, 'bell': bell, 'city': city,
+    'ember': ember, 'air': air, 'page_flip': page_flip,
 }

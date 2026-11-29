@@ -176,7 +176,7 @@
   // ── gold silhouettes thrown on the back wall (S8)
   const SIL = {
     guitar(g) { g.beginPath(); g.ellipse(0, 60, 70, 80, 0, 0, 6.283); g.fill(); g.beginPath(); g.ellipse(0, -40, 52, 58, 0, 0, 6.283); g.fill(); g.fillRect(-10, -260, 20, 200); g.fillRect(-20, -290, 40, 40); },
-    pen(g) { g.rotate(-0.6); g.fillRect(-14, -170, 28, 260); g.beginPath(); g.moveTo(-14, 90); g.lineTo(14, 90); g.lineTo(0, 150); g.closePath(); g.fill(); g.fillRect(-18, -190, 36, 30); },
+    pen(g) { g.rotate(-0.55); V.roundRect(g, -26, -190, 52, 250, 14); g.fill(); g.beginPath(); g.moveTo(-26, 60); g.lineTo(26, 60); g.lineTo(0, 170); g.closePath(); g.fill(); g.fillRect(24, -170, 12, 120); g.globalCompositeOperation = 'destination-out'; g.fillRect(-2, 80, 4, 60); g.globalCompositeOperation = 'source-over'; },
     glove(g) { g.beginPath(); g.ellipse(0, -30, 95, 110, 0, 0, 6.283); g.fill(); g.beginPath(); g.ellipse(-80, 10, 40, 55, -0.5, 0, 6.283); g.fill(); g.fillRect(-60, 60, 120, 90); },
     camera(g) { g.fillRect(-140, -70, 280, 170); g.fillRect(-50, -110, 100, 50); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(0, 15, 55, 0, 6.283); g.fill(); g.globalCompositeOperation = 'source-over'; g.beginPath(); g.arc(0, 15, 36, 0, 6.283); g.fill(); },
     sketchbook(g) { g.rotate(0.12); g.fillRect(-120, -150, 240, 300); g.globalCompositeOperation = 'destination-out'; g.lineWidth = 8; g.beginPath(); g.moveTo(-80, 40); g.quadraticCurveTo(-20, -90, 70, -40); g.stroke(); g.globalCompositeOperation = 'source-over'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(-120, -120 + i * 50, 9, 0, 6.283); g.fill(); } },

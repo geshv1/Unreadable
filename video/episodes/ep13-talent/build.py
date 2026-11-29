@@ -100,6 +100,20 @@ def main():
         if frm == (8, 0): end = sstart['s5-pause']
         h = ', '.join(f"{{ words: {json.dumps(ws)}, at: {W(*ref)}, color: '{c}' }}" for ws, ref, c in hl)
         caps.append(f"    {{ at: {at}, end: {end}, lines: {json.dumps(lines)}, style: '{style}'" + (f", size: {size}" if size else '') + f", hl: [{h}] }},")
+    # SFX — natural textures, subtle, keyed to words. Nothing during the pause (S5).
+    def cue(scene, at, sid, gain, **args):
+        a = json.dumps(args) if args else '{}'
+        return f"    {{ scene: '{scene}', at: {round(at - sstart[scene], 3)}, id: '{sid}', gain: {gain}, args: {a} }},"
+    sfx = [
+        cue('s1-gift', 0.0, 'ember', -22, seed=30, d=round(sstart['s2-scared'] - 0.05, 2), density=10.0),
+        cue('s2-scared', sstart['s2-scared'] + 0.15, 'ember', -25, seed=33, d=1.6, density=7.0),
+        *[cue('s4-years', W(7, 0) + k * (W(8, 0) - W(7, 0)) / 6, 'page_flip', -19, seed=40 + k, d=0.2) for k in range(6)],
+        cue('s4-years', W(8, 4) - 0.45, 'ember', -26, seed=36, d=0.6, density=5.0, hiss=0.05),
+        cue('s7-burning', W(10, 2) - 0.05, 'ember', -19, seed=37, d=round(sstart['s8-know'] - W(10, 2), 2), density=14.0),
+        cue('s8-know', sstart['s8-know'] + 0.05, 'ember', -25, seed=38, d=round(sstart['s9-show'] - sstart['s8-know'] - 0.1, 2), density=8.0),
+        cue('s9-show', W(14, 0) - 0.3, 'air', -9, seed=31, d=1.3, peak=0.34),
+        cue('s10-missing', W(16, 2) - 0.05, 'ember', -23, seed=39, d=1.4, density=12.0),
+    ]
     nar = []
     for k, (txt, r) in enumerate(zip(LINES, res)):
         q = '"' if "'" in txt else "'"
@@ -132,7 +146,9 @@ V.EPISODE = {{
   captions: [
 {chr(10).join(caps)}
   ],
-  sfx: [],
+  sfx: [
+{chr(10).join(sfx)}
+  ],
 }};
 '''
     open(os.path.join(HERE, 'episode.js'), 'w').write(js)

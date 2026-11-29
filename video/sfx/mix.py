@@ -72,6 +72,20 @@ def main(tl_path):
     with wave.open(wav, 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
+    # broadcast loudness (episode.loudness = {lufs, tp}): two-pass EBU R128 loudnorm on the final stem
+    ln = tl.get('loudness')
+    if ln:
+        import re as _re
+        tgt, tp = ln.get('lufs', -14), ln.get('tp', -1.5)
+        p1 = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', f'loudnorm=I={tgt}:TP={tp}:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        m = json.loads(p1[p1.rindex('{'):p1.rindex('}') + 1])
+        tmp = wav.replace('.wav', '.ln.wav')
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', wav, '-af',
+                        f"loudnorm=I={tgt}:TP={tp}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000",
+                        '-c:a', 'pcm_s16le', tmp], check=True)
+        os.replace(tmp, wav)
+        lines.append(f'loudness: two-pass loudnorm to {tgt} LUFS, TP {tp} dBTP (input {m["input_i"]} LUFS, {m["input_tp"]} dBTP)')
+
     src = os.path.join(out_dir, f'{title}.mp4')
     dst = os.path.join(out_dir, f'{title}-sfx.mp4')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
