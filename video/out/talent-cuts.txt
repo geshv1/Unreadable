@@ -1,0 +1,29 @@
+talent — scene transitions (34.54s @ 30fps)
+
+00:00.00  frame   0  s1-gift
+00:02.58  frame  77  s2-scared
+00:06.45  frame 193  s3a-hide
+00:07.39  frame 222  s3b-safe
+00:08.32  frame 250  s3c-blend
+00:09.21  frame 276  s4-years
+00:12.01  frame 360  s5-pause
+00:12.88  frame 386  s6-watching
+00:13.89  frame 417  s7-burning
+00:15.32  frame 460  s8-know
+00:21.25  frame 637  s9-show
+00:23.16  frame 695  s10-missing
+00:26.64  frame 799  s11-quiz
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:02.58  (2.58s, frame 77)  -> s2-scared
+  00:06.45  (6.45s, frame 193)  -> s3a-hide
+  00:07.39  (7.39s, frame 222)  -> s3b-safe
+  00:08.32  (8.32s, frame 250)  -> s3c-blend
+  00:09.21  (9.21s, frame 276)  -> s4-years
+  00:12.01  (12.01s, frame 360)  -> s5-pause
+  00:12.88  (12.88s, frame 386)  -> s6-watching
+  00:13.89  (13.89s, frame 417)  -> s7-burning
+  00:15.32  (15.32s, frame 460)  -> s8-know
+  00:21.25  (21.25s, frame 637)  -> s9-show
+  00:23.16  (23.16s, frame 695)  -> s10-missing
+  00:26.64  (26.64s, frame 799)  -> s11-quiz
