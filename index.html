@@ -277,7 +277,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <h2 id="rFixHead"></h2>
       <p id="rBook"></p>
       <a class="btn" id="rCta" href="book.html" data-umami-event="quiz-to-book"><span id="rCtaText">See the fix</span> <span aria-hidden="true">→</span></a>
-      <small>How to Become Unreadable · €4.99 · 14-day refund</small>
     </div>
 
     <div class="after">
@@ -291,7 +290,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span>© 2026 geshv1 · How to Become Unreadable</span>
+    <span>© 2026 geshv1</span>
     <a href="https://www.tiktok.com/@geshv1">TikTok @geshv1</a>
     <span>A self-reflection quiz, not a psychological test.</span>
   </div>
@@ -438,8 +437,8 @@ function shuffle(n){
 }
 function show(name){
   Object.entries(screens).forEach(([k, el]) => el.hidden = k !== name);
-  // top-right button: "Skip" while there's a quiz to skip, "The book" once it's done
-  document.querySelector(".skip").firstChild.textContent = name === "result" ? "The book " : "Skip ";
+  // top-right button: "Skip" while there's a quiz to skip, "The solution" once it's done
+  document.querySelector(".skip").firstChild.textContent = name === "result" ? "The solution " : "Skip ";
   window.scrollTo(0, 0);
 }
 function store(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
