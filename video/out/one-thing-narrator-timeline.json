@@ -1,164 +1,164 @@
 {
  "title": "one-thing-narrator",
- "duration": 42.421,
+ "duration": 42.091,
  "fps": 30,
  "cuts": [
   {
-   "t": 2.353,
+   "t": 2.023,
    "scene": "hook-close"
   },
   {
-   "t": 4.007,
+   "t": 3.677,
    "scene": "budget"
   },
   {
-   "t": 5.474,
+   "t": 5.144,
    "scene": "split"
   },
   {
-   "t": 8.674,
+   "t": 8.344,
    "scene": "switch"
   },
   {
-   "t": 11.483,
+   "t": 11.153,
    "scene": "residue"
   },
   {
-   "t": 13.921,
+   "t": 13.591,
    "scene": "half-power"
   },
   {
-   "t": 16.512,
+   "t": 16.182,
    "scene": "one-thing"
   },
   {
-   "t": 18.245,
+   "t": 17.915,
    "scene": "target"
   },
   {
-   "t": 20.369,
+   "t": 20.039,
    "scene": "compound"
   },
   {
-   "t": 22.674,
+   "t": 22.344,
    "scene": "average"
   },
   {
-   "t": 25.074,
+   "t": 24.744,
    "scene": "rare"
   },
   {
-   "t": 26.417,
+   "t": 26.087,
    "scene": "percentile"
   },
   {
-   "t": 29.702,
+   "t": 29.372,
    "scene": "leverage"
   },
   {
-   "t": 32.75,
+   "t": 32.42,
    "scene": "one-at-a-time"
   },
   {
-   "t": 35.14,
+   "t": 34.81,
    "scene": "wonder"
   },
   {
-   "t": 36.969,
+   "t": 36.639,
    "scene": "cta"
   }
  ],
  "sfx": [],
  "voiceover": {
   "file": "assets/vo/one-thing-final.wav",
-  "at": 0.45,
+  "at": 0.12,
   "gain": 0
  },
  "scenes": [
   {
    "id": "hook",
    "start": 0,
-   "end": 2.353
+   "end": 2.023
   },
   {
    "id": "hook-close",
-   "start": 2.353,
-   "end": 4.007
+   "start": 2.023,
+   "end": 3.677
   },
   {
    "id": "budget",
-   "start": 4.007,
-   "end": 5.474
+   "start": 3.677,
+   "end": 5.144
   },
   {
    "id": "split",
-   "start": 5.474,
-   "end": 8.674
+   "start": 5.144,
+   "end": 8.344000000000001
   },
   {
    "id": "switch",
-   "start": 8.674,
-   "end": 11.483
+   "start": 8.344000000000001,
+   "end": 11.153000000000002
   },
   {
    "id": "residue",
-   "start": 11.483,
-   "end": 13.921000000000001
+   "start": 11.153000000000002,
+   "end": 13.591000000000003
   },
   {
    "id": "half-power",
-   "start": 13.921000000000001,
-   "end": 16.512
+   "start": 13.591000000000003,
+   "end": 16.182000000000002
   },
   {
    "id": "one-thing",
-   "start": 16.512,
-   "end": 18.245
+   "start": 16.182000000000002,
+   "end": 17.915000000000003
   },
   {
    "id": "target",
-   "start": 18.245,
-   "end": 20.369
+   "start": 17.915000000000003,
+   "end": 20.039
   },
   {
    "id": "compound",
-   "start": 20.369,
-   "end": 22.674
+   "start": 20.039,
+   "end": 22.344
   },
   {
    "id": "average",
-   "start": 22.674,
-   "end": 25.073999999999998
+   "start": 22.344,
+   "end": 24.744
   },
   {
    "id": "rare",
-   "start": 25.073999999999998,
-   "end": 26.416999999999998
+   "start": 24.744,
+   "end": 26.087
   },
   {
    "id": "percentile",
-   "start": 26.416999999999998,
-   "end": 29.701999999999998
+   "start": 26.087,
+   "end": 29.372
   },
   {
    "id": "leverage",
-   "start": 29.701999999999998,
-   "end": 32.75
+   "start": 29.372,
+   "end": 32.42
   },
   {
    "id": "one-at-a-time",
-   "start": 32.75,
-   "end": 35.14
+   "start": 32.42,
+   "end": 34.81
   },
   {
    "id": "wonder",
-   "start": 35.14,
-   "end": 36.969
+   "start": 34.81,
+   "end": 36.639
   },
   {
    "id": "cta",
-   "start": 36.969,
-   "end": 42.421
+   "start": 36.639,
+   "end": 42.091
   }
  ]
 }
