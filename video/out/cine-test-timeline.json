@@ -1,0 +1,44 @@
+{
+ "title": "cine-test",
+ "duration": 16.8,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 4.4,
+   "scene": "reactive"
+  },
+  {
+   "t": 8.6,
+   "scene": "steady"
+  },
+  {
+   "t": 13,
+   "scene": "question"
+  }
+ ],
+ "sfx": [],
+ "voiceover": null,
+ "loudness": null,
+ "scenes": [
+  {
+   "id": "lounge",
+   "start": 0,
+   "end": 4.4
+  },
+  {
+   "id": "reactive",
+   "start": 4.4,
+   "end": 8.600000000000001
+  },
+  {
+   "id": "steady",
+   "start": 8.600000000000001,
+   "end": 13.000000000000002
+  },
+  {
+   "id": "question",
+   "start": 13.000000000000002,
+   "end": 16.8
+  }
+ ]
+}
