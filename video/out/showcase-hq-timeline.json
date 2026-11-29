@@ -1,0 +1,48 @@
+{
+ "title": "showcase-hq",
+ "duration": 5,
+ "fps": 30,
+ "cuts": [],
+ "sfx": [
+  {
+   "scene": "ignite",
+   "at": 2.25,
+   "id": "air",
+   "gain": -16,
+   "args": {
+    "seed": 31,
+    "d": 1.4,
+    "peak": 0.3
+   },
+   "t": 2.25
+  },
+  {
+   "scene": "ignite",
+   "at": 2.38,
+   "id": "ember",
+   "gain": -18,
+   "args": {
+    "seed": 37,
+    "d": 2.6,
+    "density": 14
+   },
+   "t": 2.38
+  }
+ ],
+ "voiceover": {
+  "file": "assets/vo/showcase.wav",
+  "at": 0,
+  "gain": 0
+ },
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "ignite",
+   "start": 0,
+   "end": 5
+  }
+ ]
+}

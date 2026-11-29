@@ -1,0 +1,5 @@
+showcase-hq — scene transitions (5s @ 30fps)
+
+00:00.00  frame   0  ignite
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):

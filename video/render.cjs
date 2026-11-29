@@ -28,7 +28,7 @@ fs.mkdirSync(outDir, { recursive: true });
   const info = await page.evaluate(() => V.ready);
   const name = (await page.evaluate(() => V.ep.title)) || ep;
   const total = Math.round(info.duration * info.fps);
-  const grab = (i) => page.evaluate((i) => { V.renderFrame(i); return document.getElementById('c').toDataURL('image/png'); }, i);
+  const grab = (i) => page.evaluate((i) => { (V.renderFrameHQ || V.renderFrame)(i); return document.getElementById('c').toDataURL('image/png'); }, i);
   const png = (d) => Buffer.from(d.split(',')[1], 'base64');
 
   // timeline (scene times + resolved sound cues) for video/sfx/mix.py

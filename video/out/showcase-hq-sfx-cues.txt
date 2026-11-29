@@ -1,0 +1,6 @@
+showcase-hq — sound-effect cues (4)
+
+  2.25s  frame  68  air         -16.0 dB  
+  2.38s  frame  71  ember       -18.0 dB  
+  0.00s  voiceover  assets/vo/showcase.wav
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -12.93 LUFS, -1.00 dBTP)

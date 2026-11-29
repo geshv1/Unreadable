@@ -35,7 +35,7 @@
     return sc[sc.length - 1];
   }
 
-  V.renderFrame = function (i, g) {
+  V.renderFrame = function (i, g, opts = {}) {
     const ep = V.ep;
     g = g || V.ctx;
     const t = i / ep.fps;
@@ -86,7 +86,7 @@
     if (ep.panel) V.drawPanel(g, ep.panel);
     if (sc.labels != null ? sc.labels : ep.labels !== false) V.drawLabels(g, z, px, sc.labels === 'reactive' || sc.labels === 'steady' ? sc.labels : null, ep.labelY, ep.labelNames);
     if (ep.vignette) drawVignette(g, ep.vignette);
-    if (ep.grain) drawGrain(g, ep.grain, i);
+    if (ep.grain && !opts.noGrain) drawGrain(g, ep.grain, Math.floor(i));
     // CONTROL meters above each character (screen space, follow the camera)
     if (ep.controlResolved && sc.meters !== false) {
       const sx = (wx) => 540 + (wx - V.cam.px - 540) * V.cam.z;
@@ -138,6 +138,30 @@
       if (f >= 0 && f < 0.1) { g.fillStyle = `rgba(255,255,255,${0.22 * (1 - f / 0.1)})`; g.fillRect(0, 0, V.W, V.H); }
     }
   }
+
+  // ── HQ path (episode.hq = { motionBlur: N sub-frames, shutter: 0..1 of a frame, bloom: 0..1 }):
+  //    true temporal motion blur (N renders averaged), then a bright-pass bloom, then grain once.
+  let acc = null, sub = null, bl1 = null, bl2 = null;
+  V.renderFrameHQ = function (i) {
+    const ep = V.ep, hq = ep.hq, g = V.ctx;
+    if (!hq) return V.renderFrame(i);
+    const N = Math.max(1, hq.motionBlur || 1), sh = hq.shutter == null ? 0.5 : hq.shutter;
+    if (!sub) { sub = V.makeCanvas(V.W, V.H); bl1 = V.makeCanvas(270, 480); bl2 = V.makeCanvas(135, 240); }
+    let info;
+    if (N === 1) info = V.renderFrame(i, g, { noGrain: true });
+    else for (let k = 0; k < N; k++) {
+      const sc = sub.getContext('2d'); info = V.renderFrame(i + ((k + 0.5) / N - 0.5) * sh, sc, { noGrain: true });
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1 / (k + 1); g.drawImage(sub, 0, 0); g.restore();
+    }
+    if (hq.bloom) {
+      for (const [c, f, a] of [[bl1, 'brightness(0.7) contrast(3.2) blur(4px)', hq.bloom], [bl2, 'brightness(0.75) contrast(2.8) blur(5px)', hq.bloom * 0.8]]) {
+        const x = c.getContext('2d'); x.filter = 'none'; x.clearRect(0, 0, c.width, c.height); x.filter = f; x.drawImage(g.canvas, 0, 0, c.width, c.height); x.filter = 'none';
+        g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; g.globalAlpha = a; g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, V.W, V.H); g.restore();
+      }
+    }
+    if (ep.grain) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); drawGrain(g, ep.grain, Math.floor(i)); g.restore(); }
+    return info;
+  };
 
   // Black edges: radial falloff from the centre of the action + darker top/bottom bands. Text is drawn after it.
   let vigCache = null, vigAmt = -1;
