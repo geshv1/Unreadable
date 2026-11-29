@@ -1,0 +1,98 @@
+{
+ "title": "first-second",
+ "duration": 24.600000000000005,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 2.4,
+   "scene": "line-r"
+  },
+  {
+   "t": 4.8,
+   "scene": "line-s"
+  },
+  {
+   "t": 7,
+   "scene": "text-r"
+  },
+  {
+   "t": 9.4,
+   "scene": "text-s"
+  },
+  {
+   "t": 11.6,
+   "scene": "calm"
+  },
+  {
+   "t": 14.1,
+   "scene": "ring-r"
+  },
+  {
+   "t": 16.4,
+   "scene": "ring-s"
+  },
+  {
+   "t": 18.7,
+   "scene": "outcome"
+  },
+  {
+   "t": 21.3,
+   "scene": "quiz"
+  }
+ ],
+ "sfx": [],
+ "voiceover": null,
+ "loudness": null,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 2.4
+  },
+  {
+   "id": "line-r",
+   "start": 2.4,
+   "end": 4.8
+  },
+  {
+   "id": "line-s",
+   "start": 4.8,
+   "end": 7
+  },
+  {
+   "id": "text-r",
+   "start": 7,
+   "end": 9.4
+  },
+  {
+   "id": "text-s",
+   "start": 9.4,
+   "end": 11.600000000000001
+  },
+  {
+   "id": "calm",
+   "start": 11.600000000000001,
+   "end": 14.100000000000001
+  },
+  {
+   "id": "ring-r",
+   "start": 14.100000000000001,
+   "end": 16.400000000000002
+  },
+  {
+   "id": "ring-s",
+   "start": 16.400000000000002,
+   "end": 18.700000000000003
+  },
+  {
+   "id": "outcome",
+   "start": 18.700000000000003,
+   "end": 21.300000000000004
+  },
+  {
+   "id": "quiz",
+   "start": 21.300000000000004,
+   "end": 24.600000000000005
+  }
+ ]
+}
