@@ -115,6 +115,7 @@
     if (tr.type === 'fade') {
       for (const c of V.ep.cuts) {
         const k = V.ep.scenes.findIndex((s) => s.id === c.scene);
+        if (V.ep.scenes[k].cut === 'hard') continue;   // scene.cut = 'hard': straight cut (e.g. a punch-in mid-sentence)
         const pre = V.ep.scenes[k - 1].fadeOut || tr.pre, post = V.ep.scenes[k].fadeIn || tr.post;
         const d = t - c.t;
         const a = d < 0 ? 1 + d / pre : 1 - d / post;

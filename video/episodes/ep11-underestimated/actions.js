@@ -59,9 +59,9 @@
 
   // ─────────────────────────────── 1 · THE MOST DANGEROUS PERSON IN THE ROOM… — arms folded, he takes the room in
   V.actions.u_hook = function (tl, sc) {
-    const ROOM = W(sc, 'room');
+    const ROOM = W(sc, 'room'), PERSON = W(sc, 'person');
     const n = host(tl, sc, {
-      gesture: V.frontGesture(tl, [[0, 'fold'], [ROOM, 'lowPalm']]),
+      gesture: V.frontGesture(tl, [[0, 'fold'], [PERSON, 'lowPalm']]),   // settled before the punch-in
       firm: true, smile: false, narrow: kf(tl, [[0, 0.5], [1.2, 0.2], [2.0, 0.35]], ease.inOut),
       yaw: kf(tl, [[0, -0.6], [0.5, -0.6], [0.9, 0], [2.9, 0]], ease.inOut),
       look: tl < 0.7 ? [-0.7, 0] : [0, 0], browUp: tl > ROOM - 0.1 ? 1 : 0,
