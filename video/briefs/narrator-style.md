@@ -18,7 +18,7 @@ Reference episodes: `episodes/ep11-underestimated/` (the cleanest template) and 
 The first 2 scenes are always the narrator.
 - One short, punchy, dark-psychology line, split in two, e.g. "The most dangerous person in the room… / is the one they underestimate."
 - Scene 1 is a wide shot of him in a real-looking set: arms folded, eyes narrowed, glancing away, one brow raised.
-- Scene 2 is a punch-in close-up (`cam {zoom:[1.3,1.38], y:-30}`): he points at the lens, then a slow one-sided smirk.
+- Scene 2 is a **hard-cut** punch-in close-up (`cut: 'hard'` on the scene, so no black dip mid-sentence; his pose must match across the cut) (`cam {zoom:[1.3,1.38], y:-30}`): he points at the lens, then a slow one-sided smirk.
 
 ## The narrator ("host")
 - A jacked white stickman with black spiky hair (front rig, `front:true, jacked:true`), facing and talking straight to camera.
@@ -79,6 +79,7 @@ The first 2 scenes are always the narrator.
 2. Download the voiceover from `elevenlabsusercontent.com`.
    **Sync to exact words:** run ElevenLabs Scribe (`creative_transcribe_audio`, `connect_from` = the speech node; it costs 0 credits) to get per-word timestamps.
    Build the tightened voiceover in Python (phrase cuts, then gaps, then `atempo`), mapping every word time through the edit. Write each phrase as `{at, times:[...]}`.
+   Phrases read without a real pause (their padded audio would overlap) must stay **one continuous audio piece**. Never splice them, or a sliver of audio repeats (see `build_vo` logic: `JOIN`).
    In `actions.js`, key every animation beat to a spoken word with `W(sc, 'word', nth, end?)` (see Ep. 11), never to hand-typed seconds.
 3. Write `episode.js`: scenes cut on the phrases, a caption style per phrase.
 4. Write `actions.js`: one action per scene, each with its own background.
