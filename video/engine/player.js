@@ -65,7 +65,8 @@
     const zs = cam.zoom != null ? cam.zoom : sc.zoom != null ? sc.zoom : ep.zoom || 1;
     const cu = (V.ease[cam.ease || sc.zoomEase || 'inOut'])(V.clamp(tl / sc.dur));
     const anim = (v) => (Array.isArray(v) ? V.lerp(v[0], v[1], cu) : v || 0);
-    const z = anim(zs), px = anim(cam.x), py = anim(cam.y);
+    let z = anim(zs), px = anim(cam.x), py = anim(cam.y);
+    if (st.cam) { z *= st.cam.z || 1; px += st.cam.x || 0; py += st.cam.y || 0; }   // per-frame camera beats from the action (punch-ins, whips)
     V.cam = { z, px, py };
     g.translate(540, V.FLOOR); g.scale(z, z); g.translate(-540 - px, -V.FLOOR - py);
     g.translate(540 + V.hash(i, 3) * shake, 1180 + V.hash(i, 4) * shake); g.scale(push, push); g.translate(-540, -1180);
