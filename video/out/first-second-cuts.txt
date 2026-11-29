@@ -1,0 +1,23 @@
+first-second — scene transitions (24.600000000000005s @ 30fps)
+
+00:00.00  frame   0  hook
+00:02.40  frame  72  line-r
+00:04.80  frame 144  line-s
+00:07.00  frame 210  text-r
+00:09.40  frame 282  text-s
+00:11.60  frame 348  calm
+00:14.10  frame 423  ring-r
+00:16.40  frame 492  ring-s
+00:18.70  frame 561  outcome
+00:21.30  frame 639  quiz
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:02.40  (2.40s, frame 72)  -> line-r
+  00:04.80  (4.80s, frame 144)  -> line-s
+  00:07.00  (7.00s, frame 210)  -> text-r
+  00:09.40  (9.40s, frame 282)  -> text-s
+  00:11.60  (11.60s, frame 348)  -> calm
+  00:14.10  (14.10s, frame 423)  -> ring-r
+  00:16.40  (16.40s, frame 492)  -> ring-s
+  00:18.70  (18.70s, frame 561)  -> outcome
+  00:21.30  (21.30s, frame 639)  -> quiz
