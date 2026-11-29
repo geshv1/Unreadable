@@ -53,7 +53,7 @@ for t, im in zip(ts, imgs):
     sid = scene_at(t); g = hsv_mask(im[560:1330], 32, 50, 0.45, 0.55).sum()
     if sid in nogold and g > 40: bad.append((round(t, 2), sid, int(g)))
 gold_caps = re.findall(r"color: '#F5B942'", src)
-report('Gold only on talent/light elements', not bad and len(gold_caps) == 4 and 'F5B942' not in act.replace("GOLD = '#F5B942'", ''),
+report('Gold only on talent/light elements', not bad and len(gold_caps) == 3 and 'F5B942' not in act.replace("GOLD = '#F5B942'", ''),
        f'no gold pixels in no-light scenes (S3c, S5, S6) across {len(ts)} sampled frames; gold caption words only BURNING, SHOW IT, YOURS' + (f'; violations {bad}' if bad else ''))
 
 # 4 · type styles + sizes
@@ -102,4 +102,4 @@ report('Total length 30–35 s; mix -14 LUFS, true peak ≤ -1 dBTP', 30 <= dur 
 sheet = os.path.join(OUT, 'talent-contact-1fps.png')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', MP4, '-vf', 'fps=1,scale=216:384,tile=7x5:padding=4:color=black', '-frames:v', '1', sheet], check=True)
 report('Contact sheet of the final render (1 frame per second)', os.path.exists(sheet), 'out/talent-contact-1fps.png')
-json.dump([{'item': n, 'pass': ok, 'detail': d} for n, ok, d in res], open(os.path.join(OUT, 'talent-qa.json'), 'w'), indent=1)
+json.dump([{'item': n, 'pass': bool(ok), 'detail': d} for n, ok, d in res], open(os.path.join(OUT, 'talent-qa.json'), 'w'), indent=1)
