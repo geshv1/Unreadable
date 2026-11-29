@@ -69,13 +69,17 @@ The first 2 scenes are always the narrator.
 - Sound effects are minimal, physical and mature only: a few thuds or punches under the voice. **No synth whooshes, beeps or bells.**
 
 ## CTA (the last ~6 s)
-- "How to Become Unreadable, plus a free personality quiz. Link in bio."
+- "You wonder how to achieve all of that? How to Become Unreadable, plus a free personality quiz. Link in bio!"
+- The question gets its own narrator beat (`u_wonder`: hand at the chin, then open palms, with symbols from the video around him). Then the CTA scene starts on "How to Become Unreadable".
 - The narrator presents the book cover (`assets/cover-unreadable.jpg`). A "+" then the FREE Personality Quiz card appears. He points at the viewer as the LINK IN BIO pill pops.
 - Copy `u_cta` from Ep. 11 and set `QUIZ`/`LINK` to the measured phrase times.
 
 ## Workflow
 1. Write the script (about 100 words, 20–25 short phrases), then generate the Brian VO.
-2. Download the voiceover from `elevenlabsusercontent.com` and measure the pauses.
+2. Download the voiceover from `elevenlabsusercontent.com`.
+   **Sync to exact words:** run ElevenLabs Scribe (`creative_transcribe_audio`, `connect_from` = the speech node; it costs 0 credits) to get per-word timestamps.
+   Build the tightened voiceover in Python (phrase cuts, then gaps, then `atempo`), mapping every word time through the edit. Write each phrase as `{at, times:[...]}`.
+   In `actions.js`, key every animation beat to a spoken word with `W(sc, 'word', nth, end?)` (see Ep. 11), never to hand-typed seconds.
 3. Write `episode.js`: scenes cut on the phrases, a caption style per phrase.
 4. Write `actions.js`: one action per scene, each with its own background.
 5. Check `node video/render.cjs <ep> --sections` and `--stills`, then do the full render.
