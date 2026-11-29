@@ -1,29 +1,43 @@
-talent — scene transitions (34.54s @ 30fps)
+talent — scene transitions (32.874s @ 30fps)
 
-00:00.00  frame   0  s1-gift
-00:02.58  frame  77  s2-scared
-00:06.45  frame 193  s3a-hide
-00:07.39  frame 222  s3b-safe
-00:08.32  frame 250  s3c-blend
-00:09.21  frame 276  s4-years
-00:12.01  frame 360  s5-pause
-00:12.88  frame 386  s6-watching
-00:13.89  frame 417  s7-burning
-00:15.32  frame 460  s8-know
-00:21.25  frame 637  s9-show
-00:23.16  frame 695  s10-missing
-00:26.64  frame 799  s11-quiz
+00:00.00  frame   0  gift
+00:01.27  frame  38  unopened
+00:02.59  frame  78  can
+00:03.87  frame 116  watched
+00:06.41  frame 192  hide
+00:07.37  frame 221  safe
+00:08.33  frame 250  blend
+00:09.19  frame 276  years
+00:10.21  frame 306  out
+00:11.73  frame 352  pause
+00:12.71  frame 381  watching
+00:14.15  frame 425  burning
+00:16.01  frame 480  know
+00:17.47  frame 524  unpaid
+00:20.04  frame 601  protect
+00:21.20  frame 636  show
+00:21.86  frame 656  world
+00:23.86  frame 716  missing
+00:25.14  frame 754  not-sure
+00:26.68  frame 800  quiz
 
 Cuts (whoosh starts ~0.16s before, bass hit on the cut):
-  00:02.58  (2.58s, frame 77)  -> s2-scared
-  00:06.45  (6.45s, frame 193)  -> s3a-hide
-  00:07.39  (7.39s, frame 222)  -> s3b-safe
-  00:08.32  (8.32s, frame 250)  -> s3c-blend
-  00:09.21  (9.21s, frame 276)  -> s4-years
-  00:12.01  (12.01s, frame 360)  -> s5-pause
-  00:12.88  (12.88s, frame 386)  -> s6-watching
-  00:13.89  (13.89s, frame 417)  -> s7-burning
-  00:15.32  (15.32s, frame 460)  -> s8-know
-  00:21.25  (21.25s, frame 637)  -> s9-show
-  00:23.16  (23.16s, frame 695)  -> s10-missing
-  00:26.64  (26.64s, frame 799)  -> s11-quiz
+  00:01.27  (1.27s, frame 38)  -> unopened
+  00:02.59  (2.59s, frame 78)  -> can
+  00:03.87  (3.87s, frame 116)  -> watched
+  00:06.41  (6.41s, frame 192)  -> hide
+  00:07.37  (7.37s, frame 221)  -> safe
+  00:08.33  (8.33s, frame 250)  -> blend
+  00:09.19  (9.19s, frame 276)  -> years
+  00:10.21  (10.21s, frame 306)  -> out
+  00:11.73  (11.73s, frame 352)  -> pause
+  00:12.71  (12.71s, frame 381)  -> watching
+  00:14.15  (14.15s, frame 425)  -> burning
+  00:16.01  (16.01s, frame 480)  -> know
+  00:17.47  (17.47s, frame 524)  -> unpaid
+  00:20.04  (20.04s, frame 601)  -> protect
+  00:21.20  (21.20s, frame 636)  -> show
+  00:21.86  (21.86s, frame 656)  -> world
+  00:23.86  (23.86s, frame 716)  -> missing
+  00:25.14  (25.14s, frame 754)  -> not-sure
+  00:26.68  (26.68s, frame 800)  -> quiz

@@ -1,17 +1,16 @@
-talent — sound-effect cues (15)
+talent — sound-effect cues (14)
 
   0.00s  frame   0  ember       -22.0 dB  
-  2.73s  frame  82  ember       -25.0 dB  
-  9.24s  frame 277  page_flip   -19.0 dB  
-  9.43s  frame 283  page_flip   -19.0 dB  
-  9.61s  frame 288  page_flip   -19.0 dB  
-  9.80s  frame 294  page_flip   -19.0 dB  
-  9.99s  frame 300  page_flip   -19.0 dB  
- 10.17s  frame 305  page_flip   -19.0 dB  
- 10.58s  frame 318  ember       -26.0 dB  
- 14.16s  frame 425  ember       -19.0 dB  
- 15.37s  frame 461  ember       -25.0 dB  
- 22.12s  frame 664  air          -9.0 dB  
- 25.88s  frame 776  ember       -23.0 dB  
+  9.22s  frame 277  page_flip   -19.0 dB  
+  9.34s  frame 280  page_flip   -19.0 dB  
+  9.46s  frame 284  page_flip   -19.0 dB  
+  9.58s  frame 288  page_flip   -19.0 dB  
+  9.70s  frame 291  page_flip   -19.0 dB  
+  9.82s  frame 295  page_flip   -19.0 dB  
+ 10.53s  frame 316  ember       -26.0 dB  
+ 14.68s  frame 440  ember       -19.0 dB  
+ 16.06s  frame 482  ember       -26.0 dB  
+ 20.93s  frame 628  air          -9.0 dB  
+ 24.44s  frame 733  ember       -23.0 dB  
   0.00s  voiceover  assets/vo/talent-final.wav
-loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -17.29 LUFS, -1.01 dBTP)
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -17.23 LUFS, -1.00 dBTP)
