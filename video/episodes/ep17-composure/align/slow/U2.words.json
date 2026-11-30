@@ -1,0 +1,29 @@
+{
+"words": [
+{
+"text": "Breathe",
+"type": "word",
+"start": 0.101,
+"end": 0.404
+},
+{
+"text": "first.",
+"type": "word",
+"start": 0.545,
+"end": 0.848
+},
+{
+"text": "Then",
+"type": "word",
+"start": 1.554,
+"end": 1.715
+},
+{
+"text": "move.",
+"type": "word",
+"start": 1.897,
+"end": 2.18
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

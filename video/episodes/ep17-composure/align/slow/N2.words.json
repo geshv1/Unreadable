@@ -1,0 +1,53 @@
+{
+"words": [
+{
+"text": "One",
+"type": "word",
+"start": 0.1,
+"end": 0.2
+},
+{
+"text": "reacts",
+"type": "word",
+"start": 0.26,
+"end": 0.581
+},
+{
+"text": "with",
+"type": "word",
+"start": 0.621,
+"end": 0.761
+},
+{
+"text": "emotion.",
+"type": "word",
+"start": 0.821,
+"end": 1.202
+},
+{
+"text": "Other",
+"type": "word",
+"start": 1.583,
+"end": 1.763
+},
+{
+"text": "reacts",
+"type": "word",
+"start": 1.823,
+"end": 2.164
+},
+{
+"text": "with",
+"type": "word",
+"start": 2.204,
+"end": 2.344
+},
+{
+"text": "logic.",
+"type": "word",
+"start": 2.424,
+"end": 2.764
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

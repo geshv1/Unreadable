@@ -1,0 +1,17 @@
+{
+"words": [
+{
+"text": "They're",
+"type": "word",
+"start": 0.142,
+"end": 0.324
+},
+{
+"text": "waiting.",
+"type": "word",
+"start": 0.446,
+"end": 0.851
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

@@ -14,22 +14,25 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 44100
 RED, GOLD, WHITE = '#E5212B', '#F5B942', '#F4F5F7'
-NT = 1.0           # narrator at natural speed (v2: the first cut was too rushed to follow)
+# Voices are slowed to a natural, still-dynamic pace (v3: the raw takes were too fast to follow). Each file is
+# time-stretched with Rubber Band (formants kept, so the voices stay themselves) into vo/slow/, then re-aligned with CTC.
+TEMPO = {'N1': 0.9, 'N2': 0.88, 'N3': 0.88, 'N4': 0.86, 'A1': 0.95, 'A2': 0.95, 'S1': 1.0, 'R1': 1.0, 'B1': 0.86, 'R2': 0.9, 'U1': 0.86, 'U2': 0.9}
+RB = 'rubberband=tempo={}:transients=smooth:detector=soft:phase=independent:window=long:formant=preserved:pitchq=quality:channels=together'
 
-# clip: file, pieces (source seconds), gaps between pieces, tempo, level offset (dB)
+# clip: file, pieces (seconds in the ORIGINAL take), gaps between pieces, level offset (dB)
 CLIPS = {
-    'N1': ('N1', [(0.04, 2.33)], [], NT, 0),
-    'N2': ('N2', [(0.06, 2.50)], [], NT, 0),
-    'N3': ('N3', [(0.07, 2.00)], [], NT, 0),
-    'N4': ('N4', [(0.06, 1.83), (2.40, 4.53)], [0.42], NT, 0),
-    'A1': ('A1', [(0.04, 1.02)], [], 1, 1.5),
-    'A2': ('A2', [(0.04, 1.43)], [], 1, 1.5),
-    'S1': ('S1', [(0.20, 1.27)], [], 1, -1),
-    'R1': ('R1', [(0.08, 0.98)], [], 1, -1),
-    'B1': ('B1', [(0.07, 0.81)], [], 1, -1),
-    'R2': ('R2', [(0.13, 1.23)], [], 1, -1),
-    'U1': ('U1', [(0.04, 0.64), (1.34, 2.10)], [0.45], 1, -0.5),
-    'U2': ('U2', [(0.04, 0.85), (1.36, 2.08)], [0.55], 1, -0.5),   # the gap is the slip: "Then move." lands on the counter
+    'N1': ('N1', [(0.04, 2.33)], [], 0),
+    'N2': ('N2', [(0.06, 2.50)], [], 0),
+    'N3': ('N3', [(0.07, 2.00)], [], 0),
+    'N4': ('N4', [(0.06, 1.83), (2.40, 4.53)], [0.38], 0),
+    'A1': ('A1', [(0.04, 1.02)], [], 1.5),
+    'A2': ('A2', [(0.04, 1.43)], [], 1.5),
+    'S1': ('S1', [(0.20, 1.27)], [], -1),
+    'R1': ('R1', [(0.08, 0.98)], [], -1),
+    'B1': ('B1', [(0.07, 0.81)], [], -1),
+    'R2': ('R2', [(0.13, 1.23)], [], -1),
+    'U1': ('U1', [(0.04, 0.64), (1.34, 2.10)], [0.32], -0.5),
+    'U2': ('U2', [(0.04, 0.85), (1.36, 2.08)], [0.45], -0.5),   # the gap is the slip: "Then move." lands on the counter
 }
 TEXT = {
     'N1': "Pressure doesn't change you. It exposes you.", 'N2': 'One reacts with emotion. Other reacts with logic.',
@@ -39,18 +42,20 @@ TEXT = {
 }
 WHO = {'S1': 'partner', 'R1': 'reactive', 'B1': 'boss', 'R2': 'reactive', 'U1': 'steady', 'U2': 'steady'}
 
-# scenes: id, action, [(cue id, clip, scene-relative at)], tail after the last word, extra
+# scenes: id, action, [(cue id, clip, at)], tail after the last word, extra.  at = seconds into the scene, or '+x' = x s after
+# the previous cue's last word. Lean: a beat to read the room, the line, a held reaction, cut.
+CAM = lambda z0, z1, y: "{ zoom: [%s, %s], y: %d, ease: 'inOut' }" % (z0, z1, y)
 SCENES = [
-    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.45, {'cam': "{ zoom: [0.92, 1.049], y: 150, ease: 'inOut' }"}),
-    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.2)], 0.45, {'cam': "{ zoom: [0.874, 0.92], y: 140, ease: 'inOut' }"}),
-    ('card-r', 'z_cardR', [('A1', 'A1', 0.25)], 0.45, {'fadeIn': 0.2}),
-    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.85), ('R1', 'R1', 2.25)], 1.15, {'jab': 0.55, 'cam': "{ zoom: [0.874, 0.92], y: 130, ease: 'inOut' }"}),
-    ('office-r', 'z_officeR', [('B1a', 'B1', 1.0), ('R2', 'R2', 1.85)], 1.2, {'die': 0.6, 'cam': "{ zoom: [0.846, 0.892], y: 130, ease: 'inOut' }"}),
-    ('card-u', 'z_cardU', [('A2', 'A2', 0.25)], 0.5, {'fadeIn': 0.2}),
-    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.75), ('U2', 'U2', 2.0)], 0.85, {'jab': 0.5, 'cam': "{ zoom: [0.874, 0.92], y: 130, ease: 'inOut' }"}),
-    ('office-u', 'z_officeU', [('B1b', 'B1', 0.95), ('U1', 'U1', 1.85)], 1.05, {'die': 0.6, 'cam': "{ zoom: [0.846, 0.892], y: 130, ease: 'inOut' }"}),
-    ('panic', 'z_panic', [('N3', 'N3', 0.25)], 0.5, {'cam': "{ zoom: [0.938, 1.012], y: 150, ease: 'inOut' }"}),
-    ('cta', 'z_cta', [('N4', 'N4', 0.25)], 0.8, {'cam': "{ zoom: [0.92, 0.966], y: 140, ease: 'inOut' }"}),
+    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.3, {'cam': CAM(0.92, 1.05, 150)}),
+    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.32, {'cam': CAM(0.874, 0.92, 140)}),
+    ('card-r', 'z_cardR', [('A1', 'A1', 0.15)], 0.35, {'fadeIn': 0.18}),
+    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.62), ('R1', 'R1', '+0.22')], 1.15, {'jab': 0.35, 'cam': CAM(0.874, 0.92, 130)}),
+    ('office-r', 'z_officeR', [('B1a', 'B1', 0.7), ('R2', 'R2', '+0.28')], 1.0, {'die': 0.38, 'cam': CAM(0.846, 0.892, 130)}),
+    ('card-u', 'z_cardU', [('A2', 'A2', 0.15)], 0.42, {'fadeIn': 0.18}),
+    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.6), ('U2', 'U2', '+0.28')], 0.85, {'jab': 0.33, 'cam': CAM(0.874, 0.92, 130)}),
+    ('office-u', 'z_officeU', [('B1b', 'B1', 0.7), ('U1', 'U1', '+0.32')], 0.95, {'die': 0.38, 'cam': CAM(0.846, 0.892, 130)}),
+    ('panic', 'z_panic', [('N3', 'N3', 0.12)], 0.35, {'cam': CAM(0.938, 1.012, 150)}),
+    ('cta', 'z_cta', [('N4', 'N4', 0.12)], 0.6, {'cam': CAM(0.92, 0.966, 140)}),
 ]
 # narrator captions: (cue, word range, text, red words, style, accent)
 NARR = [
@@ -65,17 +70,22 @@ NARR = [
 ]
 
 
-def load(name, tempo):
-    af = ['-af', f'atempo={tempo}'] if tempo != 1 else []
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(HERE, 'vo', name + '.mp3'), *af, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
-                         capture_output=True, check=True).stdout
-    return np.frombuffer(raw, dtype='<f4').astype(np.float64)
+def stretch(f):
+    """vo/<f>.mp3 → vo/slow/<f>.wav at TEMPO[f], re-aligned (align/slow/<f>.words.json). Cached on the tempo."""
+    os.makedirs(os.path.join(HERE, 'vo', 'slow'), exist_ok=True); os.makedirs(os.path.join(HERE, 'align', 'slow'), exist_ok=True)
+    wav, wj, tag = (os.path.join(HERE, 'vo', 'slow', f + '.wav'), os.path.join(HERE, 'align', 'slow', f + '.words.json'), os.path.join(HERE, 'vo', 'slow', f + '.tempo'))
+    if not (os.path.exists(wj) and os.path.exists(tag) and open(tag).read() == str(TEMPO[f])):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, 'vo', f + '.mp3'), '-af', RB.format(TEMPO[f]), '-ar', str(SR), wav], check=True)
+        txt = os.path.join(HERE, 'align', 'slow', f + '.txt'); open(txt, 'w').write(open(os.path.join(HERE, 'align', f + '.txt')).read())
+        subprocess.run(['python3', os.path.join(HERE, '..', '..', 'tools', 'ctc_align.py'), wav, txt, wj, '--model', '/tmp/claude-0/w2v'], check=True, capture_output=True)
+        open(tag, 'w').write(str(TEMPO[f]))
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype='<f4').astype(np.float64), json.load(open(wj))['words']
 
 
 def clip(key):
-    f, pieces, gaps, tempo, db = CLIPS[key]
-    src = load(f, tempo)
-    words = json.load(open(os.path.join(HERE, 'align', f + '.words.json')))['words']
+    f, pieces, gaps, db = CLIPS[key]
+    src, words = stretch(f); tempo = TEMPO[f]
     out, t, offs = [], 0.0, []
     for k, (s, e) in enumerate(pieces):
         s, e = s / tempo, e / tempo
@@ -86,8 +96,7 @@ def clip(key):
     act = np.abs(y) > 0.02
     rms = np.sqrt((y[act] ** 2).mean()) if act.any() else 0.1
     y *= 10 ** ((-20 + db) / 20) / rms
-    def m(x):
-        x /= tempo
+    def m(x):   # x = seconds in the stretched file
         for s, e, o in offs:
             if x <= e + 0.05: return o + max(0.0, x - s)
         return t
@@ -103,6 +112,7 @@ def main():
         last = 0.0
         for cid, ck, at in cues:
             y, ws, L = C[ck]
+            if isinstance(at, str): at = last + float(at)
             g = t0 + at
             vo[cid] = dict(clip=ck, scene=sid, at=round(g, 3), words=[dict(w=w['w'], t=round(g + w['t'], 3), e=round(g + w['e'], 3)) for w in ws])
             track.append((g, y)); last = max(last, at + ws[-1]['e'])
@@ -142,6 +152,7 @@ def main():
         st = next(s for s in scenes if s['id'] == scene)['start']
         return f"    {{ scene: '{scene}', at: {round(at - st, 3)}, id: '{sid}', gain: {gain}, args: {json.dumps(args)} }},"
     S = {s['id']: s['start'] for s in scenes}
+    X = {s['id']: s for s in scenes}
     Wt = lambda cid, i, e=False: vo[cid]['words'][i]['e' if e else 't']
     sfx = [
         cue('pressure', 0.0, 'air', -15, seed=41, d=2.3, peak=0.8, lo=40, hi=260),
@@ -149,24 +160,24 @@ def main():
         cue('two-ways', S['two-ways'] + 0.02, 'air', -20, seed=43, d=2.4, peak=0.5, lo=50, hi=400),
         cue('card-r', S['card-r'] + 0.08, 'bump', -4, seed=44, heavy=1.8),
         cue('card-r', S['card-r'] + 0.08, 'air', -12, seed=45, d=1.1, peak=0.05, lo=30, hi=180),
-        cue('ring-r', S['ring-r'] + 0.55, 'punch', -6, seed=46, pan=0.1),
+        cue('ring-r', S['ring-r'] + X['ring-r']['jab'], 'punch', -6, seed=46, pan=0.1),
         cue('ring-r', Wt('R1', 0) + 0.05, 'scuff', -12, seed=47),
         cue('ring-r', Wt('R1', 0) + 0.32, 'scuff', -14, seed=48),
         cue('ring-r', Wt('R1', 1, True) + 0.35, 'punch', -2, seed=49, pan=-0.1),
         cue('ring-r', Wt('R1', 1, True) + 0.9, 'bump', -9, seed=50, heavy=1.2),
-        cue('office-r', S['office-r'] + 0.6, 'tick', -16, seed=51),
+        cue('office-r', S['office-r'] + X['office-r']['die'], 'tick', -16, seed=51),
         cue('office-r', Wt('R2', 2) + 0.02, 'bump', -5, seed=52, heavy=1.4),
         cue('office-r', Wt('R2', 2) + 0.04, 'phone_down', -10, seed=53),
         cue('card-u', S['card-u'] + 0.08, 'bump', -4, seed=54, heavy=2.0),
         cue('card-u', S['card-u'] + 0.08, 'air', -11, seed=55, d=1.5, peak=0.05, lo=28, hi=150),
-        cue('ring-u', S['ring-u'] + 0.5, 'bump', -11, seed=56, heavy=0.8),
+        cue('ring-u', S['ring-u'] + X['ring-u']['jab'], 'bump', -11, seed=56, heavy=0.8),
         cue('ring-u', Wt('U2', 0) - 0.05, 'air', -15, seed=57, d=0.9, peak=0.3, lo=300, hi=2400),
         cue('ring-u', Wt('U2', 3) + 0.06, 'punch', -1, seed=58, pan=0.15),
-        cue('office-u', S['office-u'] + 0.6, 'tick', -16, seed=59),
+        cue('office-u', S['office-u'] + X['office-u']['die'], 'tick', -16, seed=59),
         cue('office-u', Wt('U1', 1, True) + 0.15, 'phone_down', -14, seed=60),
         *[cue('office-u', Wt('U1', 4) + 0.2 + k * 0.24, 'page_flip', -22, seed=61 + k, d=0.12) for k in range(5)],
         cue('panic', S['panic'] + 0.05, 'bump', -10, seed=66, heavy=0.9),
-        cue('panic', S['panic'] + 0.75, 'bump', -12, seed=67, heavy=0.8),
+        cue('panic', S['panic'] + 0.5, 'bump', -12, seed=67, heavy=0.8),
         cue('panic', Wt('N3', 5) - 0.03, 'bump', -6, seed=68, heavy=1.5),
         cue('cta', S['cta'] + 0.05, 'air', -18, seed=69, d=2.0, peak=0.6, lo=40, hi=300),
         cue('cta', Wt('N4', 8) + 0.05, 'phone_down', -12, seed=70),

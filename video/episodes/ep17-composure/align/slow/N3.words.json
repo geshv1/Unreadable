@@ -1,0 +1,53 @@
+{
+"words": [
+{
+"text": "The",
+"type": "word",
+"start": 0.121,
+"end": 0.202
+},
+{
+"text": "panic",
+"type": "word",
+"start": 0.242,
+"end": 0.565
+},
+{
+"text": "isn't",
+"type": "word",
+"start": 0.666,
+"end": 0.827
+},
+{
+"text": "the",
+"type": "word",
+"start": 0.908,
+"end": 0.968
+},
+{
+"text": "problem.",
+"type": "word",
+"start": 1.009,
+"end": 1.372
+},
+{
+"text": "Obeying",
+"type": "word",
+"start": 1.574,
+"end": 1.897
+},
+{
+"text": "it",
+"type": "word",
+"start": 1.957,
+"end": 1.997
+},
+{
+"text": "is.",
+"type": "word",
+"start": 2.098,
+"end": 2.179
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

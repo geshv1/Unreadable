@@ -1,0 +1,113 @@
+{
+"words": [
+{
+"text": "Who",
+"type": "word",
+"start": 0.1,
+"end": 0.2
+},
+{
+"text": "are",
+"type": "word",
+"start": 0.321,
+"end": 0.421
+},
+{
+"text": "you",
+"type": "word",
+"start": 0.481,
+"end": 0.581
+},
+{
+"text": "really,",
+"type": "word",
+"start": 0.661,
+"end": 0.942
+},
+{
+"text": "when",
+"type": "word",
+"start": 1.122,
+"end": 1.222
+},
+{
+"text": "no",
+"type": "word",
+"start": 1.322,
+"end": 1.382
+},
+{
+"text": "one's",
+"type": "word",
+"start": 1.483,
+"end": 1.623
+},
+{
+"text": "watching?",
+"type": "word",
+"start": 1.663,
+"end": 2.064
+},
+{
+"text": "Take",
+"type": "word",
+"start": 2.785,
+"end": 2.985
+},
+{
+"text": "the",
+"type": "word",
+"start": 3.045,
+"end": 3.125
+},
+{
+"text": "free",
+"type": "word",
+"start": 3.185,
+"end": 3.366
+},
+{
+"text": "quiz",
+"type": "word",
+"start": 3.446,
+"end": 3.666
+},
+{
+"text": "from",
+"type": "word",
+"start": 3.746,
+"end": 3.847
+},
+{
+"text": "my",
+"type": "word",
+"start": 3.907,
+"end": 4.007
+},
+{
+"text": "bio",
+"type": "word",
+"start": 4.107,
+"end": 4.408
+},
+{
+"text": "and",
+"type": "word",
+"start": 4.648,
+"end": 4.728
+},
+{
+"text": "find",
+"type": "word",
+"start": 4.788,
+"end": 5.009
+},
+{
+"text": "out.",
+"type": "word",
+"start": 5.129,
+"end": 5.209
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

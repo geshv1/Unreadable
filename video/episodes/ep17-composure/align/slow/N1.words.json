@@ -1,0 +1,47 @@
+{
+"words": [
+{
+"text": "Pressure",
+"type": "word",
+"start": 0.1,
+"end": 0.421
+},
+{
+"text": "doesn't",
+"type": "word",
+"start": 0.482,
+"end": 0.783
+},
+{
+"text": "change",
+"type": "word",
+"start": 0.843,
+"end": 1.124
+},
+{
+"text": "you.",
+"type": "word",
+"start": 1.164,
+"end": 1.264
+},
+{
+"text": "It",
+"type": "word",
+"start": 1.705,
+"end": 1.746
+},
+{
+"text": "exposes",
+"type": "word",
+"start": 1.846,
+"end": 2.327
+},
+{
+"text": "you.",
+"type": "word",
+"start": 2.408,
+"end": 2.528
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

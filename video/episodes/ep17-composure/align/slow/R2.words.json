@@ -1,0 +1,23 @@
+{
+"words": [
+{
+"text": "Are",
+"type": "word",
+"start": 0.223,
+"end": 0.304
+},
+{
+"text": "you",
+"type": "word",
+"start": 0.364,
+"end": 0.446
+},
+{
+"text": "serious?!",
+"type": "word",
+"start": 0.709,
+"end": 1.235
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}
