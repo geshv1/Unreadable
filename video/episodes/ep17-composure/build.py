@@ -22,18 +22,18 @@ RB = 'atempo={}'
 
 # clip: file, pieces (seconds in the ORIGINAL take), gaps between pieces, level offset (dB)
 CLIPS = {
-    'N1': ('N1', [(0.04, 2.33)], [], 0),
-    'N2': ('N2', [(0.06, 2.50)], [], 0),
-    'N3': ('N3', [(0.07, 2.00)], [], 0),
-    'N4': ('N4', [(0.06, 1.83), (2.40, 4.53)], [0.38], 0),
-    'A1': ('A1', [(0.04, 1.02)], [], 1.5),
-    'A2': ('A2', [(0.04, 1.43)], [], 1.5),
+    'N1': ('N1', [(0.04, 1.36), (1.36, 2.33)], [0.3], 0),          # beat before "It exposes you."
+    'N2': ('N2', [(0.06, 1.24), (1.24, 2.50)], [0.35], 0),
+    'N3': ('N3', [(0.07, 1.29), (1.29, 2.00)], [0.6], 0),           # the verdict: a long beat before "Obeying it is."
+    'N4': ('N4', [(0.06, 0.92), (0.92, 1.83), (2.40, 4.53)], [0.12, 0.55], 0),
+    'A1': ('A1', [(0.04, 0.245), (0.245, 1.02)], [0.22], 1.5),      # trailer read: "The… Reactive."
+    'A2': ('A2', [(0.04, 0.34), (0.34, 1.43)], [0.3], 1.5),         # "The… Unreadable."
     'S1': ('S1', [(0.20, 1.27)], [], -1),
     'R1': ('R1', [(0.08, 0.98)], [], -1),
     'B1': ('B1', [(0.07, 0.81)], [], -1),
     'R2': ('R2', [(0.13, 1.23)], [], -1),
-    'U1': ('U1', [(0.04, 0.64), (1.34, 2.10)], [0.32], -0.5),
-    'U2': ('U2', [(0.04, 0.85), (1.36, 2.08)], [0.45], -0.5),   # the gap is the slip: "Then move." lands on the counter
+    'U1': ('U1', [(0.04, 0.64), (1.34, 2.10)], [0.45], -0.5),
+    'U2': ('U2', [(0.04, 0.85), (1.36, 2.08)], [0.55], -0.5),   # the gap is the slip: "Then move." lands on the counter
 }
 TEXT = {
     'N1': "Pressure doesn't change you. It exposes you.", 'N2': 'One reacts with emotion. Other reacts with logic.',
@@ -47,16 +47,16 @@ WHO = {'S1': 'partner', 'R1': 'reactive', 'B1': 'boss', 'R2': 'reactive', 'U1': 
 # the previous cue's last word. Lean: a beat to read the room, the line, a held reaction, cut.
 CAM = lambda z0, z1, y: "{ zoom: [%s, %s], y: %d, ease: 'inOut' }" % (z0, z1, y)
 SCENES = [
-    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.3, {'cam': CAM(0.92, 1.05, 150)}),
-    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.32, {'cam': CAM(0.874, 0.92, 140)}),
-    ('card-r', 'z_cardR', [('A1', 'A1', 0.15)], 0.35, {}),
-    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.62), ('R1', 'R1', '+0.22')], 1.15, {'jab': 0.35, 'cam': CAM(0.874, 0.92, 130)}),
-    ('office-r', 'z_officeR', [('B1a', 'B1', 0.7), ('R2', 'R2', '+0.28')], 1.0, {'die': 0.38, 'cam': CAM(0.846, 0.892, 130)}),
-    ('card-u', 'z_cardU', [('A2', 'A2', 0.15)], 0.42, {}),
-    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.6), ('U2', 'U2', '+0.28')], 0.85, {'jab': 0.33, 'cam': CAM(0.874, 0.92, 130)}),
-    ('office-u', 'z_officeU', [('B1b', 'B1', 0.7), ('U1', 'U1', '+0.32')], 0.95, {'die': 0.38, 'cam': CAM(0.846, 0.892, 130)}),
-    ('panic', 'z_panic', [('N3', 'N3', 0.12)], 0.35, {'cam': CAM(0.938, 1.012, 150)}),
-    ('cta', 'z_cta', [('N4', 'N4', 0.12)], 0.6, {'cam': CAM(0.92, 0.966, 140)}),
+    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.55, {'cam': CAM(0.92, 1.05, 150)}),
+    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.2)], 0.6, {'cam': CAM(0.874, 0.92, 140)}),
+    ('card-r', 'z_cardR', [('A1', 'A1', 0.5)], 0.6, {}),
+    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.95), ('R1', 'R1', '+0.4')], 1.5, {'jab': 0.55, 'cam': CAM(0.874, 0.92, 130)}),
+    ('office-r', 'z_officeR', [('B1a', 'B1', 1.1), ('R2', 'R2', '+0.45')], 1.45, {'die': 0.6, 'cam': CAM(0.846, 0.892, 130)}),
+    ('card-u', 'z_cardU', [('A2', 'A2', 0.5)], 0.65, {}),
+    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.95), ('U2', 'U2', '+0.45')], 1.3, {'jab': 0.55, 'cam': CAM(0.874, 0.92, 130)}),
+    ('office-u', 'z_officeU', [('B1b', 'B1', 1.1), ('U1', 'U1', '+0.5')], 1.45, {'die': 0.6, 'cam': CAM(0.846, 0.892, 130)}),
+    ('panic', 'z_panic', [('N3', 'N3', 0.25)], 0.7, {'cam': CAM(0.938, 1.012, 150)}),
+    ('cta', 'z_cta', [('N4', 'N4', 0.2)], 0.9, {'cam': CAM(0.92, 0.966, 140)}),
 ]
 # narrator captions: (cue, word range, text, red words, style, accent)
 NARR = [
@@ -98,9 +98,8 @@ def clip(key):
     rms = np.sqrt((y[act] ** 2).mean()) if act.any() else 0.1
     y *= 10 ** ((-20 + db) / 20) / rms
     def m(x):   # x = seconds in the stretched file
-        for s, e, o in offs:
-            if x <= e + 0.05: return o + max(0.0, x - s)
-        return t
+        s, e, o = [p for p in offs if p[0] <= x + 0.02][-1] if x + 0.02 >= offs[0][0] else offs[0]   # the piece this word starts in
+        return o + max(0.0, min(x, e) - s)
     ws = [dict(w=w['text'], t=round(m(w['start']), 3), e=round(m(w['end']), 3)) for w in words]
     assert [w['w'] for w in ws] == TEXT[key].split(), key
     return y, ws, t
@@ -165,7 +164,7 @@ def main():
         cue('ring-r', Wt('R1', 0) + 0.05, 'scuff', -12, seed=47),
         cue('ring-r', Wt('R1', 0) + 0.32, 'scuff', -14, seed=48),
         cue('ring-r', Wt('R1', 1, True) + 0.35, 'punch', -2, seed=49, pan=-0.1),
-        cue('ring-r', Wt('R1', 1, True) + 0.9, 'bump', -9, seed=50, heavy=1.2),
+        cue('ring-r', Wt('R1', 1, True) + 1.05, 'bump', -9, seed=50, heavy=1.2),
         cue('office-r', S['office-r'] + X['office-r']['die'], 'tick', -16, seed=51),
         cue('office-r', Wt('R2', 2) + 0.02, 'bump', -5, seed=52, heavy=1.4),
         cue('office-r', Wt('R2', 2) + 0.04, 'phone_down', -10, seed=53),

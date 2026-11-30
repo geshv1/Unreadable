@@ -173,7 +173,7 @@
 
   // ─────────────────────────────── 3 · REACTIVE · the ring: jab → "Too slow." → "Come on!" → charges wild → eats the counter
   V.actions.z_ringR = function (tl, sc) {
-    const JAB = sc.jab, ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.25, HIT = W(sc, 'R1', 1, true) + 0.35, DOWN = HIT + 0.35;
+    const JAB = sc.jab, ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.25, HIT = W(sc, 'R1', 1, true) + 0.35, DOWN = HIT + 0.5;
     const cx = tl < CHARGE ? 360 + Math.sin(tl * 3) * 10 : tl < HIT ? V.lerp(360, 560, ease.in(seg(tl, CHARGE, HIT - 0.05))) : V.lerp(560, 330, ease.out(seg(tl, HIT, HIT + 0.5)));
     const r = ME('reactive', { x: cx, beam: 0,
       pose: tl < JAB ? PO.guard : tl < ROAR ? poseAt(tl, [[JAB, PO.flinch], [JAB + 0.25, PO.guard], [ROAR - 0.1, V.shift(PO.guard, 0, -2)]]) : tl < CHARGE ? PO.shout : tl < HIT ? (Math.floor(tl * 8) % 2 ? PO.wild : PO.wild2) : poseAt(tl, [[HIT, PO.stumble], [DOWN - 0.15, PO.stumble], [DOWN + 0.2, PO.kneel], [99, PO.kneel]]),
