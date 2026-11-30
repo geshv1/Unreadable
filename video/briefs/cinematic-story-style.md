@@ -220,3 +220,9 @@ Ask the owner first which workflow to use, and don't start until they answer:
 - Real-looking sets with practical lights, lens bokeh and haze.
 - Film grain 0.05, vignette 0.85, and the cinema panel.
 - Cinematic and emotional, "like a series people watch and actually learn from", never flat 2D.
+
+## 13 · Design principle (the owner's direction since Ep. 19)
+Combine **minimalism** (Ep. 17–18: a small cast, one situation per scene, room to breathe, an emotional payoff) with
+**detail** (Ep. 10 / 16: a new world per sentence, with one precise, personal object that tells the story on its own, e.g.
+"NEW ME v7"). Every episode needs a **deeper meaning** than the surface habit (Ep. 19: consistency = self-trust; each
+quit teaches him his word means nothing, and each small proof teaches him to believe himself). No generic montages.
