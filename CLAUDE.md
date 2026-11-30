@@ -9,6 +9,10 @@
   → black → "The first one… The Unreadable." (traits + he solves it) → black → "The second one… The Reactive." (same situation,
   he fails) → black → the narrator on screen explains both outcomes + how to be the Unreadable → CTA.
   Details: `video/briefs/cinematic-story-style.md` §0, §1, §1b and §1c.
+- **The "Same age. Same city." REACTIVE vs STEADY series** (Ep. 2 format: dark stage, red/white spotlights, REACTIVE / STEADY labels,
+  top line + big italic headline (red key word) + subline per scene, red swipe between scenes, physical sound): the owner wants it
+  continued with **ONE rule / life principle per video**, the same comparison and style, fresh scenes, the characters' newer mechanics
+  (smoothing, bounce, gait, Steady's knowing/resolve/assured), and a personal CTA (book + free quiz). Template: `video/episodes/ep21-consistency/`.
 - **Story format "The Reactive / The Unreadable"** (narrator → cards → the same two situations for both men → conclusion → quiz CTA):
   read `video/briefs/cinematic-story-style.md` FIRST — it holds the whole workflow (voices + script, build.py pipeline,
   pacing, transitions, camera, realistic animation, faces, subtitles, sound rules, render/QA). Template: `video/episodes/ep17-composure/`.
