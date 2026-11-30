@@ -143,11 +143,11 @@ def main():
     cues = [c for c in vo if c in WHO or vo[c]['clip'] in WHO]
     for k, cid in enumerate(cues):
         v = vo[cid]; ck = v['clip']; ws = v['words']
-        end = ws[-1]['e'] + 0.45
+        end = ws[-1]['e'] + 0.32   # on with the first word, off just after the last
         if k + 1 < len(cues) and vo[cues[k + 1]]['scene'] == v['scene']: end = min(end, vo[cues[k + 1]]['words'][0]['t'] - 0.06)
         end = min(end, sc_end[v['scene']] - 0.02)
         txt = TEXT[ck]; q = '"' if "'" in txt else "'"
-        dia.append(f"    {{ id: '{cid}', scene: '{v['scene']}', who: '{WHO[ck]}', at: {round(ws[0]['t'] - 0.05, 3)}, end: {round(end, 3)}, text: {q}{txt}{q} }},")
+        dia.append(f"    {{ id: '{cid}', scene: '{v['scene']}', who: '{WHO[ck]}', at: {round(ws[0]['t'] - 0.02, 3)}, end: {round(end, 3)}, text: {q}{txt}{q} }},")
 
     def cue(scene, at, sid, gain, **args):
         st = next(s for s in scenes if s['id'] == scene)['start']

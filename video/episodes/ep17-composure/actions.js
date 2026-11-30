@@ -17,6 +17,7 @@
   const ME = (kind, o) => Object.assign({ kind, x: 540, face: 1, pose: PO.stand, beam: 0.7, beamW: 0.8 }, o);
   const punch = (tl, at, amt = 0.07, d = 0.35) => (tl < at ? 1 : 1 + amt * Math.exp(-(tl - at) / d) * Math.min(1, (tl - at) / 0.06));
   // spoken-word beat, scene-local: W(sc, 'R1', 0) = start of "Come", W(sc, 'R1', 1, true) = end of "on!"
+  const PC = 945;   // panel centre (screen y) the camera frames on
   const W = (sc, cue, i = 0, end = false) => { const w = V.ep.vo[cue].words; const x = w[i < 0 ? w.length + i : i]; return (end ? x.e : x.t) - sc.start; };
   const says = (sc, cue, tl) => { const t = tl + sc.start; return V.ep.vo[cue].words.some((w) => t >= w.t - 0.03 && t < w.e + 0.04); };
   const mouthFlap = (sc, cue, tl) => (says(sc, cue, tl) ? (Math.sin((tl + sc.start) * 26) > -0.2 ? 'talk' : null) : null);
@@ -29,17 +30,18 @@
       if (d.scene !== sc.id || t < d.at || t >= d.end) continue;
       const fx = figs[d.who]; if (fx == null) continue;
       const u = t - d.at, k = V.clamp(u / (4 / 30)), out = V.clamp((d.end - t) / 0.1), a = Math.min(k, out);
-      const zc = sc.cam && sc.cam.zoom, zb = Array.isArray(zc) ? (zc[0] + zc[1]) / 2 : typeof zc === 'number' ? zc : 1;
-      const c0 = camFn ? camFn(d.at - sc.start + 0.25) : { z: 1, x: 0 }, z = c0.z * zb;
-      const sx = V.clamp(540 + (fx - 540 - c0.x) * z, 270, 810);   // under the speaker as framed when the line starts (fixed: never smears)   // speaker's home x at the scene's base zoom: fixed, so the line never smears
+      // movie subtitle directly under the speaker, as the shot frames them when the line starts (fixed for the line: never smears)
+      const c0 = camFn ? camFn(d.at - sc.start + 0.2) : { z: 1, x: 0, y: 0 }, z = c0.z, cy = c0.y + F + (PC - F) / z;
+      const sx = V.clamp(540 + (fx - 540 - c0.x) * z, 250, 830), feet = 945 + (F - cy) * z;
+      const yy = V.clamp(feet + 46, 1190, 1376);
       const [label, col] = WHO[d.who];
-      g.save(); g.globalAlpha = a; g.translate(sx, 1408 + (1 - ease.out(k)) * 10);
+      g.save(); g.globalAlpha = a; g.translate(sx, yy + (1 - ease.out(k)) * 8);
       g.font = `400 62px ${V.FONT.serif}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
       const w = g.measureText(d.text).width, sz = w > 900 ? 62 * 900 / w : 62;
       g.font = `400 ${sz}px ${V.FONT.serif}`;
-      g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 16; g.fillStyle = WHITE; g.fillText(d.text, 0, 30);
-      g.shadowBlur = 0; g.font = `800 22px ${V.FONT.sans}`; g.letterSpacing = '6px'; g.fillStyle = col; g.fillText(label, 3, -32);
-      g.fillStyle = col; g.globalAlpha = a * 0.9; g.fillRect(-18, -20, 36, 2.5);
+      g.shadowColor = 'rgba(0,0,0,0.95)'; g.shadowBlur = 18; g.fillStyle = WHITE; g.fillText(d.text, 0, 62);
+      g.font = `800 22px ${V.FONT.sans}`; g.letterSpacing = '6px'; g.fillStyle = col; g.fillText(label, 3, 0);
+      g.shadowBlur = 0; g.fillStyle = col; g.globalAlpha = a * 0.9; g.fillRect(-18, 12, 36, 2.5);
       g.restore();
     }
   }
@@ -179,7 +181,6 @@
   // ─────────────────────────────── cinematography for the story scenes
   // Shot list: [[t, {z, cx, cy, r}, move]] — at t the camera starts an eased move (move s) to frame world point (cx, cy)
   // at the panel centre with zoom z (r = roll). A slow handheld drift rides on top. Returns the player's st.cam.
-  const PC = 945;
   function shotAt(tl, keys) {
     let c = Object.assign({ r: 0 }, keys[0][1]);
     for (const [t, sh, mv] of keys) { if (tl < t) break; const u = ease.inOut(V.clamp((tl - t) / (mv || 0.001))); const tgt = Object.assign({ r: 0 }, sh); c = { z: V.lerp(c.z, tgt.z, u), cx: V.lerp(c.cx, tgt.cx, u), cy: V.lerp(c.cy, tgt.cy, u), r: V.lerp(c.r, tgt.r, u) }; }
@@ -243,8 +244,9 @@
   // ─────────────────────────────── 3 · REACTIVE · the ring: jab → "Too slow." → "Come on!" → charges wild → eats the counter → knocked down
   V.actions.z_ringR = function (tl, sc) {
     const JAB = sc.jab, S = W(sc, 'S1a', 0), SE = W(sc, 'S1a', -1, true), ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.25, HIT = W(sc, 'R1', 1, true) + 0.3, DOWN = HIT + 0.3;
-    const shot = shotAt(tl, [[0, { z: 0.96, cx: 550, cy: F - 300 }], [0, { z: 1.04, cx: 550, cy: F - 310 }, S - 0.3], [S - 0.28, RING.partner, 0.32], [SE + 0.02, Object.assign({ r: -0.045 }, RING.me), 0.3],
-      [CHARGE - 0.1, { z: 1.0, cx: 560, cy: F - 300 }, 0.3], [HIT + 0.25, { z: 1.2, cx: 420, cy: F - 250 }, 1.0]]);
+    const KEYS = [[0, { z: 0.96, cx: 550, cy: F - 300 }], [0, { z: 1.04, cx: 550, cy: F - 310 }, S - 0.3], [S - 0.28, RING.partner, 0.32], [SE + 0.02, Object.assign({ r: -0.045 }, RING.me), 0.3],
+      [CHARGE - 0.1, { z: 1.0, cx: 560, cy: F - 300 }, 0.3], [HIT + 0.25, { z: 1.2, cx: 420, cy: F - 250 }, 1.0]];
+    const shot = shotAt(tl, KEYS);
     const cam = camOf(shot, tl); cam.z *= punch(tl, HIT, 0.1, 0.4);
     const cx = tl < CHARGE ? 365 + Math.sin(tl * 2.2) * 12 : tl < HIT ? V.lerp(365, 560, ease.in(seg(tl, CHARGE, HIT - 0.05))) : V.lerp(560, 340, ease.out(seg(tl, HIT, HIT + 0.55)));
     const r = ME('reactive', { x: cx, beam: 0,
@@ -262,7 +264,7 @@
       front(g) { impactAt(g, r, tl, HIT); if (tl > JAB - 0.02 && tl < JAB + 0.2) { const h = V.figPoint(r, 'H'); g.save(); g.translate(h[0], h[1]); g.scale(0.4, 0.4); V.impact(g, 0, 0, (tl - JAB) / 0.2); g.restore(); } },
       fg(g) { drawFG(g, ringFG(), cam); },
       overlay(g) { flash(g, tl, HIT, '255,255,255', 0.25); slug(g, tl, [[0.05, HIT + 0.05, 'THE PRESSURE', 'A hit. Then the taunt.', RED], [HIT + 0.35, 99, 'THE RESULT', 'Knocked down.', RED]]);
-        sub(g, sc, tl, { reactive: 365, partner: 735 }, (t) => camOf(shotAt(t, [[0, RING.wide], [S - 0.28, RING.partner, 0.32], [SE + 0.02, RING.me, 0.3]]), t)); },
+        sub(g, sc, tl, { reactive: 365, partner: 735 }, (t) => camOf(shotAt(t, KEYS), t)); },
     };
   };
 
@@ -313,8 +315,9 @@
   // ─────────────────────────────── 4 · REACTIVE · the office: the screen dies → "They're waiting." → "Are you serious?!" → slam → the boss walks out
   V.actions.z_officeR = function (tl, sc) {
     const DIE = sc.die, B = W(sc, 'B1a', 0), ARE = W(sc, 'R2', 0), SLAM = W(sc, 'R2', 2) + 0.02, TURN = SLAM + 0.45;
-    const shot = shotAt(tl, [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.08, cx: 420, cy: F - 360 }, 0.25], [B - 0.2, OFF.boss, 0.28], [ARE - 0.2, Object.assign({ r: 0.05 }, OFF.me), 0.3],
-      [SLAM + 0.2, { z: 1.0, cx: 620, cy: F - 330 }, 0.5], [TURN + 0.7, { z: 1.16, cx: 560, cy: F - 340 }, 0.9]]);
+    const KEYS = [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.08, cx: 420, cy: F - 360 }, 0.25], [B - 0.2, OFF.boss, 0.28], [ARE - 0.2, Object.assign({ r: 0.05 }, OFF.me), 0.3],
+      [SLAM + 0.2, { z: 1.0, cx: 620, cy: F - 330 }, 0.5], [TURN + 0.7, { z: 1.16, cx: 560, cy: F - 340 }, 0.9]];
+    const shot = shotAt(tl, KEYS);
     const cam = camOf(shot, tl); cam.z *= punch(tl, SLAM, 0.06, 0.35);
     const on = dying(tl, DIE);
     const r = ME('reactive', { x: ME_X + 30 * ease.inOut(seg(tl, ARE, SLAM)), beam: 0.5, face: tl < DIE + 0.15 ? -1 : 1,
@@ -328,7 +331,7 @@
       back(g) { office(g, tl, on); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, tl < SLAM - 0.04 ? 1 : 0, on); },
       fg(g) { drawFG(g, officeFG(), cam); },
       overlay(g) { slug(g, tl, [[0.08, TURN + 0.1, 'THE PRESSURE', 'The screen dies mid-pitch.', RED], [TURN + 0.35, 99, 'THE RESULT', 'He loses the room.', RED]]);
-        sub(g, sc, tl, { reactive: 525, boss: 870 }, (t) => camOf(shotAt(t, [[0, OFF.wide], [B - 0.25, OFF.boss, 0.32], [ARE - 0.2, OFF.me, 0.3]]), t)); },
+        sub(g, sc, tl, { reactive: 525, boss: 870 }, (t) => camOf(shotAt(t, KEYS), t)); },
     };
   };
 
@@ -336,8 +339,9 @@
   V.actions.z_ringU = function (tl, sc) {
     const JAB = sc.jab, S = W(sc, 'S1b', 0), SE = W(sc, 'S1b', -1, true), BR = W(sc, 'U2', 0), FE = W(sc, 'U2', 1, true), THEN = W(sc, 'U2', 2), MOVE = W(sc, 'U2', 3), HIT = MOVE + 0.06;
     const slow = V.clamp(seg(tl, BR - 0.1, BR + 0.25)) * (1 - seg(tl, HIT - 0.05, HIT + 0.05));
-    const shot = shotAt(tl, [[0, { z: 0.96, cx: 540, cy: F - 300 }], [0, { z: 1.04, cx: 540, cy: F - 310 }, S - 0.3], [S - 0.28, Object.assign({}, RING.partner, { cx: 690 }), 0.32],
-      [BR - 0.2, { z: 1.75, cx: 375, cy: F - 470 }, 0.7], [THEN - 0.08, { z: 1.15, cx: 530, cy: F - 320 }, 0.25], [HIT + 0.3, { z: 1.08, cx: 480, cy: F - 300 }, 1.0]]);
+    const KEYS = [[0, { z: 0.96, cx: 540, cy: F - 300 }], [0, { z: 1.04, cx: 540, cy: F - 310 }, S - 0.3], [S - 0.28, Object.assign({}, RING.partner, { cx: 690 }), 0.32],
+      [BR - 0.2, { z: 1.75, cx: 375, cy: F - 470 }, 0.7], [THEN - 0.08, { z: 1.15, cx: 530, cy: F - 320 }, 0.25], [HIT + 0.3, { z: 1.08, cx: 480, cy: F - 300 }, 1.0]];
+    const shot = shotAt(tl, KEYS);
     const cam = camOf(shot, tl); cam.z *= punch(tl, HIT, 0.1, 0.4);
     const st = ME('steady', { x: tl < HIT ? 370 + (tl < BR ? Math.sin(tl * 2.2 + 1) * 8 : 0) : V.lerp(370, 420, ease.out(seg(tl, HIT, HIT + 0.25))), beam: 0,
       pose: tl < THEN ? (tl > BR - 0.1 ? V.shift(PO.guard, 0, -2.6 * Math.sin(V.clamp(seg(tl, BR, FE + 0.2)) * Math.PI)) : bounce(PO.guard, tl, 0.3, 1.6, 1.6))
@@ -362,7 +366,7 @@
         if (slow > 0) { g.save(); g.globalAlpha = 0.5 * slow; g.fillStyle = lin(g, 0, 0, 0, V.H, ['rgba(0,10,30,0.6)', 'rgba(0,0,0,0)', 'rgba(0,10,30,0.6)']); g.fillRect(0, 0, V.W, V.H); g.restore(); }
         flash(g, tl, HIT, '255,255,255', 0.28);
         slug(g, tl, [[0.05, HIT + 0.05, 'THE PRESSURE', 'Same hit. Same taunt.', WHITE], [HIT + 0.35, 99, 'THE RESULT', 'One clean shot.', GOLD]]);
-        sub(g, sc, tl, { steady: 370, partner: 690 }, (t) => camOf(shotAt(t, [[0, RING.wide], [S - 0.28, Object.assign({}, RING.partner, { cx: 690 }), 0.32], [BR - 0.2, { z: 1.75, cx: 375, cy: F - 470 }, 0.7]]), t));
+        sub(g, sc, tl, { steady: 370, partner: 690 }, (t) => camOf(shotAt(t, KEYS), t));
       },
     };
   };
@@ -370,8 +374,9 @@
   // ─────────────────────────────── 6 · UNREADABLE · the same office: the screen dies → "They're waiting." → "Even better." lid closes → "Let me show you." draws the plan → the boss nods
   V.actions.z_officeU = function (tl, sc) {
     const DIE = sc.die, B = W(sc, 'B1b', 0), EVEN = W(sc, 'U1', 0), LET = W(sc, 'U1', 2), SHOW = W(sc, 'U1', 4), NOD = SHOW + 0.35;
-    const shot = shotAt(tl, [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.08, cx: 420, cy: F - 360 }, 0.25], [B - 0.2, OFF.boss, 0.28], [EVEN - 0.25, { z: 1.4, cx: 590, cy: F - 410 }, 0.32],
-      [LET - 0.05, { z: 1.0, cx: 470, cy: F - 340 }, 0.55], [NOD, { z: 1.14, cx: 560, cy: F - 340 }, 1.0]]);
+    const KEYS = [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.08, cx: 420, cy: F - 360 }, 0.25], [B - 0.2, OFF.boss, 0.28], [EVEN - 0.25, { z: 1.4, cx: 590, cy: F - 410 }, 0.32],
+      [LET - 0.05, { z: 1.0, cx: 470, cy: F - 340 }, 0.55], [NOD, { z: 1.14, cx: 560, cy: F - 340 }, 1.0]];
+    const shot = shotAt(tl, KEYS);
     const cam = camOf(shot, tl);
     const on = dying(tl, DIE);
     const lid = 1 - ease.inOut(seg(tl, EVEN + 0.05, EVEN + 0.55));
@@ -392,7 +397,7 @@
       back(g) { office(g, tl, on, draw); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, lid, on); },
       fg(g) { drawFG(g, officeFG(), cam); },
       overlay(g) { slug(g, tl, [[0.08, NOD - 0.05, 'THE PRESSURE', 'Same dead screen.', WHITE], [NOD + 0.15, 99, 'THE RESULT', 'He owns the room.', GOLD]]);
-        sub(g, sc, tl, { steady: 520, boss: 870 }, (t) => camOf(shotAt(t, [[0, OFF.wide], [B - 0.25, OFF.boss, 0.32], [EVEN - 0.25, { z: 1.4, cx: 590, cy: F - 410 }, 0.32]]), t)); },
+        sub(g, sc, tl, { steady: 520, boss: 870 }, (t) => camOf(shotAt(t, KEYS), t)); },
     };
   };
 
