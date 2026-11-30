@@ -9,7 +9,7 @@ He doesn't feel less resistance than you. He just gives it less authority."*
 speed 1.0 · **no tags**. Confident, never whispery or angry. Leave ~0.3 s of silence at each end. One file per line,
 named exactly as below. The punctuation is the timing.
 
-## 1 · HOOK (both men, the same dark bedroom, the same alarm at 5:30)
+## 1 · HOOK: the narrator ON SCREEN (his first scene)
 | File | Line | Delivery |
 |---|---|---|
 | **H1** | "Two men. Exact same moment." | Slow and certain. A beat between the sentences. |

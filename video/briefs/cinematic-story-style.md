@@ -35,8 +35,8 @@ hook that grabs attention:
 
 ## 1c · Variant D: "TWO MEN, ONE MOMENT", narrated the whole way (owner's spec)
 Same style, quality and minimalism, and every rule in this file. **The narration runs continuously through the whole video.**
-1. **Hook:** "Two men. Exact same moment. One of them succeeds, the other only fails." The two men are shown in the
-   same moment (split frame or mirrored staging), and the first frame grips.
+1. **Hook, said by the narrator ON SCREEN** (his first scene): "Two men. Exact same moment. One of them succeeds, the
+   other only fails." The first frame grips. (Made for Ep. 18; ask the owner before reusing workflow D.)
 2. **Short black transition.**
 3. **"The first one… The Unreadable."** Dramatic, cinematic, heavily authoritative. The narration explains who he is
    and his strong points. Show the situation; he solves the problem in his style (composed, `knowing`/`resolve`/`assured`).
