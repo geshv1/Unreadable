@@ -1,23 +1,23 @@
-composure — scene transitions (32.15s @ 30fps)
+composure — scene transitions (41.27s @ 30fps)
 
 00:00.00  frame   0  pressure
-00:02.48  frame  75  two-ways
-00:05.27  frame 158  card-r
-00:06.54  frame 196  ring-r
-00:10.03  frame 301  office-r
-00:13.80  frame 414  card-u
-00:15.51  frame 465  ring-u
-00:20.06  frame 602  office-u
-00:24.43  frame 733  panic
-00:27.09  frame 813  cta
+00:02.94  frame  88  two-ways
+00:06.06  frame 182  card-r
+00:07.66  frame 230  ring-r
+00:13.02  frame 391  office-r
+00:18.34  frame 550  card-u
+00:20.41  frame 612  ring-u
+00:26.71  frame 801  office-u
+00:32.53  frame 976  panic
+00:35.79  frame 1074  cta
 
 Cuts (whoosh starts ~0.16s before, bass hit on the cut):
-  00:02.48  (2.48s, frame 75)  -> two-ways
-  00:05.27  (5.27s, frame 158)  -> card-r
-  00:06.54  (6.54s, frame 196)  -> ring-r
-  00:10.03  (10.03s, frame 301)  -> office-r
-  00:13.80  (13.80s, frame 414)  -> card-u
-  00:15.51  (15.51s, frame 465)  -> ring-u
-  00:20.06  (20.06s, frame 602)  -> office-u
-  00:24.43  (24.43s, frame 733)  -> panic
-  00:27.09  (27.09s, frame 813)  -> cta
+  00:02.94  (2.94s, frame 88)  -> two-ways
+  00:06.06  (6.06s, frame 182)  -> card-r
+  00:07.66  (7.66s, frame 230)  -> ring-r
+  00:13.02  (13.02s, frame 391)  -> office-r
+  00:18.34  (18.34s, frame 550)  -> card-u
+  00:20.41  (20.41s, frame 612)  -> ring-u
+  00:26.71  (26.71s, frame 801)  -> office-u
+  00:32.53  (32.53s, frame 976)  -> panic
+  00:35.78  (35.78s, frame 1074)  -> cta
