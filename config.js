@@ -9,6 +9,15 @@ window.GUMROAD_URL = "";
 // Payhip product page for Unreadable.
 window.BUY_URL = "https://payhip.com/b/fPu7S";
 
+// Someone tapped "Get the book" inside TikTok/Instagram, then used the app's ••• → "Open in browser":
+// the address carries ?buy=1, so in the real browser send them straight to the Payhip product page.
+(function(){
+  try {
+    var inApp = /musical_ly|BytedanceWebview|TikTok|trill_|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+    if (!inApp && window.BUY_URL && new URLSearchParams(location.search).get("buy") === "1") location.replace(window.BUY_URL);
+  } catch (e) {}
+})();
+
 // Umami analytics (free): paste your Website ID from cloud.umami.is. Empty = analytics off.
 window.UMAMI_ID = "";
 

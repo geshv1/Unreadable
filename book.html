@@ -772,7 +772,11 @@ function openPaySheet(url, from){
     '<iframe title="Payhip checkout" allow="payment *"></iframe>' +
     '<p class="help"><small>Not working? Tap <a class="paydots" href="#" aria-label="Open the Payhip product page">•••</a> at the top right → Open in browser.</small></p></div>';
   sheet.querySelector("iframe").src = url;
-  const close = () => { sheet.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", esc); if (from) from.focus({ preventScroll: true }); };
+  // While the checkout is open the address carries ?buy=1: if the app's ••• → "Open in browser" is used,
+  // the real browser opens that address and config.js sends it straight to the Payhip product page.
+  const before = location.href;
+  try { const u = new URL(before); u.searchParams.set("buy", "1"); history.replaceState(history.state, "", u.href); } catch (err) {}
+  const close = () => { try { history.replaceState(history.state, "", before); } catch (err) {} sheet.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", esc); if (from) from.focus({ preventScroll: true }); };
   const esc = e => { if (e.key === "Escape") close(); };
   sheet.querySelector(".x").addEventListener("click", close);
   sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
