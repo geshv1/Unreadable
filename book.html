@@ -719,15 +719,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 (function(){ // scoped, so the page can be swapped in again without clashing names
 /* Settings (checkout link, analytics, email list) are in config.js */
 const GUMROAD_URL = window.GUMROAD_URL || "";
-// A Payhip product link (payhip.com/b/KEY) becomes its checkout link (payhip.com/buy?link=KEY),
-// so every buy button skips the Payhip product page and opens straight on payment.
-const payhipCheckout = u => {
-  const m = /^https:\/\/payhip\.com\/b\/([A-Za-z0-9]+)\/?$/.exec(u || "");
-  return m ? "https://payhip.com/buy?link=" + m[1] : u;
-};
+// Every buy button opens the Payhip product page (BUY_URL in config.js), so people see the offer before paying
 const BUY_URL = GUMROAD_URL
   ? GUMROAD_URL + (GUMROAD_URL.includes("?") ? "&" : "?") + "wanted=true"   // open straight on the payment step
-  : payhipCheckout(window.BUY_URL || "");
+  : (window.BUY_URL || "");
 
 // Buy buttons
 document.querySelectorAll("a.buy").forEach(a => {
