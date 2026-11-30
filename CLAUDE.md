@@ -22,5 +22,9 @@
   - Sound effects are mature and physical only (impacts, real objects). No whooshes, noise textures, ticks, scuffs or synthetic heartbeats.
   - Backgrounds are clean: no star dots, dust or grid.
   - Transitions: hard cuts between narrator scenes; quick 'pow' black flicker into title cards; short black dips (with a beat of black) between story scenes; a dramatic fade into the conclusion.
+- **Voices: the owner can't generate them; I generate them myself** with the ElevenLabs connector (`creative_generate_speech`,
+  `generations_count: 1`, never retry a call). The account is on the free tier (~10,000 credits/month); check `account_get_usage` first.
+  Turbo v2.5 costs 0.5 credit per character. Record the narrator as ONE take of all lines (identical tone) and cut it at silences in build.py.
+  Reuse existing recordings (e.g. the CTA) when the wording matches.
 - Voice: ElevenLabs "Brian" (`nPczCjzI2devNBz1zQrb`, model `eleven_v4`). Download the voiceover from `elevenlabsusercontent.com`.
 - Commit and push work on the session's branch. Send the finished `video/out/<title>-sfx.mp4` to the user.
