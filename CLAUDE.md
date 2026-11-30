@@ -5,7 +5,10 @@
   A. Narrator style · B. Story format, narrator first (Ep. 17) · C. Story format, COLD-OPEN ANNOUNCEMENT
   (the announcer opens the video → Reactive card + scenes → Unreadable card + scenes, each card in a different style →
   the narrator explains the situation → conclusion → CTA). For C, also ask what the opening announcement says.
-  Details: `video/briefs/cinematic-story-style.md` §0, §1 and §1b.
+  D. "TWO MEN, ONE MOMENT", narrated the whole way: hook "Two men. Exact same moment. One of them succeeds, the other only fails."
+  → black → "The first one… The Unreadable." (traits + he solves it) → black → "The second one… The Reactive." (same situation,
+  he fails) → black → the narrator on screen explains both outcomes + how to be the Unreadable → CTA.
+  Details: `video/briefs/cinematic-story-style.md` §0, §1, §1b and §1c.
 - **Story format "The Reactive / The Unreadable"** (narrator → cards → the same two situations for both men → conclusion → quiz CTA):
   read `video/briefs/cinematic-story-style.md` FIRST — it holds the whole workflow (voices + script, build.py pipeline,
   pacing, transitions, camera, realistic animation, faces, subtitles, sound rules, render/QA). Template: `video/episodes/ep17-composure/`.

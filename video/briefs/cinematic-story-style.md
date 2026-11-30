@@ -33,11 +33,27 @@ hook that grabs attention:
 5. **The conclusion**: 2–3 short, strong lines about the life principle, the last one handing into the CTA.
 6. **The CTA**: the four-types quiz card.
 
+## 1c · Variant D: "TWO MEN, ONE MOMENT", narrated the whole way (owner's spec)
+Same style, quality and minimalism, and every rule in this file. **The narration runs continuously through the whole video.**
+1. **Hook:** "Two men. Exact same moment. One of them succeeds, the other only fails." The two men are shown in the
+   same moment (split frame or mirrored staging), and the first frame grips.
+2. **Short black transition.**
+3. **"The first one… The Unreadable."** Dramatic, cinematic, heavily authoritative. The narration explains who he is
+   and his strong points. Show the situation; he solves the problem in his style (composed, `knowing`/`resolve`/`assured`).
+4. **Short black transition.**
+5. **"The second one… The Reactive."** The exact same structure: his traits, the same situation, and he fails in his
+   style (emotion takes over).
+6. **Short black transition.**
+7. **The narrator character returns on screen** and talks to the viewer: both outcomes, the two characters' traits,
+   how to handle it like the Unreadable, then a direct connection into the CTA (the four-types quiz card).
+Note the order: **the Unreadable comes first** here, then the Reactive.
+
 ## 0 · Before starting ANY new video: ask which workflow
 Ask the owner first which workflow to use, and don't start until they answer:
 - **A. Narrator style** (`briefs/narrator-style.md`, template Ep. 11)
 - **B. Story format, narrator first** (this file §1, template Ep. 17)
 - **C. Story format, cold-open announcement** (this file §1b). For C, also ask what the opening announcement is.
+- **D. "Two men, one moment", narrated the whole way** (this file §1c): hook → black → the Unreadable → black → the Reactive → black → the narrator explains → CTA.
 
 ## 2 · Voices (the owner records them in ElevenLabs; I write the script with files, voices and settings)
 | Role | Voice (ID) | Settings |
