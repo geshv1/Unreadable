@@ -139,8 +139,9 @@ characters use `kind:'other'`; the boss wears a tie via `drawHeld: tie`.
   mouth. Shouting expressions use their own mouth via `mouth:`.
 
 ## 9 · Captions
-- **Narrator:** word-synced in the top band (`narrationY 420`). A **different style per line**, picked by meaning:
-  outline, redact, pop, stack, type, giant, strike, underline, whisper, quote, karaoke.
+- **Narrator:** word-synced in the top band (`narrationY 420`). A **different style per line**, picked by meaning, and
+  **mainly the italic serif styles** (owner's preference): serif, quote, underline, strike, redact, giant, stack, whisper,
+  dissolve. Use the sans styles (pop, outline, type, karaoke) only as a rare accent.
   - Red for warnings, gold for control/talent.
   - The first line is on screen on frame 0.
 - **Dialogue:** movie subtitles **directly under the speaker as the shot frames them** (`sub()`, with the position fixed

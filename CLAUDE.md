@@ -10,7 +10,7 @@
   - The narrator is confident, sophisticated and human-like: never angry, never confrontational.
   - Every second has a purpose; no wasted seconds.
   - Each sentence gets its own illustrated background.
-  - Caption styles vary from line to line.
+  - Caption styles vary from line to line, but **mainly the italic serif styles**: serif, quote, underline, strike, redact, giant, stack, whisper, dissolve. The sans styles (pop, outline, type, karaoke) are a rare accent at most.
   - Sound effects are mature and physical only (impacts, real objects). No whooshes, noise textures, ticks, scuffs or synthetic heartbeats.
   - Backgrounds are clean: no star dots, dust or grid.
   - Transitions: hard cuts between narrator scenes; quick 'pow' black flicker into title cards; short black dips (with a beat of black) between story scenes; a dramatic fade into the conclusion.

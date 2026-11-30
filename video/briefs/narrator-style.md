@@ -44,6 +44,7 @@ The first 2 scenes are always the narrator.
 
 ## Captions
 - Word-by-word with the voice, in the top black band (`narrationY: 420`). Key words are red (`#E0344A`).
+- **Prefer the italic serif styles** (owner's preference): serif, quote, underline, strike, redact, giant, stack, whisper, dissolve. Use pop/outline/type/karaoke only rarely.
 - **Vary the caption style on every line** and pick the one that matches the meaning (`engine/narration.js` → `V.captionStyles`):
   - `serif`: classic italic, ghost words
   - `quote`: words come out of a blur, with a quote mark and an optional `attrib`
