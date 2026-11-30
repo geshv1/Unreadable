@@ -17,23 +17,23 @@ RED, GOLD, WHITE = '#E5212B', '#F5B942', '#F4F5F7'
 # Voices are slowed to a natural, still-dynamic pace (the raw takes were too fast to follow). Each file is slowed with
 # ffmpeg atempo (WSOLA: waveform-matched overlap-add, clean on speech; the phase-vocoder stretch sounded echoey/robotic)
 # into vo/slow/, then re-aligned with CTC.
-TEMPO = {'N1': 0.95, 'N2': 0.93, 'N3': 0.88, 'N4': 0.88, 'A1': 1.0, 'A2': 1.0, 'S1': 1.0, 'R1': 1.0, 'B1': 0.86, 'R2': 0.9, 'U1': 0.86, 'U2': 0.9}
+TEMPO = {'N1': 0.97, 'N2': 0.95, 'N3': 0.93, 'N4': 0.92, 'A1': 1.0, 'A2': 1.0, 'S1': 1.0, 'R1': 1.0, 'B1': 0.92, 'R2': 0.95, 'U1': 0.92, 'U2': 0.94}
 RB = 'atempo={}'
 
 # clip: file, pieces (seconds in the ORIGINAL take), gaps between pieces, level offset (dB)
 CLIPS = {
-    'N1': ('N1', [(0.04, 1.36), (1.36, 2.33)], [0.1], 0),          # beat before "It exposes you."
-    'N2': ('N2', [(0.06, 1.24), (1.24, 2.50)], [0.12], 0),
-    'N3': ('N3', [(0.07, 1.29), (1.29, 2.00)], [0.45], 0),           # the verdict: a long beat before "Obeying it is."
-    'N4': ('N4', [(0.06, 0.92), (0.92, 1.83), (2.40, 4.53)], [0.06, 0.35], 0),
-    'A1': ('A1', [(0.04, 0.245), (0.245, 1.02)], [0.12], 1.5),      # trailer read: "The… Reactive."
-    'A2': ('A2', [(0.04, 0.34), (0.34, 1.43)], [0.16], 1.5),         # "The… Unreadable."
+    'N1': ('N1', [(0.04, 1.36), (1.36, 2.33)], [0.04], 0),          # beat before "It exposes you."
+    'N2': ('N2', [(0.06, 1.24), (1.24, 2.50)], [0.05], 0),
+    'N3': ('N3', [(0.07, 1.29), (1.29, 2.00)], [0.28], 0),           # the verdict: a long beat before "Obeying it is."
+    'N4': ('N4', [(0.06, 0.92), (0.92, 1.83), (2.40, 4.53)], [0.02, 0.2], 0),
+    'A1': ('A1', [(0.04, 0.245), (0.245, 1.02)], [0.07], 1.5),      # trailer read: "The… Reactive."
+    'A2': ('A2', [(0.04, 0.34), (0.34, 1.43)], [0.1], 1.5),         # "The… Unreadable."
     'S1': ('S1', [(0.20, 1.27)], [], -1),
     'R1': ('R1', [(0.08, 0.98)], [], -1),
     'B1': ('B1', [(0.07, 0.81)], [], -1),
     'R2': ('R2', [(0.13, 1.23)], [], -1),
-    'U1': ('U1', [(0.04, 0.64), (1.34, 2.10)], [0.35], -0.5),
-    'U2': ('U2', [(0.04, 0.85), (1.36, 2.08)], [0.5], -0.5),   # the gap is the slip: "Then move." lands on the counter
+    'U1': ('U1', [(0.04, 0.64), (1.34, 2.10)], [0.2], -0.5),
+    'U2': ('U2', [(0.04, 0.85), (1.36, 2.08)], [0.38], -0.5),   # the gap is the slip: "Then move." lands on the counter
 }
 TEXT = {
     'N1': "Pressure doesn't change you. It exposes you.", 'N2': 'One reacts with emotion. Other reacts with logic.',
@@ -48,16 +48,16 @@ WHO = {'S1': 'partner', 'R1': 'reactive', 'B1': 'boss', 'R2': 'reactive', 'U1': 
 CAM = lambda z0, z1, y: "{ zoom: [%s, %s], y: %d, ease: 'inOut' }" % (z0, z1, y)
 Z1 = "{ zoom: 1 }"   # story scenes: the camera is directed per frame by the action (shot lists in actions.js)
 SCENES = [
-    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.22, {'cam': CAM(1.0, 1.12, 150)}),
-    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.06)], 0.3, {'dissolve': 0.28, 'fadeOut': 0.22, 'cam': CAM(0.9, 0.96, 140)}),
-    ('card-r', 'z_cardR', [('A1', 'A1', 0.14)], 0.32, {'fadeIn': 0.22, 'fadeOut': 0.22}),
-    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.8), ('R1', 'R1', '+0.3')], 1.25, {'jab': 0.42, 'fadeIn': 0.3, 'cam': Z1}),
-    ('office-r', 'z_officeR', [('B1a', 'B1', 0.9), ('R2', 'R2', '+0.35')], 1.3, {'die': 0.48, 'dissolve': 0.4, 'fadeOut': 0.22, 'cam': Z1}),
-    ('card-u', 'z_cardU', [('A2', 'A2', 0.14)], 0.36, {'fadeIn': 0.22, 'fadeOut': 0.22}),
-    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.8), ('U2', 'U2', '+0.35')], 1.15, {'jab': 0.42, 'fadeIn': 0.3, 'cam': Z1}),
-    ('office-u', 'z_officeU', [('B1b', 'B1', 0.9), ('U1', 'U1', '+0.4')], 1.3, {'die': 0.48, 'dissolve': 0.4, 'cam': Z1}),
-    ('panic', 'z_panic', [('N3', 'N3', 0.18)], 0.5, {'dissolve': 0.35, 'cam': CAM(0.96, 1.06, 150)}),
-    ('cta', 'z_cta', [('N4', 'N4', 0.18)], 0.7, {'dissolve': 0.35, 'cam': CAM(0.92, 0.97, 140)}),
+    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.14, {'cam': CAM(1.0, 1.12, 150)}),
+    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.04)], 0.2, {'cam': CAM(0.9, 0.96, 140)}),
+    ('card-r', 'z_cardR', [('A1', 'A1', 0.08)], 0.24, {}),
+    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.6), ('R1', 'R1', '+0.18')], 1.05, {'jab': 0.3, 'cam': Z1}),
+    ('office-r', 'z_officeR', [('B1a', 'B1', 0.7), ('R2', 'R2', '+0.22')], 1.1, {'die': 0.34, 'cam': Z1}),
+    ('card-u', 'z_cardU', [('A2', 'A2', 0.08)], 0.26, {}),
+    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.6), ('U2', 'U2', '+0.22')], 1.0, {'jab': 0.3, 'cam': Z1}),
+    ('office-u', 'z_officeU', [('B1b', 'B1', 0.7), ('U1', 'U1', '+0.25')], 1.1, {'die': 0.34, 'cam': Z1}),
+    ('panic', 'z_panic', [('N3', 'N3', 0.08)], 0.32, {'cam': CAM(0.96, 1.06, 150)}),
+    ('cta', 'z_cta', [('N4', 'N4', 0.08)], 0.6, {'cam': CAM(0.92, 0.97, 140)}),
 ]
 # narrator captions: (cue, word range, text, red words, style, accent)
 NARR = [
@@ -175,8 +175,8 @@ def main():
         *[cue('ring-r', S['ring-r'] + 0.1 + k * 0.38, 'scuff', -20, seed=87 + k, pan=(-0.3 if k % 2 else 0.3)) for k in range(3)],
         cue('ring-r', S['ring-r'] + X['ring-r']['jab'], 'punch', -5, seed=46, pan=-0.15),
         *[cue('ring-r', Wt('R1', 0) + 0.2 + k * 0.17, 'scuff', -13, seed=90 + k, pan=-0.1) for k in range(4)],
-        cue('ring-r', R1E + 0.35, 'punch', -1, seed=49, pan=-0.1),
-        cue('ring-r', R1E + 1.0, 'bump', -7, seed=50, heavy=1.3),
+        cue('ring-r', R1E + 0.3, 'punch', -1, seed=49, pan=-0.1),
+        cue('ring-r', R1E + 0.78, 'bump', -7, seed=50, heavy=1.3),
         # office (Reactive): city hum, the screen dies, the slam, the boss's steps out
         cue('office-r', S['office-r'], 'air', -26, seed=94, d=round(X['office-r']['dur'], 2), peak=0.5, lo=60, hi=500),
         cue('office-r', S['office-r'] + X['office-r']['die'], 'tick', -14, seed=51, tock=True),
@@ -215,7 +215,7 @@ def main():
     js = f'''/* EPISODE CONFIG — Ep. 17 "Composure" (generated by build.py — edit build.py, not this file).
    Narrator → THE REACTIVE (ring · office) → THE UNREADABLE (same ring · same office) → narrator verdict + quiz CTA.
    Six voices placed on one track (vo/composure-final.wav); narrator captions word-synced in the top band,
-   dialogue as movie subtitles under the speaker. Black fades around the title cards and between the ring/office scenes; hard cuts on the narrator. */
+   dialogue as movie subtitles under the speaker. Hard dramatic cuts only (each lands with a snap-in, a flash and a low hit). */
 V.EPISODE = {{
   id: 'ep17-composure', series: 'The Reactive / The Unreadable', episode: 17, handle: '@GESHV1', title: 'composure',
   fps: 30, width: 1080, height: 1920,
@@ -225,7 +225,8 @@ V.EPISODE = {{
   panel: {{ top: 560, bottom: 1330, feather: 70 }},
   narrationY: 420, narrationBox: {{ x0: 80, x1: 940 }},
   accent: '{RED}',
-  transition: {{ type: 'fade', pre: 0.15, post: 0.15 }},
+  transition: {{ type: 'cut' }}, cutPunch: 0.07, cutFlash: 0.16,
+  sfxCut: {{ id: 'bump', gain: -15, offset: 0 }},
   voiceover: {{ file: 'episodes/ep17-composure/vo/composure-final.wav', at: 0, gain: 0 }},
   loudness: {{ lufs: -14, tp: -1.5 }},
   scenes: [

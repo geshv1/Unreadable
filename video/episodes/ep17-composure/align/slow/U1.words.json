@@ -4,37 +4,37 @@
 "text": "Even",
 "type": "word",
 "start": 0.121,
-"end": 0.302
+"end": 0.282
 },
 {
 "text": "better.",
 "type": "word",
-"start": 0.383,
-"end": 0.644
+"start": 0.362,
+"end": 0.604
 },
 {
 "text": "Let",
 "type": "word",
-"start": 1.611,
-"end": 1.732
+"start": 1.509,
+"end": 1.63
 },
 {
 "text": "me",
 "type": "word",
-"start": 1.792,
-"end": 1.893
+"start": 1.69,
+"end": 1.75
 },
 {
 "text": "show",
 "type": "word",
-"start": 2.014,
-"end": 2.195
+"start": 1.871,
+"end": 2.052
 },
 {
 "text": "you.",
 "type": "word",
-"start": 2.276,
-"end": 2.377
+"start": 2.133,
+"end": 2.213
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

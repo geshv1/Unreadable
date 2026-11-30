@@ -4,13 +4,13 @@
 "text": "They're",
 "type": "word",
 "start": 0.122,
-"end": 0.346
+"end": 0.345
 },
 {
 "text": "waiting.",
 "type": "word",
-"start": 0.406,
-"end": 0.833
+"start": 0.385,
+"end": 0.79
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

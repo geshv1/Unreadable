@@ -3,20 +3,20 @@
 {
 "text": "Are",
 "type": "word",
-"start": 0.222,
-"end": 0.302
+"start": 0.223,
+"end": 0.304
 },
 {
 "text": "you",
 "type": "word",
-"start": 0.363,
-"end": 0.463
+"start": 0.344,
+"end": 0.446
 },
 {
 "text": "serious?!",
 "type": "word",
-"start": 0.725,
-"end": 1.229
+"start": 0.689,
+"end": 1.175
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

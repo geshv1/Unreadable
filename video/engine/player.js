@@ -101,7 +101,9 @@
     const cu = (V.ease[cam.ease || sc.zoomEase || 'inOut'])(V.clamp(tl / sc.dur));
     const anim = (v) => (Array.isArray(v) ? V.lerp(v[0], v[1], cu) : v || 0);
     let z = anim(zs), px = anim(cam.x), py = anim(cam.y);
-    if (st.cam) { z *= st.cam.z || 1; px += st.cam.x || 0; py += st.cam.y || 0; }   // per-frame camera beats from the action (punch-ins, whips)
+    if (st.cam) { z *= st.cam.z || 1; px += st.cam.x || 0; py += st.cam.y || 0; }
+    // episode.cutPunch = a: every hard cut lands with a snap — the new shot starts a% tighter and settles (dramatic cut, not a plain change)
+    if (ep.cutPunch && sc.start > 0 && !sc.noPunch) z *= 1 + ep.cutPunch * Math.exp(-Math.max(0, tl) / 0.13);   // per-frame camera beats from the action (punch-ins, whips)
     V.cam = { z, px, py };
     if (st.cam && st.cam.r) { g.translate(540, 945); g.rotate(st.cam.r); g.translate(-540, -945); }   // camera roll (dutch angle)
     g.translate(540, V.FLOOR); g.scale(z, z); g.translate(-540 - px, -V.FLOOR - py);
@@ -139,6 +141,7 @@
     if (ep.captions && !sc.noCaption) V.drawCaptions(g, t);   // scene-authored caption cards (instant line pop + spoken-word highlights)
     if (st.overlay) st.overlay(g);
     drawTransition(g, t);
+    if (ep.cutFlash && sc.start > 0 && !sc.noPunch && tl < 0.1) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,255,255,${(ep.cutFlash * (1 - tl / 0.1)).toFixed(3)})`; g.fillRect(0, 560, V.W, 770); g.restore(); }
     // scene.dissolve = d: the outgoing shot keeps playing and dissolves (with a slight push) into this one over d seconds
     if (sc.dissolve && !opts.scene && tl < sc.dissolve) {
       const k = V.ep.scenes.indexOf(sc), prev = V.ep.scenes[k - 1];

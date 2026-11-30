@@ -241,7 +241,7 @@
 
   // ─────────────────────────────── 3 · REACTIVE · the ring: jab → "Too slow." → "Come on!" → charges wild → eats the counter → knocked down
   V.actions.z_ringR = function (tl, sc) {
-    const JAB = sc.jab, S = W(sc, 'S1a', 0), SE = W(sc, 'S1a', -1, true), ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.25, HIT = W(sc, 'R1', 1, true) + 0.35, DOWN = HIT + 0.5;
+    const JAB = sc.jab, S = W(sc, 'S1a', 0), SE = W(sc, 'S1a', -1, true), ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.25, HIT = W(sc, 'R1', 1, true) + 0.3, DOWN = HIT + 0.3;
     const shot = shotAt(tl, [[0, { z: 0.96, cx: 550, cy: F - 300 }], [0, { z: 1.04, cx: 550, cy: F - 310 }, S - 0.3], [S - 0.28, RING.partner, 0.32], [SE + 0.02, Object.assign({ r: -0.045 }, RING.me), 0.3],
       [CHARGE - 0.1, { z: 1.0, cx: 560, cy: F - 300 }, 0.3], [HIT + 0.25, { z: 1.2, cx: 420, cy: F - 250 }, 1.0]]);
     const cam = camOf(shot, tl); cam.z *= punch(tl, HIT, 0.1, 0.4);
@@ -249,7 +249,7 @@
     const r = ME('reactive', { x: cx, beam: 0,
       pose: tl < JAB ? bounce(PO.guard, tl) : tl < ROAR ? poseAt(tl, [[JAB, PO.flinch], [JAB + 0.3, bounce(PO.guard, tl)], [ROAR - 0.15, bounce(V.shift(PO.guard, 0, -2), tl, 0, 3.5, 3.2)]])
         : tl < CHARGE ? poseAt(tl, [[ROAR, PO.guard], [ROAR + 0.15, PO.shout]]) : tl < HIT ? poseAt(tl, [[CHARGE, PO.shout], [CHARGE + 0.12, PO.wild], [CHARGE + 0.32, PO.wild2], [CHARGE + 0.52, PO.wild], [HIT, PO.wild2]])
-        : poseAt(tl, [[HIT, PO.stumble], [DOWN - 0.1, PO.stumble], [DOWN + 0.25, PO.kneel], [99, alive(PO.kneel, tl)]]),
+        : poseAt(tl, [[HIT, PO.stumble], [DOWN - 0.08, PO.stumble], [DOWN + 0.2, PO.kneel], [99, alive(PO.kneel, tl)]]),
       expr: tl < JAB + 0.05 ? 'focus' : tl < ROAR ? 'angry' : tl < HIT ? 'shout' : 'dizzy' });
     const o = ME('other', { x: tl < JAB ? 735 - Math.sin(tl * 2.2) * 12 : tl < HIT - 0.2 ? 735 : 735 + 8 * ease.out(seg(tl, HIT - 0.2, HIT)), face: -1, beam: 0,
       pose: tl < JAB + 0.25 ? poseAt(tl, [[0, bounce(PO.guard, tl, 0.5)], [JAB - 0.08, PO.jab], [JAB + 0.14, bounce(PO.guard, tl, 0.5)]]) : tl < CHARGE ? poseAt(tl, [[JAB + 0.25, bounce(PO.guard, tl, 0.5)], [S - 0.05, PO.wave], [SE + 0.1, bounce(PO.wave, tl, 0.5, 1.2)], [CHARGE - 0.1, bounce(PO.guard, tl, 0.5)]])
@@ -312,7 +312,7 @@
   // ─────────────────────────────── 4 · REACTIVE · the office: the screen dies → "They're waiting." → "Are you serious?!" → slam → the boss walks out
   V.actions.z_officeR = function (tl, sc) {
     const DIE = sc.die, B = W(sc, 'B1a', 0), ARE = W(sc, 'R2', 0), SLAM = W(sc, 'R2', 2) + 0.02, TURN = SLAM + 0.45;
-    const shot = shotAt(tl, [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, OFF.screen, 0.3], [B - 0.25, OFF.boss, 0.32], [ARE - 0.2, Object.assign({ r: 0.05 }, OFF.me), 0.3],
+    const shot = shotAt(tl, [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.08, cx: 420, cy: F - 360 }, 0.25], [B - 0.2, OFF.boss, 0.28], [ARE - 0.2, Object.assign({ r: 0.05 }, OFF.me), 0.3],
       [SLAM + 0.2, { z: 1.0, cx: 620, cy: F - 330 }, 0.5], [TURN + 0.7, { z: 1.16, cx: 560, cy: F - 340 }, 0.9]]);
     const cam = camOf(shot, tl); cam.z *= punch(tl, SLAM, 0.06, 0.35);
     const on = dying(tl, DIE);
@@ -326,7 +326,7 @@
       figs: [b, r], shake: tl > SLAM && tl < SLAM + 0.14 ? 8 : 0, cam,
       back(g) { office(g, tl, on); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, tl < SLAM - 0.04 ? 1 : 0, on); },
       fg(g) { drawFG(g, officeFG(), cam); },
-      overlay(g) { slug(g, tl, [[0.42, TURN + 0.1, 'THE PRESSURE', 'The screen dies mid-pitch.', RED], [TURN + 0.35, 99, 'THE RESULT', 'He loses the room.', RED]]);
+      overlay(g) { slug(g, tl, [[0.08, TURN + 0.1, 'THE PRESSURE', 'The screen dies mid-pitch.', RED], [TURN + 0.35, 99, 'THE RESULT', 'He loses the room.', RED]]);
         sub(g, sc, tl, { reactive: 525, boss: 870 }, (t) => camOf(shotAt(t, [[0, OFF.wide], [B - 0.25, OFF.boss, 0.32], [ARE - 0.2, OFF.me, 0.3]]), t)); },
     };
   };
@@ -369,7 +369,7 @@
   // ─────────────────────────────── 6 · UNREADABLE · the same office: the screen dies → "They're waiting." → "Even better." lid closes → "Let me show you." draws the plan → the boss nods
   V.actions.z_officeU = function (tl, sc) {
     const DIE = sc.die, B = W(sc, 'B1b', 0), EVEN = W(sc, 'U1', 0), LET = W(sc, 'U1', 2), SHOW = W(sc, 'U1', 4), NOD = SHOW + 0.35;
-    const shot = shotAt(tl, [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, OFF.screen, 0.3], [B - 0.25, OFF.boss, 0.32], [EVEN - 0.25, { z: 1.4, cx: 590, cy: F - 410 }, 0.32],
+    const shot = shotAt(tl, [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.08, cx: 420, cy: F - 360 }, 0.25], [B - 0.2, OFF.boss, 0.28], [EVEN - 0.25, { z: 1.4, cx: 590, cy: F - 410 }, 0.32],
       [LET - 0.05, { z: 1.0, cx: 470, cy: F - 340 }, 0.55], [NOD, { z: 1.14, cx: 560, cy: F - 340 }, 1.0]]);
     const cam = camOf(shot, tl);
     const on = dying(tl, DIE);
@@ -390,7 +390,7 @@
       figs: [b, st], cam,
       back(g) { office(g, tl, on, draw); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, lid, on); },
       fg(g) { drawFG(g, officeFG(), cam); },
-      overlay(g) { slug(g, tl, [[0.42, NOD - 0.05, 'THE PRESSURE', 'Same dead screen.', WHITE], [NOD + 0.15, 99, 'THE RESULT', 'He owns the room.', GOLD]]);
+      overlay(g) { slug(g, tl, [[0.08, NOD - 0.05, 'THE PRESSURE', 'Same dead screen.', WHITE], [NOD + 0.15, 99, 'THE RESULT', 'He owns the room.', GOLD]]);
         sub(g, sc, tl, { steady: 520, boss: 870 }, (t) => camOf(shotAt(t, [[0, OFF.wide], [B - 0.25, OFF.boss, 0.32], [EVEN - 0.25, { z: 1.4, cx: 590, cy: F - 410 }, 0.32]]), t)); },
     };
   };
