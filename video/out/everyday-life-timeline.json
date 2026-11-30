@@ -1,89 +1,79 @@
 {
  "title": "everyday-life",
- "duration": 25.499999999999996,
+ "duration": 26.3,
  "fps": 30,
  "cuts": [
   {
    "t": 1.3,
-   "scene": "wake"
-  },
-  {
-   "t": 4.7,
-   "scene": "bus"
-  },
-  {
-   "t": 7.1,
-   "scene": "desk"
-  },
-  {
-   "t": 9.7,
-   "scene": "wheel"
-  },
-  {
-   "t": 12.1,
-   "scene": "scroll"
-  },
-  {
-   "t": 14.5,
-   "scene": "stairs"
-  },
-  {
-   "t": 16.9,
-   "scene": "days"
-  },
-  {
-   "t": 18.9,
-   "scene": "final"
-  },
-  {
-   "t": 21.3,
-   "scene": "cta"
+   "scene": "day"
   }
  ],
  "sfx": [
   {
    "scene": "title",
    "at": 0,
-   "id": "bump",
-   "gain": -4,
+   "id": "punch",
+   "gain": -1,
    "args": {
-    "seed": 400,
-    "heavy": 2
+    "seed": 500,
+    "pan": 0
    },
    "t": 0
   },
   {
-   "scene": "wake",
+   "scene": "title",
+   "at": 0,
+   "id": "bump",
+   "gain": -2,
+   "args": {
+    "seed": 501,
+    "heavy": 2.4
+   },
+   "t": 0
+  },
+  {
+   "scene": "day",
    "at": 0.02,
    "id": "notify",
    "gain": -11,
    "args": {
-    "seed": 401,
+    "seed": 502,
     "chime": false
    },
    "t": 1.32
   },
   {
-   "scene": "wake",
-   "at": 2.33,
+   "scene": "day",
+   "at": 19.3,
    "id": "notify",
-   "gain": -10,
+   "gain": -12,
    "args": {
-    "seed": 402,
+    "seed": 503,
     "chime": false
    },
-   "t": 3.63
+   "t": 20.6
   },
   {
-   "scene": "final",
-   "at": 0.02,
+   "scene": "day",
+   "at": 20.3,
    "id": "notify",
-   "gain": -11,
+   "gain": -12,
    "args": {
-    "seed": 403,
+    "seed": 504,
     "chime": false
    },
-   "t": 18.92
+   "t": 21.6
+  },
+  {
+   "scene": "day",
+   "at": 21.9,
+   "id": "bump",
+   "gain": -8,
+   "args": {
+    "seed": 505,
+    "heavy": 1.2
+   },
+   "t": 23.2
   }
  ],
  "voiceover": null,
@@ -98,49 +88,9 @@
    "end": 1.3
   },
   {
-   "id": "wake",
+   "id": "day",
    "start": 1.3,
-   "end": 4.7
-  },
-  {
-   "id": "bus",
-   "start": 4.7,
-   "end": 7.1
-  },
-  {
-   "id": "desk",
-   "start": 7.1,
-   "end": 9.7
-  },
-  {
-   "id": "wheel",
-   "start": 9.7,
-   "end": 12.1
-  },
-  {
-   "id": "scroll",
-   "start": 12.1,
-   "end": 14.5
-  },
-  {
-   "id": "stairs",
-   "start": 14.5,
-   "end": 16.9
-  },
-  {
-   "id": "days",
-   "start": 16.9,
-   "end": 18.9
-  },
-  {
-   "id": "final",
-   "start": 18.9,
-   "end": 21.299999999999997
-  },
-  {
-   "id": "cta",
-   "start": 21.299999999999997,
-   "end": 25.499999999999996
+   "end": 26.3
   }
  ]
 }
