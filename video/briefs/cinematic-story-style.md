@@ -234,3 +234,8 @@ quit teaches him his word means nothing, and each small proof teaches him to bel
   and a consequence you can feel, played for both men side by side.
 - Originality comes from a **specific, surprising real-life moment** viewers recognise but haven't seen dramatised, and from
   the book's own sharp insight, not a motivational poster.
+
+## 15 · Rejected (Ep. 20 preview "Everyday Life")
+The "more detailed" look (rig `f.detail`: hoodie strings, pocket, cap seams, ear, nose, sneakers, plus a cluttered detailed
+bedroom with a poster, shelf, chair and rug) was rejected as "a waste of time". Don't use `f.detail` or busy prop-heavy sets
+unless the owner asks. The Ep. 17/18 look is the one that works.
