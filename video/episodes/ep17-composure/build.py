@@ -55,7 +55,7 @@ Z1 = "{ zoom: 1 }"   # story scenes: the camera is directed per frame by the act
 # breath; the conclusion arrives through a slow, dramatic fade.
 SCENES = [
     ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.92, {'cam': CAM(0.96, 1.05, 150)}),
-    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.82, {'fadeOut': 0.06, 'cam': CAM(0.9, 0.95, 140)}),
+    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.62, {'fadeOut': 0.06, 'cam': CAM(0.9, 0.95, 140)}),
     ('card-r', 'z_cardR', [('A1', 'A1', 0.1)], 0.8, {'fadeIn': 0.04, 'fadeOut': 0.05}),
     ('ring-r', 'z_ringR', [('S1a', 'S1', 1.05), ('R1', 'R1', '+0.35')], 3.07, {'jab': 0.65, 'fadeIn': 0.14, 'fadeOut': 0.16, 'cam': Z1}),
     ('office-r', 'z_officeR', [('B1a', 'B1', 1.15), ('R2', 'R2', '+0.35')], 2.92, {'die': 0.6, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.2, 'cam': Z1}),

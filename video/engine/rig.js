@@ -354,6 +354,15 @@
         g.fillStyle = '#fff'; g.fillRect(4, 7.4, 7, 3); g.strokeRect(4, 7.4, 7, 3); ln([[7.5, 7.4], [7.5, 10.4]], 0.8); g.fillStyle = ink; break;
       case 'pant':
         dot(3.6, 3); dot(9.4, 3); ln([[1.5, 0.5], [5, 1.6]], 1.3); ln([[8, 1.6], [11.5, 0.5]], 1.3); mouthOpen(7.5, 9.2, 2.6, 1.4 + 1.4 * (f.mouth || 0)); break;
+      // The Unreadable's register (beyond his default 'neutral'): composed, never smug.
+      case 'assured': // quiet confidence: relaxed lids, steady eyes, a small closed one-sided smile
+        ln([[1.6, 1.2], [5.4, 1.0]], 1.5); ln([[7.6, 1.0], [11.4, 1.2]], 1.5); dot(3.6, 2.9, 1.5); dot(9.4, 2.9, 1.5);
+        g.lineWidth = 1.5; g.beginPath(); g.moveTo(4.8, 8.4); g.quadraticCurveTo(8.2, 9.3, 10.8, 7.5); g.stroke(); break;
+      case 'knowing': // one brow lifts a touch, eyes level, the corner of the mouth just turns: "I see what you're doing"
+        ln([[1.4, -1.2], [5.4, -1.8]], 1.5); ln([[7.6, 0.6], [11.6, 0.8]], 1.6); dot(3.6, 2.6, 1.6); dot(9.4, 2.8, 1.5);
+        g.lineWidth = 1.5; g.beginPath(); g.moveTo(5, 8.5); g.quadraticCurveTo(8.4, 8.9, 10.9, 7.4); g.stroke(); break;
+      case 'resolve': // calm determination under pressure: brows level and slightly low, set mouth, steady eyes
+        ln([[1.4, 0.4], [5.6, 0.7]], 1.7); ln([[7.4, 0.7], [11.6, 0.4]], 1.7); dot(3.6, 2.9); dot(9.4, 2.9); ln([[5, 8.4], [10.2, 8.2]], 1.5); break;
       case 'dizzy':
         ln([[2, 1], [5, 4]], 1.5); ln([[5, 1], [2, 4]], 1.5); ln([[8, 1], [11, 4]], 1.5); ln([[11, 1], [8, 4]], 1.5);
         mouthOpen(7.5, 9.2, 2.4, 1.6); break;

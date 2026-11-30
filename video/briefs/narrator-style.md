@@ -88,3 +88,13 @@ The first 2 scenes are always the narrator.
 4. Write `actions.js`: one action per scene, each with its own background.
 5. Check `node video/render.cjs <ep> --sections` and `--stills`, then do the full render.
 6. The full render also writes `out/<title>-sfx.mp4` (with voice). Commit and push, then send that file.
+
+## Character notes (locked with Ep. 17)
+- **The Unreadable (Steady)**: default `neutral` — composed, unreadable. Confidence shows only when it is earned, never smug:
+  - `knowing` (one brow a touch up, the corner of the mouth turns) when someone tries to bait him;
+  - `resolve` (level, slightly low brows, set mouth) under pressure;
+  - `assured` (relaxed lids, small closed one-sided smile) after he has handled it — he knows his boundaries.
+  - Avoid `proud`/`grin`/`laugh` on him. Motion: loose and human (weight shifts, breath that settles him, follow-through).
+- **The Reactive**: wears it all on his face — `shock` → `angry`/`shout` → `dizzy` → `shame`/`tearful` in the aftermath.
+- Story beats: open on a beat to read the room, the line, the outcome, then **hold** the emotional aftermath (cold grade for a loss,
+  warm gold for control) before a short black dip. Punches must physically connect (step into range); walking uses `gait()` (planted feet).

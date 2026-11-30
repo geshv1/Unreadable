@@ -395,7 +395,7 @@
       pose: snapBack(tl < BR - 0.15 ? bounce(PO.guard, tl, 0.3, 1.7, 1.5) : tl < THEN ? poseAt(tl, [[BR - 0.15, bounce(PO.guard, tl, 0.3, 1.7, 1.5)], [BR + 0.2, breathing()], [99, breathing()]])
         : poseAt(tl, [[THEN, breathing()], [THEN + 0.18, PO.slip], [MOVE - 0.05, V.shift(PO.slip, 2, 0)], [HIT - 0.02, PO.cross2], [HIT + 0.08, V.shift(PO.cross2, 2.5, -1)],
           [HIT + 0.5, PO.guard], [HIT + 0.9, V.shift(PO.guard, 0, 1.5)], [HIT + 1.35, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]), tl, JAB, 0.35),
-      expr: says(sc, 'U2', T) ? 'talk' : T > HIT + 1.0 ? 'neutral' : 'focus' });
+      expr: says(sc, 'U2', T) ? 'talk' : T > HIT + 0.9 ? 'assured' : T > THEN ? 'focus' : T > BR - 0.2 ? 'resolve' : T > S + 0.15 ? 'knowing' : 'neutral' });
     const PX = 690;
     const ox = kf(tl, [[0, PX + 10], [JAB - 0.24, PX], [JAB - 0.03, 676], [JAB + 0.12, 676], [JAB + 0.45, PX], [FE - 0.1, PX], [THEN + 0.24, 636], [HIT, 640], [HIT + 0.6, 830], [99, 830]], ease.inOut)
       + (tl < JAB - 0.24 ? -Math.sin(tl * 2.2) * 10 : 0);
@@ -448,7 +448,8 @@
         : tl < EVEN + 0.62 ? poseAt(tl, [[EVEN, V.set(V.shift(PO.stand, 2, 1), 'hF', [36, -66])], [EVEN + 0.22, lean], [EVEN + 0.5, lean], [EVEN + 0.62, alive(PO.stand, tl)]])
         : walk < 1 ? gait(PO.stand, (ME_X - V.lerp(ME_X, 470, ease.inOut(walk))) / (4.3 * 6), 6)
         : poseAt(tl, [[LET + 0.25, alive(V.set(PO.point, 'hF', [40, -96]), tl)], [LET + 0.6, alive(V.set(PO.point, 'hF', [44 + 3 * Math.sin(draw * 11), -86 + 8 * Math.sin(draw * 8)]), tl)], [9, alive(V.set(PO.point, 'hF', [42, -82]), tl)]]),
-      expr: says(sc, 'U1', tl) ? 'talk' : 'neutral', headTilt: tl > DIE + 0.3 && tl < EVEN ? 0.07 : 0 });
+      expr: says(sc, 'U1', tl) ? (tl < LET ? (Math.sin(tl * 26) > 0.3 ? 'talk' : 'knowing') : 'talk') : tl > NOD + 0.1 ? 'assured' : tl > LET ? 'focus' : tl > EVEN - 0.3 ? 'knowing' : tl > B ? 'resolve' : 'neutral',
+      headTilt: tl > DIE + 0.3 && tl < EVEN ? 0.07 : 0 });
     const nod = tl > NOD ? Math.sin(seg(tl, NOD, NOD + 0.6) * Math.PI * 2) * 2.5 : 0;
     const b = ME('other', { x: BOSSX, face: -1, beam: 0.35, drawHeld: tie,
       pose: tl < NOD - 0.25 ? alive(says(sc, 'B1b', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross, tl, 2) : poseAt(tl, [[NOD - 0.25, PO.cross], [NOD + 0.1, V.set(PO.stand, 'hd', [0, nod])], [99, V.set(alive(PO.stand, tl, 2), 'hd', [0, nod])]]),
