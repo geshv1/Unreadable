@@ -56,6 +56,10 @@ h2{font-size:clamp(38px,5.4vw,64px);margin:16px 0 16px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.26em;text-transform:uppercase;padding:19px 34px;border-radius:999px;box-shadow:0 16px 44px -16px var(--glow);transition:background .2s,box-shadow .2s}
 .btn:hover{background:#70101c;box-shadow:0 18px 50px -14px var(--glow)}
+/* Payhip's script styles its buttons: keep ours */
+a.btn.payhip-buy-button{display:inline-flex;background:var(--red);color:#fff;text-decoration:none;font-family:var(--body);border:0}
+a.btn.payhip-buy-button:hover{background:#70101c}
+.yt .fix a.btn.payhip-buy-button{display:flex}
 .textlink{color:var(--red-soft);font-weight:600;font-size:15px;text-decoration:none}
 .textlink:hover{text-decoration:underline;text-underline-offset:4px}
 
@@ -739,6 +743,21 @@ const BUY_URL = GUMROAD_URL
 document.querySelectorAll("a.buy").forEach(a => {
   if (BUY_URL) { a.href = BUY_URL; a.rel = "noopener"; }
 });
+// Payhip: open the checkout on top of this page instead of going to payhip.com.
+// TikTok's in-app browser blocks leaving the site ("Open this link in your browser"), but an
+// overlay stays on the page. If Payhip's script can't load, the link still opens payhip.com.
+const payhipKey = !GUMROAD_URL && (/^https:\/\/payhip\.com\/b\/([A-Za-z0-9]+)/.exec(BUY_URL) || [])[1];
+if (payhipKey) {
+  document.querySelectorAll("a.buy").forEach(a => {
+    a.classList.add("payhip-buy-button");
+    a.setAttribute("data-product", payhipKey);
+    a.setAttribute("data-theme", "none");          // keep our own button design
+    a.setAttribute("data-method", "overlay");      // checkout opens on top of the page
+  });
+  const ph = document.createElement("script");
+  ph.src = "https://payhip.com/payhip.js";
+  document.body.appendChild(ph);
+}
 // Gumroad's script turns those links into a checkout that opens on top of this page
 if (GUMROAD_URL) {
   const g = document.createElement("script");
