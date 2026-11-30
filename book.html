@@ -118,9 +118,8 @@ h2{font-size:clamp(38px,5.4vw,64px);margin:16px 0 16px}
 .paysheet .x{width:38px;height:38px;border-radius:50%;border:1px solid #2a2a30;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .paysheet iframe{flex:1;width:100%;border:0;background:#fff}
 .paysheet .help{padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--surface);text-align:center;line-height:1.35}
-.paysheet .help a{display:inline-block;padding:4px 6px;color:var(--ink);font-size:13px;font-weight:500;letter-spacing:.02em;text-decoration:underline;text-decoration-color:#4a4b55;text-underline-offset:4px}
-.paysheet .help a span{display:inline-block;color:var(--red-soft);margin-left:5px;text-decoration:none}
-.paysheet .help small{display:block;margin-top:2px;color:var(--muted);font-size:11px}
+.paysheet .help small{display:block;color:var(--muted);font-size:11px}
+.paysheet .help .paydots{color:var(--ink);font-weight:600;letter-spacing:.08em;text-decoration:none;padding:6px 4px;margin:-6px 0}
 @keyframes sheetup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 /* quiz result: the first thing he sees after the quiz. His type, his fix, the checkout. */
 section.yt{padding:56px 0 64px;border-top:0;border-bottom:1px solid var(--line);background:radial-gradient(90% 60% at 50% 0%,rgba(140,19,34,.18),transparent 72%)}
@@ -756,19 +755,6 @@ document.querySelectorAll("a.buy").forEach(a => {
 // ("Open this link in your browser"). There, the buy buttons open the Payhip page in a sheet
 // on top of this page instead, so the buyer never leaves the site. Normal browsers just follow the link.
 const IN_APP = /musical_ly|BytedanceWebview|TikTok|trill_|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
-const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-const IS_ANDROID = /Android/i.test(navigator.userAgent);
-// This page, opened in the phone's real browser instead of the app's built-in one:
-// iPhone: x-safari-https://… hands the page to Safari. Android: an intent:// link hands it to the default browser.
-function realBrowserURL(){
-  const here = location.href.split("#")[0];
-  if (IS_IOS) return "x-safari-" + here;
-  if (IS_ANDROID) {
-    const rest = here.replace(/^https?:\/\//, "");
-    return "intent://" + rest + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=" + encodeURIComponent(here) + ";end";
-  }
-  return here;
-}
 if (BUY_URL && !GUMROAD_URL && IN_APP) {
   document.addEventListener("click", e => {
     const a = e.target.closest && e.target.closest("a.buy");
@@ -784,17 +770,16 @@ function openPaySheet(url, from){
   sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", "Checkout");
   sheet.innerHTML = '<div class="panel"><div class="bar"><span><b>Secure checkout</b> · Payhip</span><button class="x" type="button" aria-label="Close">×</button></div>' +
     '<iframe title="Payhip checkout" allow="payment *"></iframe>' +
-    '<p class="help"><a class="open-browser" href="#">' + (IS_IOS ? "Open in Safari" : "Open in browser") + '<span aria-hidden="true">↗</span></a>' +
-    '<small>Not working? Tap ••• at the top right → Open in browser.</small></p></div>';
+    '<p class="help"><small>Not working? Tap <a class="paydots" href="#" aria-label="Open the Payhip product page">•••</a> at the top right → Open in browser.</small></p></div>';
   sheet.querySelector("iframe").src = url;
   const close = () => { sheet.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", esc); if (from) from.focus({ preventScroll: true }); };
   const esc = e => { if (e.key === "Escape") close(); };
   sheet.querySelector(".x").addEventListener("click", close);
   sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
-  const ob = sheet.querySelector(".open-browser");
-  ob.href = realBrowserURL();
-  if (!IS_IOS && !IS_ANDROID) ob.target = "_blank";
-  ob.addEventListener("click", () => { if (window.track) track("open-in-browser", { os: IS_IOS ? "ios" : IS_ANDROID ? "android" : "other" }); });
+  // The ••• in the help line goes straight to the Payhip product page
+  const dots = sheet.querySelector(".paydots");
+  dots.href = url; dots.target = "_top";
+  dots.addEventListener("click", () => { if (window.track) track("checkout-dots"); });
   document.addEventListener("keydown", esc);
   document.documentElement.style.overflow = "hidden";
   document.body.appendChild(sheet);
