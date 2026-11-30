@@ -1,0 +1,186 @@
+# THE CINEMATIC STORY FORMAT: "The Reactive / The Unreadable"
+Locked with **Ep. 17 "Composure"** (`episodes/ep17-composure/`, the template; copy it).
+Read this before making any episode in this format. It records everything the owner asked for over many revisions, so
+none of it has to be explained again.
+
+---
+
+## 1 · The structure (≈ 45–60 s)
+1. **Narrator hook** (2 scenes). The jacked front narrator states the book principle. Each sentence gets its own world.
+2. **Black card "THE REACTIVE"** (deep trailer announcer).
+3. **Reactive scene A** (e.g. the ring) and **Reactive scene B** (e.g. the office). He fails under pressure.
+4. **Black card "THE UNREADABLE"**.
+5. **Unreadable scene A and B**: the *same* two situations, the same side characters and the same pressure lines. He wins.
+6. **Narrator conclusion**: 2–3 short, strong sentences about the *life principle*, one scene each. The last one hands
+   straight into the CTA.
+7. **CTA**: "Who are you really, when no one's watching? Take the free quiz from my bio and find out." The quiz card
+   shows the **four types from the book** (Nice Guy, Overthinker, Hothead, Dreamer), never "Reactive vs Steady".
+
+**Cast:** minimal. **One side character per scene**: the sparring partner and the boss. The main characters keep their
+signature looks: the red-cap Reactive (`kind:'reactive'`) and the white Unreadable/Steady (`kind:'steady'`). Side
+characters use `kind:'other'`; the boss wears a tie via `drawHeld: tie`.
+
+## 2 · Voices (the owner records them in ElevenLabs; I write the script with files, voices and settings)
+| Role | Voice (ID) | Settings |
+|---|---|---|
+| Narrator | **Brian** `nPczCjzI2devNBz1zQrb` | Multilingual v2 · stability 50 · similarity 80 · style 15–20 · speaker boost · speed 1.0 · **no tags** |
+| Announcer | **Titan – Cinematic Trailer** `ZGgk7KqsgEdrlwJ93DA8` | Multilingual v2 · stability 60 · style 30 · speed 0.9 |
+| Reactive | **Jett** `6IwYbsNENZgAB1dtBZDp` (alt. Harry `SOYHLrjzK2X1ezoPC6cr`) | Eleven v3 with tags `[angry][shouting]`, `[panicked]` |
+| Unreadable | **Adam – Brooding** `IRHApOXLvnW57QJPQH2P` | Multilingual v2 · stability 65 · style 10 · speed 0.95 · calm, no tags |
+| Sparring partner | **Callum – Husky Trickster** `N2lVS1w4EtoT3dr4eOWO` | Eleven v3 `[smug]` |
+| Boss | **Atlas Pro** `NgBYGKDDq2Z8Hnhatgma` | Multilingual v2 · stability 60 · similarity 80 · style 20 · low, cold, controlled, never shouting |
+
+- **Script rules:**
+  - One file per line, named `N1, N2, A1, S1, R1, B2, U1, C1…`, with about 0.3 s of silence at each end.
+  - Give the delivery notes and a target length for each line.
+- **Dialogue must make sense against both replies.** The same boss line is used for both men (e.g. "The whole board is
+  watching. Lose this, and you're done." → "Are you serious?!" / "Even better. Let me show you.").
+- **Conclusion lines:** short. The owner rejected long ones.
+- **Spoken text vs the script:** the take may differ from the script (e.g. "Other reacts…", "But obeying it is.").
+  **Caption what is actually spoken.** Check every file with the CTC model's greedy read and tell the owner.
+
+## 3 · The build pipeline (`episodes/ep17-composure/build.py`, run it after every timing change)
+1. Copy the uploads to `vo/<NAME>.mp3`, write `align/<NAME>.txt` with the exact spoken text, then run
+   `python3 video/tools/ctc_align.py vo/X.mp3 align/X.txt align/X.words.json --model /tmp/claude-0/w2v`.
+   The model is wav2vec2-base-960h ONNX from Hugging Face (Xenova), and it prints "MODEL HEARS" for checking.
+2. **Pace the voice** with `TEMPO[name]` (ffmpeg **atempo**, i.e. WSOLA).
+   - **Never use the Rubber Band phase-vocoder options** (long window, independent phase). They sounded echoey and robotic.
+   - Stretched files are cached in `vo/slow/` and re-aligned in `align/slow/`.
+   - `VOICE_FX` adds weight to the verdict lines: low shelf, presence and a light compressor.
+3. **`CLIPS`**: pieces cut from each take. Cut only at measured silences (-45 dB or lower), and set the gaps between
+   pieces deliberately. Levels: all voices are evened to the same speech RMS, with small per-role offsets.
+4. **`SCENES`**: `(id, action, [(cue, clip, at | '+gap')], tail, extras)`.
+   - `'+x'` places a line x s after the previous line's last word.
+   - The scene length follows the voice.
+   - Extras: `jab`, `die` (beat times), `fadeIn`, `fadeOut`, `blackHold`, `cam`.
+5. **Generated output** (`episode.js`, never hand-edit it):
+   - `narration` (word-synced narrator captions)
+   - `dialog` (one subtitle card per sentence)
+   - `vo` (every word's time)
+   - `sfx` (cues relative to their scene)
+   - one mixed `vo/composure-final.wav`
+6. In `actions.js`, `W(sc, cue, word, end)` gives a spoken word's time inside the scene. **Every beat (punch, slam,
+   gesture, camera move, grade) keys to a word.**
+
+## 4 · Pacing (the owner's most repeated note)
+- **Not rushed, not empty.** He rejected both extremes: "too fast, I couldn't comprehend" and "you waste seconds".
+- Voices at a natural, slightly dynamic pace (~0.9–1.0×). Pauses **only where they mean something**: before the verdict
+  word, between title words ("The… Reactive."), and after the hook line.
+- **Every story scene opens with ~0.6 s of establishing time** (the fighters circle, he presents) before anything happens.
+- **Every scene ends with a held beat** (~0.3 s after the outcome, more on story outcomes) so the viewer understands it
+  and *feels* it.
+- **Emotional payoff after each outcome:**
+  - a slow-motion ramp on the impact (`slowmo`)
+  - the camera slowly pushes into the main character's face
+  - the grade shifts (`mood(g,'cold')` for a loss, `mood(g,'warm')` for control)
+  - the room sound falls away
+- Context lines in the top band of story scenes: **"THE PRESSURE · …"** at the start and **"THE RESULT · …"** at the
+  outcome. These made the story understandable.
+
+## 5 · Transitions (the owner's final choice)
+- **Narrator ↔ narrator:** hard cut.
+- **Into the black cards:** "pow". A flicker of black (`fadeOut 0.05` / `fadeIn 0.04`), then the title **slams in on the
+  announcer's word**, with an anamorphic streak and a light sweep through the letters while the card drifts in.
+- **Between story scenes:** a **short black dip with a beat of black** (`fadeOut ~0.16–0.2`, `fadeIn ~0.14–0.2`,
+  `blackHold ~0.12–0.18`). The Reactive → Unreadable switch gets a slightly longer black beat.
+- **Into the conclusion:** a **dramatic fade**: `fadeOut 0.45`, then `blackHold 0.3` and `fadeIn 0.4`.
+- **Avoid:** long plain fades, dissolves (fine in the engine but not used), and snap zooms on cuts (`cutPunch`/`cutFlash`
+  exist but are **off**).
+
+## 6 · Camera (professional, never gimmicky)
+- **Story scenes use `cam: {zoom: 1}`.** The action directs a **shot list**: `KEYS = [[t, {z, cx, cy, r}, moveSeconds]]`,
+  read with `shotAt` → `camOf`.
+- **Grammar:**
+  - Open on a wide shot with a slow push.
+  - A **medium shot on whoever speaks** (z ≈ 1.3–1.35).
+  - Pull back to wide for the action.
+  - Slow push into the face for the aftermath (z ≈ 1.45–1.5).
+  - Moves take 0.4–0.7 s, eased. The aftermath push takes 1.5–1.8 s.
+- **Tilt:** at most 0.02 rad, and only on the Reactive's anger. Handheld drift stays tiny.
+- **Punch-zoom on impacts:** tiny (≈ 0.035) or none.
+- **Depth:**
+  - `dof(g, z)` darkens the background on tight shots.
+  - Blurred foreground plates (`ringFG`, `officeFG`) sit in front with parallax.
+  - Beams with drifting haze.
+  - The cinema panel (top 560, bottom 1330).
+
+## 7 · Animation: realism (engine + helpers in `ep17/actions.js`)
+- **`ep.smooth: 0.045`**: temporal pose smoothing in `player.js`. Every numeric pose field is averaged over a gaussian
+  window, so keyframes ease with natural follow-through. `mouth`, `blink`, `speak` and `face` are excluded.
+- **Fighters never stand still.** `bounce(pose, tl, phase)` keeps them on the balls of their feet. Everyone else uses
+  `alive()`: breathing and weight shifts.
+- **Punches physically connect.** Compute reach (jab hand ≈ 46 rig units × 4.3 px) and **step the striker into range**.
+  The strike sequence is chamber, snap out, hold a beat, then a slower recovery. The target reacts with **`snapBack()`**
+  (the head snaps back and the torso recoils).
+- **Walking:** `gait(base, phase, stride)`, with the phase taken from distance travelled, so feet stay planted. The body
+  is highest at mid-stance, leans slightly forward, and the arms swing against the legs. Starts are eased with `ramp()`.
+  Never slide a figure.
+- **The Unreadable** is loose, never stiff:
+  - his shoulders and chin drop as he breathes out before he moves
+  - he leans to close the laptop
+  - his weight and his free hand stay alive while he draws
+  - he relaxes his guard after winning
+- **The narrator** (front rig, `host()`, `V.frontGesture`) needs real body language for the verdict:
+  - head down → eyes up to the lens on the key word → a slow head shake on "isn't the problem"
+  - step forward with one hard `chop` on the verdict word → settle with folded arms
+  - in the CTA, he leans in on the question, glances away on "no one's watching", then presents the card.
+
+## 8 · Faces
+- **The Unreadable:**
+  - default `neutral`/composed
+  - `knowing` when baited (one brow up a touch, the corner of the mouth turns)
+  - `resolve` under pressure
+  - `assured` after handling it (relaxed lids, a small closed half-smile)
+  - **never** `proud`/`grin`/`laugh` on him
+- **The Reactive:** `focus` → `shock` → `nervous` → `fear` → `shout` → `dizzy` → `shame`/`tearful`.
+- **Partner:** `sneer`.
+- **Boss:** `focus` (cold) → `angry` at the outburst → `smile` when impressed.
+- **While speaking:** set `speak: speak(sc, cue, tl)`. The rig keeps the expression's eyes and brows and animates only the
+  mouth. Shouting expressions use their own mouth via `mouth:`.
+
+## 9 · Captions
+- **Narrator:** word-synced in the top band (`narrationY 420`). A **different style per line**, picked by meaning:
+  outline, redact, pop, stack, type, giant, strike, underline, whisper, quote, karaoke.
+  - Red for warnings, gold for control/talent.
+  - The first line is on screen on frame 0.
+- **Dialogue:** movie subtitles **directly under the speaker as the shot frames them** (`sub()`, with the position fixed
+  per card so it never smears).
+  - Instrument Serif at 62 px, white, with a small spaced-caps name label above (REACTIVE in red, UNREADABLE in white,
+    others in grey).
+  - **One card per sentence**, on with its first word and off ~0.3 s after its last.
+  - Always clamp the whole line inside the frame.
+- **Title cards:** a huge 900-weight word on black, "T H E" above it, and a line that grows under it. The Unreadable's
+  card is revealed by a sliding redaction bar.
+
+## 10 · Sound (the owner rejects anything "cheap")
+- **Only real, physical, purposeful sounds:**
+  - punches that land
+  - a jab on the gloves
+  - a body or knee hitting the canvas
+  - the laptop slam and the lid closing
+  - deep title-card booms (`bump`, heavy)
+  - one hit on the hook's key word and one on the verdict word
+  - bag punches
+- **Never:** whooshes, the `air` noise textures (breaths, rumbles, room hiss), ticks/clicks, page flips, footstep scuffs,
+  synthetic heartbeats, or a hit on every cut.
+- Mix: two-pass loudnorm to **-14 LUFS** (`loudness` in the episode). Sound effects are automatically ducked under the voice.
+
+## 11 · Render & QA
+- **Stills first:** `node video/render.cjs <ep> --stills t1,t2,…`. Make contact sheets with ffmpeg `xstack`, and check:
+  - punch contact frames
+  - subtitle positions
+  - aftermath shots
+  - the title cards
+  - the caption on frame 0
+- **Full render:** `node video/render.cjs <ep>` (HQ: motion blur 5, bloom), run in the background. It writes
+  `out/<title>.mp4` and `out/<title>-sfx.mp4`.
+- **After the render:** check the length and loudness (`ebur128`), grab frames from the final file, **send
+  `out/<title>-sfx.mp4`**, then commit and push.
+- **Stop hook:** never commit an mp4 while a render is still writing it.
+
+## 12 · Look
+- Classic stickmen (the clothed "cine" rig was rejected as "too defined").
+- Clean backgrounds: no star dots, dust or grid.
+- Real-looking sets with practical lights, lens bokeh and haze.
+- Film grain 0.05, vignette 0.85, and the cinema panel.
+- Cinematic and emotional, "like a series people watch and actually learn from", never flat 2D.

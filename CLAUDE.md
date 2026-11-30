@@ -1,6 +1,9 @@
 # Project notes for Claude
 
 - TikTok series for @GESHV1, rendered with the canvas engine in `video/` (see `video/README.md`).
+- **Story format "The Reactive / The Unreadable"** (narrator → cards → the same two situations for both men → conclusion → quiz CTA):
+  read `video/briefs/cinematic-story-style.md` FIRST — it holds the whole workflow (voices + script, build.py pipeline,
+  pacing, transitions, camera, realistic animation, faces, subtitles, sound rules, render/QA). Template: `video/episodes/ep17-composure/`.
 - **Default format for new videos: the NARRATOR style.** Read `video/briefs/narrator-style.md` before making any new video.
   The template episode is `video/episodes/ep11-underestimated/`.
 - User preferences:
@@ -8,8 +11,8 @@
   - Every second has a purpose; no wasted seconds.
   - Each sentence gets its own illustrated background.
   - Caption styles vary from line to line.
-  - Sound effects are mature and physical only.
+  - Sound effects are mature and physical only (impacts, real objects). No whooshes, noise textures, ticks, scuffs or synthetic heartbeats.
   - Backgrounds are clean: no star dots, dust or grid.
-  - Transitions are black fades.
+  - Transitions: hard cuts between narrator scenes; quick 'pow' black flicker into title cards; short black dips (with a beat of black) between story scenes; a dramatic fade into the conclusion.
 - Voice: ElevenLabs "Brian" (`nPczCjzI2devNBz1zQrb`, model `eleven_v4`). Download the voiceover from `elevenlabsusercontent.com`.
 - Commit and push work on the session's branch. Send the finished `video/out/<title>-sfx.mp4` to the user.
