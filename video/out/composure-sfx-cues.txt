@@ -1,34 +1,85 @@
-composure — sound-effect cues (32)
+composure — sound-effect cues (83)
 
-  0.00s  frame   0  air         -15.0 dB  
-  2.07s  frame  62  bump         -6.0 dB  
-  3.36s  frame 101  air         -20.0 dB  
-  7.26s  frame 218  bump         -4.0 dB  
-  7.26s  frame 218  air         -12.0 dB  
-  9.93s  frame 298  punch        -6.0 dB  
- 11.70s  frame 351  scuff       -12.0 dB  
- 11.96s  frame 359  scuff       -14.0 dB  
- 12.74s  frame 382  punch        -2.0 dB  
- 13.44s  frame 403  bump         -9.0 dB  
- 14.49s  frame 435  tick        -16.0 dB  
- 16.79s  frame 504  bump         -5.0 dB  
- 16.81s  frame 504  phone_down  -10.0 dB  
- 18.81s  frame 564  bump         -4.0 dB  
- 18.81s  frame 564  air         -11.0 dB  
- 22.10s  frame 663  bump        -11.0 dB  
- 23.79s  frame 714  air         -15.0 dB  
- 25.68s  frame 770  punch        -1.0 dB  
- 27.80s  frame 834  tick        -16.0 dB  
- 30.30s  frame 909  phone_down  -14.0 dB  
- 31.36s  frame 941  page_flip   -22.0 dB  
- 31.60s  frame 948  page_flip   -22.0 dB  
- 31.84s  frame 955  page_flip   -22.0 dB  
- 32.08s  frame 962  page_flip   -22.0 dB  
- 32.32s  frame 970  page_flip   -22.0 dB  
- 33.02s  frame 991  bump        -10.0 dB  
- 33.47s  frame 1004  bump        -12.0 dB  
- 35.28s  frame 1059  bump         -6.0 dB  
- 36.67s  frame 1100  air         -18.0 dB  
- 39.62s  frame 1188  phone_down  -12.0 dB  
+  0.00s  frame   0  air         -14.0 dB  
+  0.12s  frame   4  tick        -21.0 dB  
+  0.32s  frame  10  tick        -20.0 dB  
+  0.52s  frame  16  tick        -19.0 dB  
+  0.72s  frame  22  tick        -18.0 dB  
+  0.92s  frame  28  tick        -17.0 dB  
+  1.66s  frame  50  bump         -5.0 dB  
+  1.67s  frame  50  page_flip   -14.0 dB  
+  2.48s  frame  75  bump        -15.0 dB  cut -> two-ways
+  2.58s  frame  77  bump        -15.0 dB  
+  2.94s  frame  88  bump        -15.0 dB  
+  3.30s  frame  99  bump        -15.0 dB  
+  4.79s  frame 144  tick        -12.0 dB  
+  5.27s  frame 158  bump        -15.0 dB  cut -> card-r
+  5.67s  frame 170  bump         -3.0 dB  
+  5.67s  frame 170  air         -10.0 dB  
+  6.54s  frame 196  air         -24.0 dB  
+  6.54s  frame 196  bump        -15.0 dB  cut -> ring-r
+  6.64s  frame 199  scuff       -20.0 dB  
+  6.84s  frame 205  punch        -5.0 dB  
+  7.02s  frame 211  scuff       -20.0 dB  
+  7.40s  frame 222  scuff       -20.0 dB  
+  8.44s  frame 253  scuff       -13.0 dB  
+  8.61s  frame 258  scuff       -13.0 dB  
+  8.78s  frame 263  scuff       -13.0 dB  
+  8.95s  frame 268  scuff       -13.0 dB  
+  9.28s  frame 278  punch        -1.0 dB  
+  9.76s  frame 293  bump         -7.0 dB  
+ 10.03s  frame 301  air         -26.0 dB  
+ 10.03s  frame 301  bump        -15.0 dB  cut -> office-r
+ 10.37s  frame 311  tick        -14.0 dB  
+ 10.39s  frame 312  bump        -16.0 dB  
+ 12.24s  frame 367  bump         -4.0 dB  
+ 12.26s  frame 368  phone_down   -9.0 dB  
+ 12.84s  frame 385  scuff       -16.0 dB  
+ 13.16s  frame 395  scuff       -16.0 dB  
+ 13.48s  frame 404  scuff       -16.0 dB  
+ 13.80s  frame 414  bump        -15.0 dB  cut -> card-u
+ 14.38s  frame 431  bump         -3.0 dB  
+ 14.38s  frame 431  air          -9.0 dB  
+ 15.51s  frame 465  air         -24.0 dB  
+ 15.51s  frame 465  bump        -15.0 dB  cut -> ring-u
+ 15.61s  frame 468  scuff       -20.0 dB  
+ 15.81s  frame 474  bump        -10.0 dB  
+ 16.03s  frame 481  scuff       -20.0 dB  
+ 17.18s  frame 515  air         -13.0 dB  
+ 17.23s  frame 517  bump        -14.0 dB  
+ 17.78s  frame 533  bump        -14.0 dB  
+ 18.33s  frame 550  bump        -14.0 dB  
+ 18.84s  frame 565  punch        +0.0 dB  
+ 19.68s  frame 590  bump         -9.0 dB  
+ 20.06s  frame 602  air         -26.0 dB  
+ 20.06s  frame 602  bump        -15.0 dB  cut -> office-u
+ 20.40s  frame 612  tick        -14.0 dB  
+ 20.42s  frame 613  bump        -16.0 dB  
+ 22.46s  frame 674  phone_down  -12.0 dB  
+ 22.84s  frame 685  scuff       -18.0 dB  
+ 22.88s  frame 686  page_flip   -18.0 dB  
+ 23.10s  frame 693  page_flip   -18.0 dB  
+ 23.14s  frame 694  scuff       -18.0 dB  
+ 23.32s  frame 700  page_flip   -18.0 dB  
+ 23.54s  frame 706  page_flip   -18.0 dB  
+ 23.76s  frame 713  page_flip   -18.0 dB  
+ 23.98s  frame 719  page_flip   -18.0 dB  
+ 24.43s  frame 733  bump        -15.0 dB  cut -> panic
+ 24.48s  frame 734  bump        -11.0 dB  
+ 24.90s  frame 747  bump        -10.0 dB  
+ 25.32s  frame 760  bump         -9.0 dB  
+ 26.17s  frame 785  bump         -4.0 dB  
+ 27.09s  frame 813  bump        -15.0 dB  cut -> cta
+ 27.14s  frame 814  air         -17.0 dB  
+ 29.38s  frame 881  phone_down  -10.0 dB  
+ 29.50s  frame 885  tick        -20.0 dB  
+ 29.61s  frame 888  tick        -20.0 dB  
+ 29.73s  frame 892  tick        -20.0 dB  
+ 29.86s  frame 896  tick        -20.0 dB  
+ 31.12s  frame 934  tick        -17.0 dB  
+ 31.28s  frame 938  tick        -17.0 dB  
+ 31.44s  frame 943  tick        -17.0 dB  
+ 31.60s  frame 948  tick        -17.0 dB  
+ 31.76s  frame 953  tick        -17.0 dB  
   0.00s  voiceover  episodes/ep17-composure/vo/composure-final.wav
-loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -16.24 LUFS, -1.00 dBTP)
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -15.82 LUFS, -1.01 dBTP)
