@@ -3,44 +3,44 @@
 {
 "text": "Pressure",
 "type": "word",
-"start": 0.121,
-"end": 0.423
+"start": 0.101,
+"end": 0.403
 },
 {
 "text": "doesn't",
 "type": "word",
-"start": 0.483,
-"end": 0.765
+"start": 0.463,
+"end": 0.725
 },
 {
 "text": "change",
 "type": "word",
-"start": 0.825,
-"end": 1.127
+"start": 0.786,
+"end": 1.068
 },
 {
 "text": "you.",
 "type": "word",
-"start": 1.187,
-"end": 1.268
+"start": 1.128,
+"end": 1.209
 },
 {
 "text": "It",
 "type": "word",
-"start": 1.71,
-"end": 1.751
+"start": 1.612,
+"end": 1.652
 },
 {
 "text": "exposes",
 "type": "word",
-"start": 1.831,
-"end": 2.334
+"start": 1.733,
+"end": 2.216
 },
 {
 "text": "you.",
 "type": "word",
-"start": 2.415,
-"end": 2.535
+"start": 2.297,
+"end": 2.398
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

@@ -3,110 +3,110 @@
 {
 "text": "Who",
 "type": "word",
-"start": 0.14,
-"end": 0.241
+"start": 0.12,
+"end": 0.221
 },
 {
 "text": "are",
 "type": "word",
-"start": 0.341,
-"end": 0.421
+"start": 0.321,
+"end": 0.401
 },
 {
 "text": "you",
 "type": "word",
-"start": 0.462,
-"end": 0.562
+"start": 0.461,
+"end": 0.541
 },
 {
 "text": "really,",
 "type": "word",
-"start": 0.662,
-"end": 0.923
+"start": 0.642,
+"end": 0.902
 },
 {
 "text": "when",
 "type": "word",
-"start": 1.144,
-"end": 1.244
+"start": 1.103,
+"end": 1.223
 },
 {
 "text": "no",
 "type": "word",
-"start": 1.324,
-"end": 1.405
+"start": 1.283,
+"end": 1.364
 },
 {
 "text": "one's",
 "type": "word",
-"start": 1.485,
-"end": 1.625
+"start": 1.444,
+"end": 1.584
 },
 {
 "text": "watching?",
 "type": "word",
-"start": 1.686,
-"end": 2.047
+"start": 1.644,
+"end": 1.985
 },
 {
 "text": "Take",
 "type": "word",
-"start": 2.809,
-"end": 2.97
+"start": 2.747,
+"end": 2.908
 },
 {
 "text": "the",
 "type": "word",
-"start": 3.03,
-"end": 3.11
+"start": 2.968,
+"end": 3.048
 },
 {
 "text": "free",
 "type": "word",
-"start": 3.191,
-"end": 3.371
+"start": 3.108,
+"end": 3.289
 },
 {
 "text": "quiz",
 "type": "word",
-"start": 3.452,
-"end": 3.672
+"start": 3.369,
+"end": 3.589
 },
 {
 "text": "from",
 "type": "word",
-"start": 3.753,
-"end": 3.853
+"start": 3.67,
+"end": 3.77
 },
 {
 "text": "my",
 "type": "word",
-"start": 3.933,
-"end": 4.014
+"start": 3.83,
+"end": 3.93
 },
 {
 "text": "bio",
 "type": "word",
-"start": 4.094,
-"end": 4.415
+"start": 3.991,
+"end": 4.311
 },
 {
 "text": "and",
 "type": "word",
-"start": 4.636,
-"end": 4.716
+"start": 4.532,
+"end": 4.612
 },
 {
 "text": "find",
 "type": "word",
-"start": 4.776,
-"end": 4.997
+"start": 4.672,
+"end": 4.873
 },
 {
 "text": "out.",
 "type": "word",
-"start": 5.117,
-"end": 5.198
+"start": 4.993,
+"end": 5.073
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

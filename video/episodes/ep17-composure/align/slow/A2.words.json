@@ -9,8 +9,8 @@
 {
 "text": "Unreadable.",
 "type": "word",
-"start": 0.464,
-"end": 1.413
+"start": 0.444,
+"end": 1.311
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

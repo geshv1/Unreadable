@@ -23,14 +23,14 @@
 
   // ── movie subtitles under the speaking character (screen space, in the black band under the panel)
   const WHO = { reactive: ['REACTIVE', RED], steady: ['UNREADABLE', WHITE], partner: ['SPARRING PARTNER', '#9a9da7'], boss: ['THE BOSS', '#9a9da7'] };
-  function sub(g, sc, tl, figs) {
+  function sub(g, sc, tl, figs, camFn) {
     const t = tl + sc.start;
     for (const d of V.ep.dialog) {
       if (d.scene !== sc.id || t < d.at || t >= d.end) continue;
       const fx = figs[d.who]; if (fx == null) continue;
       const u = t - d.at, k = V.clamp(u / (4 / 30)), out = V.clamp((d.end - t) / 0.1), a = Math.min(k, out);
-      const z = sc.cam && sc.cam.zoom ? (sc.cam.zoom[0] + sc.cam.zoom[1]) / 2 : 1;
-      const sx = V.clamp(540 + (fx - 540) * z, 270, 810);   // speaker's home x at the scene's base zoom: fixed, so the line never smears
+      const c0 = camFn ? camFn(d.at - sc.start + 0.25) : { z: 1, x: 0 }, z = c0.z * (sc.cam && sc.cam.zoom ? (sc.cam.zoom[0] + sc.cam.zoom[1]) / 2 : 1);
+      const sx = V.clamp(540 + (fx - 540 - c0.x) * z, 270, 810);   // under the speaker as framed when the line starts (fixed: never smears)   // speaker's home x at the scene's base zoom: fixed, so the line never smears
       const [label, col] = WHO[d.who];
       g.save(); g.globalAlpha = a; g.translate(sx, 1408 + (1 - ease.out(k)) * 10);
       g.font = `400 62px ${V.FONT.serif}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
@@ -134,58 +134,134 @@
     };
   };
 
-  // ─────────────────────────────── title cards (full black, deep announcer)
+  // ─────────────────────────────── title cards (full black, deep announcer): the name slams in on the word, an anamorphic
+  // streak flares across it, a light sweep runs through the letters, and the card keeps drifting toward you
   function card(g, tl, sc, cue, word, color, redact) {
     g.fillStyle = '#000'; g.fillRect(0, 0, V.W, V.H);
     const T0 = W(sc, cue, 0), K = W(sc, cue, 1), u = tl - K;
-    const cy = 950;
-    glow(g, 540, cy, 520, color === RED ? 'rgba(229,33,43,0.10)' : 'rgba(245,185,66,0.07)');
-    if (tl > T0 - 0.05) text(g, 'T H E', 540, cy - 118, 30, 'rgba(244,245,247,0.75)', { weight: 600, ls: '14px', alpha: V.clamp((tl - T0 + 0.05) / 0.12) });
+    const cy = 950, drift = 1 + 0.06 * ease.inOut(V.clamp(tl / sc.dur));
+    g.save(); g.translate(540, cy); g.scale(drift, drift); g.translate(-540, -cy);
+    glow(g, 540, cy, 560, color === RED ? 'rgba(229,33,43,0.12)' : 'rgba(245,185,66,0.08)');
+    if (tl > T0 - 0.05) text(g, 'T H E', 540, cy - 118, 30, 'rgba(244,245,247,0.8)', { weight: 600, ls: '14px', alpha: V.clamp((tl - T0 + 0.05) / 0.15) });
     if (u > -0.04) {
-      const k = ease.out(V.clamp((u + 0.04) / 0.5)), s = 1.1 - 0.1 * k, ls = 40 - 30 * k;
-      g.save(); g.translate(540, cy); g.scale(s, s);
-      g.font = `900 ${word.length > 9 ? 118 : 138}px ${V.FONT.sans}`; g.letterSpacing = `${ls}px`; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.globalAlpha = V.clamp((u + 0.04) / 0.1); g.shadowColor = color === RED ? 'rgba(229,33,43,0.6)' : 'rgba(255,255,255,0.35)'; g.shadowBlur = 40;
-      g.fillStyle = color; g.fillText(word, ls / 2, 0);
+      const k = ease.out(V.clamp((u + 0.04) / 0.45)), s2 = 1.14 - 0.14 * k, ls = 44 - 34 * k;
+      const fs = word.length > 9 ? 118 : 138;
+      g.save(); g.translate(540, cy); g.scale(s2, s2);
+      g.font = `900 ${fs}px ${V.FONT.sans}`; g.letterSpacing = `${ls}px`; g.textAlign = 'center'; g.textBaseline = 'middle';
       const tw = g.measureText(word).width;
-      g.shadowBlur = 0; g.restore();
+      g.globalAlpha = V.clamp((u + 0.04) / 0.08); g.shadowColor = color === RED ? 'rgba(229,33,43,0.65)' : 'rgba(255,255,255,0.4)'; g.shadowBlur = 44;
+      g.fillStyle = color; g.fillText(word, ls / 2, 0); g.shadowBlur = 0;
+      // light sweep through the letters
+      const sw = V.clamp((u - 0.15) / 0.9);
+      if (sw > 0 && sw < 1) { const x = -tw / 2 - 200 + (tw + 400) * ease.inOut(sw);   // the letters themselves, re-filled with a moving highlight
+        const gr = g.createLinearGradient(x - 120, 0, x + 120, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = gr; g.fillText(word, ls / 2, 0); }
+      g.restore();
+      // anamorphic streak on the slam
+      const fl = Math.exp(-Math.max(0, u) / 0.22) * V.clamp((u + 0.04) / 0.06);
+      if (fl > 0.01) { g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = fl; const sg = g.createLinearGradient(0, 0, V.W, 0);
+        const c0 = color === RED ? '255,70,70' : '255,236,200'; sg.addColorStop(0, `rgba(${c0},0)`); sg.addColorStop(0.5, `rgba(${c0},0.9)`); sg.addColorStop(1, `rgba(${c0},0)`);
+        g.fillStyle = sg; g.fillRect(0, cy - 3, V.W, 6); g.globalAlpha = fl * 0.5; g.fillRect(0, cy - 14, V.W, 28); g.restore(); }
       if (redact) {   // a redaction bar slides off the name, a gold edge glinting
-        const r = ease.inOut(V.clamp(u / 0.75)), x0 = 540 - tw / 2 - 20, w = tw + 40, xr = x0 + w * r;
+        const r = ease.inOut(V.clamp(u / 0.6)), x0 = 540 - tw / 2 - 20, w = tw + 40, xr = x0 + w * r;
         g.fillStyle = '#0c0c0f'; g.fillRect(xr, cy - 80, x0 + w - xr, 160);
         if (r > 0 && r < 1) { g.fillStyle = GOLD; g.shadowColor = GOLD; g.shadowBlur = 30; g.fillRect(xr - 3, cy - 84, 5, 168); g.shadowBlur = 0; }
       }
-      const lw = 620 * ease.out(V.clamp((u - 0.1) / 0.6));
+      const lw = 620 * ease.out(V.clamp((u - 0.08) / 0.5));
       g.fillStyle = color; g.globalAlpha = 0.9; g.fillRect(540 - lw / 2, cy + 104, lw, 3); g.globalAlpha = 1;
     }
+    g.restore();
   }
   V.actions.z_cardR = function (tl, sc) { return { figs: [], overlay(g) { card(g, tl, sc, 'A1', 'REACTIVE', RED, false); } }; };
   V.actions.z_cardU = function (tl, sc) { return { figs: [], overlay(g) { card(g, tl, sc, 'A2', 'UNREADABLE', WHITE, true); } }; };
+
+  // ─────────────────────────────── cinematography for the story scenes
+  // Shot list: [[t, {z, cx, cy, r}, move]] — at t the camera starts an eased move (move s) to frame world point (cx, cy)
+  // at the panel centre with zoom z (r = roll). A slow handheld drift rides on top. Returns the player's st.cam.
+  const PC = 945;
+  function shotAt(tl, keys) {
+    let c = Object.assign({ r: 0 }, keys[0][1]);
+    for (const [t, sh, mv] of keys) { if (tl < t) break; const u = ease.inOut(V.clamp((tl - t) / (mv || 0.001))); const tgt = Object.assign({ r: 0 }, sh); c = { z: V.lerp(c.z, tgt.z, u), cx: V.lerp(c.cx, tgt.cx, u), cy: V.lerp(c.cy, tgt.cy, u), r: V.lerp(c.r, tgt.r, u) }; }
+    return c;
+  }
+  function camOf(c, tl) {
+    const cx = c.cx + Math.sin(tl * 0.73) * 5, cy = c.cy + Math.sin(tl * 0.91 + 1.3) * 4;
+    return { z: c.z, x: cx - 540, y: cy - F - (PC - F) / c.z, r: c.r + Math.sin(tl * 0.57 + 0.4) * 0.004 };
+  }
+  // shallow depth of field: the background falls away as the lens gets tighter (drawn between set and figures)
+  function dof(g, z) { const a = V.clamp((z - 1.05) / 0.6) * 0.42; if (a > 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(4,4,7,${a})`; g.fillRect(0, 0, V.W, V.H); g.restore(); } }
+  // context line in the top band: what the pressure is, then what it cost / won
+  function slug(g, tl, items) {
+    for (const [a, b, label, line, col] of items) {
+      if (tl < a || tl > b) continue;
+      const k = ease.out(V.clamp((tl - a) / 0.3)), o = V.clamp((b - tl) / 0.2), al = Math.min(k, o);
+      g.save(); g.globalAlpha = al; g.translate(0, (1 - k) * 14);
+      text(g, label, 543, 372, 21, col, { ls: '8px', weight: 800 });
+      g.fillStyle = col; g.fillRect(520, 392, 46, 2.5);
+      text(g, line, 540, 448, 66, WHITE, { font: V.FONT.serif, weight: 'italic 400', shadow: 'rgba(0,0,0,0.9)', blur: 18 });
+      g.restore();
+    }
+  }
+  // fighters never stand still: a light bounce on the balls of the feet, guard hands breathing with it
+  function bounce(p, tl, ph = 0, amp = 2.2, hz = 1.9) {
+    const s = Math.sin((tl * hz + ph) * Math.PI * 2), o = V.shift(p, 0, -amp * (0.5 + 0.5 * s));
+    const h = Math.sin((tl * hz + ph + 0.2) * Math.PI * 2);
+    o.hF = [o.hF[0] + h * 1.4, o.hF[1] - 0.8 * h]; o.hB = [o.hB[0] - h * 0.9, o.hB[1] + 0.6 * h];
+    o.fF = [o.fF[0], o.fF[1] - Math.max(0, s) * 1.6]; o.fB = [o.fB[0], o.fB[1] - Math.max(0, -s) * 1.6];
+    o.hd = [(o.hd || [0, 0])[0] + h * 0.5, (o.hd || [0, 0])[1]];
+    return o;
+  }
+  // everyone else breathes and shifts their weight
+  const alive = (p, tl, ph = 0) => { const o = V.shift(p, Math.sin(tl * 0.9 + ph) * 0.8, -1.1 * (0.5 + 0.5 * Math.sin(tl * 2.6 + ph))); o.hd = [(o.hd || [0, 0])[0] + Math.sin(tl * 0.7 + ph) * 0.5, (o.hd || [0, 0])[1]]; return o; };
+  // foreground plates (blurred once, cached): out-of-focus crowd heads + a ring post / a chair back and a glass reflection
+  function fgPlate(key, draw, blur) {
+    if (CACHE[key]) return CACHE[key];
+    const c = V.makeCanvas(1400, 900), x = c.getContext('2d'), t = V.makeCanvas(1400, 900), y = t.getContext('2d');
+    draw(y); x.filter = `blur(${blur}px)`; x.drawImage(t, 0, 0); return (CACHE[key] = c);
+  }
+  const ringFG = () => fgPlate('ringFG', (y) => { y.fillStyle = '#020203'; for (let i = 0; i < 9; i++) { const x = 60 + i * 160 + (i % 2) * 40; y.beginPath(); y.arc(x, 700 + (i % 3) * 30, 95, 0, 6.283); y.fill(); y.fillRect(x - 120, 760 + (i % 3) * 30, 240, 300); }
+    y.fillStyle = '#1a0608'; y.fillRect(1260, 0, 70, 900); y.fillStyle = '#8a1018'; for (const yy of [240, 420, 600]) y.fillRect(1180, yy, 220, 14); }, 14);
+  const officeFG = () => fgPlate('officeFG', (y) => { y.fillStyle = '#020203'; y.beginPath(); y.ellipse(1180, 820, 230, 300, 0, 0, 6.283); y.fill(); y.fillRect(1000, 760, 420, 200);
+    y.fillStyle = 'rgba(160,190,255,0.10)'; y.beginPath(); y.moveTo(120, 0); y.lineTo(260, 0); y.lineTo(-60, 900); y.lineTo(-200, 900); y.closePath(); y.fill(); }, 16);
+  function drawFG(g, plate, cam) {   // screen-space, parallax 1.6× the camera move, a touch larger when the lens is tight
+    const z = 1 + (cam.z - 1) * 0.5, px = -cam.x * 0.6;
+    g.save(); g.translate(540 + px, 1330); g.scale(z, z); g.drawImage(plate, -700, -900 + 260); g.restore();
+  }
 
   // ── SET: boxing gym (ropes, haze in beams, a dark crowd)
   function gym(g, tl, cool = 0) {
     bg(g, '#0c0a0e', '#140f14', '#070507'); floor(g, '#1c1a20', '#060508', 'rgba(255,255,255,0.12)');
     g.drawImage(bokeh('gym', 1300, 300, 60, ['rgba(255,220,170,A)', 'rgba(255,255,255,A)'], 4, 14, 33), -110, 640);
-    for (let i = 0; i < 12; i++) { const x = -40 + i * 100; g.fillStyle = '#0a090c'; g.beginPath(); g.arc(x, 1060, 34, 0, 6.283); g.fill(); g.fillRect(x - 40, 1080, 80, 140); }
+    for (let i = 0; i < 12; i++) { const x = -40 + i * 100; g.fillStyle = '#0a090c'; g.beginPath(); g.arc(x, 1060 + Math.sin(tl * 2 + i) * 3, 34, 0, 6.283); g.fill(); g.fillRect(x - 40, 1080, 80, 140); }
     beam(g, 380, tl, '255,236,214', 0.13, 220); beam(g, 700, tl + 3, '255,236,214', 0.13, 220);
-    g.strokeStyle = RED; g.lineWidth = 7; for (const y of [F - 330, F - 230, F - 130]) { g.beginPath(); g.moveTo(-200, y); g.lineTo(1300, y); g.stroke(); }
+    g.strokeStyle = RED; g.lineWidth = 7; for (const y of [F - 330, F - 230, F - 130]) { g.beginPath(); g.moveTo(-400, y); g.lineTo(1500, y); g.stroke(); }
     if (cool > 0) { g.fillStyle = `rgba(40,80,140,${0.22 * cool})`; g.fillRect(-500, 300, 2100, 1600); }
   }
+  const RING = { wide: { z: 0.98, cx: 550, cy: F - 300 }, partner: { z: 1.55, cx: 735, cy: F - 430 }, me: { z: 1.55, cx: 365, cy: F - 430 } };
 
-  // ─────────────────────────────── 3 · REACTIVE · the ring: jab → "Too slow." → "Come on!" → charges wild → eats the counter
+  // ─────────────────────────────── 3 · REACTIVE · the ring: jab → "Too slow." → "Come on!" → charges wild → eats the counter → knocked down
   V.actions.z_ringR = function (tl, sc) {
-    const JAB = sc.jab, ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.25, HIT = W(sc, 'R1', 1, true) + 0.35, DOWN = HIT + 0.5;
-    const cx = tl < CHARGE ? 360 + Math.sin(tl * 3) * 10 : tl < HIT ? V.lerp(360, 560, ease.in(seg(tl, CHARGE, HIT - 0.05))) : V.lerp(560, 330, ease.out(seg(tl, HIT, HIT + 0.5)));
+    const JAB = sc.jab, S = W(sc, 'S1a', 0), SE = W(sc, 'S1a', -1, true), ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.25, HIT = W(sc, 'R1', 1, true) + 0.35, DOWN = HIT + 0.5;
+    const shot = shotAt(tl, [[0, { z: 0.96, cx: 550, cy: F - 300 }], [0, { z: 1.04, cx: 550, cy: F - 310 }, S - 0.3], [S - 0.28, RING.partner, 0.32], [SE + 0.02, Object.assign({ r: -0.045 }, RING.me), 0.3],
+      [CHARGE - 0.1, { z: 1.0, cx: 560, cy: F - 300 }, 0.3], [HIT + 0.25, { z: 1.2, cx: 420, cy: F - 250 }, 1.0]]);
+    const cam = camOf(shot, tl); cam.z *= punch(tl, HIT, 0.1, 0.4);
+    const cx = tl < CHARGE ? 365 + Math.sin(tl * 2.2) * 12 : tl < HIT ? V.lerp(365, 560, ease.in(seg(tl, CHARGE, HIT - 0.05))) : V.lerp(560, 340, ease.out(seg(tl, HIT, HIT + 0.55)));
     const r = ME('reactive', { x: cx, beam: 0,
-      pose: tl < JAB ? PO.guard : tl < ROAR ? poseAt(tl, [[JAB, PO.flinch], [JAB + 0.25, PO.guard], [ROAR - 0.1, V.shift(PO.guard, 0, -2)]]) : tl < CHARGE ? PO.shout : tl < HIT ? (Math.floor(tl * 8) % 2 ? PO.wild : PO.wild2) : poseAt(tl, [[HIT, PO.stumble], [DOWN - 0.15, PO.stumble], [DOWN + 0.2, PO.kneel], [99, PO.kneel]]),
+      pose: tl < JAB ? bounce(PO.guard, tl) : tl < ROAR ? poseAt(tl, [[JAB, PO.flinch], [JAB + 0.3, bounce(PO.guard, tl)], [ROAR - 0.15, bounce(V.shift(PO.guard, 0, -2), tl, 0, 3.5, 3.2)]])
+        : tl < CHARGE ? poseAt(tl, [[ROAR, PO.guard], [ROAR + 0.15, PO.shout]]) : tl < HIT ? poseAt(tl, [[CHARGE, PO.shout], [CHARGE + 0.12, PO.wild], [CHARGE + 0.32, PO.wild2], [CHARGE + 0.52, PO.wild], [HIT, PO.wild2]])
+        : poseAt(tl, [[HIT, PO.stumble], [DOWN - 0.1, PO.stumble], [DOWN + 0.25, PO.kneel], [99, alive(PO.kneel, tl)]]),
       expr: tl < JAB + 0.05 ? 'focus' : tl < ROAR ? 'angry' : tl < HIT ? 'shout' : 'dizzy' });
-    const o = ME('other', { x: tl < JAB ? 740 - Math.sin(tl * 3) * 10 : 740, face: -1, beam: 0,
-      pose: tl < JAB + 0.2 ? poseAt(tl, [[0, PO.guard], [JAB - 0.06, PO.jab], [JAB + 0.12, PO.guard]]) : tl < CHARGE ? poseAt(tl, [[JAB + 0.2, PO.guard], [W(sc, 'S1a', 0), PO.wave], [CHARGE, PO.guard]]) : tl < HIT - 0.12 ? PO.slip : poseAt(tl, [[HIT - 0.12, PO.cross2], [HIT + 0.3, PO.guard], [DOWN + 0.1, PO.guard], [DOWN + 0.4, PO.stand]]),
+    const o = ME('other', { x: tl < JAB ? 735 - Math.sin(tl * 2.2) * 12 : tl < HIT - 0.2 ? 735 : 735 + 8 * ease.out(seg(tl, HIT - 0.2, HIT)), face: -1, beam: 0,
+      pose: tl < JAB + 0.25 ? poseAt(tl, [[0, bounce(PO.guard, tl, 0.5)], [JAB - 0.08, PO.jab], [JAB + 0.14, bounce(PO.guard, tl, 0.5)]]) : tl < CHARGE ? poseAt(tl, [[JAB + 0.25, bounce(PO.guard, tl, 0.5)], [S - 0.05, PO.wave], [SE + 0.1, bounce(PO.wave, tl, 0.5, 1.2)], [CHARGE - 0.1, bounce(PO.guard, tl, 0.5)]])
+        : tl < HIT - 0.12 ? poseAt(tl, [[CHARGE, PO.guard], [HIT - 0.3, PO.slip]]) : poseAt(tl, [[HIT - 0.12, PO.cross2], [HIT + 0.3, PO.guard], [DOWN + 0.1, PO.guard], [DOWN + 0.5, alive(PO.stand, tl, 1)]]),
       expr: 'sneer' });
     return {
-      figs: [o, r], shake: (tl > JAB && tl < JAB + 0.08 ? 4 : 0) + (tl > HIT && tl < HIT + 0.16 ? 12 : 0), cam: { z: punch(tl, HIT, 0.1, 0.4) * punch(tl, ROAR, 0.04, 0.3) },
-      back(g) { gym(g, tl); },
+      figs: [o, r], shake: (tl > JAB && tl < JAB + 0.08 ? 4 : 0) + (tl > HIT && tl < HIT + 0.16 ? 12 : 0), cam,
+      back(g) { gym(g, tl); }, mid(g) { dof(g, shot.z); },
       front(g) { impactAt(g, r, tl, HIT); if (tl > JAB - 0.02 && tl < JAB + 0.2) { const h = V.figPoint(r, 'H'); g.save(); g.translate(h[0], h[1]); g.scale(0.4, 0.4); V.impact(g, 0, 0, (tl - JAB) / 0.2); g.restore(); } },
-      overlay(g) { flash(g, tl, HIT, '255,255,255', 0.25); sub(g, sc, tl, { reactive: 360, partner: 740 }); },
+      fg(g) { drawFG(g, ringFG(), cam); },
+      overlay(g) { flash(g, tl, HIT, '255,255,255', 0.25); slug(g, tl, [[0.05, HIT + 0.05, 'THE PRESSURE', 'A hit. Then the taunt.', RED], [HIT + 0.35, 99, 'THE RESULT', 'Knocked down.', RED]]);
+        sub(g, sc, tl, { reactive: 365, partner: 735 }, (t) => camOf(shotAt(t, [[0, RING.wide], [S - 0.28, RING.partner, 0.32], [SE + 0.02, RING.me, 0.3]]), t)); },
     };
   };
 
@@ -193,11 +269,10 @@
   const SCR = { x0: 90, x1: 450, y0: 700, y1: 1000 };
   function office(g, tl, screenOn, plan = 0) {
     bg(g, '#070a12', '#0c1120', '#06070c'); floor(g, '#10131c', '#030305', 'rgba(170,190,255,0.12)');
-    g.save(); g.beginPath(); g.rect(-60, 600, 1200, 460); g.clip(); g.fillStyle = lin(g, 0, 600, 0, 1060, ['#08122a', '#132042']); g.fillRect(-60, 600, 1200, 460);
-    g.drawImage(bokeh('city', 1300, 460, 120, ['rgba(255,190,110,A)', 'rgba(150,200,255,A)', 'rgba(255,255,255,A)'], 4, 18, 61), -110 - tl * 6, 600); g.restore();
-    g.fillStyle = '#0b0d14'; for (const x of [270, 600, 930]) g.fillRect(x - 6, 590, 12, 480);
+    g.save(); g.beginPath(); g.rect(-260, 600, 1600, 460); g.clip(); g.fillStyle = lin(g, 0, 600, 0, 1060, ['#08122a', '#132042']); g.fillRect(-260, 600, 1600, 460);
+    g.drawImage(bokeh('city', 1700, 460, 150, ['rgba(255,190,110,A)', 'rgba(150,200,255,A)', 'rgba(255,255,255,A)'], 4, 18, 61), -310 - tl * 6, 600); g.restore();
+    g.fillStyle = '#0b0d14'; for (const x of [-60, 270, 600, 930, 1260]) g.fillRect(x - 6, 590, 12, 480);
     g.fillStyle = '#0d0f16'; g.fillRect(-500, 1060, 2100, F - 1060);
-    // wall screen
     g.save(); g.fillStyle = '#05060a'; g.strokeStyle = '#2a2e3a'; g.lineWidth = 8; g.fillRect(SCR.x0, SCR.y0, SCR.x1 - SCR.x0, SCR.y1 - SCR.y0); g.strokeRect(SCR.x0, SCR.y0, SCR.x1 - SCR.x0, SCR.y1 - SCR.y0);
     if (screenOn > 0) {
       g.globalAlpha = screenOn; g.fillStyle = '#e9ecf3'; g.fillRect(SCR.x0 + 6, SCR.y0 + 6, SCR.x1 - SCR.x0 - 12, SCR.y1 - SCR.y0 - 12);
@@ -222,7 +297,7 @@
     g.beginPath(); g.moveTo(x - 80, top + 10); g.lineTo(x - 80, F - 4); g.moveTo(x + 80, top + 10); g.lineTo(x + 80, F - 4); g.stroke();
     g.fillStyle = '#d9dce3'; g.strokeStyle = '#16171c'; g.lineWidth = 5; V.roundRect(g, x - 115, top - 6, 230, 18, 6); g.fill(); g.stroke();
     g.fillStyle = '#2b2d36'; g.strokeStyle = '#c9cbd3'; g.lineWidth = 4; V.roundRect(g, x - 56, top - 16, 112, 12, 3); g.fill(); g.stroke();
-    const ang = -0.05 - 1.75 * lid;   // lid hinge at the back-left, angle from flat
+    const ang = -0.05 - 1.75 * lid;
     g.save(); g.translate(x - 54, top - 14); g.rotate(ang); g.fillStyle = '#2b2d36'; V.roundRect(g, 0, -6, 108, 10, 3); g.fill(); g.stroke();
     if (on > 0 && lid > 0.3) { g.globalAlpha = on; g.fillStyle = '#bcd4ff'; g.fillRect(6, 2, 96, 4); }
     g.restore();
@@ -231,77 +306,92 @@
   }
   const tie = (g, G) => { const n = G.neck; g.fillStyle = '#7a1018'; g.strokeStyle = '#16171c'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(n[0] + 1, n[1] + 1); g.lineTo(n[0] + 3.5, n[1] + 6); g.lineTo(n[0] + 2, n[1] + 20); g.lineTo(n[0] - 1, n[1] + 6); g.closePath(); g.fill(); g.stroke(); };
   const BOSSX = 880, ME_X = 520, DESK = 700;
+  const OFF = { wide: { z: 0.95, cx: 500, cy: F - 330 }, screen: { z: 1.3, cx: 330, cy: 870 }, boss: { z: 1.5, cx: 870, cy: F - 430 }, me: { z: 1.5, cx: 525, cy: F - 425 } };
+  const dying = (tl, DIE) => (tl < DIE ? 1 : tl < DIE + 0.3 ? (Math.floor(tl * 40) % 3 ? 0.55 - (tl - DIE) : 0.1) : 0);
 
-  // ─────────────────────────────── 4 · REACTIVE · the office: the screen dies → "They're waiting." → "Are you serious?!" → slam → the boss turns away
+  // ─────────────────────────────── 4 · REACTIVE · the office: the screen dies → "They're waiting." → "Are you serious?!" → slam → the boss walks out
   V.actions.z_officeR = function (tl, sc) {
-    const DIE = sc.die, ARE = W(sc, 'R2', 0), SLAM = W(sc, 'R2', 2) + 0.02, TURN = SLAM + 0.5;
-    const on = tl < DIE ? 1 : tl < DIE + 0.12 ? (Math.floor(tl * 60) % 2 ? 0.7 : 0.15) : 0;
-    const r = ME('reactive', { x: ME_X + (tl > SLAM ? 30 * ease.out(seg(tl, SLAM - 0.2, SLAM)) : tl > ARE ? 30 * ease.out(seg(tl, SLAM - 0.2, SLAM)) : 0), beam: 0.5,
-      face: tl < DIE + 0.1 ? -1 : 1,
-      pose: tl < DIE ? V.set(PO.point, 'hF', [40, -96 + 4 * Math.sin(tl * 5)]) : tl < ARE ? poseAt(tl, [[DIE + 0.05, PO.flinch], [DIE + 0.4, PO.stand]]) : poseAt(tl, [[ARE, PO.handsUp], [SLAM - 0.16, PO.hammerUp], [SLAM, PO.hammerDown], [TURN + 0.3, PO.hammerDown], [TURN + 0.6, PO.facepalm], [99, PO.facepalm]]),
-      expr: tl < DIE ? 'neutral' : tl < ARE ? 'shock' : 'shout' });
-    const b = ME('other', { x: tl < TURN ? BOSSX : V.lerp(BOSSX, 1120, ease.in(seg(tl, TURN + 0.1, TURN + 1.0))), face: tl < TURN ? -1 : 1, beam: 0.35, drawHeld: tie,
-      pose: tl < TURN ? (says(sc, 'B1a', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross) : tl < TURN + 0.1 ? PO.stand : V.walkPose(tl * 9, PO.stand, 9), expr: says(sc, 'B1a', tl) ? 'talk' : 'neutral' });
+    const DIE = sc.die, B = W(sc, 'B1a', 0), ARE = W(sc, 'R2', 0), SLAM = W(sc, 'R2', 2) + 0.02, TURN = SLAM + 0.45;
+    const shot = shotAt(tl, [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, OFF.screen, 0.3], [B - 0.25, OFF.boss, 0.32], [ARE - 0.2, Object.assign({ r: 0.05 }, OFF.me), 0.3],
+      [SLAM + 0.2, { z: 1.0, cx: 620, cy: F - 330 }, 0.5], [TURN + 0.7, { z: 1.16, cx: 560, cy: F - 340 }, 0.9]]);
+    const cam = camOf(shot, tl); cam.z *= punch(tl, SLAM, 0.06, 0.35);
+    const on = dying(tl, DIE);
+    const r = ME('reactive', { x: ME_X + 30 * ease.inOut(seg(tl, ARE, SLAM)), beam: 0.5, face: tl < DIE + 0.15 ? -1 : 1,
+      pose: tl < DIE ? alive(V.set(PO.point, 'hF', [40, -96 + 5 * Math.sin(tl * 4)]), tl) : tl < ARE ? poseAt(tl, [[DIE + 0.05, PO.flinch], [DIE + 0.45, alive(PO.stand, tl)], [ARE - 0.1, alive(V.set(PO.stand, 'hd', [1, -1]), tl)]])
+        : poseAt(tl, [[ARE, PO.handsUp], [SLAM - 0.18, PO.hammerUp], [SLAM, PO.hammerDown], [TURN + 0.25, PO.hammerDown], [TURN + 0.6, PO.facepalm], [99, alive(PO.facepalm, tl)]]),
+      expr: tl < DIE ? 'neutral' : tl < ARE ? 'shock' : tl < TURN + 0.3 ? 'shout' : 'tearful' });
+    const b = ME('other', { x: tl < TURN ? BOSSX : V.lerp(BOSSX, 1180, ease.inOut(seg(tl, TURN + 0.15, TURN + 1.2))), face: tl < TURN ? -1 : 1, beam: 0.35, drawHeld: tie,
+      pose: tl < TURN ? alive(says(sc, 'B1a', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross, tl, 2) : tl < TURN + 0.15 ? PO.stand : V.walkPose((tl - TURN) * 8.5, PO.stand, 10), expr: says(sc, 'B1a', tl) ? 'talk' : tl > ARE ? 'angry' : 'neutral' });
     return {
-      figs: [b, r], shake: tl > SLAM && tl < SLAM + 0.14 ? 8 : 0, cam: { z: punch(tl, SLAM, 0.06, 0.35) },
-      back(g) { office(g, tl, on); },
-      mid(g) { deskLaptop(g, DESK, tl < SLAM - 0.04 ? 1 : 0, on); },
-      overlay(g) { sub(g, sc, tl, { reactive: 520, boss: 880 }); },
+      figs: [b, r], shake: tl > SLAM && tl < SLAM + 0.14 ? 8 : 0, cam,
+      back(g) { office(g, tl, on); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, tl < SLAM - 0.04 ? 1 : 0, on); },
+      fg(g) { drawFG(g, officeFG(), cam); },
+      overlay(g) { slug(g, tl, [[0.42, TURN + 0.1, 'THE PRESSURE', 'The screen dies mid-pitch.', RED], [TURN + 0.35, 99, 'THE RESULT', 'He loses the room.', RED]]);
+        sub(g, sc, tl, { reactive: 525, boss: 870 }, (t) => camOf(shotAt(t, [[0, OFF.wide], [B - 0.25, OFF.boss, 0.32], [ARE - 0.2, OFF.me, 0.3]]), t)); },
     };
   };
 
-  // ─────────────────────────────── 5 · UNREADABLE · the same ring: "Too slow." → he breathes out (time slows) → "Then move." slip + one clean counter
+  // ─────────────────────────────── 5 · UNREADABLE · the same ring: "Too slow." → he breathes out (time slows, the lens closes in) → "Then move." slip + one clean counter
   V.actions.z_ringU = function (tl, sc) {
-    const JAB = sc.jab, BR = W(sc, 'U2', 0), THEN = W(sc, 'U2', 2), MOVE = W(sc, 'U2', 3), HIT = MOVE + 0.06;
-    const slow = V.clamp(seg(tl, BR - 0.1, BR + 0.2)) * (1 - seg(tl, HIT - 0.05, HIT + 0.05));   // 0..1 slow-motion amount (the grade cools)
-    const st = ME('steady', { x: tl < HIT ? 370 : V.lerp(370, 420, ease.out(seg(tl, HIT, HIT + 0.2))), beam: 0,
-      pose: tl < THEN ? V.shift(PO.guard, 0, tl > BR && tl < W(sc, 'U2', 1, true) ? -2.5 * Math.sin(seg(tl, BR, W(sc, 'U2', 1, true)) * Math.PI) : -Math.abs(Math.sin(tl * 6)) * 1.2)
-        : poseAt(tl, [[THEN, PO.guard], [THEN + 0.12, PO.slip], [MOVE - 0.02, PO.slip], [HIT, PO.cross2], [HIT + 0.3, PO.guard], [HIT + 0.6, PO.guard], [HIT + 0.95, PO.stand], [99, PO.stand]]),
+    const JAB = sc.jab, S = W(sc, 'S1b', 0), SE = W(sc, 'S1b', -1, true), BR = W(sc, 'U2', 0), FE = W(sc, 'U2', 1, true), THEN = W(sc, 'U2', 2), MOVE = W(sc, 'U2', 3), HIT = MOVE + 0.06;
+    const slow = V.clamp(seg(tl, BR - 0.1, BR + 0.25)) * (1 - seg(tl, HIT - 0.05, HIT + 0.05));
+    const shot = shotAt(tl, [[0, { z: 0.96, cx: 540, cy: F - 300 }], [0, { z: 1.04, cx: 540, cy: F - 310 }, S - 0.3], [S - 0.28, Object.assign({}, RING.partner, { cx: 690 }), 0.32],
+      [BR - 0.2, { z: 1.75, cx: 375, cy: F - 470 }, 0.7], [THEN - 0.08, { z: 1.15, cx: 530, cy: F - 320 }, 0.25], [HIT + 0.3, { z: 1.08, cx: 480, cy: F - 300 }, 1.0]]);
+    const cam = camOf(shot, tl); cam.z *= punch(tl, HIT, 0.1, 0.4);
+    const st = ME('steady', { x: tl < HIT ? 370 + (tl < BR ? Math.sin(tl * 2.2 + 1) * 8 : 0) : V.lerp(370, 420, ease.out(seg(tl, HIT, HIT + 0.25))), beam: 0,
+      pose: tl < THEN ? (tl > BR - 0.1 ? V.shift(PO.guard, 0, -2.6 * Math.sin(V.clamp(seg(tl, BR, FE + 0.2)) * Math.PI)) : bounce(PO.guard, tl, 0.3, 1.6, 1.6))
+        : poseAt(tl, [[THEN, PO.guard], [THEN + 0.14, PO.slip], [MOVE - 0.03, PO.slip], [HIT, PO.cross2], [HIT + 0.35, PO.guard], [HIT + 0.65, PO.guard], [HIT + 1.0, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]),
       expr: says(sc, 'U2', tl) ? 'talk' : 'focus' });
-    // the second jab comes in slow motion (a long glide from guard to full extension)
-    const o = ME('other', { x: tl < JAB ? 690 - Math.sin(tl * 3) * 10 : tl < HIT ? 690 : V.lerp(690, 850, ease.out(seg(tl, HIT, HIT + 0.55))), face: -1, beam: 0,
-      pose: tl < JAB + 0.25 ? poseAt(tl, [[0, PO.guard], [JAB - 0.05, PO.jab], [JAB + 0.12, PO.guard]]) : tl < BR ? poseAt(tl, [[JAB + 0.25, PO.guard], [W(sc, 'S1b', 0), PO.wave], [BR - 0.05, PO.guard]])
-        : tl < HIT ? poseAt(tl, [[W(sc, 'U2', 1, true) - 0.1, PO.guard], [THEN + 0.22, PO.lunge], [HIT, PO.lunge]]) : poseAt(tl, [[HIT, PO.stumble], [HIT + 0.5, PO.stumble], [HIT + 0.85, PO.kneel], [99, PO.kneel]]),
+    const o = ME('other', { x: tl < JAB ? 690 - Math.sin(tl * 2.2) * 12 : tl < HIT ? 690 : V.lerp(690, 850, ease.out(seg(tl, HIT, HIT + 0.6))), face: -1, beam: 0,
+      pose: tl < JAB + 0.25 ? poseAt(tl, [[0, bounce(PO.guard, tl, 0.5)], [JAB - 0.08, PO.jab], [JAB + 0.14, bounce(PO.guard, tl, 0.5)]]) : tl < BR ? poseAt(tl, [[JAB + 0.25, bounce(PO.guard, tl, 0.5)], [S - 0.05, PO.wave], [SE + 0.1, bounce(PO.wave, tl, 0.5, 1.2)], [BR - 0.05, PO.guard]])
+        : tl < HIT ? poseAt(tl, [[FE - 0.1, PO.guard], [THEN + 0.24, PO.lunge], [HIT, PO.lunge]]) : poseAt(tl, [[HIT, PO.stumble], [HIT + 0.5, PO.stumble], [HIT + 0.85, PO.kneel], [99, alive(PO.kneel, tl)]]),
       expr: tl < HIT ? 'sneer' : 'dizzy' });
     return {
-      figs: [o, st], shake: (tl > JAB && tl < JAB + 0.06 ? 3 : 0) + (tl > HIT && tl < HIT + 0.14 ? 11 : 0), cam: { z: punch(tl, HIT, 0.1, 0.4) * (1 + 0.05 * ease.inOut(slow)) },
-      back(g) { gym(g, tl + 2, slow); },
+      figs: [o, st], shake: (tl > JAB && tl < JAB + 0.06 ? 3 : 0) + (tl > HIT && tl < HIT + 0.14 ? 11 : 0), cam,
+      back(g) { gym(g, tl + 2, slow); }, mid(g) { dof(g, shot.z); },
       front(g) {
-        // the breath out: a slow, cool plume leaving his mouth
-        const bu = seg(tl, BR, BR + 0.85);
+        const bu = seg(tl, BR, BR + 0.9);   // the breath out: a slow, cool plume
         if (bu > 0 && bu < 1) { const h = V.figPoint(st, 'H'); g.save(); g.globalCompositeOperation = 'screen';
           for (let i = 0; i < 6; i++) { const k = V.clamp(bu * 1.4 - i * 0.08); if (k <= 0) continue; glow(g, h[0] + 40 + k * 150 + i * 6, h[1] + 30 - k * 30 + Math.sin(i * 2 + tl * 3) * 8, 22 + k * 60, `rgba(215,232,255,${0.42 * (1 - k)})`); }
           g.restore(); }
         impactAt(g, o, tl, HIT);
       },
+      fg(g) { drawFG(g, ringFG(), cam); },
       overlay(g) {
         if (slow > 0) { g.save(); g.globalAlpha = 0.5 * slow; g.fillStyle = lin(g, 0, 0, 0, V.H, ['rgba(0,10,30,0.6)', 'rgba(0,0,0,0)', 'rgba(0,10,30,0.6)']); g.fillRect(0, 0, V.W, V.H); g.restore(); }
-        flash(g, tl, HIT, '255,255,255', 0.28); sub(g, sc, tl, { steady: 370, partner: 690 });
+        flash(g, tl, HIT, '255,255,255', 0.28);
+        slug(g, tl, [[0.05, HIT + 0.05, 'THE PRESSURE', 'Same hit. Same taunt.', WHITE], [HIT + 0.35, 99, 'THE RESULT', 'One clean shot.', GOLD]]);
+        sub(g, sc, tl, { steady: 370, partner: 690 }, (t) => camOf(shotAt(t, [[0, RING.wide], [S - 0.28, Object.assign({}, RING.partner, { cx: 690 }), 0.32], [BR - 0.2, { z: 1.75, cx: 375, cy: F - 470 }, 0.7]]), t));
       },
     };
   };
 
   // ─────────────────────────────── 6 · UNREADABLE · the same office: the screen dies → "They're waiting." → "Even better." lid closes → "Let me show you." draws the plan → the boss nods
   V.actions.z_officeU = function (tl, sc) {
-    const DIE = sc.die, EVEN = W(sc, 'U1', 0), LET = W(sc, 'U1', 2), SHOW = W(sc, 'U1', 4), NOD = SHOW + 0.25;
-    const on = tl < DIE ? 1 : tl < DIE + 0.12 ? (Math.floor(tl * 60) % 2 ? 0.7 : 0.15) : 0;
-    const lid = 1 - ease.inOut(seg(tl, EVEN + 0.05, EVEN + 0.5));
-    const draw = ease.inOut(seg(tl, LET + 0.15, sc.dur - 0.25));
-    const walk = seg(tl, EVEN + 0.55, LET + 0.2);
+    const DIE = sc.die, B = W(sc, 'B1b', 0), EVEN = W(sc, 'U1', 0), LET = W(sc, 'U1', 2), SHOW = W(sc, 'U1', 4), NOD = SHOW + 0.35;
+    const shot = shotAt(tl, [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, OFF.screen, 0.3], [B - 0.25, OFF.boss, 0.32], [EVEN - 0.25, { z: 1.4, cx: 590, cy: F - 410 }, 0.32],
+      [LET - 0.05, { z: 1.0, cx: 470, cy: F - 340 }, 0.55], [NOD, { z: 1.14, cx: 560, cy: F - 340 }, 1.0]]);
+    const cam = camOf(shot, tl);
+    const on = dying(tl, DIE);
+    const lid = 1 - ease.inOut(seg(tl, EVEN + 0.05, EVEN + 0.55));
+    const draw = ease.inOut(seg(tl, LET + 0.2, sc.dur - 0.3));
+    const walk = seg(tl, EVEN + 0.6, LET + 0.25);
     const st = ME('steady', { x: V.lerp(ME_X, 470, ease.inOut(walk)), beam: 0.5,
-      face: tl < DIE + 0.3 ? -1 : tl < EVEN + 0.55 ? 1 : -1,
-      pose: tl < DIE ? V.set(PO.point, 'hF', [40, -96 + 4 * Math.sin(tl * 5)]) : tl < EVEN ? poseAt(tl, [[DIE + 0.1, PO.stand], [EVEN - 0.1, V.set(PO.stand, 'hd', [1, 1])]])
-        : tl < EVEN + 0.55 ? poseAt(tl, [[EVEN, V.set(PO.stand, 'hF', [40, -62])], [EVEN + 0.45, V.set(PO.stand, 'hF', [36, -56])]])
-        : walk < 1 ? V.walkPose(tl * 9, PO.stand, 9) : poseAt(tl, [[LET + 0.2, V.set(PO.point, 'hF', [40, -96])], [LET + 0.5, V.set(PO.point, 'hF', [44, -86 + 8 * Math.sin(draw * 8)])], [9, V.set(PO.point, 'hF', [44, -80])]]),
+      face: tl < DIE + 0.35 ? -1 : tl < EVEN + 0.6 ? 1 : -1,
+      pose: tl < DIE ? alive(V.set(PO.point, 'hF', [40, -96 + 5 * Math.sin(tl * 4)]), tl) : tl < EVEN ? poseAt(tl, [[DIE + 0.1, alive(PO.stand, tl)], [EVEN - 0.1, alive(V.set(PO.stand, 'hd', [1, 1]), tl)]])
+        : tl < EVEN + 0.6 ? poseAt(tl, [[EVEN, V.set(PO.stand, 'hF', [40, -62])], [EVEN + 0.5, V.set(PO.stand, 'hF', [36, -56])]])
+        : walk < 1 ? V.walkPose(tl * 8.5, PO.stand, 9) : poseAt(tl, [[LET + 0.25, V.set(PO.point, 'hF', [40, -96])], [LET + 0.55, V.set(PO.point, 'hF', [44, -86 + 8 * Math.sin(draw * 8)])], [9, V.set(PO.point, 'hF', [44, -80])]]),
       expr: says(sc, 'U1', tl) ? 'talk' : 'neutral', headTilt: tl > DIE + 0.3 && tl < EVEN ? 0.06 : 0 });
-    const nod = tl > NOD ? Math.sin(seg(tl, NOD, NOD + 0.5) * Math.PI * 2) * 2.5 : 0;
+    const nod = tl > NOD ? Math.sin(seg(tl, NOD, NOD + 0.6) * Math.PI * 2) * 2.5 : 0;
     const b = ME('other', { x: BOSSX, face: -1, beam: 0.35, drawHeld: tie,
-      pose: tl < NOD - 0.2 ? (says(sc, 'B1b', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross) : V.set(PO.stand, 'hd', [0, nod]), expr: says(sc, 'B1b', tl) ? 'talk' : tl > NOD ? 'smile' : 'neutral' });
+      pose: tl < NOD - 0.25 ? alive(says(sc, 'B1b', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross, tl, 2) : poseAt(tl, [[NOD - 0.25, PO.cross], [NOD + 0.1, V.set(PO.stand, 'hd', [0, nod])], [99, V.set(alive(PO.stand, tl, 2), 'hd', [0, nod])]]),
+      expr: says(sc, 'B1b', tl) ? 'talk' : tl > NOD ? 'smile' : 'neutral' });
     return {
-      figs: [b, st], cam: { z: 1 + 0.03 * ease.inOut(seg(tl, LET, sc.dur)) },
-      back(g) { office(g, tl, on, draw); },
-      mid(g) { deskLaptop(g, DESK, lid, on); },
-      overlay(g) { sub(g, sc, tl, { steady: 470, boss: 880 }); },
+      figs: [b, st], cam,
+      back(g) { office(g, tl, on, draw); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, lid, on); },
+      fg(g) { drawFG(g, officeFG(), cam); },
+      overlay(g) { slug(g, tl, [[0.42, NOD - 0.05, 'THE PRESSURE', 'Same dead screen.', WHITE], [NOD + 0.15, 99, 'THE RESULT', 'He owns the room.', GOLD]]);
+        sub(g, sc, tl, { steady: 520, boss: 870 }, (t) => camOf(shotAt(t, [[0, OFF.wide], [B - 0.25, OFF.boss, 0.32], [EVEN - 0.25, { z: 1.4, cx: 590, cy: F - 410 }, 0.32]]), t)); },
     };
   };
 

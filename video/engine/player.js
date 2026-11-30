@@ -35,16 +35,51 @@
     return sc[sc.length - 1];
   }
 
+  // ── temporal pose smoothing (episode.smooth = sigma seconds): every numeric field of every figure (pose joints, x, y,
+  //    gestures, expressions) is averaged over a short gaussian window of the action's own timeline, so keyframed
+  //    poses ease in and out with natural follow-through instead of snapping. The centre sample keeps everything else.
+  let dissolveCanvas = null;
+  const SMOOTH_SKIP = new Set(['face', 'kind', 'expr', 'depth', 'outfit', 'mouth', 'blink']);
+  function avgInto(c, samples, w) {
+    for (const k of Object.keys(c)) {
+      if (SMOOTH_SKIP.has(k)) continue;
+      const v = c[k];
+      if (typeof v === 'number') {
+        let s = 0, ws = 0; for (let j = 0; j < samples.length; j++) { const x = samples[j] && samples[j][k]; if (typeof x === 'number' && isFinite(x)) { s += x * w[j]; ws += w[j]; } }
+        if (ws > 0) c[k] = s / ws;
+      } else if (Array.isArray(v) && v.length && typeof v[0] === 'number') {
+        const o = v.slice(); for (let e = 0; e < v.length; e++) { let s = 0, ws = 0; for (let j = 0; j < samples.length; j++) { const a = samples[j] && samples[j][k]; if (Array.isArray(a) && typeof a[e] === 'number') { s += a[e] * w[j]; ws += w[j]; } } if (ws > 0) o[e] = s / ws; }
+        c[k] = o;
+      } else if (v && typeof v === 'object' && !Array.isArray(v) && typeof v !== 'function') {
+        const o = Object.assign({}, v); avgInto(o, samples.map((x) => x && x[k]), w); c[k] = o;
+      }
+    }
+  }
+  function smoothed(act, tl, sc, ep) {
+    const st = act(tl, sc, ep) || {};
+    const sig = sc.smooth != null ? sc.smooth : ep.smooth;
+    if (!sig || !st.figs || !st.figs.length) return st;
+    const offs = [-2, -1.33, -0.67, 0.67, 1.33, 2].map((m) => m * sig), w = [1, ...offs.map((o) => Math.exp(-0.5 * (o / sig) ** 2))];
+    const others = offs.map((o) => (act(Math.max(0, tl + o), sc, ep) || {}).figs || []);
+    st.figs = st.figs.map((f, n) => {
+      if (f.sharp) return f;
+      const c = Object.assign({}, f), samples = [f, ...others.map((fs) => fs[n])];
+      if (samples.some((x) => x && x.kind !== f.kind)) return f;
+      avgInto(c, samples, w); return c;
+    });
+    return st;
+  }
+
   V.renderFrame = function (i, g, opts = {}) {
     const ep = V.ep;
     g = g || V.ctx;
     const t = i / ep.fps;
-    const sc = sceneAt(t);
+    const sc = opts.scene || sceneAt(t);
     const tl = t - sc.start;
     const act = V.actions[sc.action];
     if (!act) throw new Error('Unknown action ' + sc.action);
     // scene.speed > 1 plays the scene's choreography faster (dur is the real, shortened length)
-    const st = act(tl * (sc.speed || 1), sc, ep) || {};
+    const st = smoothed(act, tl * (sc.speed || 1), sc, ep);
     const figs = st.figs || [];
     const back = figs.filter((f) => f.depth === 'back');
     const main = figs.filter((f) => f.depth !== 'back');
@@ -68,6 +103,7 @@
     let z = anim(zs), px = anim(cam.x), py = anim(cam.y);
     if (st.cam) { z *= st.cam.z || 1; px += st.cam.x || 0; py += st.cam.y || 0; }   // per-frame camera beats from the action (punch-ins, whips)
     V.cam = { z, px, py };
+    if (st.cam && st.cam.r) { g.translate(540, 945); g.rotate(st.cam.r); g.translate(-540, -945); }   // camera roll (dutch angle)
     g.translate(540, V.FLOOR); g.scale(z, z); g.translate(-540 - px, -V.FLOOR - py);
     g.translate(540 + V.hash(i, 3) * shake, 1180 + V.hash(i, 4) * shake); g.scale(push, push); g.translate(-540, -1180);
     (V.sets[sc.set] || V.sets.stage)(g, t);
@@ -103,6 +139,18 @@
     if (ep.captions && !sc.noCaption) V.drawCaptions(g, t);   // scene-authored caption cards (instant line pop + spoken-word highlights)
     if (st.overlay) st.overlay(g);
     drawTransition(g, t);
+    // scene.dissolve = d: the outgoing shot keeps playing and dissolves (with a slight push) into this one over d seconds
+    if (sc.dissolve && !opts.scene && tl < sc.dissolve) {
+      const k = V.ep.scenes.indexOf(sc), prev = V.ep.scenes[k - 1];
+      if (prev) {
+        if (!dissolveCanvas) dissolveCanvas = V.makeCanvas(V.W, V.H);
+        const dg = dissolveCanvas.getContext('2d'); dg.setTransform(1, 0, 0, 1, 0, 0); dg.clearRect(0, 0, V.W, V.H);
+        V.renderFrame(i, dg, { scene: prev, noGrain: true });
+        const u = V.ease.inOut(V.clamp(tl / sc.dissolve)), sc2 = 1 + 0.035 * u;
+        g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1 - u;
+        g.translate(540, 945); g.scale(sc2, sc2); g.translate(-540, -945); g.drawImage(dissolveCanvas, 0, 0); g.restore();
+      }
+    }
     // opening fade from black (episode.fadeIn seconds) and closing fade to black (episode.fadeOut)
     if (ep.fadeIn && t < ep.fadeIn) { g.fillStyle = `rgba(0,0,0,${(1 - V.ease.inOut(t / ep.fadeIn)).toFixed(3)})`; g.fillRect(0, 0, V.W, V.H); }
     if (ep.fadeOut && t > ep.duration - ep.fadeOut) { g.fillStyle = `rgba(0,0,0,${V.ease.inOut(V.clamp((t - (ep.duration - ep.fadeOut)) / ep.fadeOut)).toFixed(3)})`; g.fillRect(0, 0, V.W, V.H); }
@@ -118,7 +166,7 @@
     if (tr.type === 'fade') {
       for (const c of V.ep.cuts) {
         const k = V.ep.scenes.findIndex((s) => s.id === c.scene);
-        if (V.ep.scenes[k].cut === 'hard') continue;   // scene.cut = 'hard': straight cut (e.g. a punch-in mid-sentence)
+        if (V.ep.scenes[k].cut === 'hard' || V.ep.scenes[k].dissolve) continue;   // scene.cut = 'hard': straight cut; dissolves are drawn in renderFrame
         const pre = V.ep.scenes[k - 1].fadeOut || tr.pre, post = V.ep.scenes[k].fadeIn || tr.post;
         const d = t - c.t;
         const a = d < 0 ? 1 + d / pre : 1 - d / post;
