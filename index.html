@@ -344,11 +344,11 @@ function finish(){
   toBook();
 }
 
-// Straight to the book page, which opens on "You're a ..." with the fix and the checkout button.
+// Straight to the book page, scrolled to the "Who it's for" section.
 // Done as a link click so router.js swaps the page in (TikTok's browser blocks normal page changes).
 function toBook(sent){
   const a = document.createElement("a");
-  a.href = "book.html?type=" + lastType + (sent ? "&sent=1" : "");
+  a.href = "book.html?type=" + lastType + (sent ? "&sent=1" : "") + "#who";   // opens on "Who it's for", his type highlighted
   a.hidden = true;
   document.body.appendChild(a);
   a.click();
