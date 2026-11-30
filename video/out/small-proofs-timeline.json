@@ -1,0 +1,90 @@
+{
+ "title": "small-proofs",
+ "duration": 22.524,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 2.166,
+   "scene": "history"
+  },
+  {
+   "t": 3.497,
+   "scene": "mirror"
+  },
+  {
+   "t": 6.621,
+   "scene": "lace"
+  },
+  {
+   "t": 9.658,
+   "scene": "proofs"
+  },
+  {
+   "t": 14.36,
+   "scene": "jar"
+  },
+  {
+   "t": 17.284,
+   "scene": "cta"
+  }
+ ],
+ "sfx": [
+  {
+   "scene": "proofs",
+   "at": 2.89,
+   "id": "bump",
+   "gain": -14,
+   "args": {
+    "seed": 303,
+    "heavy": 0.6
+   },
+   "t": 12.548
+  }
+ ],
+ "voiceover": {
+  "file": "episodes/ep19-proofs/vo/proofs-final.wav",
+  "at": 0,
+  "gain": 0
+ },
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "v7",
+   "start": 0,
+   "end": 2.166
+  },
+  {
+   "id": "history",
+   "start": 2.166,
+   "end": 3.497
+  },
+  {
+   "id": "mirror",
+   "start": 3.497,
+   "end": 6.621
+  },
+  {
+   "id": "lace",
+   "start": 6.621,
+   "end": 9.658000000000001
+  },
+  {
+   "id": "proofs",
+   "start": 9.658000000000001,
+   "end": 14.360000000000001
+  },
+  {
+   "id": "jar",
+   "start": 14.360000000000001,
+   "end": 17.284000000000002
+  },
+  {
+   "id": "cta",
+   "start": 17.284000000000002,
+   "end": 22.524
+  }
+ ]
+}
