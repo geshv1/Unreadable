@@ -173,14 +173,14 @@
 
   // ─────────────────────────────── 3 · REACTIVE · the ring: jab → "Too slow." → "Come on!" → charges wild → eats the counter
   V.actions.z_ringR = function (tl, sc) {
-    const JAB = 0.12, ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.18, HIT = W(sc, 'R1', 1, true) + 0.06;
-    const cx = tl < CHARGE ? 360 : tl < HIT ? V.lerp(360, 560, ease.in(seg(tl, CHARGE, HIT - 0.05))) : V.lerp(560, 340, ease.out(seg(tl, HIT, HIT + 0.3)));
+    const JAB = sc.jab, ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.25, HIT = W(sc, 'R1', 1, true) + 0.35, DOWN = HIT + 0.42;
+    const cx = tl < CHARGE ? 360 + Math.sin(tl * 3) * 10 : tl < HIT ? V.lerp(360, 560, ease.in(seg(tl, CHARGE, HIT - 0.05))) : V.lerp(560, 330, ease.out(seg(tl, HIT, HIT + 0.5)));
     const r = ME('reactive', { x: cx, beam: 0,
-      pose: tl < JAB ? PO.guard : tl < ROAR ? poseAt(tl, [[JAB, PO.flinch], [JAB + 0.25, PO.guard], [ROAR - 0.1, V.shift(PO.guard, 0, -2)]]) : tl < CHARGE ? PO.shout : tl < HIT ? (Math.floor(tl * 10) % 2 ? PO.wild : PO.wild2) : poseAt(tl, [[HIT, PO.stumble], [HIT + 0.3, PO.stumble]]),
+      pose: tl < JAB ? PO.guard : tl < ROAR ? poseAt(tl, [[JAB, PO.flinch], [JAB + 0.25, PO.guard], [ROAR - 0.1, V.shift(PO.guard, 0, -2)]]) : tl < CHARGE ? PO.shout : tl < HIT ? (Math.floor(tl * 8) % 2 ? PO.wild : PO.wild2) : poseAt(tl, [[HIT, PO.stumble], [DOWN - 0.15, PO.stumble], [DOWN + 0.2, PO.kneel], [99, PO.kneel]]),
       expr: tl < JAB + 0.05 ? 'focus' : tl < ROAR ? 'angry' : tl < HIT ? 'shout' : 'dizzy' });
-    const o = ME('other', { x: tl < HIT - 0.18 ? 740 : 740, face: -1, beam: 0,
-      pose: tl < JAB + 0.2 ? poseAt(tl, [[0, PO.guard], [JAB - 0.06, PO.jab], [JAB + 0.12, PO.guard]]) : tl < CHARGE ? poseAt(tl, [[JAB + 0.2, PO.guard], [W(sc, 'S1a', 0), PO.wave], [CHARGE, PO.guard]]) : tl < HIT - 0.12 ? PO.slip : poseAt(tl, [[HIT - 0.12, PO.cross2], [HIT + 0.3, PO.guard]]),
-      expr: says(sc, 'S1a', tl) ? 'sneer' : 'sneer' });
+    const o = ME('other', { x: tl < JAB ? 740 - Math.sin(tl * 3) * 10 : 740, face: -1, beam: 0,
+      pose: tl < JAB + 0.2 ? poseAt(tl, [[0, PO.guard], [JAB - 0.06, PO.jab], [JAB + 0.12, PO.guard]]) : tl < CHARGE ? poseAt(tl, [[JAB + 0.2, PO.guard], [W(sc, 'S1a', 0), PO.wave], [CHARGE, PO.guard]]) : tl < HIT - 0.12 ? PO.slip : poseAt(tl, [[HIT - 0.12, PO.cross2], [HIT + 0.3, PO.guard], [DOWN + 0.1, PO.guard], [DOWN + 0.4, PO.stand]]),
+      expr: 'sneer' });
     return {
       figs: [o, r], shake: (tl > JAB && tl < JAB + 0.08 ? 4 : 0) + (tl > HIT && tl < HIT + 0.16 ? 12 : 0), cam: { z: punch(tl, HIT, 0.1, 0.4) * punch(tl, ROAR, 0.04, 0.3) },
       back(g) { gym(g, tl); },
@@ -234,14 +234,14 @@
 
   // ─────────────────────────────── 4 · REACTIVE · the office: the screen dies → "They're waiting." → "Are you serious?!" → slam → the boss turns away
   V.actions.z_officeR = function (tl, sc) {
-    const DIE = 0.16, ARE = W(sc, 'R2', 0), SLAM = W(sc, 'R2', 2) + 0.02, TURN = SLAM + 0.3;
+    const DIE = sc.die, ARE = W(sc, 'R2', 0), SLAM = W(sc, 'R2', 2) + 0.02, TURN = SLAM + 0.5;
     const on = tl < DIE ? 1 : tl < DIE + 0.12 ? (Math.floor(tl * 60) % 2 ? 0.7 : 0.15) : 0;
     const r = ME('reactive', { x: ME_X + (tl > SLAM ? 30 * ease.out(seg(tl, SLAM - 0.2, SLAM)) : tl > ARE ? 30 * ease.out(seg(tl, SLAM - 0.2, SLAM)) : 0), beam: 0.5,
       face: tl < DIE + 0.1 ? -1 : 1,
-      pose: tl < DIE ? V.set(PO.point, 'hF', [40, -100]) : tl < ARE ? poseAt(tl, [[DIE + 0.05, PO.flinch], [DIE + 0.35, PO.stand]]) : poseAt(tl, [[ARE, PO.handsUp], [SLAM - 0.14, PO.hammerUp || PO.handsUp], [SLAM, PO.hammerDown || PO.bend], [SLAM + 0.5, PO.hammerDown || PO.bend]]),
+      pose: tl < DIE ? V.set(PO.point, 'hF', [40, -96 + 4 * Math.sin(tl * 5)]) : tl < ARE ? poseAt(tl, [[DIE + 0.05, PO.flinch], [DIE + 0.4, PO.stand]]) : poseAt(tl, [[ARE, PO.handsUp], [SLAM - 0.16, PO.hammerUp], [SLAM, PO.hammerDown], [TURN + 0.3, PO.hammerDown], [TURN + 0.6, PO.facepalm], [99, PO.facepalm]]),
       expr: tl < DIE ? 'neutral' : tl < ARE ? 'shock' : 'shout' });
-    const b = ME('other', { x: tl < TURN ? BOSSX : V.lerp(BOSSX, 1060, ease.in(seg(tl, TURN + 0.1, TURN + 0.7))), face: tl < TURN ? -1 : 1, beam: 0.35, drawHeld: tie,
-      pose: tl < TURN ? (says(sc, 'B1a', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross) : tl < TURN + 0.1 ? PO.stand : V.walkPose(tl * 11, PO.stand, 11), expr: says(sc, 'B1a', tl) ? 'talk' : 'neutral' });
+    const b = ME('other', { x: tl < TURN ? BOSSX : V.lerp(BOSSX, 1120, ease.in(seg(tl, TURN + 0.1, TURN + 1.0))), face: tl < TURN ? -1 : 1, beam: 0.35, drawHeld: tie,
+      pose: tl < TURN ? (says(sc, 'B1a', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross) : tl < TURN + 0.1 ? PO.stand : V.walkPose(tl * 9, PO.stand, 9), expr: says(sc, 'B1a', tl) ? 'talk' : 'neutral' });
     return {
       figs: [b, r], shake: tl > SLAM && tl < SLAM + 0.14 ? 8 : 0, cam: { z: punch(tl, SLAM, 0.06, 0.35) },
       back(g) { office(g, tl, on); },
@@ -252,16 +252,16 @@
 
   // ─────────────────────────────── 5 · UNREADABLE · the same ring: "Too slow." → he breathes out (time slows) → "Then move." slip + one clean counter
   V.actions.z_ringU = function (tl, sc) {
-    const JAB = 0.08, BR = W(sc, 'U2', 0), THEN = W(sc, 'U2', 2), MOVE = W(sc, 'U2', 3), HIT = MOVE + 0.06;
+    const JAB = sc.jab, BR = W(sc, 'U2', 0), THEN = W(sc, 'U2', 2), MOVE = W(sc, 'U2', 3), HIT = MOVE + 0.06;
     const slow = V.clamp(seg(tl, BR - 0.1, BR + 0.2)) * (1 - seg(tl, HIT - 0.05, HIT + 0.05));   // 0..1 slow-motion amount (the grade cools)
     const st = ME('steady', { x: tl < HIT ? 370 : V.lerp(370, 420, ease.out(seg(tl, HIT, HIT + 0.2))), beam: 0,
       pose: tl < THEN ? V.shift(PO.guard, 0, tl > BR && tl < W(sc, 'U2', 1, true) ? -2.5 * Math.sin(seg(tl, BR, W(sc, 'U2', 1, true)) * Math.PI) : -Math.abs(Math.sin(tl * 6)) * 1.2)
-        : poseAt(tl, [[THEN, PO.guard], [THEN + 0.12, PO.slip], [MOVE - 0.02, PO.slip], [HIT, PO.cross2], [HIT + 0.28, PO.guard]]),
+        : poseAt(tl, [[THEN, PO.guard], [THEN + 0.12, PO.slip], [MOVE - 0.02, PO.slip], [HIT, PO.cross2], [HIT + 0.3, PO.guard], [HIT + 0.6, PO.guard], [HIT + 0.95, PO.stand], [99, PO.stand]]),
       expr: says(sc, 'U2', tl) ? 'talk' : 'focus' });
     // the second jab comes in slow motion (a long glide from guard to full extension)
-    const o = ME('other', { x: tl < HIT ? 690 : V.lerp(690, 860, ease.out(seg(tl, HIT, HIT + 0.45))), face: -1, beam: 0,
+    const o = ME('other', { x: tl < JAB ? 690 - Math.sin(tl * 3) * 10 : tl < HIT ? 690 : V.lerp(690, 850, ease.out(seg(tl, HIT, HIT + 0.55))), face: -1, beam: 0,
       pose: tl < JAB + 0.25 ? poseAt(tl, [[0, PO.guard], [JAB - 0.05, PO.jab], [JAB + 0.12, PO.guard]]) : tl < BR ? poseAt(tl, [[JAB + 0.25, PO.guard], [W(sc, 'S1b', 0), PO.wave], [BR - 0.05, PO.guard]])
-        : tl < HIT ? poseAt(tl, [[W(sc, 'U2', 1, true) - 0.1, PO.guard], [THEN + 0.22, PO.lunge], [HIT, PO.lunge]]) : poseAt(tl, [[HIT, PO.stumble], [HIT + 0.4, PO.stumble]]),
+        : tl < HIT ? poseAt(tl, [[W(sc, 'U2', 1, true) - 0.1, PO.guard], [THEN + 0.22, PO.lunge], [HIT, PO.lunge]]) : poseAt(tl, [[HIT, PO.stumble], [HIT + 0.5, PO.stumble], [HIT + 0.85, PO.kneel], [99, PO.kneel]]),
       expr: tl < HIT ? 'sneer' : 'dizzy' });
     return {
       figs: [o, st], shake: (tl > JAB && tl < JAB + 0.06 ? 3 : 0) + (tl > HIT && tl < HIT + 0.14 ? 11 : 0), cam: { z: punch(tl, HIT, 0.1, 0.4) * (1 + 0.05 * ease.inOut(slow)) },
@@ -283,14 +283,14 @@
 
   // ─────────────────────────────── 6 · UNREADABLE · the same office: the screen dies → "They're waiting." → "Even better." lid closes → "Let me show you." draws the plan → the boss nods
   V.actions.z_officeU = function (tl, sc) {
-    const DIE = 0.1, EVEN = W(sc, 'U1', 0), LET = W(sc, 'U1', 2), SHOW = W(sc, 'U1', 4), NOD = SHOW + 0.25;
+    const DIE = sc.die, EVEN = W(sc, 'U1', 0), LET = W(sc, 'U1', 2), SHOW = W(sc, 'U1', 4), NOD = SHOW + 0.25;
     const on = tl < DIE ? 1 : tl < DIE + 0.12 ? (Math.floor(tl * 60) % 2 ? 0.7 : 0.15) : 0;
     const lid = 1 - ease.inOut(seg(tl, EVEN + 0.05, EVEN + 0.5));
     const draw = ease.inOut(seg(tl, LET + 0.15, sc.dur - 0.25));
     const walk = seg(tl, EVEN + 0.55, LET + 0.2);
     const st = ME('steady', { x: V.lerp(ME_X, 470, ease.inOut(walk)), beam: 0.5,
       face: tl < DIE + 0.3 ? -1 : tl < EVEN + 0.55 ? 1 : -1,
-      pose: tl < DIE ? V.set(PO.point, 'hF', [40, -100]) : tl < EVEN ? poseAt(tl, [[DIE + 0.1, PO.stand], [EVEN - 0.1, V.set(PO.stand, 'hd', [1, 1])]])
+      pose: tl < DIE ? V.set(PO.point, 'hF', [40, -96 + 4 * Math.sin(tl * 5)]) : tl < EVEN ? poseAt(tl, [[DIE + 0.1, PO.stand], [EVEN - 0.1, V.set(PO.stand, 'hd', [1, 1])]])
         : tl < EVEN + 0.55 ? poseAt(tl, [[EVEN, V.set(PO.stand, 'hF', [40, -62])], [EVEN + 0.45, V.set(PO.stand, 'hF', [36, -56])]])
         : walk < 1 ? V.walkPose(tl * 9, PO.stand, 9) : poseAt(tl, [[LET + 0.2, V.set(PO.point, 'hF', [40, -96])], [LET + 0.5, V.set(PO.point, 'hF', [44, -86 + 8 * Math.sin(draw * 8)])], [9, V.set(PO.point, 'hF', [44, -80])]]),
       expr: says(sc, 'U1', tl) ? 'talk' : 'neutral', headTilt: tl > DIE + 0.3 && tl < EVEN ? 0.06 : 0 });

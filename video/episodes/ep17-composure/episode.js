@@ -11,71 +11,72 @@ V.EPISODE = {
   panel: { top: 560, bottom: 1330, feather: 70 },
   narrationY: 420, narrationBox: { x0: 80, x1: 940 },
   accent: '#E5212B',
-  transition: { type: 'fade', pre: 0.08, post: 0.08 },
+  transition: { type: 'fade', pre: 0.15, post: 0.15 },
   voiceover: { file: 'episodes/ep17-composure/vo/composure-final.wav', at: 0, gain: 0 },
   loudness: { lufs: -14, tp: -1.5 },
   scenes: [
-    { id: 'pressure', dur: 2.224, set: 'stage', action: 'z_pressure', cam: { zoom: [0.92, 1.049], y: 150, ease: 'inOut' } },   // 0.00s
-    { id: 'two-ways', dur: 2.49, set: 'stage', action: 'z_twoWays', cam: { zoom: [0.874, 0.92], y: 140, ease: 'inOut' } },   // 2.22s
-    { id: 'card-r', dur: 1.111, set: 'stage', action: 'z_cardR', fadeIn: 0.12 },   // 4.71s
-    { id: 'ring-r', dur: 2.527, set: 'stage', action: 'z_ringR', cam: { zoom: [0.874, 0.92], y: 130, ease: 'inOut' } },   // 5.83s
-    { id: 'office-r', dur: 2.435, set: 'stage', action: 'z_officeR', cam: { zoom: [0.846, 0.892], y: 130, ease: 'inOut' } },   // 8.35s
-    { id: 'card-u', dur: 1.496, set: 'stage', action: 'z_cardU', fadeIn: 0.12 },   // 10.79s
-    { id: 'ring-u', dur: 3.371, set: 'stage', action: 'z_ringU', cam: { zoom: [0.874, 0.92], y: 130, ease: 'inOut' } },   // 12.28s
-    { id: 'office-u', dur: 2.88, set: 'stage', action: 'z_officeU', cam: { zoom: [0.846, 0.892], y: 130, ease: 'inOut' } },   // 15.65s
-    { id: 'panic', dur: 2.029, set: 'stage', action: 'z_panic', cam: { zoom: [0.938, 1.012], y: 150, ease: 'inOut' } },   // 18.53s
-    { id: 'cta', dur: 4.459, set: 'stage', action: 'z_cta', cam: { zoom: [0.92, 0.966], y: 140, ease: 'inOut' } },   // 20.56s
+    { id: 'pressure', dur: 2.679, set: 'stage', action: 'z_pressure', cam: { zoom: [0.92, 1.049], y: 150, ease: 'inOut' } },   // 0.00s
+    { id: 'two-ways', dur: 3.021, set: 'stage', action: 'z_twoWays', cam: { zoom: [0.874, 0.92], y: 140, ease: 'inOut' } },   // 2.68s
+    { id: 'card-r', dur: 1.611, set: 'stage', action: 'z_cardR', fadeIn: 0.2 },   // 5.70s
+    { id: 'ring-r', dur: 4.227, set: 'stage', action: 'z_ringR', jab: 0.55, cam: { zoom: [0.874, 0.92], y: 130, ease: 'inOut' } },   // 7.31s
+    { id: 'office-r', dur: 4.045, set: 'stage', action: 'z_officeR', die: 0.6, cam: { zoom: [0.846, 0.892], y: 130, ease: 'inOut' } },   // 11.54s
+    { id: 'card-u', dur: 2.046, set: 'stage', action: 'z_cardU', fadeIn: 0.2 },   // 15.58s
+    { id: 'ring-u', dur: 4.831, set: 'stage', action: 'z_ringU', jab: 0.5, cam: { zoom: [0.874, 0.92], y: 130, ease: 'inOut' } },   // 17.63s
+    { id: 'office-u', dur: 4.67, set: 'stage', action: 'z_officeU', die: 0.6, cam: { zoom: [0.846, 0.892], y: 130, ease: 'inOut' } },   // 22.46s
+    { id: 'panic', dur: 2.611, set: 'stage', action: 'z_panic', cam: { zoom: [0.938, 1.012], y: 150, ease: 'inOut' } },   // 27.13s
+    { id: 'cta', dur: 5.317, set: 'stage', action: 'z_cta', cam: { zoom: [0.92, 0.966], y: 140, ease: 'inOut' } },   // 29.74s
   ],
   narration: [
-    { at: 0.0, times: [0.058, 0.387, 0.676, 0.985], text: "Pressure doesn't change you.", red: ["Pressure"], style: 'outline', size: 74, accent: '#E5212B' },
-    { at: 1.369, times: [0.04, 0.137, 0.639], text: 'It exposes you.', red: ["exposes"], style: 'giant', size: 116, accent: '#E5212B', end: 2.184 },
-    { at: 2.323, times: [0.04, 0.155, 0.465, 0.618], text: 'One reacts with emotion.', red: ["emotion."], style: 'pop', size: 66, accent: '#E5212B' },
-    { at: 3.549, times: [0.04, 0.253, 0.561, 0.755], text: 'Other reacts with logic.', red: ["logic."], style: 'stack', accent: '#F5B942', end: 4.674 },
-    { at: 18.623, times: [0.04, 0.155, 0.484, 0.678, 0.794], text: "The panic isn't the problem.", red: ["problem."], style: 'strike', size: 70, accent: '#E5212B' },
-    { at: 19.841, times: [0.04, 0.35, 0.485], text: 'Obeying it is.', red: ["Obeying"], style: 'underline', size: 92, accent: '#E5212B', end: 20.523 },
-    { at: 20.661, times: [0.04, 0.195, 0.311, 0.465, 0.87, 1.024, 1.16, 1.334], text: "Who are you really, when no one's watching?", red: ["really,"], style: 'quote', size: 64, accent: '#F5B942' },
-    { at: 22.593, times: [0.04, 0.233, 0.349, 0.562, 0.813, 0.967, 1.102, 1.546, 1.681, 1.932], text: 'Take the free quiz from my bio and find out.', red: ["free", "quiz"], style: 'karaoke', size: 54, accent: '#E5212B', end: 24.982 },
+    { at: 0.0, times: [0.06, 0.402, 0.703, 1.024], text: "Pressure doesn't change you.", red: ["Pressure"], style: 'outline', size: 74, accent: '#E5212B' },
+    { at: 1.466, times: [0.04, 0.141, 0.663], text: 'It exposes you.', red: ["exposes"], style: 'giant', size: 116, accent: '#E5212B', end: 2.639 },
+    { at: 2.9, times: [0.04, 0.16, 0.482, 0.642], text: 'One reacts with emotion.', red: ["emotion."], style: 'pop', size: 66, accent: '#E5212B' },
+    { at: 4.186, times: [0.04, 0.261, 0.582, 0.783], text: 'Other reacts with logic.', red: ["logic."], style: 'stack', accent: '#F5B942', end: 5.66 },
+    { at: 27.391, times: [0.04, 0.16, 0.502, 0.703, 0.824], text: "The panic isn't the problem.", red: ["problem."], style: 'strike', size: 70, accent: '#E5212B' },
+    { at: 28.658, times: [0.04, 0.362, 0.502], text: 'Obeying it is.', red: ["Obeying"], style: 'underline', size: 92, accent: '#E5212B', end: 29.701 },
+    { at: 30.011, times: [0.04, 0.201, 0.322, 0.482, 0.904, 1.064, 1.205, 1.386], text: "Who are you really, when no one's watching?", red: ["really,"], style: 'quote', size: 64, accent: '#F5B942' },
+    { at: 32.17, times: [0.04, 0.241, 0.362, 0.583, 0.844, 1.004, 1.145, 1.606, 1.747, 2.008], text: 'Take the free quiz from my bio and find out.', red: ["free", "quiz"], style: 'karaoke', size: 54, accent: '#E5212B', end: 35.018 },
   ],
   dialog: [
-    { id: 'S1a', scene: 'ring-r', who: 'partner', at: 6.136, end: 7.206, text: 'Too slow.' },
-    { id: 'R1', scene: 'ring-r', who: 'reactive', at: 7.216, end: 8.332, text: 'Come on!' },
-    { id: 'B1a', scene: 'office-r', who: 'boss', at: 8.694, end: 9.483, text: "They're waiting." },
-    { id: 'R2', scene: 'office-r', who: 'reactive', at: 9.493, end: 10.767, text: 'Are you serious?!' },
-    { id: 'S1b', scene: 'ring-u', who: 'partner', at: 12.474, end: 13.584, text: 'Too slow.' },
-    { id: 'U2', scene: 'ring-u', who: 'steady', at: 13.594, end: 15.634, text: 'Breathe first. Then move.' },
-    { id: 'B1b', scene: 'office-u', who: 'boss', at: 15.876, end: 16.715, text: "They're waiting." },
-    { id: 'U1', scene: 'office-u', who: 'steady', at: 16.725, end: 18.514, text: 'Even better. Let me show you.' },
+    { id: 'S1a', scene: 'ring-r', who: 'partner', at: 8.192, end: 9.576, text: 'Too slow.' },
+    { id: 'R1', scene: 'ring-r', who: 'reactive', at: 9.592, end: 10.838, text: 'Come on!' },
+    { id: 'B1a', scene: 'office-r', who: 'boss', at: 12.54, end: 13.399, text: "They're waiting." },
+    { id: 'R2', scene: 'office-r', who: 'reactive', at: 13.409, end: 14.833, text: 'Are you serious?!' },
+    { id: 'S1b', scene: 'ring-u', who: 'partner', at: 18.41, end: 19.63, text: 'Too slow.' },
+    { id: 'U2', scene: 'ring-u', who: 'steady', at: 19.64, end: 22.06, text: 'Breathe first. Then move.' },
+    { id: 'B1b', scene: 'office-u', who: 'boss', at: 23.412, end: 24.311, text: "They're waiting." },
+    { id: 'U1', scene: 'office-u', who: 'steady', at: 24.321, end: 26.53, text: 'Even better. Let me show you.' },
   ],
-  vo: {"N1": {"clip": "N1", "scene": "pressure", "at": 0.0, "words": [{"w": "Pressure", "t": 0.058, "e": 0.348}, {"w": "doesn't", "t": 0.387, "e": 0.637}, {"w": "change", "t": 0.676, "e": 0.946}, {"w": "you.", "t": 0.985, "e": 1.062}, {"w": "It", "t": 1.409, "e": 1.448}, {"w": "exposes", "t": 1.506, "e": 1.95}, {"w": "you.", "t": 2.008, "e": 2.104}]}, "N2": {"clip": "N2", "scene": "two-ways", "at": 2.304, "words": [{"w": "One", "t": 2.363, "e": 2.44}, {"w": "reacts", "t": 2.478, "e": 2.748}, {"w": "with", "t": 2.788, "e": 2.884}, {"w": "emotion.", "t": 2.941, "e": 3.27}, {"w": "Other", "t": 3.589, "e": 3.743}, {"w": "reacts", "t": 3.802, "e": 4.072}, {"w": "with", "t": 4.11, "e": 4.227}, {"w": "logic.", "t": 4.304, "e": 4.574}]}, "A1": {"clip": "A1", "scene": "card-r", "at": 4.814, "words": [{"w": "The", "t": 4.875, "e": 4.976}, {"w": "Reactive.", "t": 5.077, "e": 5.725}]}, "S1a": {"clip": "S1", "scene": "ring-r", "at": 6.105, "words": [{"w": "Too", "t": 6.186, "e": 6.91}, {"w": "slow.", "t": 6.99, "e": 7.07}]}, "R1": {"clip": "R1", "scene": "ring-r", "at": 7.185, "words": [{"w": "Come", "t": 7.266, "e": 7.952}, {"w": "on!", "t": 7.972, "e": 8.012}]}, "B1a": {"clip": "B1", "scene": "office-r", "at": 8.692, "words": [{"w": "They're", "t": 8.744, "e": 8.947}, {"w": "waiting.", "t": 8.988, "e": 9.353}]}, "R2": {"clip": "R2", "scene": "office-r", "at": 9.472, "words": [{"w": "Are", "t": 9.543, "e": 9.623}, {"w": "you", "t": 9.684, "e": 9.764}, {"w": "serious?!", "t": 10.005, "e": 10.467}]}, "A2": {"clip": "A2", "scene": "card-u", "at": 10.887, "words": [{"w": "The", "t": 10.948, "e": 11.07}, {"w": "Unreadable.", "t": 11.313, "e": 12.183}]}, "S1b": {"clip": "S1", "scene": "ring-u", "at": 12.443, "words": [{"w": "Too", "t": 12.524, "e": 13.248}, {"w": "slow.", "t": 13.328, "e": 13.408}]}, "U2": {"clip": "U2", "scene": "ring-u", "at": 13.583, "words": [{"w": "Breathe", "t": 13.644, "e": 13.947}, {"w": "first.", "t": 14.028, "e": 14.311}, {"w": "Then", "t": 14.848, "e": 14.99}, {"w": "move.", "t": 15.151, "e": 15.414}]}, "B1b": {"clip": "B1", "scene": "office-u", "at": 15.874, "words": [{"w": "They're", "t": 15.926, "e": 16.129}, {"w": "waiting.", "t": 16.17, "e": 16.535}]}, "U1": {"clip": "U1", "scene": "office-u", "at": 16.714, "words": [{"w": "Even", "t": 16.775, "e": 16.937}, {"w": "better.", "t": 17.017, "e": 17.239}, {"w": "Let", "t": 17.647, "e": 17.769}, {"w": "me", "t": 17.809, "e": 17.89}, {"w": "show", "t": 17.991, "e": 18.152}, {"w": "you.", "t": 18.233, "e": 18.314}]}, "N3": {"clip": "N3", "scene": "panic", "at": 18.614, "words": [{"w": "The", "t": 18.663, "e": 18.721}, {"w": "panic", "t": 18.778, "e": 19.011}, {"w": "isn't", "t": 19.107, "e": 19.281}, {"w": "the", "t": 19.301, "e": 19.378}, {"w": "problem.", "t": 19.417, "e": 19.707}, {"w": "Obeying", "t": 19.881, "e": 20.152}, {"w": "it", "t": 20.191, "e": 20.229}, {"w": "is.", "t": 20.326, "e": 20.403}]}, "N4": {"clip": "N4", "scene": "cta", "at": 20.643, "words": [{"w": "Who", "t": 20.701, "e": 20.779}, {"w": "are", "t": 20.856, "e": 20.932}, {"w": "you", "t": 20.972, "e": 21.049}, {"w": "really,", "t": 21.126, "e": 21.377}, {"w": "when", "t": 21.531, "e": 21.628}, {"w": "no", "t": 21.685, "e": 21.744}, {"w": "one's", "t": 21.821, "e": 21.936}, {"w": "watching?", "t": 21.995, "e": 22.284}, {"w": "Take", "t": 22.633, "e": 22.768}, {"w": "the", "t": 22.826, "e": 22.884}, {"w": "free", "t": 22.942, "e": 23.096}, {"w": "quiz", "t": 23.155, "e": 23.347}, {"w": "from", "t": 23.406, "e": 23.502}, {"w": "my", "t": 23.56, "e": 23.637}, {"w": "bio", "t": 23.695, "e": 23.946}, {"w": "and", "t": 24.139, "e": 24.216}, {"w": "find", "t": 24.274, "e": 24.448}, {"w": "out.", "t": 24.525, "e": 24.602}]}},
+  vo: {"N1": {"clip": "N1", "scene": "pressure", "at": 0.0, "words": [{"w": "Pressure", "t": 0.06, "e": 0.362}, {"w": "doesn't", "t": 0.402, "e": 0.663}, {"w": "change", "t": 0.703, "e": 0.984}, {"w": "you.", "t": 1.024, "e": 1.105}, {"w": "It", "t": 1.506, "e": 1.546}, {"w": "exposes", "t": 1.607, "e": 2.068}, {"w": "you.", "t": 2.129, "e": 2.229}]}, "N2": {"clip": "N2", "scene": "two-ways", "at": 2.879, "words": [{"w": "One", "t": 2.94, "e": 3.02}, {"w": "reacts", "t": 3.06, "e": 3.341}, {"w": "with", "t": 3.382, "e": 3.482}, {"w": "emotion.", "t": 3.542, "e": 3.884}, {"w": "Other", "t": 4.226, "e": 4.386}, {"w": "reacts", "t": 4.447, "e": 4.728}, {"w": "with", "t": 4.768, "e": 4.889}, {"w": "logic.", "t": 4.969, "e": 5.25}]}, "A1": {"clip": "A1", "scene": "card-r", "at": 5.95, "words": [{"w": "The", "t": 6.011, "e": 6.112}, {"w": "Reactive.", "t": 6.213, "e": 6.861}]}, "S1a": {"clip": "S1", "scene": "ring-r", "at": 8.161, "words": [{"w": "Too", "t": 8.242, "e": 8.966}, {"w": "slow.", "t": 9.046, "e": 9.126}]}, "R1": {"clip": "R1", "scene": "ring-r", "at": 9.561, "words": [{"w": "Come", "t": 9.642, "e": 10.328}, {"w": "on!", "t": 10.348, "e": 10.388}]}, "B1a": {"clip": "B1", "scene": "office-r", "at": 12.538, "words": [{"w": "They're", "t": 12.59, "e": 12.793}, {"w": "waiting.", "t": 12.834, "e": 13.199}]}, "R2": {"clip": "R2", "scene": "office-r", "at": 13.388, "words": [{"w": "Are", "t": 13.459, "e": 13.539}, {"w": "you", "t": 13.6, "e": 13.68}, {"w": "serious?!", "t": 13.921, "e": 14.383}]}, "A2": {"clip": "A2", "scene": "card-u", "at": 15.833, "words": [{"w": "The", "t": 15.894, "e": 16.016}, {"w": "Unreadable.", "t": 16.259, "e": 17.129}]}, "S1b": {"clip": "S1", "scene": "ring-u", "at": 18.379, "words": [{"w": "Too", "t": 18.46, "e": 19.184}, {"w": "slow.", "t": 19.264, "e": 19.344}]}, "U2": {"clip": "U2", "scene": "ring-u", "at": 19.629, "words": [{"w": "Breathe", "t": 19.69, "e": 19.993}, {"w": "first.", "t": 20.074, "e": 20.357}, {"w": "Then", "t": 21.044, "e": 21.186}, {"w": "move.", "t": 21.347, "e": 21.61}]}, "B1b": {"clip": "B1", "scene": "office-u", "at": 23.41, "words": [{"w": "They're", "t": 23.462, "e": 23.665}, {"w": "waiting.", "t": 23.706, "e": 24.071}]}, "U1": {"clip": "U1", "scene": "office-u", "at": 24.31, "words": [{"w": "Even", "t": 24.371, "e": 24.533}, {"w": "better.", "t": 24.613, "e": 24.835}, {"w": "Let", "t": 25.413, "e": 25.535}, {"w": "me", "t": 25.575, "e": 25.656}, {"w": "show", "t": 25.757, "e": 25.918}, {"w": "you.", "t": 25.999, "e": 26.08}]}, "N3": {"clip": "N3", "scene": "panic", "at": 27.38, "words": [{"w": "The", "t": 27.431, "e": 27.491}, {"w": "panic", "t": 27.551, "e": 27.793}, {"w": "isn't", "t": 27.893, "e": 28.074}, {"w": "the", "t": 28.094, "e": 28.175}, {"w": "problem.", "t": 28.215, "e": 28.517}, {"w": "Obeying", "t": 28.698, "e": 28.979}, {"w": "it", "t": 29.02, "e": 29.06}, {"w": "is.", "t": 29.16, "e": 29.241}]}, "N4": {"clip": "N4", "scene": "cta", "at": 29.991, "words": [{"w": "Who", "t": 30.051, "e": 30.132}, {"w": "are", "t": 30.212, "e": 30.292}, {"w": "you", "t": 30.333, "e": 30.413}, {"w": "really,", "t": 30.493, "e": 30.754}, {"w": "when", "t": 30.915, "e": 31.015}, {"w": "no", "t": 31.075, "e": 31.136}, {"w": "one's", "t": 31.216, "e": 31.336}, {"w": "watching?", "t": 31.397, "e": 31.698}, {"w": "Take", "t": 32.21, "e": 32.351}, {"w": "the", "t": 32.411, "e": 32.471}, {"w": "free", "t": 32.532, "e": 32.692}, {"w": "quiz", "t": 32.753, "e": 32.953}, {"w": "from", "t": 33.014, "e": 33.114}, {"w": "my", "t": 33.174, "e": 33.254}, {"w": "bio", "t": 33.315, "e": 33.576}, {"w": "and", "t": 33.776, "e": 33.857}, {"w": "find", "t": 33.917, "e": 34.098}, {"w": "out.", "t": 34.178, "e": 34.258}]}},
   sfx: [
     { scene: 'pressure', at: 0.0, id: 'air', gain: -15, args: {"seed": 41, "d": 2.3, "peak": 0.8, "lo": 40, "hi": 260} },
-    { scene: 'pressure', at: 1.486, id: 'bump', gain: -6, args: {"seed": 42, "heavy": 1.6} },
+    { scene: 'pressure', at: 1.587, id: 'bump', gain: -6, args: {"seed": 42, "heavy": 1.6} },
     { scene: 'two-ways', at: 0.02, id: 'air', gain: -20, args: {"seed": 43, "d": 2.4, "peak": 0.5, "lo": 50, "hi": 400} },
     { scene: 'card-r', at: 0.08, id: 'bump', gain: -4, args: {"seed": 44, "heavy": 1.8} },
     { scene: 'card-r', at: 0.08, id: 'air', gain: -12, args: {"seed": 45, "d": 1.1, "peak": 0.05, "lo": 30, "hi": 180} },
-    { scene: 'ring-r', at: 0.12, id: 'punch', gain: -6, args: {"seed": 46, "pan": 0.1} },
-    { scene: 'ring-r', at: 1.491, id: 'scuff', gain: -12, args: {"seed": 47} },
-    { scene: 'ring-r', at: 1.761, id: 'scuff', gain: -14, args: {"seed": 48} },
-    { scene: 'ring-r', at: 2.247, id: 'punch', gain: -2, args: {"seed": 49, "pan": -0.1} },
-    { scene: 'ring-r', at: 2.407, id: 'bump', gain: -9, args: {"seed": 50, "heavy": 1.2} },
-    { scene: 'office-r', at: 0.16, id: 'tick', gain: -16, args: {"seed": 51} },
-    { scene: 'office-r', at: 1.673, id: 'bump', gain: -5, args: {"seed": 52, "heavy": 1.4} },
-    { scene: 'office-r', at: 1.693, id: 'phone_down', gain: -10, args: {"seed": 53} },
+    { scene: 'ring-r', at: 0.55, id: 'punch', gain: -6, args: {"seed": 46, "pan": 0.1} },
+    { scene: 'ring-r', at: 2.381, id: 'scuff', gain: -12, args: {"seed": 47} },
+    { scene: 'ring-r', at: 2.651, id: 'scuff', gain: -14, args: {"seed": 48} },
+    { scene: 'ring-r', at: 3.427, id: 'punch', gain: -2, args: {"seed": 49, "pan": -0.1} },
+    { scene: 'ring-r', at: 3.977, id: 'bump', gain: -9, args: {"seed": 50, "heavy": 1.2} },
+    { scene: 'office-r', at: 0.6, id: 'tick', gain: -16, args: {"seed": 51} },
+    { scene: 'office-r', at: 2.403, id: 'bump', gain: -5, args: {"seed": 52, "heavy": 1.4} },
+    { scene: 'office-r', at: 2.423, id: 'phone_down', gain: -10, args: {"seed": 53} },
     { scene: 'card-u', at: 0.08, id: 'bump', gain: -4, args: {"seed": 54, "heavy": 2.0} },
     { scene: 'card-u', at: 0.08, id: 'air', gain: -11, args: {"seed": 55, "d": 1.5, "peak": 0.05, "lo": 28, "hi": 150} },
-    { scene: 'ring-u', at: 0.08, id: 'bump', gain: -11, args: {"seed": 56, "heavy": 0.8} },
-    { scene: 'ring-u', at: 1.311, id: 'air', gain: -15, args: {"seed": 57, "d": 0.9, "peak": 0.3, "lo": 300, "hi": 2400} },
-    { scene: 'ring-u', at: 2.928, id: 'punch', gain: -1, args: {"seed": 58, "pan": 0.15} },
-    { scene: 'office-u', at: 0.1, id: 'tick', gain: -16, args: {"seed": 59} },
-    { scene: 'office-u', at: 1.485, id: 'phone_down', gain: -14, args: {"seed": 60} },
-    { scene: 'office-u', at: 2.337, id: 'page_flip', gain: -22, args: {"seed": 61, "d": 0.12} },
-    { scene: 'office-u', at: 2.497, id: 'page_flip', gain: -22, args: {"seed": 62, "d": 0.12} },
-    { scene: 'office-u', at: 2.657, id: 'page_flip', gain: -22, args: {"seed": 63, "d": 0.12} },
-    { scene: 'office-u', at: 2.817, id: 'page_flip', gain: -22, args: {"seed": 64, "d": 0.12} },
+    { scene: 'ring-u', at: 0.5, id: 'bump', gain: -11, args: {"seed": 56, "heavy": 0.8} },
+    { scene: 'ring-u', at: 2.011, id: 'air', gain: -15, args: {"seed": 57, "d": 0.9, "peak": 0.3, "lo": 300, "hi": 2400} },
+    { scene: 'ring-u', at: 3.778, id: 'punch', gain: -1, args: {"seed": 58, "pan": 0.15} },
+    { scene: 'office-u', at: 0.6, id: 'tick', gain: -16, args: {"seed": 59} },
+    { scene: 'office-u', at: 2.525, id: 'phone_down', gain: -14, args: {"seed": 60} },
+    { scene: 'office-u', at: 3.497, id: 'page_flip', gain: -22, args: {"seed": 61, "d": 0.12} },
+    { scene: 'office-u', at: 3.737, id: 'page_flip', gain: -22, args: {"seed": 62, "d": 0.12} },
+    { scene: 'office-u', at: 3.977, id: 'page_flip', gain: -22, args: {"seed": 63, "d": 0.12} },
+    { scene: 'office-u', at: 4.217, id: 'page_flip', gain: -22, args: {"seed": 64, "d": 0.12} },
+    { scene: 'office-u', at: 4.457, id: 'page_flip', gain: -22, args: {"seed": 65, "d": 0.12} },
     { scene: 'panic', at: 0.05, id: 'bump', gain: -10, args: {"seed": 66, "heavy": 0.9} },
-    { scene: 'panic', at: 0.42, id: 'bump', gain: -12, args: {"seed": 67, "heavy": 0.8} },
-    { scene: 'panic', at: 1.317, id: 'bump', gain: -6, args: {"seed": 68, "heavy": 1.5} },
+    { scene: 'panic', at: 0.75, id: 'bump', gain: -12, args: {"seed": 67, "heavy": 0.8} },
+    { scene: 'panic', at: 1.538, id: 'bump', gain: -6, args: {"seed": 68, "heavy": 1.5} },
     { scene: 'cta', at: 0.05, id: 'air', gain: -18, args: {"seed": 69, "d": 2.0, "peak": 0.6, "lo": 40, "hi": 300} },
-    { scene: 'cta', at: 2.12, id: 'phone_down', gain: -12, args: {"seed": 70} },
+    { scene: 'cta', at: 2.519, id: 'phone_down', gain: -12, args: {"seed": 70} },
   ],
 };
