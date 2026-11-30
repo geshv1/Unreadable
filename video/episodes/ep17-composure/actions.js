@@ -188,8 +188,8 @@
     return c;
   }
   function camOf(c, tl) {
-    const cx = c.cx + Math.sin(tl * 0.73) * 5, cy = c.cy + Math.sin(tl * 0.91 + 1.3) * 4;
-    return { z: c.z, x: cx - 540, y: cy - F - (PC - F) / c.z, r: c.r + Math.sin(tl * 0.57 + 0.4) * 0.004 };
+    const cx = c.cx + Math.sin(tl * 0.53) * 3, cy = c.cy + Math.sin(tl * 0.71 + 1.3) * 2.5;
+    return { z: c.z, x: cx - 540, y: cy - F - (PC - F) / c.z, r: c.r + Math.sin(tl * 0.41 + 0.4) * 0.0018 };
   }
   // shallow depth of field: the background falls away as the lens gets tighter (drawn between set and figures)
   function dof(g, z) { const a = V.clamp((z - 1.05) / 0.6) * 0.42; if (a > 0) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(4,4,7,${a})`; g.fillRect(0, 0, V.W, V.H); g.restore(); } }
@@ -253,16 +253,16 @@
     g.strokeStyle = RED; g.lineWidth = 7; for (const y of [F - 330, F - 230, F - 130]) { g.beginPath(); g.moveTo(-400, y); g.lineTo(1500, y); g.stroke(); }
     if (cool > 0) { g.fillStyle = `rgba(40,80,140,${0.22 * cool})`; g.fillRect(-500, 300, 2100, 1600); }
   }
-  const RING = { wide: { z: 0.98, cx: 550, cy: F - 300 }, partner: { z: 1.55, cx: 735, cy: F - 430 }, me: { z: 1.55, cx: 365, cy: F - 430 } };
+  const RING = { wide: { z: 0.98, cx: 550, cy: F - 300 }, partner: { z: 1.34, cx: 700, cy: F - 400 }, me: { z: 1.34, cx: 410, cy: F - 400 } };
 
   // ─────────────────────────────── 3 · REACTIVE · the ring: jab → "Too slow." → "Come on!" → charges wild → eats the counter → knocked down
   V.actions.z_ringR = function (T, sc) {
     const JAB = sc.jab, S = W(sc, 'S1a', 0), SE = W(sc, 'S1a', -1, true), ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.25, HIT = W(sc, 'R1', 1, true) + 0.3, DOWN = HIT + 0.3;
     const tl = slowmo(T, HIT - 0.04, HIT + 0.3, 0.32);   // the counter lands in slow motion
-    const KEYS = [[0, { z: 0.96, cx: 550, cy: F - 300 }], [0, { z: 1.04, cx: 550, cy: F - 310 }, S - 0.3], [S - 0.28, RING.partner, 0.32], [SE + 0.02, Object.assign({ r: -0.045 }, RING.me), 0.3],
-      [CHARGE - 0.1, { z: 1.0, cx: 560, cy: F - 300 }, 0.3], [HIT + 0.25, { z: 1.2, cx: 420, cy: F - 250 }, 0.6], [HIT + 0.85, { z: 1.75, cx: 352, cy: F - 330 }, 1.5]];   // then hold on him, down
+    const KEYS = [[0, { z: 0.96, cx: 550, cy: F - 300 }], [0, { z: 1.04, cx: 550, cy: F - 310 }, S - 0.3], [S - 0.45, RING.partner, 0.5], [SE + 0.0, Object.assign({ r: -0.02 }, RING.me), 0.5],
+      [CHARGE - 0.15, { z: 1.0, cx: 560, cy: F - 300 }, 0.4], [HIT + 0.35, { z: 1.12, cx: 430, cy: F - 260 }, 0.7], [HIT + 1.0, { z: 1.48, cx: 360, cy: F - 320 }, 1.8]];   // then hold on him, down
     const shot = shotAt(T, KEYS);
-    const cam = camOf(shot, T); cam.z *= punch(T, HIT, 0.1, 0.4);
+    const cam = camOf(shot, T); cam.z *= punch(T, HIT, 0.035, 0.35);
     const cx = tl < CHARGE ? 365 + Math.sin(tl * 2.2) * 12 : tl < HIT ? V.lerp(365, 560, ease.in(seg(tl, CHARGE, HIT - 0.05))) : V.lerp(560, 340, ease.out(seg(tl, HIT, HIT + 0.55)));
     const r = ME('reactive', { x: cx, beam: 0,
       pose: tl < JAB ? bounce(PO.guard, tl) : tl < ROAR ? poseAt(tl, [[JAB, PO.flinch], [JAB + 0.3, bounce(PO.guard, tl)], [ROAR - 0.15, bounce(V.shift(PO.guard, 0, -2), tl, 0, 3.5, 3.2)]])
@@ -324,16 +324,16 @@
   }
   const tie = (g, G) => { const n = G.neck; g.fillStyle = '#7a1018'; g.strokeStyle = '#16171c'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(n[0] + 1, n[1] + 1); g.lineTo(n[0] + 3.5, n[1] + 6); g.lineTo(n[0] + 2, n[1] + 20); g.lineTo(n[0] - 1, n[1] + 6); g.closePath(); g.fill(); g.stroke(); };
   const BOSSX = 880, ME_X = 520, DESK = 700;
-  const OFF = { wide: { z: 0.95, cx: 500, cy: F - 330 }, screen: { z: 1.3, cx: 330, cy: 870 }, boss: { z: 1.5, cx: 870, cy: F - 430 }, me: { z: 1.5, cx: 525, cy: F - 425 } };
+  const OFF = { wide: { z: 0.95, cx: 500, cy: F - 330 }, screen: { z: 1.3, cx: 330, cy: 870 }, boss: { z: 1.32, cx: 830, cy: F - 410 }, me: { z: 1.32, cx: 560, cy: F - 410 } };
   const dying = (tl, DIE) => (tl < DIE ? 1 : tl < DIE + 0.3 ? (Math.floor(tl * 40) % 3 ? 0.55 - (tl - DIE) : 0.1) : 0);
 
   // ─────────────────────────────── 4 · REACTIVE · the office: the screen dies → "They're waiting." → "Are you serious?!" → slam → the boss walks out
   V.actions.z_officeR = function (tl, sc) {
     const DIE = sc.die, B = W(sc, 'B1a', 0), ARE = W(sc, 'R2', 0), SLAM = W(sc, 'R2', 2) + 0.02, TURN = SLAM + 0.45;
-    const KEYS = [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.08, cx: 420, cy: F - 360 }, 0.25], [B - 0.2, OFF.boss, 0.28], [ARE - 0.2, Object.assign({ r: 0.05 }, OFF.me), 0.3],
-      [SLAM + 0.2, { z: 1.0, cx: 620, cy: F - 330 }, 0.5], [TURN + 0.85, { z: 1.65, cx: 548, cy: F - 430 }, 1.4]];   // the room empties; hold on him
+    const KEYS = [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.06, cx: 430, cy: F - 360 }, 0.4], [B - 0.4, OFF.boss, 0.5], [ARE - 0.35, Object.assign({ r: 0.02 }, OFF.me), 0.5],
+      [SLAM + 0.25, { z: 1.0, cx: 620, cy: F - 330 }, 0.6], [TURN + 1.0, { z: 1.42, cx: 548, cy: F - 410 }, 1.8]];   // the room empties; hold on him
     const shot = shotAt(tl, KEYS);
-    const cam = camOf(shot, tl); cam.z *= punch(tl, SLAM, 0.06, 0.35);
+    const cam = camOf(shot, tl); cam.z *= punch(tl, SLAM, 0.025, 0.3);
     const on = dying(tl, DIE);
     const r = ME('reactive', { x: ME_X + 30 * ease.inOut(seg(tl, ARE, SLAM)), beam: 0.5, face: tl < DIE + 0.15 ? -1 : 1,
       pose: tl < DIE ? alive(V.set(PO.point, 'hF', [40, -96 + 5 * Math.sin(tl * 4)]), tl) : tl < ARE ? poseAt(tl, [[DIE + 0.05, PO.flinch], [DIE + 0.45, alive(PO.stand, tl)], [ARE - 0.1, alive(V.set(PO.stand, 'hd', [1, -1]), tl)]])
@@ -355,13 +355,18 @@
     const JAB = sc.jab, S = W(sc, 'S1b', 0), SE = W(sc, 'S1b', -1, true), BR = W(sc, 'U2', 0), FE = W(sc, 'U2', 1, true), THEN = W(sc, 'U2', 2), MOVE = W(sc, 'U2', 3), HIT = MOVE + 0.06;
     const tl = slowmo(T, HIT - 0.02, HIT + 0.3, 0.32);   // the clean shot, in slow motion
     const slow = V.clamp(seg(T, BR - 0.1, BR + 0.25)) * (1 - seg(T, HIT - 0.05, HIT + 0.05));
-    const KEYS = [[0, { z: 0.96, cx: 540, cy: F - 300 }], [0, { z: 1.04, cx: 540, cy: F - 310 }, S - 0.3], [S - 0.28, Object.assign({}, RING.partner, { cx: 690 }), 0.32],
-      [BR - 0.2, { z: 1.75, cx: 375, cy: F - 470 }, 0.7], [THEN - 0.08, { z: 1.15, cx: 530, cy: F - 320 }, 0.25], [HIT + 0.3, { z: 1.1, cx: 480, cy: F - 300 }, 0.6], [HIT + 0.9, { z: 1.7, cx: 425, cy: F - 470 }, 1.5]];   // then his face: nothing to prove
+    const KEYS = [[0, { z: 0.96, cx: 540, cy: F - 300 }], [0, { z: 1.04, cx: 540, cy: F - 310 }, S - 0.3], [S - 0.45, Object.assign({}, RING.partner, { cx: 670 }), 0.5],
+      [BR - 0.3, { z: 1.5, cx: 390, cy: F - 440 }, 1.0], [THEN - 0.12, { z: 1.12, cx: 530, cy: F - 320 }, 0.32], [HIT + 0.35, { z: 1.08, cx: 480, cy: F - 300 }, 0.7], [HIT + 1.0, { z: 1.45, cx: 430, cy: F - 440 }, 1.8]];   // then his face: nothing to prove
     const shot = shotAt(T, KEYS);
-    const cam = camOf(shot, T); cam.z *= punch(T, HIT, 0.1, 0.4);
-    const st = ME('steady', { x: tl < HIT ? 370 + (tl < BR ? Math.sin(tl * 2.2 + 1) * 8 : 0) : V.lerp(370, 420, ease.out(seg(tl, HIT, HIT + 0.25))), beam: 0,
-      pose: tl < THEN ? (tl > BR - 0.1 ? V.shift(PO.guard, 0, -2.6 * Math.sin(V.clamp(seg(tl, BR, FE + 0.2)) * Math.PI)) : bounce(PO.guard, tl, 0.3, 1.6, 1.6))
-        : poseAt(tl, [[THEN, PO.guard], [THEN + 0.14, PO.slip], [MOVE - 0.03, PO.slip], [HIT, PO.cross2], [HIT + 0.35, PO.guard], [HIT + 0.65, PO.guard], [HIT + 1.0, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]),
+    const cam = camOf(shot, T); cam.z *= punch(T, HIT, 0.035, 0.35);
+    // he settles instead of tensing: shoulders drop and the chin lowers on the exhale, a slow sway, then the slip carries
+    // straight into the counter with follow-through, and he comes back to a loose, unbothered stance
+    const ex = Math.sin(V.clamp(seg(tl, BR, FE + 0.3)) * Math.PI), sway = Math.sin(tl * 1.4) * 0.9;
+    const breathing = () => { const p = V.shift(PO.guard, -1.2 * ex + sway, 2.4 * ex); p.hd = [0.8 * ex, 1.8 * ex]; p.hF = [p.hF[0] + sway * 0.6, p.hF[1] + 2.2 * ex]; p.hB = [p.hB[0] + sway * 0.4, p.hB[1] + 2.6 * ex]; return p; };
+    const st = ME('steady', { x: tl < HIT ? 370 + (tl < BR ? Math.sin(tl * 1.9 + 1) * 9 : sway * 2) : V.lerp(370, 396, ease.inOut(seg(tl, HIT + 0.1, HIT + 0.7))), beam: 0,
+      pose: tl < BR - 0.15 ? bounce(PO.guard, tl, 0.3, 1.7, 1.5) : tl < THEN ? poseAt(tl, [[BR - 0.15, bounce(PO.guard, tl, 0.3, 1.7, 1.5)], [BR + 0.2, breathing()], [99, breathing()]])
+        : poseAt(tl, [[THEN, breathing()], [THEN + 0.18, PO.slip], [MOVE - 0.05, V.shift(PO.slip, 2, 0)], [HIT, PO.cross2], [HIT + 0.16, V.shift(PO.cross2, 2.5, -1)],
+          [HIT + 0.5, PO.guard], [HIT + 0.9, V.shift(PO.guard, 0, 1.5)], [HIT + 1.35, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]),
       expr: says(sc, 'U2', T) ? 'talk' : T > HIT + 1.0 ? 'neutral' : 'focus' });
     const o = ME('other', { x: tl < JAB ? 690 - Math.sin(tl * 2.2) * 12 : tl < HIT ? 690 : V.lerp(690, 850, ease.out(seg(tl, HIT, HIT + 0.6))), face: -1, beam: 0,
       pose: tl < JAB + 0.25 ? poseAt(tl, [[0, bounce(PO.guard, tl, 0.5)], [JAB - 0.08, PO.jab], [JAB + 0.14, bounce(PO.guard, tl, 0.5)]]) : tl < BR ? poseAt(tl, [[JAB + 0.25, bounce(PO.guard, tl, 0.5)], [S - 0.05, PO.wave], [SE + 0.1, bounce(PO.wave, tl, 0.5, 1.2)], [BR - 0.05, PO.guard]])
@@ -391,20 +396,25 @@
   // ─────────────────────────────── 6 · UNREADABLE · the same office: the screen dies → "They're waiting." → "Even better." lid closes → "Let me show you." draws the plan → the boss nods
   V.actions.z_officeU = function (tl, sc) {
     const DIE = sc.die, B = W(sc, 'B1b', 0), EVEN = W(sc, 'U1', 0), LET = W(sc, 'U1', 2), SHOW = W(sc, 'U1', 4), NOD = SHOW + 0.35;
-    const KEYS = [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.08, cx: 420, cy: F - 360 }, 0.25], [B - 0.2, OFF.boss, 0.28], [EVEN - 0.25, { z: 1.4, cx: 590, cy: F - 410 }, 0.32],
-      [LET - 0.05, { z: 1.0, cx: 470, cy: F - 340 }, 0.55], [NOD + 0.15, { z: 1.5, cx: 470, cy: F - 430 }, 1.4]];   // the plan behind him, the boss in, hold
+    const KEYS = [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.06, cx: 430, cy: F - 360 }, 0.4], [B - 0.4, OFF.boss, 0.5], [EVEN - 0.4, { z: 1.28, cx: 600, cy: F - 400 }, 0.5],
+      [LET - 0.1, { z: 1.0, cx: 470, cy: F - 340 }, 0.7], [NOD + 0.2, { z: 1.36, cx: 450, cy: F - 410 }, 1.8]];   // the plan behind him, the boss in, hold
     const shot = shotAt(tl, KEYS);
     const cam = camOf(shot, tl);
     const on = dying(tl, DIE);
     const lid = 1 - ease.inOut(seg(tl, EVEN + 0.05, EVEN + 0.55));
     const draw = ease.inOut(seg(tl, LET + 0.2, sc.dur - 0.3));
     const walk = seg(tl, EVEN + 0.6, LET + 0.25);
+    // presenting → the screen dies → he takes it in (head tilt, a breath) → leans and closes the lid on "Even better."
+    // → straightens, walks to the dead screen → draws, with his weight and his free hand alive the whole time
+    const lean = V.set(V.shift(PO.stand, 5, 4), 'hF', [44, -60]);
     const st = ME('steady', { x: V.lerp(ME_X, 470, ease.inOut(walk)), beam: 0.5,
-      face: tl < DIE + 0.35 ? -1 : tl < EVEN + 0.6 ? 1 : -1,
-      pose: tl < DIE ? alive(V.set(PO.point, 'hF', [40, -96 + 5 * Math.sin(tl * 4)]), tl) : tl < EVEN ? poseAt(tl, [[DIE + 0.1, alive(PO.stand, tl)], [EVEN - 0.1, alive(V.set(PO.stand, 'hd', [1, 1]), tl)]])
-        : tl < EVEN + 0.6 ? poseAt(tl, [[EVEN, V.set(PO.stand, 'hF', [40, -62])], [EVEN + 0.5, V.set(PO.stand, 'hF', [36, -56])]])
-        : walk < 1 ? V.walkPose(tl * 8.5, PO.stand, 9) : poseAt(tl, [[LET + 0.25, V.set(PO.point, 'hF', [40, -96])], [LET + 0.55, V.set(PO.point, 'hF', [44, -86 + 8 * Math.sin(draw * 8)])], [9, V.set(PO.point, 'hF', [44, -80])]]),
-      expr: says(sc, 'U1', tl) ? 'talk' : 'neutral', headTilt: tl > DIE + 0.3 && tl < EVEN ? 0.06 : 0 });
+      face: tl < DIE + 0.45 ? -1 : tl < EVEN + 0.62 ? 1 : -1,
+      pose: tl < DIE ? alive(V.set(V.shift(PO.point, -1.5, 0), 'hF', [40 + 3 * Math.sin(tl * 2.3), -96 + 5 * Math.sin(tl * 3.1)]), tl)
+        : tl < EVEN ? poseAt(tl, [[DIE + 0.05, V.set(PO.point, 'hF', [36, -90])], [DIE + 0.45, alive(V.set(PO.stand, 'hd', [-1, 1]), tl)], [B, alive(V.set(PO.stand, 'hd', [1, 0.5]), tl)], [EVEN - 0.15, alive(V.set(PO.stand, 'hd', [1, 1]), tl)]])
+        : tl < EVEN + 0.62 ? poseAt(tl, [[EVEN, V.set(V.shift(PO.stand, 2, 1), 'hF', [36, -66])], [EVEN + 0.22, lean], [EVEN + 0.5, lean], [EVEN + 0.62, alive(PO.stand, tl)]])
+        : walk < 1 ? V.walkPose(tl * 8, PO.stand, 9)
+        : poseAt(tl, [[LET + 0.25, alive(V.set(PO.point, 'hF', [40, -96]), tl)], [LET + 0.6, alive(V.set(PO.point, 'hF', [44 + 3 * Math.sin(draw * 11), -86 + 8 * Math.sin(draw * 8)]), tl)], [9, alive(V.set(PO.point, 'hF', [42, -82]), tl)]]),
+      expr: says(sc, 'U1', tl) ? 'talk' : 'neutral', headTilt: tl > DIE + 0.3 && tl < EVEN ? 0.07 : 0 });
     const nod = tl > NOD ? Math.sin(seg(tl, NOD, NOD + 0.6) * Math.PI * 2) * 2.5 : 0;
     const b = ME('other', { x: BOSSX, face: -1, beam: 0.35, drawHeld: tie,
       pose: tl < NOD - 0.25 ? alive(says(sc, 'B1b', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross, tl, 2) : poseAt(tl, [[NOD - 0.25, PO.cross], [NOD + 0.1, V.set(PO.stand, 'hd', [0, nod])], [99, V.set(alive(PO.stand, tl, 2), 'hd', [0, nod])]]),
@@ -420,11 +430,18 @@
 
   // ─────────────────────────────── 7 · "The panic isn't the problem. Obeying it is." — the alarm spins behind him; he doesn't move. On "Obeying" it cuts.
   V.actions.z_panic = function (tl, sc) {
-    const OB = W(sc, 'N3', 5), PROB = W(sc, 'N3', 4);
+    // the verdict. He arrives head down, arms folded; lifts his eyes to the lens on "panic"; a slow head shake through
+    // "isn't the problem"; then steps in on "Obeying" with one hard, measured chop — the alarm dies with it; he settles, folds his arms.
+    const T0 = W(sc, 'N3', 0), PAN = W(sc, 'N3', 1), ISN = W(sc, 'N3', 2), PROB = W(sc, 'N3', 4), OB = W(sc, 'N3', 5), IS = W(sc, 'N3', 7, true);
     const alarm = 1 - ease.out(seg(tl, OB - 0.02, OB + 0.12));
-    const n = host(tl, sc, { gesture: V.frontGesture(tl, [[0, 'lowPalm'], [OB - 0.12, 'chop']]), firm: tl > OB - 0.1, calm: true, narrow: tl > OB ? 0.3 : 0.1, smile: false, s: 1.13 });
+    const step = ease.inOut(seg(tl, OB - 0.2, OB + 0.25));
+    const shake = tl > ISN && tl < PROB + 0.35 ? 0.16 * Math.sin(seg(tl, ISN, PROB + 0.35) * Math.PI * 2) * Math.sin(seg(tl, ISN, PROB + 0.35) * Math.PI) : 0;
+    const n = host(tl, sc, { gesture: V.frontGesture(tl, [[0, 'fold'], [ISN - 0.1, 'lowPalm'], [OB - 0.14, 'chop'], [IS + 0.45, 'fold']]),
+      look: tl < PAN - 0.1 ? [0, 0.75] : [0, 0], browUp: tl > PAN && tl < PAN + 0.6 ? 1 : 0, yaw: shake,
+      firm: tl > PAN - 0.1, calm: true, narrow: tl > OB ? 0.42 : tl > PAN ? 0.15 : 0.3, smile: false, smirk: tl > IS + 0.5 ? 0.3 : 0,
+      nod: tl < PAN - 0.1 ? 2.2 : V.narratorLife(tl + sc.start).nod, s: V.lerp(1.1, 1.2, step), y: F + 6 * step });
     return {
-      figs: [n], cam: { z: punch(tl, OB, 0.07, 0.4) * (1 + 0.04 * ease.inOut(seg(tl, 0, OB))) },
+      figs: [n], cam: { z: punch(tl, OB, 0.03, 0.4) * (1 + 0.05 * ease.inOut(seg(tl, 0, OB + 0.5))) },
       back(g) {
         bg(g, '#0a0607', '#120809', '#060404'); floor(g, '#120909', '#030202');
         const pulse = 0.5 + 0.5 * Math.cos(tl * 2 * Math.PI * 2.2);
@@ -476,10 +493,15 @@
   V.actions.z_cta = function (tl, sc) {
     const YOU = W(sc, 'N4', 2), WHEN = W(sc, 'N4', 4), TAKE = W(sc, 'N4', 8), QUIZ = W(sc, 'N4', 11), FIND = W(sc, 'N4', 16);
     const dim = ease.inOut(seg(tl, WHEN - 0.05, WHEN + 0.5)) * (1 - 0.6 * ease.out(seg(tl, TAKE - 0.1, TAKE + 0.3)));
-    const n = host(tl, sc, { x: V.lerp(540, 320, ease.inOut(seg(tl, TAKE - 0.15, TAKE + 0.3))), s: 1.1,
-      gesture: V.frontGesture(tl, [[0, 'idle'], [YOU - 0.15, 'point'], [WHEN + 0.1, 'steeple'], [TAKE - 0.1, 'present'], [FIND - 0.15, 'point']]),
+    // he leans in for the question and points; on "when no one's watching" his eyes leave you for a beat (the empty room);
+    // then he steps aside and hands you the quiz, and closes pointing back at you with a half smile
+    const leanIn = ease.inOut(seg(tl, YOU - 0.2, YOU + 0.2)) * (1 - ease.inOut(seg(tl, TAKE - 0.2, TAKE + 0.2)));
+    const glance = tl > WHEN - 0.05 && tl < W(sc, 'N4', 7, true) + 0.1;
+    const n = host(tl, sc, { x: V.lerp(540, 320, ease.inOut(seg(tl, TAKE - 0.15, TAKE + 0.3))), s: 1.1 + 0.07 * leanIn,
+      gesture: V.frontGesture(tl, [[0, 'hips'], [YOU - 0.15, 'point'], [WHEN + 0.05, 'steeple'], [TAKE - 0.1, 'present'], [FIND - 0.15, 'point']]),
       point: kf(tl, [[0, 0], [YOU - 0.05, 0], [YOU + 0.15, 1], [WHEN, 1], [WHEN + 0.25, 0], [FIND - 0.1, 0], [FIND + 0.15, 1], [9, 1]], ease.inOut),
-      firm: tl < TAKE, smile: tl > TAKE + 0.3, smirk: tl > FIND ? 0.7 : 0, look: tl > QUIZ - 0.2 && tl < QUIZ + 0.4 ? [0.5, 0] : undefined });
+      yaw: glance ? 0.3 : 0, look: glance ? [0.7, 0.1] : tl > QUIZ - 0.2 && tl < QUIZ + 0.4 ? [0.5, 0] : [0, 0], narrow: glance ? 0.3 : 0.1,
+      firm: tl < TAKE, smile: tl > TAKE + 0.3, smirk: tl > FIND ? 0.7 : 0 });
     const away = ease.inOut(seg(tl, TAKE - 0.2, TAKE + 0.2));
     const mirror = (kind, x) => ME(kind, { x, y: F - 20, s: 0.86, beam: 0, depth: 'back', face: x < 540 ? 1 : -1, pose: V.breathe(PO.stand, tl, 0.6, 2), tint: 0.2 });
     return {

@@ -17,14 +17,17 @@ RED, GOLD, WHITE = '#E5212B', '#F5B942', '#F4F5F7'
 # Voices are slowed to a natural, still-dynamic pace (the raw takes were too fast to follow). Each file is slowed with
 # ffmpeg atempo (WSOLA: waveform-matched overlap-add, clean on speech; the phase-vocoder stretch sounded echoey/robotic)
 # into vo/slow/, then re-aligned with CTC.
-TEMPO = {'N1': 0.97, 'N2': 0.95, 'N3': 0.93, 'N4': 0.92, 'A1': 1.0, 'A2': 1.0, 'S1': 1.0, 'R1': 1.0, 'B1': 0.92, 'R2': 0.95, 'U1': 0.92, 'U2': 0.94}
+TEMPO = {'N1': 0.97, 'N2': 0.95, 'N3': 0.9, 'N4': 0.92, 'A1': 1.0, 'A2': 1.0, 'S1': 1.0, 'R1': 1.0, 'B1': 0.92, 'R2': 0.95, 'U1': 0.92, 'U2': 0.94}
 RB = 'atempo={}'
+# the verdict gets weight: a touch more chest (low shelf) and a firmer, leveled delivery
+VOICE_FX = {'N3': ',equalizer=f=140:t=q:w=0.9:g=3,equalizer=f=3200:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=1.5'}
+AF = lambda f: RB.format(TEMPO[f]) + VOICE_FX.get(f, '')
 
 # clip: file, pieces (seconds in the ORIGINAL take), gaps between pieces, level offset (dB)
 CLIPS = {
     'N1': ('N1', [(0.04, 1.36), (1.36, 2.33)], [0.04], 0),          # beat before "It exposes you."
     'N2': ('N2', [(0.06, 1.24), (1.24, 2.50)], [0.05], 0),
-    'N3': ('N3', [(0.07, 1.29), (1.29, 2.00)], [0.28], 0),           # the verdict: a long beat before "Obeying it is."
+    'N3': ('N3', [(0.07, 1.29), (1.29, 2.00)], [0.42], 0),           # the verdict: a long beat before "Obeying it is."
     'N4': ('N4', [(0.06, 0.92), (0.92, 1.83), (2.40, 4.53)], [0.02, 0.2], 0),
     'A1': ('A1', [(0.04, 0.245), (0.245, 1.02)], [0.07], 1.5),      # trailer read: "The… Reactive."
     'A2': ('A2', [(0.04, 0.34), (0.34, 1.43)], [0.1], 1.5),         # "The… Unreadable."
@@ -47,17 +50,20 @@ WHO = {'S1': 'partner', 'R1': 'reactive', 'B1': 'boss', 'R2': 'reactive', 'U1': 
 # the previous cue's last word. Lean: a beat to read the room, the line, a held reaction, cut.
 CAM = lambda z0, z1, y: "{ zoom: [%s, %s], y: %d, ease: 'inOut' }" % (z0, z1, y)
 Z1 = "{ zoom: 1 }"   # story scenes: the camera is directed per frame by the action (shot lists in actions.js)
+# transitions: hard cuts by default; fadeOut (outgoing) / fadeIn + blackHold (incoming) make a dip to black.
+# Cards hit almost instantly (a flicker of black, then the title slams); story scenes are separated by a short black
+# breath; the conclusion arrives through a slow, dramatic fade.
 SCENES = [
-    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.6, {'cam': CAM(0.96, 1.06, 150)}),
-    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.45, {'cam': CAM(0.9, 0.96, 140)}),
-    ('card-r', 'z_cardR', [('A1', 'A1', 0.1)], 0.55, {}),
-    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.95), ('R1', 'R1', '+0.3')], 2.45, {'jab': 0.55, 'cam': Z1}),
-    ('office-r', 'z_officeR', [('B1a', 'B1', 1.0), ('R2', 'R2', '+0.32')], 2.25, {'die': 0.5, 'cam': Z1}),
-    ('card-u', 'z_cardU', [('A2', 'A2', 0.1)], 0.6, {}),
-    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.95), ('U2', 'U2', '+0.32')], 2.3, {'jab': 0.55, 'cam': Z1}),
-    ('office-u', 'z_officeU', [('B1b', 'B1', 1.0), ('U1', 'U1', '+0.35')], 2.15, {'die': 0.5, 'cam': Z1}),
-    ('panic', 'z_panic', [('N3', 'N3', 0.15)], 0.85, {'cam': CAM(0.96, 1.06, 150)}),
-    ('cta', 'z_cta', [('N4', 'N4', 0.15)], 0.95, {'cam': CAM(0.92, 0.97, 140)}),
+    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.6, {'cam': CAM(0.96, 1.05, 150)}),
+    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.5, {'fadeOut': 0.06, 'cam': CAM(0.9, 0.95, 140)}),
+    ('card-r', 'z_cardR', [('A1', 'A1', 0.1)], 0.6, {'fadeIn': 0.04, 'fadeOut': 0.05}),
+    ('ring-r', 'z_ringR', [('S1a', 'S1', 1.05), ('R1', 'R1', '+0.35')], 2.75, {'jab': 0.65, 'fadeIn': 0.14, 'fadeOut': 0.16, 'cam': Z1}),
+    ('office-r', 'z_officeR', [('B1a', 'B1', 1.15), ('R2', 'R2', '+0.35')], 2.6, {'die': 0.6, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.2, 'cam': Z1}),
+    ('card-u', 'z_cardU', [('A2', 'A2', 0.12)], 0.65, {'fadeIn': 0.04, 'blackHold': 0.18, 'fadeOut': 0.05}),
+    ('ring-u', 'z_ringU', [('S1b', 'S1', 1.05), ('U2', 'U2', '+0.38')], 2.6, {'jab': 0.65, 'fadeIn': 0.14, 'fadeOut': 0.16, 'cam': Z1}),
+    ('office-u', 'z_officeU', [('B1b', 'B1', 1.15), ('U1', 'U1', '+0.4')], 2.5, {'die': 0.6, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.45, 'cam': Z1}),
+    ('panic', 'z_panic', [('N3', 'N3', 0.55)], 1.0, {'fadeIn': 0.4, 'blackHold': 0.3, 'fadeOut': 0.12, 'cam': CAM(0.95, 1.08, 150)}),
+    ('cta', 'z_cta', [('N4', 'N4', 0.25)], 0.95, {'fadeIn': 0.14, 'cam': CAM(0.92, 0.97, 140)}),
 ]
 # narrator captions: (cue, word range, text, red words, style, accent)
 NARR = [
@@ -76,11 +82,11 @@ def stretch(f):
     """vo/<f>.mp3 → vo/slow/<f>.wav at TEMPO[f], re-aligned (align/slow/<f>.words.json). Cached on the tempo."""
     os.makedirs(os.path.join(HERE, 'vo', 'slow'), exist_ok=True); os.makedirs(os.path.join(HERE, 'align', 'slow'), exist_ok=True)
     wav, wj, tag = (os.path.join(HERE, 'vo', 'slow', f + '.wav'), os.path.join(HERE, 'align', 'slow', f + '.words.json'), os.path.join(HERE, 'vo', 'slow', f + '.tempo'))
-    if not (os.path.exists(wj) and os.path.exists(tag) and open(tag).read() == RB.format(TEMPO[f])):
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, 'vo', f + '.mp3'), '-af', RB.format(TEMPO[f]), '-ar', str(SR), wav], check=True)
+    if not (os.path.exists(wj) and os.path.exists(tag) and open(tag).read() == AF(f)):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(HERE, 'vo', f + '.mp3'), '-af', AF(f), '-ar', str(SR), wav], check=True)
         txt = os.path.join(HERE, 'align', 'slow', f + '.txt'); open(txt, 'w').write(open(os.path.join(HERE, 'align', f + '.txt')).read())
         subprocess.run(['python3', os.path.join(HERE, '..', '..', 'tools', 'ctc_align.py'), wav, txt, wj, '--model', '/tmp/claude-0/w2v'], check=True, capture_output=True)
-        open(tag, 'w').write(RB.format(TEMPO[f]))
+        open(tag, 'w').write(AF(f))
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype='<f4').astype(np.float64), json.load(open(wj))['words']
 
@@ -158,31 +164,19 @@ def main():
     R1E, U2M = Wt('R1', 1, True), Wt('U2', 3)
     # Sound: only what sells the moment and sounds real — impacts, the slam, the breath, room tone. Nothing decorative.
     sfx = [
-        cue('pressure', 0.0, 'air', -17, seed=41, d=2.4, peak=0.85, lo=35, hi=200),                    # pressure building (sub rumble)
         cue('pressure', Wt('N1', 5) - 0.02, 'bump', -5, seed=42, heavy=1.7),                           # "exposes"
         cue('card-r', Wt('A1', 1) - 0.01, 'bump', -3, seed=44, heavy=2.0),                             # title slam
-        cue('card-r', Wt('A1', 1) - 0.01, 'air', -11, seed=45, d=1.2, peak=0.04, lo=28, hi=140),
         cue('card-u', Wt('A2', 1) - 0.01, 'bump', -3, seed=54, heavy=2.2),
-        cue('card-u', Wt('A2', 1) - 0.01, 'air', -10, seed=55, d=1.6, peak=0.04, lo=25, hi=130),
-        cue('ring-r', S['ring-r'], 'air', -27, seed=86, d=round(R1E + 0.4 - S['ring-r'], 2), peak=0.5, lo=80, hi=700),
-        cue('ring-r', R1E + 0.55, 'air', -13, seed=120, d=1.9, peak=0.35, lo=28, hi=120),                 # aftermath: low swell   # arena room tone
         cue('ring-r', S['ring-r'] + X['ring-r']['jab'], 'punch', -6, seed=46, pan=-0.15),                    # the jab
         cue('ring-r', R1E + 0.3, 'punch', -1, seed=49, pan=-0.1),                                          # the counter
         cue('ring-r', R1E + 1.03, 'bump', -8, seed=50, heavy=1.3),                                         # knee hits the canvas
-        cue('office-r', S['office-r'], 'air', -28, seed=94, d=round(Wt('R2', 2) + 0.9 - S['office-r'], 2), peak=0.5, lo=60, hi=400),
-        cue('office-r', Wt('R2', 2) + 0.8, 'air', -14, seed=121, d=1.7, peak=0.35, lo=28, hi=120),
         cue('office-r', Wt('R2', 2) + 0.02, 'bump', -4, seed=52, heavy=1.5),                               # the slam
         cue('office-r', Wt('R2', 2) + 0.04, 'phone_down', -10, seed=53),
-        cue('ring-u', S['ring-u'], 'air', -27, seed=99, d=round(U2M + 0.4 - S['ring-u'], 2), peak=0.5, lo=80, hi=700),
-        cue('ring-u', U2M + 0.6, 'air', -17, seed=122, d=1.8, peak=0.4, lo=40, hi=220),
         cue('ring-u', S['ring-u'] + X['ring-u']['jab'], 'bump', -12, seed=56, heavy=0.8),                   # jab on the guard
-        cue('ring-u', Wt('U2', 0) - 0.05, 'air', -14, seed=57, d=1.0, peak=0.3, lo=300, hi=2400),           # the breath out
         cue('ring-u', U2M + 0.06, 'punch', 0, seed=58, pan=0.15),                                          # the clean counter
         cue('ring-u', U2M + 1.13, 'bump', -9, seed=106, heavy=1.1),                                         # partner goes down
-        cue('office-u', S['office-u'], 'air', -28, seed=107, d=round(X['office-u']['dur'], 2), peak=0.5, lo=60, hi=400),
         cue('office-u', Wt('U1', 1, True) + 0.18, 'phone_down', -13, seed=60),                             # lid closed, calmly
         cue('panic', Wt('N3', 5) - 0.03, 'bump', -6, seed=68, heavy=1.6),
-        cue('panic', Wt('N3', 5) + 0.05, 'air', -16, seed=123, d=1.4, peak=0.2, lo=28, hi=120),                                  # "Obeying"
     ]
     scl = []
     for s in scenes:
@@ -201,7 +195,7 @@ V.EPISODE = {{
   panel: {{ top: 560, bottom: 1330, feather: 70 }},
   narrationY: 420, narrationBox: {{ x0: 80, x1: 940 }},
   accent: '{RED}',
-  transition: {{ type: 'cut' }}, cutPunch: 0.07, cutFlash: 0.16,
+  transition: {{ type: 'cut' }},
   voiceover: {{ file: 'episodes/ep17-composure/vo/composure-final.wav', at: 0, gain: 0 }},
   loudness: {{ lufs: -14, tp: -1.5 }},
   scenes: [

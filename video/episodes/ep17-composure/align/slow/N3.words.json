@@ -3,7 +3,7 @@
 {
 "text": "The",
 "type": "word",
-"start": 0.12,
+"start": 0.121,
 "end": 0.201
 },
 {
@@ -15,38 +15,38 @@
 {
 "text": "isn't",
 "type": "word",
-"start": 0.602,
-"end": 0.783
+"start": 0.623,
+"end": 0.824
 },
 {
 "text": "the",
 "type": "word",
-"start": 0.843,
-"end": 0.903
+"start": 0.864,
+"end": 0.944
 },
 {
 "text": "problem.",
 "type": "word",
-"start": 0.964,
-"end": 1.285
+"start": 0.985,
+"end": 1.326
 },
 {
 "text": "Obeying",
 "type": "word",
-"start": 1.485,
-"end": 1.766
+"start": 1.527,
+"end": 1.829
 },
 {
 "text": "it",
 "type": "word",
-"start": 1.827,
-"end": 1.867
+"start": 1.889,
+"end": 1.929
 },
 {
 "text": "is.",
 "type": "word",
-"start": 1.967,
-"end": 2.047
+"start": 2.029,
+"end": 2.13
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

@@ -165,15 +165,16 @@
   // Cut transitions. type 'fade': quick dip to black (fade out `pre`, fade in `post`). type 'swipe': red band.
   function drawTransition(g, t) {
     const tr = V.ep.transition || { pre: 0.16, post: 0.08 };
-    if (tr.type === 'cut') return;   // hard cuts only
-    if (tr.type === 'fade') {
+    if (tr.type === 'cut' && !V.ep.scenes.some((s) => s.fadeIn || s.fadeOut)) return;   // hard cuts only
+    if (tr.type === 'fade' || tr.type === 'cut') {   // with type 'cut', only scenes that ask for a fade (fadeIn/fadeOut) get one
       for (const c of V.ep.cuts) {
         const k = V.ep.scenes.findIndex((s) => s.id === c.scene);
-        if (V.ep.scenes[k].cut === 'hard' || V.ep.scenes[k].dissolve) continue;   // scene.cut = 'hard': straight cut; dissolves are drawn in renderFrame
-        const pre = V.ep.scenes[k - 1].fadeOut || tr.pre, post = V.ep.scenes[k].fadeIn || tr.post;
+        if (V.ep.scenes[k].cut === 'hard' || V.ep.scenes[k].dissolve || (V.ep.transition.type === 'cut' && !V.ep.scenes[k].fadeIn && !V.ep.scenes[k].fadeOut && !(V.ep.scenes[k - 1] || {}).fadeOut)) continue;   // scene.cut = 'hard': straight cut; dissolves are drawn in renderFrame
+        const pre = V.ep.scenes[k - 1].fadeOut || tr.pre, post = V.ep.scenes[k].fadeIn || tr.post, hold = V.ep.scenes[k].blackHold || 0;
         const d = t - c.t;
-        const a = d < 0 ? 1 + d / pre : 1 - d / post;
-        if (a > 0 && d > -pre && d < post) { g.fillStyle = `rgba(0,0,0,${V.ease.inOut(V.clamp(a)).toFixed(3)})`; g.fillRect(0, 0, V.W, V.H); }
+        // scene.blackHold: a beat of pure black between the dip out and the dip in
+        const a = d < 0 ? 1 + d / pre : d < hold ? 1 : 1 - (d - hold) / post;
+        if (a > 0 && d > -pre && d < hold + post) { g.fillStyle = `rgba(0,0,0,${V.ease.inOut(V.clamp(a)).toFixed(3)})`; g.fillRect(0, 0, V.W, V.H); }
       }
       return;
     }
