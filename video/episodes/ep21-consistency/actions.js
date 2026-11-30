@@ -91,8 +91,8 @@
         if (tl < DROP + 0.1) V.barbell(g, hR, tl < DROP ? 0.6 : 0, tl);
         else { V.barbell(g, [RX + 20, F - 30], 0, tl); V.sweat(g, ...V.figPoint(reactive, 'H'), tl, 1.2); V.phone(g, hR[0] + 4, hR[1] - 20, -0.2, 70, 'on'); }
         V.dumbbell(g, V.figPoint(steady, 'hF'), 0); V.dumbbell(g, V.figPoint(steady, 'hB'), 0);
-        V.counterPanel(g, RX, 640, 'REPS', String(rRep), true);
-        V.counterPanel(g, SX, 640, 'REPS', String(Math.floor(tl * 0.65 + 0.2) + 1), false);
+        V.counterPanel(g, RX, 730, 'REPS', String(rRep), true);
+        V.counterPanel(g, SX, 730, 'REPS', String(Math.floor(tl * 0.65 + 0.2) + 1), false);
         if (tl > DROP + 0.7) V.jagged(g, RX + 10, 790, 150, 60, 'NEW ME!!', { size: 40, scale: V.pop(tl - DROP - 0.7), seed: 5, shake: 4, rot: -0.04 });
       },
     };
@@ -157,7 +157,7 @@
       },
       front(g) {
         const k = ease.out(seg(tl, 0.3, 0.6)); if (k > 0) { const n = V.figPoint(steady, 'neck'), c = V.figPoint(steady, 'C'); V.medal(g, n, [c[0], c[1] + 40], k); }
-        if (tl > 1.4) V.jagged(g, RX - 10, 730, 160, 60, 'WHY NOT ME?!', { size: 38, scale: V.pop(tl - 1.4), seed: 12, shake: 6, rot: -0.03 });
+        if (tl > 1.4) V.jagged(g, RX - 10, 790, 160, 60, 'WHY NOT ME?!', { size: 38, scale: V.pop(tl - 1.4), seed: 12, shake: 6, rot: -0.03 });
       },
     };
   };
@@ -202,8 +202,8 @@
       figs: [reactive, steady],
       front(g) {
         glow(g, 520, 960, 420, 'rgba(242,193,78,0.18)');
-        quizCard4(g, 515, 985, 0.8 * k, tl, 0.2, scan);
-        if (V.img.cover && b > 0) V.bookCover(g, V.img.cover, 690, 1160, 200, b, 0.08);
+        quizCard4(g, 515, 1035, 0.74 * k, tl, 0.2, scan);
+        if (V.img.cover && b > 0) V.bookCover(g, V.img.cover, 685, 1190, 190, b, 0.08);
       },
     };
   };

@@ -1,15 +1,15 @@
-/* "Same age. Same city." — REACTIVE vs STEADY · ONE RULE PER EPISODE: Consistency.
+/* "Same age. Same city." — REACTIVE vs UNREADABLE (label; the rig is still V.St) · ONE RULE PER EPISODE: Consistency.
    Exactly the Ep. 2 format (dark stage, red/white spotlights following each man, REACTIVE / STEADY labels, small spaced top line,
    big italic headline with the key word in red, a subline, the red swipe between scenes), with the characters' newer mechanics:
-   temporal smoothing, planted-feet walking, the bounce, Steady's composed-but-confident faces. Physical sound only. */
+   temporal smoothing, planted-feet walking, the bounce, Steady's composed-but-confident faces. No sound effects (the owner removed them). */
 V.EPISODE = {
   id: 'ep21-consistency',
   series: 'Same age. Same city.',
   episode: 21,
   handle: '@GESHV1',
-  title: 'reactive-vs-steady-consistency',
+  title: 'reactive-vs-unreadable-consistency',
   fps: 30, width: 1080, height: 1920,
-  vignette: 0.92, zoom: 0.82, smooth: 0.045,
+  vignette: 0.92, zoom: 0.9, labelNames: { reactive: 'REACTIVE', steady: 'UNREADABLE' }, smooth: 0.045,
   stars: false, dust: false, grid: false,
   hq: { motionBlur: 5, shutter: 0.55, bloom: 0.25 },
   loudness: { lufs: -14, tp: -1.5 },
@@ -29,10 +29,5 @@ V.EPISODE = {
       top: 'YOU WATCHED TILL THE END', headline: "That's already day one.", red: 'day one.',
       sub: 'Take the free quiz — then get the book. Link in bio.', subColor: '#F4F5F7', sub2: '@GESHV1' },
   ],
-  sfx: [
-    { scene: 'day1', at: 2.0, id: 'bump', gain: -4, args: { seed: 31, heavy: 1.8 }, note: 'the barbell crashes down' },
-    { scene: 'day4', at: 0.1, id: 'notify', gain: -10, args: { chime: false, seed: 32 }, note: 'the alarm vibrates' },
-    { scene: 'day4', at: 1.6, id: 'bump', gain: -14, args: { seed: 33, heavy: 0.6 }, note: 'the gym bag on his shoulder' },
-    { scene: 'day365', at: 0.2, id: 'bump', gain: -9, args: { seed: 34, heavy: 1.2 }, note: 'the year lands' },
-  ],
+  sfx: [],
 };
