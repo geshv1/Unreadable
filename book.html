@@ -124,6 +124,11 @@ section.yt{padding:56px 0 64px;border-top:0;border-bottom:1px solid var(--line);
 .yt .fix .sub{color:var(--muted)}
 .yt .fix h3{font-size:clamp(34px,8.4vw,52px);margin:8px 0 14px}
 .yt .fix p{color:#d3d5dc}
+.yt .wins{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.yt .wins .sub{color:var(--red-soft)}
+.yt .wins ul{list-style:none;display:grid;gap:12px;margin-top:10px}
+.yt .wins li{position:relative;padding-left:30px;color:var(--ink);font-size:16.5px;line-height:1.45}
+.yt .wins li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:8px;border-left:2px solid var(--red-soft);border-bottom:2px solid var(--red-soft);transform:rotate(-45deg)}
 .yt .fix .btn{display:flex;width:100%;margin-top:24px;font-size:14px;padding:21px 18px;letter-spacing:.18em;text-align:center}
 .yt .fix .fine{margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center}
 .yt .more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:22px;font-size:14px}
@@ -415,6 +420,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="sub">Your solution</div>
       <h3 id="youFixHead"></h3>
       <p id="youBook"></p>
+      <div class="wins"><div class="sub">In 12 weeks</div><ul id="youWins"></ul></div>
       <a class="btn buy" id="youBuy" href="#offer" data-umami-event="buy-click" data-umami-event-spot="result"><span id="youCta">Get the book</span> <span aria-hidden="true">→</span></a>
       <p class="fine">€4.99 · Instant PDF · 14-day refund</p>
     </div>
@@ -818,32 +824,36 @@ const RESULTS = {
     name: "Nice Guy", a: "a",
     tag: "Liked by everyone. Respected by no one.",
     used: "Guilt. Anyone who knows you hate letting people down can steer you with one sigh.",
-    fixHead: "Build a frame nobody can bend",
-    book: "Part 1 teaches you to be fine alone and stop needing approval. The 12-week body plan gives you proof that you keep promises to yourself, and that's where real confidence comes from.",
+    fixHead: "Be the guy they respect, not just like",
+    book: "Your part of the book is the Mind Game. You'll learn to spot the guilt trip the moment it starts, and you get the exact words to say no without explaining yourself. The body plan gives you what approval never will: proof that you keep your promises to yourself.",
+    wins: ["Say no without a long excuse, and without the guilt after", "Spot the guilt trip before it works on you", "Be fine on your own, without needing anyone's approval"],
     cta: "Fix my frame"
   },
   ot: {
     name: "Overthinker", a: "an",
     tag: "Sees every move. Makes none.",
     used: "Doubt. One “are you sure?” and you'll talk yourself out of anything.",
-    fixHead: "Get out of your head",
-    book: "Part 1's 4-step method turns replaying into deciding. The 12-week body plan gives your mind a scoreboard: three workouts a week, ticked off, no debate.",
+    fixHead: "Turn replaying into deciding",
+    book: "Your part starts with a 4-step method that takes the thing you keep replaying and ends it with a decision. Then the Fighter's Mind teaches you to move while you're still unsure, the way you have to in the ring. Every workout is already planned, so there's nothing left to overthink.",
+    wins: ["A method for the 1am replays that ends in a decision", "Act before you feel 100% sure", "Stop letting one “are you sure?” talk you out of things"],
     cta: "Fix my overthinking"
   },
   hh: {
     name: "Hothead", a: "a",
     tag: "Strong. And easy to control.",
     used: "Provocation. One comment and you do exactly what they wanted you to do.",
-    fixHead: "Turn the fire into control",
-    book: "Part 2's rounds on ego, pain and pressure come straight from the ring and teach you to stay calm when it counts. The 12-week plan puts that fire into training you can see.",
+    fixHead: "Stay calm. Be the dangerous one.",
+    book: "Your part is the Fighter's Mind: rounds from the ring on ego, pain and pressure, each with a drill. You'll learn to see the bait coming and let it go past you, so whoever's trying to wind you up gets nothing. All that fire goes into training you can measure.",
+    wins: ["See the bait before you bite", "Keep your face and voice steady when someone pushes", "Pressure that used to set you off, used as fuel instead"],
     cta: "Fix my temper"
   },
   dr: {
     name: "Dreamer", a: "a",
     tag: "Big plans. Every Monday.",
     used: "Hype. Anyone selling a shortcut gets your attention, because the shortcut skips the boring part.",
-    fixHead: "Turn plans into proof",
-    book: "Part 3's 12-week plan gives you 36 workouts to tick off and a test at the start and the end, so you see every week you actually showed up.",
+    fixHead: "This time, you finish",
+    book: "The Mind Game shows you how hype and shortcuts get sold to you, so you stop chasing the next big thing. The Code gives you five rules for the days you don't feel like it. Then the Blueprint turns it all into 12 weeks you tick off one box at a time, no motivation needed.",
+    wins: ["Stop falling for the next shortcut", "Keep going on the days the motivation is gone", "Finish something: 12 weeks, before and after numbers on paper"],
     cta: "Start my 12 weeks"
   }
 };
@@ -878,6 +888,8 @@ const RESULTS = {
   $("youUsed").textContent = R.used;
   $("youFixHead").textContent = R.fixHead;
   $("youBook").textContent = R.book;
+  const wins = $("youWins"); wins.innerHTML = "";
+  R.wins.forEach(w => { const li = document.createElement("li"); li.textContent = w; wins.appendChild(li); });
   $("youCta").textContent = R.cta;
   $("youBuy").setAttribute("data-umami-event-type", R.name);
   $("youSent").hidden = q.get("sent") !== "1";
