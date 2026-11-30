@@ -1,0 +1,7 @@
+reactive-vs-steady-consistency — sound-effect cues (5)
+
+  4.25s  frame 128  bump         -4.0 dB  the barbell crashes down
+  6.00s  frame 180  notify      -10.0 dB  the alarm vibrates
+  8.10s  frame 243  bump        -14.0 dB  the gym bag on his shoulder
+ 14.50s  frame 435  bump         -9.0 dB  the year lands
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -13.28 LUFS, -2.96 dBTP)
