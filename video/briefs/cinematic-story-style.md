@@ -226,3 +226,11 @@ Combine **minimalism** (Ep. 17–18: a small cast, one situation per scene, room
 **detail** (Ep. 10 / 16: a new world per sentence, with one precise, personal object that tells the story on its own, e.g.
 "NEW ME v7"). Every episode needs a **deeper meaning** than the surface habit (Ep. 19: consistency = self-trust; each
 quit teaches him his word means nothing, and each small proof teaches him to believe himself). No generic montages.
+
+## 14 · What NOT to do (Ep. 19 "Small Proofs" was rejected: "not original, not much sense")
+- Don't build a video from **generic self-improvement shorthand** (a notes app "NEW ME", sticky notes, marble jars, streak
+  apps, rep and page counters, calendars full of crosses). Those are clichés, not stories.
+- A concept list or montage is not a story. What worked (Ep. 17, Ep. 18): **one real situation** with real pressure, a choice,
+  and a consequence you can feel, played for both men side by side.
+- Originality comes from a **specific, surprising real-life moment** viewers recognise but haven't seen dramatised, and from
+  the book's own sharp insight, not a motivational poster.
