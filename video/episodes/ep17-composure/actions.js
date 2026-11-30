@@ -29,7 +29,8 @@
       if (d.scene !== sc.id || t < d.at || t >= d.end) continue;
       const fx = figs[d.who]; if (fx == null) continue;
       const u = t - d.at, k = V.clamp(u / (4 / 30)), out = V.clamp((d.end - t) / 0.1), a = Math.min(k, out);
-      const c0 = camFn ? camFn(d.at - sc.start + 0.25) : { z: 1, x: 0 }, z = c0.z * (sc.cam && sc.cam.zoom ? (sc.cam.zoom[0] + sc.cam.zoom[1]) / 2 : 1);
+      const zc = sc.cam && sc.cam.zoom, zb = Array.isArray(zc) ? (zc[0] + zc[1]) / 2 : typeof zc === 'number' ? zc : 1;
+      const c0 = camFn ? camFn(d.at - sc.start + 0.25) : { z: 1, x: 0 }, z = c0.z * zb;
       const sx = V.clamp(540 + (fx - 540 - c0.x) * z, 270, 810);   // under the speaker as framed when the line starts (fixed: never smears)   // speaker's home x at the scene's base zoom: fixed, so the line never smears
       const [label, col] = WHO[d.who];
       g.save(); g.globalAlpha = a; g.translate(sx, 1408 + (1 - ease.out(k)) * 10);

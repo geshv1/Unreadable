@@ -48,21 +48,21 @@ WHO = {'S1': 'partner', 'R1': 'reactive', 'B1': 'boss', 'R2': 'reactive', 'U1': 
 CAM = lambda z0, z1, y: "{ zoom: [%s, %s], y: %d, ease: 'inOut' }" % (z0, z1, y)
 Z1 = "{ zoom: 1 }"   # story scenes: the camera is directed per frame by the action (shot lists in actions.js)
 SCENES = [
-    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.14, {'cam': CAM(1.0, 1.12, 150)}),
-    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.04)], 0.2, {'cam': CAM(0.9, 0.96, 140)}),
-    ('card-r', 'z_cardR', [('A1', 'A1', 0.08)], 0.24, {}),
-    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.6), ('R1', 'R1', '+0.18')], 1.05, {'jab': 0.3, 'cam': Z1}),
-    ('office-r', 'z_officeR', [('B1a', 'B1', 0.7), ('R2', 'R2', '+0.22')], 1.1, {'die': 0.34, 'cam': Z1}),
-    ('card-u', 'z_cardU', [('A2', 'A2', 0.08)], 0.26, {}),
-    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.6), ('U2', 'U2', '+0.22')], 1.0, {'jab': 0.3, 'cam': Z1}),
-    ('office-u', 'z_officeU', [('B1b', 'B1', 0.7), ('U1', 'U1', '+0.25')], 1.1, {'die': 0.34, 'cam': Z1}),
-    ('panic', 'z_panic', [('N3', 'N3', 0.08)], 0.32, {'cam': CAM(0.96, 1.06, 150)}),
-    ('cta', 'z_cta', [('N4', 'N4', 0.08)], 0.6, {'cam': CAM(0.92, 0.97, 140)}),
+    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.32, {'cam': CAM(0.96, 1.06, 150)}),
+    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.38, {'cam': CAM(0.9, 0.96, 140)}),
+    ('card-r', 'z_cardR', [('A1', 'A1', 0.1)], 0.42, {}),
+    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.95), ('R1', 'R1', '+0.3')], 1.35, {'jab': 0.55, 'cam': Z1}),
+    ('office-r', 'z_officeR', [('B1a', 'B1', 1.0), ('R2', 'R2', '+0.32')], 1.4, {'die': 0.5, 'cam': Z1}),
+    ('card-u', 'z_cardU', [('A2', 'A2', 0.1)], 0.42, {}),
+    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.95), ('U2', 'U2', '+0.32')], 1.3, {'jab': 0.55, 'cam': Z1}),
+    ('office-u', 'z_officeU', [('B1b', 'B1', 1.0), ('U1', 'U1', '+0.35')], 1.4, {'die': 0.5, 'cam': Z1}),
+    ('panic', 'z_panic', [('N3', 'N3', 0.15)], 0.5, {'cam': CAM(0.96, 1.06, 150)}),
+    ('cta', 'z_cta', [('N4', 'N4', 0.15)], 0.85, {'cam': CAM(0.92, 0.97, 140)}),
 ]
 # narrator captions: (cue, word range, text, red words, style, accent)
 NARR = [
     ('N1', (0, 4), "Pressure doesn't change you.", ['Pressure'], "style: 'outline', size: 74", RED),
-    ('N1', (4, 7), 'It exposes you.', ['exposes'], "style: 'giant', size: 116", RED),
+    ('N1', (4, 7), 'It exposes you.', ['exposes'], "style: 'redact', size: 92", RED),
     ('N2', (0, 4), 'One reacts with emotion.', ['emotion.'], "style: 'pop', size: 66", RED),
     ('N2', (4, 8), 'Other reacts with logic.', ['logic.'], "style: 'stack'", GOLD),
     ('N3', (0, 5), "The panic isn't the problem.", ['problem.'], "style: 'strike', size: 70", RED),
@@ -156,57 +156,29 @@ def main():
     X = {s['id']: s for s in scenes}
     Wt = lambda cid, i, e=False: vo[cid]['words'][i]['e' if e else 't']
     R1E, U2M = Wt('R1', 1, True), Wt('U2', 3)
+    # Sound: only what sells the moment and sounds real — impacts, the slam, the breath, room tone. Nothing decorative.
     sfx = [
-        # hook: pressure builds (low rumble, the gauge ticking up), glass gives on "exposes"
-        cue('pressure', 0.0, 'air', -14, seed=41, d=2.4, peak=0.85, lo=35, hi=240),
-        *[cue('pressure', 0.12 + k * 0.2, 'tick', -21 + k, seed=80 + k) for k in range(5)],
-        cue('pressure', Wt('N1', 5) - 0.02, 'bump', -5, seed=42, heavy=1.7),
-        cue('pressure', Wt('N1', 5) - 0.01, 'page_flip', -14, seed=81, d=0.18),
-        # emotion: a heartbeat; logic: one clean click
-        *[cue('two-ways', Wt('N2', 0) + k * 0.36, 'bump', -15, seed=82 + k, heavy=0.7) for k in range(3)],
-        cue('two-ways', Wt('N2', 7) + 0.02, 'tick', -12, seed=85, tock=True),
-        # cards: the title slams on the word, a sub boom tails it
-        cue('card-r', Wt('A1', 1) - 0.01, 'bump', -3, seed=44, heavy=2.0),
-        cue('card-r', Wt('A1', 1) - 0.01, 'air', -10, seed=45, d=1.2, peak=0.04, lo=28, hi=160),
+        cue('pressure', 0.0, 'air', -17, seed=41, d=2.4, peak=0.85, lo=35, hi=200),                    # pressure building (sub rumble)
+        cue('pressure', Wt('N1', 5) - 0.02, 'bump', -5, seed=42, heavy=1.7),                           # "exposes"
+        cue('card-r', Wt('A1', 1) - 0.01, 'bump', -3, seed=44, heavy=2.0),                             # title slam
+        cue('card-r', Wt('A1', 1) - 0.01, 'air', -11, seed=45, d=1.2, peak=0.04, lo=28, hi=140),
         cue('card-u', Wt('A2', 1) - 0.01, 'bump', -3, seed=54, heavy=2.2),
-        cue('card-u', Wt('A2', 1) - 0.01, 'air', -9, seed=55, d=1.6, peak=0.04, lo=25, hi=140),
-        # ring (Reactive): arena room tone, footwork, the jab, the charge, the counter, the fall
-        cue('ring-r', S['ring-r'], 'air', -24, seed=86, d=round(X['ring-r']['dur'], 2), peak=0.5, lo=80, hi=900),
-        *[cue('ring-r', S['ring-r'] + 0.1 + k * 0.38, 'scuff', -20, seed=87 + k, pan=(-0.3 if k % 2 else 0.3)) for k in range(3)],
-        cue('ring-r', S['ring-r'] + X['ring-r']['jab'], 'punch', -5, seed=46, pan=-0.15),
-        *[cue('ring-r', Wt('R1', 0) + 0.2 + k * 0.17, 'scuff', -13, seed=90 + k, pan=-0.1) for k in range(4)],
-        cue('ring-r', R1E + 0.3, 'punch', -1, seed=49, pan=-0.1),
-        cue('ring-r', R1E + 0.78, 'bump', -7, seed=50, heavy=1.3),
-        # office (Reactive): city hum, the screen dies, the slam, the boss's steps out
-        cue('office-r', S['office-r'], 'air', -26, seed=94, d=round(X['office-r']['dur'], 2), peak=0.5, lo=60, hi=500),
-        cue('office-r', S['office-r'] + X['office-r']['die'], 'tick', -14, seed=51, tock=True),
-        cue('office-r', S['office-r'] + X['office-r']['die'] + 0.02, 'bump', -16, seed=95, heavy=0.6),
-        cue('office-r', Wt('R2', 2) + 0.02, 'bump', -4, seed=52, heavy=1.5),
-        cue('office-r', Wt('R2', 2) + 0.04, 'phone_down', -9, seed=53),
-        *[cue('office-r', Wt('R2', 2) + 0.62 + k * 0.32, 'scuff', -16, seed=96 + k, pan=0.4) for k in range(3)],
-        # ring (Unreadable): same room, the blocked jab, a slow heartbeat under the breath, the clean counter
-        cue('ring-u', S['ring-u'], 'air', -24, seed=99, d=round(X['ring-u']['dur'], 2), peak=0.5, lo=80, hi=900),
-        *[cue('ring-u', S['ring-u'] + 0.1 + k * 0.42, 'scuff', -20, seed=100 + k, pan=(0.3 if k % 2 else -0.3)) for k in range(2)],
-        cue('ring-u', S['ring-u'] + X['ring-u']['jab'], 'bump', -10, seed=56, heavy=0.8),
-        cue('ring-u', Wt('U2', 0) - 0.05, 'air', -13, seed=57, d=1.0, peak=0.3, lo=300, hi=2400),
-        *[cue('ring-u', Wt('U2', 0) + k * 0.55, 'bump', -14, seed=103 + k, heavy=0.6) for k in range(3)],
-        cue('ring-u', U2M + 0.06, 'punch', 0, seed=58, pan=0.15),
-        cue('ring-u', U2M + 0.9, 'bump', -9, seed=106, heavy=1.1),
-        # office (Unreadable): the screen dies, the lid closes softly, marker on glass, footsteps to the wall
-        cue('office-u', S['office-u'], 'air', -26, seed=107, d=round(X['office-u']['dur'], 2), peak=0.5, lo=60, hi=500),
-        cue('office-u', S['office-u'] + X['office-u']['die'], 'tick', -14, seed=59, tock=True),
-        cue('office-u', S['office-u'] + X['office-u']['die'] + 0.02, 'bump', -16, seed=108, heavy=0.6),
-        cue('office-u', Wt('U1', 1, True) + 0.18, 'phone_down', -12, seed=60),
-        *[cue('office-u', Wt('U1', 1, True) + 0.55 + k * 0.3, 'scuff', -18, seed=109 + k, pan=-0.3) for k in range(2)],
-        *[cue('office-u', Wt('U1', 2) + 0.25 + k * 0.22, 'page_flip', -18, seed=61 + k, d=0.12) for k in range(6)],
-        # verdict: the alarm's heartbeat, cut dead on "Obeying"
-        *[cue('panic', S['panic'] + 0.05 + k * 0.42, 'bump', -11 + k, seed=66 + k, heavy=0.85) for k in range(3)],
-        cue('panic', Wt('N3', 5) - 0.03, 'bump', -4, seed=68, heavy=1.7),
-        # CTA: a low swell, the card lands, the selector clicks through the types
-        cue('cta', S['cta'] + 0.05, 'air', -17, seed=69, d=2.2, peak=0.6, lo=40, hi=300),
-        cue('cta', Wt('N4', 8) + 0.05, 'phone_down', -10, seed=70),
-        *[cue('cta', Wt('N4', 8) + 0.17 + k * 0.12, 'tick', -20, seed=111 + k) for k in range(4)],
-        *[cue('cta', Wt('N4', 16) - 0.05 + k * 0.16, 'tick', -17, seed=115 + k) for k in range(5)],
+        cue('card-u', Wt('A2', 1) - 0.01, 'air', -10, seed=55, d=1.6, peak=0.04, lo=25, hi=130),
+        cue('ring-r', S['ring-r'], 'air', -27, seed=86, d=round(X['ring-r']['dur'], 2), peak=0.5, lo=80, hi=700),   # arena room tone
+        cue('ring-r', S['ring-r'] + X['ring-r']['jab'], 'punch', -6, seed=46, pan=-0.15),                    # the jab
+        cue('ring-r', R1E + 0.3, 'punch', -1, seed=49, pan=-0.1),                                          # the counter
+        cue('ring-r', R1E + 0.78, 'bump', -8, seed=50, heavy=1.3),                                         # knee hits the canvas
+        cue('office-r', S['office-r'], 'air', -28, seed=94, d=round(X['office-r']['dur'], 2), peak=0.5, lo=60, hi=400),
+        cue('office-r', Wt('R2', 2) + 0.02, 'bump', -4, seed=52, heavy=1.5),                               # the slam
+        cue('office-r', Wt('R2', 2) + 0.04, 'phone_down', -10, seed=53),
+        cue('ring-u', S['ring-u'], 'air', -27, seed=99, d=round(X['ring-u']['dur'], 2), peak=0.5, lo=80, hi=700),
+        cue('ring-u', S['ring-u'] + X['ring-u']['jab'], 'bump', -12, seed=56, heavy=0.8),                   # jab on the guard
+        cue('ring-u', Wt('U2', 0) - 0.05, 'air', -14, seed=57, d=1.0, peak=0.3, lo=300, hi=2400),           # the breath out
+        cue('ring-u', U2M + 0.06, 'punch', 0, seed=58, pan=0.15),                                          # the clean counter
+        cue('ring-u', U2M + 0.9, 'bump', -9, seed=106, heavy=1.1),                                         # partner goes down
+        cue('office-u', S['office-u'], 'air', -28, seed=107, d=round(X['office-u']['dur'], 2), peak=0.5, lo=60, hi=400),
+        cue('office-u', Wt('U1', 1, True) + 0.18, 'phone_down', -13, seed=60),                             # lid closed, calmly
+        cue('panic', Wt('N3', 5) - 0.03, 'bump', -6, seed=68, heavy=1.6),                                  # "Obeying"
     ]
     scl = []
     for s in scenes:
@@ -226,7 +198,6 @@ V.EPISODE = {{
   narrationY: 420, narrationBox: {{ x0: 80, x1: 940 }},
   accent: '{RED}',
   transition: {{ type: 'cut' }}, cutPunch: 0.07, cutFlash: 0.16,
-  sfxCut: {{ id: 'bump', gain: -15, offset: 0 }},
   voiceover: {{ file: 'episodes/ep17-composure/vo/composure-final.wav', at: 0, gain: 0 }},
   loudness: {{ lufs: -14, tp: -1.5 }},
   scenes: [
