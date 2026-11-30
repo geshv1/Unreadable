@@ -846,17 +846,64 @@
       g.restore();
     } };
   };
+  // ── the dreamer's bedroom, in detail: everything he wants is on the walls; everything he does is on the floor
+  function bedroomRich(g, tl, dawn = 0.3) {
+    bg(g, '#0a0b12', '#10121c', '#07080c'); floor(g, '#121219', '#030304', 'rgba(150,170,230,0.07)');
+    g.save(); g.globalAlpha = 0.05; g.fillStyle = '#ffffff'; for (let x = -200; x < 1300; x += 36) g.fillRect(x, 560, 2, F - 600); g.restore();   // wallpaper pinstripe
+    g.fillStyle = '#1a1b24'; g.fillRect(-300, F - 34, 1700, 34); g.fillStyle = '#262836'; g.fillRect(-300, F - 36, 1700, 3);                     // baseboard
+    // window: the city before dawn, curtains with folds, a plant on the sill
+    g.save(); g.beginPath(); g.rect(560, 640, 300, 320); g.clip();
+    g.fillStyle = lin(g, 0, 640, 0, 960, [`rgb(${18 + 50 * dawn},${26 + 50 * dawn},${60 + 60 * dawn})`, '#121a30']); g.fillRect(560, 640, 300, 320);
+    g.drawImage(bokeh('dawnCity', 400, 200, 60, ['rgba(255,190,110,A)', 'rgba(150,200,255,A)'], 3, 9, 81), 520, 780);
+    g.fillStyle = '#070810'; for (const [x, w, h] of [[560, 60, 120], [630, 40, 170], [680, 70, 90], [760, 50, 150], [820, 60, 110]]) g.fillRect(x, 960 - h, w, h);
+    g.restore();
+    g.strokeStyle = '#0a0b10'; g.lineWidth = 14; g.strokeRect(560, 640, 300, 320); g.beginPath(); g.moveTo(710, 640); g.lineTo(710, 960); g.stroke();
+    g.fillStyle = '#1c1e2a'; g.fillRect(548, 958, 324, 14);
+    for (const [x0, dir] of [[520, 1], [860, -1]]) { g.fillStyle = '#2a1f2e'; g.beginPath(); g.moveTo(x0, 610); g.lineTo(x0 + dir * 70, 610); g.quadraticCurveTo(x0 + dir * 55, 800, x0 + dir * 80, 1000); g.lineTo(x0, 1000); g.closePath(); g.fill();
+      g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 3; for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(x0 + dir * k * 17, 614); g.quadraticCurveTo(x0 + dir * (k * 17 - 6), 800, x0 + dir * k * 19, 996); g.stroke(); } }
+    g.fillStyle = '#5a3a28'; g.fillRect(800, 930, 34, 28); g.fillStyle = '#3d6b45'; for (const [dx, dy, r] of [[817, 915, 16], [804, 905, 11], [830, 903, 12]]) { g.beginPath(); g.arc(dx, dy, r, 0, 6.283); g.fill(); }
+    // the poster on his wall: the car he wants
+    g.save(); g.translate(240, 720); g.rotate(-0.02); g.fillStyle = '#0d0e14'; g.fillRect(-120, -80, 240, 150); g.strokeStyle = '#c9a86a'; g.lineWidth = 6; g.strokeRect(-120, -80, 240, 150);
+    g.fillStyle = lin(g, 0, -74, 0, 64, ['#3a1d4a', '#f6a24e']); g.fillRect(-114, -74, 228, 138);
+    g.fillStyle = '#d42a3c'; g.beginPath(); g.moveTo(-80, 40); g.lineTo(-55, 10); g.lineTo(30, 2); g.lineTo(85, 28); g.lineTo(85, 44); g.lineTo(-80, 44); g.closePath(); g.fill();
+    g.fillStyle = '#111'; for (const x of [-48, 52]) { g.beginPath(); g.arc(x, 46, 13, 0, 6.283); g.fill(); } text(g, 'ONE DAY', 0, -50, 16, 'rgba(255,255,255,0.85)', { ls: '6px', font: MARKER, weight: 400 }); g.restore();
+    // shelf: books he bought and never finished, a small trophy
+    g.fillStyle = '#2a2230'; g.fillRect(890, 690, 170, 10);
+    [[898, 46, '#7a2a2a'], [916, 52, '#2a4a6a'], [934, 40, '#6a5a2a'], [950, 50, '#3a3a46'], [968, 44, '#5a2a4a']].forEach(([x, h, c]) => { g.fillStyle = c; g.fillRect(x, 690 - h, 16, h); });
+    g.fillStyle = '#c9a86a'; g.fillRect(1010, 664, 18, 26); g.beginPath(); g.arc(1019, 660, 11, Math.PI, 0); g.fill();
+    // light switch
+    g.fillStyle = '#d9dbe2'; V.roundRect(g, 975, 880, 26, 40, 4); g.fill();
+    // the chair with yesterday's clothes
+    g.fillStyle = '#20222c'; g.fillRect(900, F - 160, 120, 14); g.fillRect(905, F - 146, 10, 146); g.fillRect(1005, F - 146, 10, 146); g.fillRect(1005, F - 300, 12, 154);
+    g.fillStyle = '#5d6068'; g.beginPath(); g.moveTo(905, F - 165); g.quadraticCurveTo(960, F - 200, 1015, F - 230); g.lineTo(1018, F - 180); g.quadraticCurveTo(960, F - 150, 912, F - 150); g.closePath(); g.fill();
+    // rug + slippers
+    g.save(); g.translate(560, F + 18); g.scale(1, 0.16); g.fillStyle = '#2a2234'; g.beginPath(); g.arc(0, 0, 330, 0, 6.283); g.fill(); g.strokeStyle = '#3a3048'; g.lineWidth = 18; g.stroke(); g.restore();
+    g.fillStyle = '#3a3e4c'; V.roundRect(g, 800, F - 8, 46, 12, 6); g.fill(); V.roundRect(g, 852, F - 6, 46, 12, 6); g.fill();
+    // bed: headboard with grain, duvet, two pillows; nightstand with drawer, lamp (off), an energy-drink can
+    g.save(); g.fillStyle = '#2a2026'; g.strokeStyle = '#3a2e34'; g.lineWidth = 6; V.roundRect(g, BED.x0 - 24, BED.top - 170, 30, F - BED.top + 170, 6); g.fill(); g.stroke();
+    g.globalAlpha = 0.25; g.strokeStyle = '#5a4650'; g.lineWidth = 2; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(BED.x0 - 18 + k * 6, BED.top - 160); g.lineTo(BED.x0 - 18 + k * 6, F - 10); g.stroke(); } g.globalAlpha = 1;
+    g.fillStyle = '#1c1e28'; g.strokeStyle = '#2c2e3a'; V.roundRect(g, BED.x0, BED.top, BED.x1 - BED.x0, 56, 12); g.fill(); g.stroke(); g.fillStyle = '#20222c'; g.fillRect(BED.x0 + 10, BED.top + 56, BED.x1 - BED.x0 - 20, F - BED.top - 56);
+    g.fillStyle = '#c9ccd6'; V.roundRect(g, BED.x0 + 8, BED.top - 30, 110, 32, 14); g.fill(); g.fillStyle = '#e2e4ea'; V.roundRect(g, BED.x0 + 20, BED.top - 24, 120, 30, 14); g.fill();
+    g.fillStyle = '#1f2130'; g.strokeStyle = '#2c2e3a'; g.lineWidth = 4; g.fillRect(NIGHT.x - 70, NIGHT.top, 140, F - NIGHT.top); g.strokeRect(NIGHT.x - 70, NIGHT.top, 140, F - NIGHT.top);
+    g.strokeStyle = '#2c2e3a'; g.strokeRect(NIGHT.x - 58, NIGHT.top + 30, 116, 56); g.fillStyle = '#6c6f78'; g.fillRect(NIGHT.x - 10, NIGHT.top + 54, 20, 5);
+    g.fillStyle = '#3a3e4c'; g.fillRect(NIGHT.x + 42, NIGHT.top - 64, 6, 64); g.fillStyle = '#d9cdb6'; g.beginPath(); g.moveTo(NIGHT.x + 22, NIGHT.top - 64); g.lineTo(NIGHT.x + 68, NIGHT.top - 64); g.lineTo(NIGHT.x + 58, NIGHT.top - 100); g.lineTo(NIGHT.x + 32, NIGHT.top - 100); g.closePath(); g.fill();
+    g.fillStyle = '#2a8f9a'; V.roundRect(g, NIGHT.x - 62, NIGHT.top - 40, 18, 40, 4); g.fill(); g.fillStyle = '#c9ccd6'; g.fillRect(NIGHT.x - 62, NIGHT.top - 40, 18, 4);
+    g.restore();
+    glow(g, 710, 900, 420, `rgba(120,150,230,${0.08 + 0.12 * dawn})`);
+  }
   // the dream: a thought bubble out of his head — cash, the car, the house — warm, out of reach
   function dream(g, hx, hy, k, tl, pop) {
     if (k <= 0) return;
-    const cx = hx + 170, cy = hy - 260, r = 150 * k;
+    const cx = hx + 190, cy = hy - 270, r = 140 * k;
     g.save();
     if (pop > 0) { g.globalAlpha = 1 - pop; }
     [[hx + 40, hy - 40, 12], [hx + 80, hy - 95, 20], [hx + 120, hy - 160, 30]].forEach(([x, y, rr], i) => { if (k > 0.2 + i * 0.2) { g.fillStyle = 'rgba(244,245,247,0.9)'; g.beginPath(); g.arc(x, y, rr, 0, 6.283); g.fill(); } });
     const s2 = 1 + pop * 0.35; g.translate(cx, cy); g.scale(s2, s2);
-    g.fillStyle = 'rgba(244,245,247,0.95)'; for (const [dx, dy, rr] of [[-r * 0.6, 0, r * 0.62], [0, -r * 0.25, r * 0.7], [r * 0.6, 0, r * 0.62], [0, r * 0.3, r * 0.6]]) { g.beginPath(); g.arc(dx, dy, rr, 0, 6.283); g.fill(); }
-    g.save(); g.beginPath(); g.arc(0, 0, r * 0.95, 0, 6.283); g.clip();
-    g.fillStyle = lin(g, 0, -r, 0, r, ['#ffe2a0', '#f5b942']); g.fillRect(-r * 1.4, -r, r * 2.8, r * 2);
+    g.fillStyle = 'rgba(244,245,247,0.96)'; g.shadowColor = 'rgba(255,220,150,0.35)'; g.shadowBlur = 30;   // a real thought cloud: lobes around a body
+    g.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + 0.2, lr = r * (0.36 + 0.06 * Math.sin(i * 2.3)); g.moveTo(Math.cos(a) * r * 0.78 * 1.25 + lr, Math.sin(a) * r * 0.78); g.arc(Math.cos(a) * r * 0.78 * 1.25, Math.sin(a) * r * 0.78, lr, 0, 6.283); }
+    g.fill(); g.beginPath(); g.ellipse(0, 0, r * 1.18, r * 0.86, 0, 0, 6.283); g.fill(); g.shadowBlur = 0;
+    g.save(); g.beginPath(); g.ellipse(0, 0, r * 0.98, r * 0.68, 0, 0, 6.283); g.clip();
+    g.fillStyle = lin(g, 0, -r, 0, r, ['#fff0c8', '#f5c46a']); g.fillRect(-r * 1.4, -r, r * 2.8, r * 2);
     const which = Math.floor(tl / 0.55) % 3;   // the dream changes: cash → car → house
     if (which === 0) { for (let i = 0; i < 5; i++) { g.fillStyle = '#2f8f4e'; g.strokeStyle = '#1d5c32'; g.lineWidth = 3; V.roundRect(g, -70 + i * 6, 30 - i * 16, 140, 50, 6); g.fill(); g.stroke(); } text(g, '$', 0, -48, 46, '#1d5c32', { weight: 900 }); }
     if (which === 1) { g.fillStyle = '#d42a3c'; g.beginPath(); g.moveTo(-95, 30); g.lineTo(-70, -10); g.lineTo(30, -20); g.lineTo(95, 10); g.lineTo(95, 30); g.closePath(); g.fill(); g.fillStyle = '#1a1b22'; for (const x of [-55, 55]) { g.beginPath(); g.arc(x, 34, 18, 0, 6.283); g.fill(); } }
@@ -872,13 +919,13 @@
       [SIT, { z: 1.15, cx: 600, cy: F - 330 }, 0], [SIT + 0.05, { z: 1.22, cx: 620, cy: F - 340 }, 1.2]];
     const shot = shotAt(tl, KEYS), cam = camOf(shot, tl);
     const ringing = tl < WIDE - 0.1 || (tl > POP - 0.15 && tl < SIT);
-    const lying = ME('reactive', { x: 760, y: BED.top - 8, s: 0.76, rot: -Math.PI / 2, noReflect: true, beam: 0, pose: V.shift(PO.lie, 0, Math.sin(tl * 2.2) * 0.5), expr: tl > POP - 0.1 ? 'shock' : 'neutral', look: -0.6 });
+    const lying = ME('reactive', { x: 760, y: BED.top - 8, s: 0.76, rot: -Math.PI / 2, noReflect: true, beam: 0, detail: true, pose: V.shift(PO.lie, 0, Math.sin(tl * 2.2) * 0.5), expr: tl > POP - 0.1 ? 'shock' : 'neutral', look: -0.6 });
     const slump = Object.assign({}, PO.sitHigh, { C: [8, -62], hd: [4, 8], hF: [24, -40], hB: [20, -38] });
-    const sitting = ME('reactive', { x: 720, beam: 0, pose: alive(slump, tl), expr: 'sleepy' });
+    const sitting = ME('reactive', { x: 720, beam: 0, detail: true, pose: alive(slump, tl), expr: 'sleepy' });
     const dk = ease.out(seg(tl, WIDE + 0.25, WIDE + 0.75)), pop = ease.out(seg(tl, POP, POP + 0.18));
     return {
       figs: tl < WIDE ? [] : tl < SIT ? [lying] : [sitting], cam,
-      back(g) { bedroom(g, tl, 0.35); }, mid(g) { dof(g, shot.z); },
+      back(g) { bedroomRich(g, tl, 0.35); }, mid(g) { dof(g, shot.z); },
       front(g) { dockPhone(g, PHONE.x, PHONE.y, tl, ringing, false, false, '7:00');
         if (tl >= WIDE && tl < SIT) { blanket(g, BED.x0 + 120, BED.x1, BED.top); const h = V.figPoint(lying, 'H'); dream(g, h[0] + 20, h[1] - 30, dk * (1 - pop), tl - WIDE, pop); } },
       overlay(g) { if (tl >= SIT) { mood(g, 'cold', 0.55); dayLabel(g, 'Day 1', ease.out(V.clamp((tl - SIT - 0.15) / 0.2))); } },

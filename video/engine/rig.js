@@ -247,7 +247,21 @@
       g.save(); g.globalAlpha = 0.9; capsule(g, [G.C[0] + 2, G.C[1] + 4], [G.C[0] + 6, G.C[1] + 14], 16, pal.torso, pal.ol, pal.olW); g.restore();
       circle(g, [G.sF[0], G.sF[1] + 2], 7.5, pal.arm[0], pal.ol); }
     g.save(); g.translate(G.C[0], G.C[1]); g.rotate(G.a);
-    if (pal.hoodie) {
+    if (f.detail && pal.hoodie) {   // DETAIL LAYER: the hoodie as a garment
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      g.fillStyle = pal.torso[1]; g.strokeStyle = pal.ol; g.lineWidth = 1.2;   // the hood, folded behind the neck
+      g.beginPath(); g.moveTo(-13, -1); g.quadraticCurveTo(-15, -9, -6, -10); g.quadraticCurveTo(2, -9, 4, -3); g.quadraticCurveTo(-4, -2, -13, -1); g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = '#e8e9ee'; g.lineWidth = 1.1;   // drawstrings with aglets
+      g.beginPath(); g.moveTo(5, 0); g.quadraticCurveTo(6, 7, 5, 13); g.moveTo(8, 0); g.quadraticCurveTo(9.5, 6, 9, 11.5); g.stroke();
+      g.fillStyle = '#e8e9ee'; g.fillRect(4.2, 12.5, 1.6, 2.4); g.fillRect(8.2, 11, 1.6, 2.4);
+      g.strokeStyle = pal.torso[1]; g.lineWidth = 1.3;   // kangaroo pocket
+      g.beginPath(); g.moveTo(-7, 17); g.lineTo(9, 17); g.quadraticCurveTo(12, 21, 11, 26); g.lineTo(-7, 26); g.stroke();
+      g.globalAlpha = 0.55; g.lineWidth = 0.9; g.beginPath(); g.moveTo(-6, 19.5); g.quadraticCurveTo(0, 21, 6, 19); g.stroke(); g.globalAlpha = 1;
+      g.strokeStyle = pal.torso[1]; g.lineWidth = 3.2; g.beginPath(); g.moveTo(-12, 31); g.quadraticCurveTo(0, 33.5, 12, 31); g.stroke();   // ribbed waistband
+      g.globalAlpha = 0.35; g.strokeStyle = '#ffffff'; g.lineWidth = 0.8; for (let i = -9; i <= 9; i += 3) { g.beginPath(); g.moveTo(i, 30.5); g.lineTo(i, 33); g.stroke(); } g.globalAlpha = 1;
+      g.globalAlpha = 0.5; g.strokeStyle = pal.torso[1]; g.lineWidth = 0.9;   // fabric folds
+      g.beginPath(); g.moveTo(-10, 8); g.quadraticCurveTo(-6, 11, -9, 15); g.moveTo(11, 4); g.quadraticCurveTo(8, 8, 11, 12); g.stroke(); g.globalAlpha = 1;
+    } else if (pal.hoodie) {
       g.globalAlpha = 0.8; g.strokeStyle = '#5d6068'; g.lineWidth = 1.2;
       g.beginPath(); g.moveTo(-11, 25); g.quadraticCurveTo(-2, 28, 8, 25); g.stroke();
       g.lineWidth = 1.1; g.beginPath(); g.moveTo(6, 2); g.lineTo(7, 12); g.stroke(); g.globalAlpha = 1;
@@ -279,6 +293,22 @@
       g.beginPath(); g.moveTo(-13.5, 2); g.quadraticCurveTo(-15, -8, -9, -13); g.lineTo(-4, -8); g.lineTo(-1, -15); g.lineTo(3, -9); g.lineTo(8, -14);
       g.quadraticCurveTo(12, -9, 12, -4); g.quadraticCurveTo(4, -10, -3, -4); g.quadraticCurveTo(-8, 0, -13.5, 2); g.closePath();
       g.fillStyle = '#17181d'; g.fill(); g.strokeStyle = OL; g.lineWidth = 1.2; g.lineJoin = 'round'; g.stroke();
+    }
+    if (f.detail && !pal.flat) {   // DETAIL LAYER: a finer head
+      g.save(); g.beginPath(); g.arc(0, 0, 13.4, 0, Math.PI * 2); g.clip();
+      const sh = g.createRadialGradient(4, 3, 4, 0, 0, 14); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(20,22,30,0.22)'); g.fillStyle = sh; g.fillRect(-14, -14, 28, 28);
+      if (pal.extra === 'cap') { g.fillStyle = '#17181d'; g.beginPath(); g.moveTo(-13.6, -2); g.quadraticCurveTo(-14, 3, -11, 5); g.quadraticCurveTo(-9, 1, -8, -2); g.closePath(); g.fill(); }   // hair under the cap
+      g.restore();
+      g.fillStyle = pal.head; g.strokeStyle = pal.ol; g.lineWidth = 1.1;   // the ear
+      g.beginPath(); g.ellipse(-2.6, 2.4, 2.4, 3.3, 0.15, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.globalAlpha = 0.5; g.beginPath(); g.arc(-2.4, 2.6, 1.2, 0.3, 4.2); g.stroke(); g.globalAlpha = 1;
+      g.beginPath(); g.moveTo(13.2, 1.2); g.quadraticCurveTo(15.6, 3.2, 13, 4.6); g.strokeStyle = pal.ol; g.lineWidth = 1.2; g.stroke();   // the nose
+      if (pal.extra === 'cap') {
+        g.strokeStyle = 'rgba(80,10,18,0.7)'; g.lineWidth = 0.9; g.beginPath(); g.moveTo(0, -17); g.quadraticCurveTo(-5, -10, -7, -2); g.moveTo(0, -17); g.quadraticCurveTo(5, -10, 6, -2.5); g.stroke();   // panel seams
+        g.fillStyle = '#a81d2a'; g.beginPath(); g.arc(0, -17, 1.6, 0, Math.PI * 2); g.fill();   // the button
+        g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.moveTo(8, 0.5); g.quadraticCurveTo(18, 2.5, 24, 0); g.quadraticCurveTo(18, 4, 9, 3.5); g.closePath(); g.fill();   // brim shadow on the face
+      }
+      if (pal.extra === 'hair') { g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 0.8; g.beginPath(); g.moveTo(-9, -9); g.lineTo(-5, -11); g.moveTo(0, -11); g.lineTo(4, -12); g.stroke(); }
     }
     face(g, f, pal.ink, pal.head);
     g.restore();
@@ -420,6 +450,18 @@
     head(g, G, f, pal);
     if (armsFront) arm(g, G.sB, G.eB, G.hB, pal);
     arm(g, G.sF, G.eF, G.hF, pal);
+    if (f.detail && !pal.flat) {   // DETAIL LAYER: cuffs, creases, sneakers
+      const at = (a2, b2, u) => [a2[0] + (b2[0] - a2[0]) * u, a2[1] + (b2[1] - a2[1]) * u];
+      const band = (a2, b2, u, w, col, lw) => { const p = at(a2, b2, u), d = [b2[0] - a2[0], b2[1] - a2[1]], L = Math.hypot(d[0], d[1]) || 1, n = [-d[1] / L, d[0] / L];
+        g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(p[0] + n[0] * w, p[1] + n[1] * w); g.lineTo(p[0] - n[0] * w, p[1] - n[1] * w); g.stroke(); };
+      band(G.eF, G.hF, 0.78, 4.2 * BW.fore, pal.arm[1], 2.6); band(G.eB, G.hB, 0.78, 4.2 * BW.fore, pal.arm[1], 2.6);   // ribbed cuffs
+      g.globalAlpha = 0.45; band(G.hipF, G.kF, 0.92, 4, pal.leg[1], 1.1); band(G.kF, G.fF, 0.15, 3.5, pal.leg[1], 1.1); g.globalAlpha = 1;   // knee crease
+      band(G.kF, G.fF, 0.9, 5, pal.leg[1], 2.2); band(G.kB, G.fB, 0.9, 5, pal.leg[1], 2.2);   // hems
+      for (const c of [G.fB, G.fF]) { const x = c[0] + 2.5, y = c[1] + 4;
+        g.strokeStyle = '#9a9da6'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x - 9, y + 2.4); g.quadraticCurveTo(x, y + 4.4, x + 9.3, y + 1.6); g.stroke();   // sole
+        g.strokeStyle = '#6c6f78'; g.lineWidth = 0.9; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(x - 1 + i * 2.2, y - 3.6); g.lineTo(x + 0.6 + i * 2.2, y - 1.8); g.stroke(); }   // laces
+        g.strokeStyle = 'rgba(212,42,60,0.85)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x - 6, y + 0.5); g.quadraticCurveTo(x - 1, y - 1.5, x + 4, y + 1); g.stroke(); }   // a red stripe (his colour)
+    }
     if (f.drawHeld) f.drawHeld(g, G); // props held in hand, in rig space
     g.restore();
   };
