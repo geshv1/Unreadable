@@ -25,7 +25,7 @@ AF = lambda f: RB.format(TEMPO[f]) + VOICE_FX.get(f, '')
 # clip: file, pieces (seconds in the take), gaps between pieces, level offset (dB). Heads/tails trimmed to the words.
 CLIPS = {
     'H1': ('H1', [(0.05, 3.66)], [], 0),
-    'U1': ('U1', [(0.05, 2.3)], [], 0),
+    'U1': ('U1', [(0.05, 1.78)], [], 0),
     'UV': ('UV', [(0.06, 1.37)], [], -0.5),
     'U2': ('U2', [(0.06, 3.02)], [], 0),
     'U3': ('U3', [(0.08, 1.74)], [], 0),

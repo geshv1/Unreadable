@@ -697,7 +697,9 @@
     const KEYS = [[0, Object.assign({}, INSERT, { z: 2.1 })], [0, INSERT, WIDE - 0.05], [WIDE, { z: 1.12, cx: 520, cy: F - 330 }, 0], [WIDE + 0.05, { z: 1.2, cx: 560, cy: F - 360 }, 2.0]];
     const shot = shotAt(tl, KEYS), cam = camOf(shot, tl);
     const ringing = tl < STOP;
-    const pose = tl < UP ? alive(PO.sitHigh, tl) : poseAt(tl, [[UP, PO.sitHigh], [UP + 0.45, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]);
+    // composed: sitting upright on the edge of the bed, hands on his knees, head level — then he stands in one motion
+    const SIT = Object.assign({}, PO.sitHigh, { C: [3, -72], hd: [1, 0], hF: [26, -44], hB: [20, -42], eF: [0.3, 1], eB: [0.3, 1] });
+    const pose = tl < UP ? alive(SIT, tl) : poseAt(tl, [[UP, SIT], [UP + 0.45, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]);
     const st = ME('steady', { x: tl < UP + 0.4 ? 720 : V.lerp(720, 760, ease.inOut(seg(tl, UP + 0.4, UP + 0.9))), beam: 0, pose,
       expr: tl > GO ? 'resolve' : 'neutral', speak: speak(sc, 'UV', tl) });
     return {
