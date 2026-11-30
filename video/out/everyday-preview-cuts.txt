@@ -1,0 +1,7 @@
+everyday-preview — scene transitions (5s @ 30fps)
+
+00:00.00  frame   0  title
+00:01.30  frame  39  wake
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:01.30  (1.30s, frame 39)  -> wake
