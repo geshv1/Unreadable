@@ -77,3 +77,31 @@ Search each name in **Voice Library**, then add it to My Voices.
 ---
 **Files to send (12):** N1, N2, A1, S1, R1, B1, R2, A2, U1, U2, N3, N4. S1 is recorded once and used in both ring scenes.
 **Total ≈ 25 s** (U2 fits by trimming the silent beats in the ring). If a line runs long, I tighten the pauses around it rather than speeding up the voices.
+
+---
+
+# PICKUPS (v3): more pressure from the boss + a real conclusion
+Record these with **the same voices and settings as before**. One file per line, named exactly as below.
+
+## The boss — two lines, used in BOTH office scenes (same voice as B1)
+Delivery: **low, cold, controlled. Never shouting.** The threat is in how calm it is. Leave a small beat between the two sentences.
+| File | Line | Delivery | Target |
+|---|---|---|---|
+| **B2** | "Lose this deal, and you're done." | Flat, final. Leans on "done." | 1.6 s |
+| **B3** | "The whole board is watching." | Quieter, slower. Lets it sink in. | 1.5 s |
+
+These replace "They're waiting." The replies stay the same and now land harder:
+- Reactive: "Are you serious?!" (snaps under the threat)
+- Unreadable: "Even better. Let me show you." (an audience is an opportunity)
+
+## The narrator: the conclusion (replaces N3; Brian, Multilingual v2, stability 50, similarity 80, style 15–20, speed 1.0)
+Delivery: **dramatic, confident, authoritative.** Slower than the hook. Every full stop is a beat. Never angry, never whispering.
+| File | Line | Delivery | Target |
+|---|---|---|---|
+| **C1** | "Pressure will find you. In the ring. At work. In every room you walk into." | Measured. Each place is its own beat. | 4.0 s |
+| **C2** | "The panic isn't the problem. Obeying it is." | The verdict. Heavy pause before "Obeying". | 3.0 s |
+| **C3** | "And how you answer it is decided long before that moment… in the hours no one sees." | Lower, closer, almost private. A breath before "in the hours". | 4.5 s |
+
+C3 hands straight into the CTA you already recorded (N4): "Who are you really, when no one's watching? Take the free quiz from my bio and find out."
+
+**Files to send (5):** B2, B3, C1, C2, C3.
