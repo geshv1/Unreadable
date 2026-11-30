@@ -1,42 +1,42 @@
 {
  "title": "composure",
- "duration": 42.854000000000006,
+ "duration": 36.799,
  "fps": 30,
  "cuts": [
   {
-   "t": 3.341,
+   "t": 2.676,
    "scene": "two-ways"
   },
   {
-   "t": 7.177,
+   "t": 5.708,
    "scene": "card-r"
   },
   {
-   "t": 9.379,
+   "t": 7.172,
    "scene": "ring-r"
   },
   {
-   "t": 13.889,
+   "t": 11.182,
    "scene": "office-r"
   },
   {
-   "t": 18.726,
+   "t": 15.569,
    "scene": "card-u"
   },
   {
-   "t": 21.547,
+   "t": 17.5,
    "scene": "ring-u"
   },
   {
-   "t": 27.202,
+   "t": 22.705,
    "scene": "office-u"
   },
   {
-   "t": 32.971,
+   "t": 27.924,
    "scene": "panic"
   },
   {
-   "t": 36.619,
+   "t": 31.152,
    "scene": "cta"
   }
  ],
@@ -45,342 +45,803 @@
    "scene": "pressure",
    "at": 0,
    "id": "air",
-   "gain": -15,
+   "gain": -14,
    "args": {
     "seed": 41,
-    "d": 2.3,
-    "peak": 0.8,
-    "lo": 40,
-    "hi": 260
+    "d": 2.4,
+    "peak": 0.85,
+    "lo": 35,
+    "hi": 240
    },
    "t": 0
   },
   {
    "scene": "pressure",
-   "at": 2.067,
+   "at": 0.12,
+   "id": "tick",
+   "gain": -21,
+   "args": {
+    "seed": 80
+   },
+   "t": 0.12
+  },
+  {
+   "scene": "pressure",
+   "at": 0.32,
+   "id": "tick",
+   "gain": -20,
+   "args": {
+    "seed": 81
+   },
+   "t": 0.32
+  },
+  {
+   "scene": "pressure",
+   "at": 0.52,
+   "id": "tick",
+   "gain": -19,
+   "args": {
+    "seed": 82
+   },
+   "t": 0.52
+  },
+  {
+   "scene": "pressure",
+   "at": 0.72,
+   "id": "tick",
+   "gain": -18,
+   "args": {
+    "seed": 83
+   },
+   "t": 0.72
+  },
+  {
+   "scene": "pressure",
+   "at": 0.92,
+   "id": "tick",
+   "gain": -17,
+   "args": {
+    "seed": 84
+   },
+   "t": 0.92
+  },
+  {
+   "scene": "pressure",
+   "at": 1.771,
    "id": "bump",
-   "gain": -6,
+   "gain": -5,
    "args": {
     "seed": 42,
-    "heavy": 1.6
+    "heavy": 1.7
    },
-   "t": 2.067
+   "t": 1.771
+  },
+  {
+   "scene": "pressure",
+   "at": 1.781,
+   "id": "page_flip",
+   "gain": -14,
+   "args": {
+    "seed": 81,
+    "d": 0.18
+   },
+   "t": 1.781
   },
   {
    "scene": "two-ways",
-   "at": 0.02,
-   "id": "air",
-   "gain": -20,
+   "at": 0.116,
+   "id": "bump",
+   "gain": -15,
    "args": {
-    "seed": 43,
-    "d": 2.4,
-    "peak": 0.5,
-    "lo": 50,
-    "hi": 400
+    "seed": 82,
+    "heavy": 0.7
    },
-   "t": 3.361
+   "t": 2.792
+  },
+  {
+   "scene": "two-ways",
+   "at": 0.476,
+   "id": "bump",
+   "gain": -15,
+   "args": {
+    "seed": 83,
+    "heavy": 0.7
+   },
+   "t": 3.152
+  },
+  {
+   "scene": "two-ways",
+   "at": 0.836,
+   "id": "bump",
+   "gain": -15,
+   "args": {
+    "seed": 84,
+    "heavy": 0.7
+   },
+   "t": 3.512
+  },
+  {
+   "scene": "two-ways",
+   "at": 2.45,
+   "id": "tick",
+   "gain": -12,
+   "args": {
+    "seed": 85,
+    "tock": true
+   },
+   "t": 5.126
   },
   {
    "scene": "card-r",
-   "at": 0.08,
+   "at": 0.511,
    "id": "bump",
-   "gain": -4,
+   "gain": -3,
    "args": {
     "seed": 44,
-    "heavy": 1.8
+    "heavy": 2
    },
-   "t": 7.257
+   "t": 6.219
   },
   {
    "scene": "card-r",
-   "at": 0.08,
+   "at": 0.511,
    "id": "air",
-   "gain": -12,
+   "gain": -10,
    "args": {
     "seed": 45,
-    "d": 1.1,
-    "peak": 0.05,
-    "lo": 30,
-    "hi": 180
+    "d": 1.2,
+    "peak": 0.04,
+    "lo": 28,
+    "hi": 160
    },
-   "t": 7.257
+   "t": 6.219
   },
   {
    "scene": "ring-r",
-   "at": 0.55,
+   "at": 0,
+   "id": "air",
+   "gain": -24,
+   "args": {
+    "seed": 86,
+    "d": 4.01,
+    "peak": 0.5,
+    "lo": 80,
+    "hi": 900
+   },
+   "t": 7.172
+  },
+  {
+   "scene": "ring-r",
+   "at": 0.1,
+   "id": "scuff",
+   "gain": -20,
+   "args": {
+    "seed": 87,
+    "pan": 0.3
+   },
+   "t": 7.272
+  },
+  {
+   "scene": "ring-r",
+   "at": 0.42,
    "id": "punch",
-   "gain": -6,
+   "gain": -5,
    "args": {
     "seed": 46,
-    "pan": 0.1
+    "pan": -0.15
    },
-   "t": 9.929
+   "t": 7.592
   },
   {
    "scene": "ring-r",
-   "at": 2.316,
+   "at": 0.48,
    "id": "scuff",
-   "gain": -12,
+   "gain": -20,
    "args": {
-    "seed": 47
+    "seed": 88,
+    "pan": -0.3
    },
-   "t": 11.695
+   "t": 7.652
   },
   {
    "scene": "ring-r",
-   "at": 2.586,
+   "at": 0.86,
    "id": "scuff",
-   "gain": -14,
+   "gain": -20,
    "args": {
-    "seed": 48
+    "seed": 89,
+    "pan": 0.3
    },
-   "t": 11.965
+   "t": 8.032
   },
   {
    "scene": "ring-r",
-   "at": 3.36,
+   "at": 2.216,
+   "id": "scuff",
+   "gain": -13,
+   "args": {
+    "seed": 90,
+    "pan": -0.1
+   },
+   "t": 9.388
+  },
+  {
+   "scene": "ring-r",
+   "at": 2.386,
+   "id": "scuff",
+   "gain": -13,
+   "args": {
+    "seed": 91,
+    "pan": -0.1
+   },
+   "t": 9.558
+  },
+  {
+   "scene": "ring-r",
+   "at": 2.556,
+   "id": "scuff",
+   "gain": -13,
+   "args": {
+    "seed": 92,
+    "pan": -0.1
+   },
+   "t": 9.728
+  },
+  {
+   "scene": "ring-r",
+   "at": 2.726,
+   "id": "scuff",
+   "gain": -13,
+   "args": {
+    "seed": 93,
+    "pan": -0.1
+   },
+   "t": 9.898
+  },
+  {
+   "scene": "ring-r",
+   "at": 3.11,
    "id": "punch",
-   "gain": -2,
+   "gain": -1,
    "args": {
     "seed": 49,
     "pan": -0.1
    },
-   "t": 12.739
+   "t": 10.282
   },
   {
    "scene": "ring-r",
-   "at": 4.06,
+   "at": 3.76,
    "id": "bump",
-   "gain": -9,
+   "gain": -7,
    "args": {
     "seed": 50,
-    "heavy": 1.2
+    "heavy": 1.3
    },
-   "t": 13.439
+   "t": 10.932
   },
   {
    "scene": "office-r",
-   "at": 0.6,
+   "at": 0,
+   "id": "air",
+   "gain": -26,
+   "args": {
+    "seed": 94,
+    "d": 4.39,
+    "peak": 0.5,
+    "lo": 60,
+    "hi": 500
+   },
+   "t": 11.182
+  },
+  {
+   "scene": "office-r",
+   "at": 0.48,
    "id": "tick",
+   "gain": -14,
+   "args": {
+    "seed": 51,
+    "tock": true
+   },
+   "t": 11.662
+  },
+  {
+   "scene": "office-r",
+   "at": 0.5,
+   "id": "bump",
    "gain": -16,
    "args": {
-    "seed": 51
+    "seed": 95,
+    "heavy": 0.6
    },
-   "t": 14.489
+   "t": 11.682
   },
   {
    "scene": "office-r",
-   "at": 2.903,
-   "id": "bump",
-   "gain": -5,
-   "args": {
-    "seed": 52,
-    "heavy": 1.4
-   },
-   "t": 16.792
-  },
-  {
-   "scene": "office-r",
-   "at": 2.923,
-   "id": "phone_down",
-   "gain": -10,
-   "args": {
-    "seed": 53
-   },
-   "t": 16.812
-  },
-  {
-   "scene": "card-u",
-   "at": 0.08,
+   "at": 2.603,
    "id": "bump",
    "gain": -4,
    "args": {
-    "seed": 54,
-    "heavy": 2
+    "seed": 52,
+    "heavy": 1.5
    },
-   "t": 18.806
+   "t": 13.785
+  },
+  {
+   "scene": "office-r",
+   "at": 2.623,
+   "id": "phone_down",
+   "gain": -9,
+   "args": {
+    "seed": 53
+   },
+   "t": 13.805
+  },
+  {
+   "scene": "office-r",
+   "at": 3.203,
+   "id": "scuff",
+   "gain": -16,
+   "args": {
+    "seed": 96,
+    "pan": 0.4
+   },
+   "t": 14.385
+  },
+  {
+   "scene": "office-r",
+   "at": 3.523,
+   "id": "scuff",
+   "gain": -16,
+   "args": {
+    "seed": 97,
+    "pan": 0.4
+   },
+   "t": 14.705
+  },
+  {
+   "scene": "office-r",
+   "at": 3.843,
+   "id": "scuff",
+   "gain": -16,
+   "args": {
+    "seed": 98,
+    "pan": 0.4
+   },
+   "t": 15.025
   },
   {
    "scene": "card-u",
-   "at": 0.08,
+   "at": 0.694,
+   "id": "bump",
+   "gain": -3,
+   "args": {
+    "seed": 54,
+    "heavy": 2.2
+   },
+   "t": 16.263
+  },
+  {
+   "scene": "card-u",
+   "at": 0.694,
    "id": "air",
-   "gain": -11,
+   "gain": -9,
    "args": {
     "seed": 55,
-    "d": 1.5,
-    "peak": 0.05,
-    "lo": 28,
-    "hi": 150
+    "d": 1.6,
+    "peak": 0.04,
+    "lo": 25,
+    "hi": 140
    },
-   "t": 18.806
+   "t": 16.263
   },
   {
    "scene": "ring-u",
-   "at": 0.55,
+   "at": 0,
+   "id": "air",
+   "gain": -24,
+   "args": {
+    "seed": 99,
+    "d": 5.21,
+    "peak": 0.5,
+    "lo": 80,
+    "hi": 900
+   },
+   "t": 17.5
+  },
+  {
+   "scene": "ring-u",
+   "at": 0.1,
+   "id": "scuff",
+   "gain": -20,
+   "args": {
+    "seed": 100,
+    "pan": -0.3
+   },
+   "t": 17.6
+  },
+  {
+   "scene": "ring-u",
+   "at": 0.42,
    "id": "bump",
-   "gain": -11,
+   "gain": -10,
    "args": {
     "seed": 56,
     "heavy": 0.8
    },
-   "t": 22.097
+   "t": 17.92
   },
   {
    "scene": "ring-u",
-   "at": 2.242,
+   "at": 0.52,
+   "id": "scuff",
+   "gain": -20,
+   "args": {
+    "seed": 101,
+    "pan": 0.3
+   },
+   "t": 18.02
+  },
+  {
+   "scene": "ring-u",
+   "at": 1.992,
    "id": "air",
-   "gain": -15,
+   "gain": -13,
    "args": {
     "seed": 57,
-    "d": 0.9,
+    "d": 1,
     "peak": 0.3,
     "lo": 300,
     "hi": 2400
    },
-   "t": 23.789
+   "t": 19.492
   },
   {
    "scene": "ring-u",
-   "at": 4.132,
+   "at": 2.042,
+   "id": "bump",
+   "gain": -14,
+   "args": {
+    "seed": 103,
+    "heavy": 0.6
+   },
+   "t": 19.542
+  },
+  {
+   "scene": "ring-u",
+   "at": 2.592,
+   "id": "bump",
+   "gain": -14,
+   "args": {
+    "seed": 104,
+    "heavy": 0.6
+   },
+   "t": 20.092
+  },
+  {
+   "scene": "ring-u",
+   "at": 3.142,
+   "id": "bump",
+   "gain": -14,
+   "args": {
+    "seed": 105,
+    "heavy": 0.6
+   },
+   "t": 20.642
+  },
+  {
+   "scene": "ring-u",
+   "at": 3.832,
    "id": "punch",
-   "gain": -1,
+   "gain": 0,
    "args": {
     "seed": 58,
     "pan": 0.15
    },
-   "t": 25.679
+   "t": 21.332
+  },
+  {
+   "scene": "ring-u",
+   "at": 4.672,
+   "id": "bump",
+   "gain": -9,
+   "args": {
+    "seed": 106,
+    "heavy": 1.1
+   },
+   "t": 22.172
   },
   {
    "scene": "office-u",
-   "at": 0.6,
+   "at": 0,
+   "id": "air",
+   "gain": -26,
+   "args": {
+    "seed": 107,
+    "d": 5.22,
+    "peak": 0.5,
+    "lo": 60,
+    "hi": 500
+   },
+   "t": 22.705
+  },
+  {
+   "scene": "office-u",
+   "at": 0.48,
    "id": "tick",
+   "gain": -14,
+   "args": {
+    "seed": 59,
+    "tock": true
+   },
+   "t": 23.185
+  },
+  {
+   "scene": "office-u",
+   "at": 0.5,
+   "id": "bump",
    "gain": -16,
    "args": {
-    "seed": 59
+    "seed": 108,
+    "heavy": 0.6
    },
-   "t": 27.802
+   "t": 23.205
   },
   {
    "scene": "office-u",
-   "at": 3.099,
+   "at": 2.829,
    "id": "phone_down",
-   "gain": -14,
+   "gain": -12,
    "args": {
     "seed": 60
    },
-   "t": 30.301
+   "t": 25.534
   },
   {
    "scene": "office-u",
-   "at": 4.156,
+   "at": 3.199,
+   "id": "scuff",
+   "gain": -18,
+   "args": {
+    "seed": 109,
+    "pan": -0.3
+   },
+   "t": 25.904
+  },
+  {
+   "scene": "office-u",
+   "at": 3.403,
    "id": "page_flip",
-   "gain": -22,
+   "gain": -18,
    "args": {
     "seed": 61,
     "d": 0.12
    },
-   "t": 31.358
+   "t": 26.108
   },
   {
    "scene": "office-u",
-   "at": 4.396,
+   "at": 3.499,
+   "id": "scuff",
+   "gain": -18,
+   "args": {
+    "seed": 110,
+    "pan": -0.3
+   },
+   "t": 26.204
+  },
+  {
+   "scene": "office-u",
+   "at": 3.623,
    "id": "page_flip",
-   "gain": -22,
+   "gain": -18,
    "args": {
     "seed": 62,
     "d": 0.12
    },
-   "t": 31.598
+   "t": 26.328
   },
   {
    "scene": "office-u",
-   "at": 4.636,
+   "at": 3.843,
    "id": "page_flip",
-   "gain": -22,
+   "gain": -18,
    "args": {
     "seed": 63,
     "d": 0.12
    },
-   "t": 31.838
+   "t": 26.548
   },
   {
    "scene": "office-u",
-   "at": 4.876,
+   "at": 4.063,
    "id": "page_flip",
-   "gain": -22,
+   "gain": -18,
    "args": {
     "seed": 64,
     "d": 0.12
    },
-   "t": 32.078
+   "t": 26.768
   },
   {
    "scene": "office-u",
-   "at": 5.116,
+   "at": 4.283,
    "id": "page_flip",
-   "gain": -22,
+   "gain": -18,
    "args": {
     "seed": 65,
     "d": 0.12
    },
-   "t": 32.318
+   "t": 26.988
+  },
+  {
+   "scene": "office-u",
+   "at": 4.503,
+   "id": "page_flip",
+   "gain": -18,
+   "args": {
+    "seed": 66,
+    "d": 0.12
+   },
+   "t": 27.208
   },
   {
    "scene": "panic",
    "at": 0.05,
    "id": "bump",
-   "gain": -10,
+   "gain": -11,
    "args": {
     "seed": 66,
-    "heavy": 0.9
+    "heavy": 0.85
    },
-   "t": 33.021
+   "t": 27.974
   },
   {
    "scene": "panic",
-   "at": 0.5,
+   "at": 0.47,
    "id": "bump",
-   "gain": -12,
+   "gain": -10,
    "args": {
     "seed": 67,
-    "heavy": 0.8
+    "heavy": 0.85
    },
-   "t": 33.471
+   "t": 28.394
   },
   {
    "scene": "panic",
-   "at": 2.313,
+   "at": 0.89,
    "id": "bump",
-   "gain": -6,
+   "gain": -9,
    "args": {
     "seed": 68,
-    "heavy": 1.5
+    "heavy": 0.85
    },
-   "t": 35.284
+   "t": 28.814
+  },
+  {
+   "scene": "panic",
+   "at": 2.093,
+   "id": "bump",
+   "gain": -4,
+   "args": {
+    "seed": 68,
+    "heavy": 1.7
+   },
+   "t": 30.017
   },
   {
    "scene": "cta",
    "at": 0.05,
    "id": "air",
-   "gain": -18,
+   "gain": -17,
    "args": {
     "seed": 69,
-    "d": 2,
+    "d": 2.2,
     "peak": 0.6,
     "lo": 40,
     "hi": 300
    },
-   "t": 36.669
+   "t": 31.202
   },
   {
    "scene": "cta",
-   "at": 2.996,
+   "at": 2.671,
    "id": "phone_down",
-   "gain": -12,
+   "gain": -10,
    "args": {
     "seed": 70
    },
-   "t": 39.615
+   "t": 33.823
+  },
+  {
+   "scene": "cta",
+   "at": 2.791,
+   "id": "tick",
+   "gain": -20,
+   "args": {
+    "seed": 111
+   },
+   "t": 33.943
+  },
+  {
+   "scene": "cta",
+   "at": 2.911,
+   "id": "tick",
+   "gain": -20,
+   "args": {
+    "seed": 112
+   },
+   "t": 34.063
+  },
+  {
+   "scene": "cta",
+   "at": 3.031,
+   "id": "tick",
+   "gain": -20,
+   "args": {
+    "seed": 113
+   },
+   "t": 34.183
+  },
+  {
+   "scene": "cta",
+   "at": 3.151,
+   "id": "tick",
+   "gain": -20,
+   "args": {
+    "seed": 114
+   },
+   "t": 34.303
+  },
+  {
+   "scene": "cta",
+   "at": 4.496,
+   "id": "tick",
+   "gain": -17,
+   "args": {
+    "seed": 115
+   },
+   "t": 35.648
+  },
+  {
+   "scene": "cta",
+   "at": 4.656,
+   "id": "tick",
+   "gain": -17,
+   "args": {
+    "seed": 116
+   },
+   "t": 35.808
+  },
+  {
+   "scene": "cta",
+   "at": 4.816,
+   "id": "tick",
+   "gain": -17,
+   "args": {
+    "seed": 117
+   },
+   "t": 35.968
+  },
+  {
+   "scene": "cta",
+   "at": 4.976,
+   "id": "tick",
+   "gain": -17,
+   "args": {
+    "seed": 118
+   },
+   "t": 36.128
+  },
+  {
+   "scene": "cta",
+   "at": 5.136,
+   "id": "tick",
+   "gain": -17,
+   "args": {
+    "seed": 119
+   },
+   "t": 36.288
   }
  ],
  "voiceover": {
@@ -396,52 +857,52 @@
   {
    "id": "pressure",
    "start": 0,
-   "end": 3.341
+   "end": 2.676
   },
   {
    "id": "two-ways",
-   "start": 3.341,
-   "end": 7.177
+   "start": 2.676,
+   "end": 5.708
   },
   {
    "id": "card-r",
-   "start": 7.177,
-   "end": 9.379
+   "start": 5.708,
+   "end": 7.172000000000001
   },
   {
    "id": "ring-r",
-   "start": 9.379,
-   "end": 13.889
+   "start": 7.172000000000001,
+   "end": 11.182
   },
   {
    "id": "office-r",
-   "start": 13.889,
-   "end": 18.726
+   "start": 11.182,
+   "end": 15.568999999999999
   },
   {
    "id": "card-u",
-   "start": 18.726,
-   "end": 21.547
+   "start": 15.568999999999999,
+   "end": 17.5
   },
   {
    "id": "ring-u",
-   "start": 21.547,
-   "end": 27.202
+   "start": 17.5,
+   "end": 22.705
   },
   {
    "id": "office-u",
-   "start": 27.202,
-   "end": 32.971000000000004
+   "start": 22.705,
+   "end": 27.924
   },
   {
    "id": "panic",
-   "start": 32.971000000000004,
-   "end": 36.61900000000001
+   "start": 27.924,
+   "end": 31.152
   },
   {
    "id": "cta",
-   "start": 36.61900000000001,
-   "end": 42.854000000000006
+   "start": 31.152,
+   "end": 36.799
   }
  ]
 }
