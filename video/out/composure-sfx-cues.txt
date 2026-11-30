@@ -1,34 +1,34 @@
 composure — sound-effect cues (32)
 
   0.00s  frame   0  air         -15.0 dB  
-  1.78s  frame  53  bump         -6.0 dB  
-  2.80s  frame  84  air         -20.0 dB  
-  6.00s  frame 180  bump         -4.0 dB  
-  6.00s  frame 180  air         -12.0 dB  
-  7.64s  frame 229  punch        -6.0 dB  
-  9.23s  frame 277  scuff       -12.0 dB  
-  9.50s  frame 285  scuff       -14.0 dB  
- 10.25s  frame 308  punch        -2.0 dB  
- 10.80s  frame 324  bump         -9.0 dB  
- 11.43s  frame 343  tick        -16.0 dB  
- 13.39s  frame 402  bump         -5.0 dB  
- 13.41s  frame 402  phone_down  -10.0 dB  
- 14.97s  frame 449  bump         -4.0 dB  
- 14.97s  frame 449  air         -11.0 dB  
- 17.21s  frame 516  bump        -11.0 dB  
- 18.74s  frame 562  air         -15.0 dB  
- 20.52s  frame 616  punch        -1.0 dB  
- 21.98s  frame 659  tick        -16.0 dB  
- 24.15s  frame 725  phone_down  -14.0 dB  
- 25.06s  frame 752  page_flip   -22.0 dB  
- 25.30s  frame 759  page_flip   -22.0 dB  
- 25.54s  frame 766  page_flip   -22.0 dB  
- 25.78s  frame 773  page_flip   -22.0 dB  
- 26.02s  frame 781  page_flip   -22.0 dB  
- 26.22s  frame 787  bump        -10.0 dB  
- 26.67s  frame 800  bump        -12.0 dB  
- 27.75s  frame 833  bump         -6.0 dB  
- 28.79s  frame 864  air         -18.0 dB  
- 31.35s  frame 940  phone_down  -12.0 dB  
+  2.07s  frame  62  bump         -6.0 dB  
+  3.36s  frame 101  air         -20.0 dB  
+  7.26s  frame 218  bump         -4.0 dB  
+  7.26s  frame 218  air         -12.0 dB  
+  9.93s  frame 298  punch        -6.0 dB  
+ 11.70s  frame 351  scuff       -12.0 dB  
+ 11.96s  frame 359  scuff       -14.0 dB  
+ 12.74s  frame 382  punch        -2.0 dB  
+ 13.44s  frame 403  bump         -9.0 dB  
+ 14.49s  frame 435  tick        -16.0 dB  
+ 16.79s  frame 504  bump         -5.0 dB  
+ 16.81s  frame 504  phone_down  -10.0 dB  
+ 18.81s  frame 564  bump         -4.0 dB  
+ 18.81s  frame 564  air         -11.0 dB  
+ 22.10s  frame 663  bump        -11.0 dB  
+ 23.79s  frame 714  air         -15.0 dB  
+ 25.68s  frame 770  punch        -1.0 dB  
+ 27.80s  frame 834  tick        -16.0 dB  
+ 30.30s  frame 909  phone_down  -14.0 dB  
+ 31.36s  frame 941  page_flip   -22.0 dB  
+ 31.60s  frame 948  page_flip   -22.0 dB  
+ 31.84s  frame 955  page_flip   -22.0 dB  
+ 32.08s  frame 962  page_flip   -22.0 dB  
+ 32.32s  frame 970  page_flip   -22.0 dB  
+ 33.02s  frame 991  bump        -10.0 dB  
+ 33.47s  frame 1004  bump        -12.0 dB  
+ 35.28s  frame 1059  bump         -6.0 dB  
+ 36.67s  frame 1100  air         -18.0 dB  
+ 39.62s  frame 1188  phone_down  -12.0 dB  
   0.00s  voiceover  episodes/ep17-composure/vo/composure-final.wav
-loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -16.12 LUFS, -0.96 dBTP)
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -16.24 LUFS, -1.00 dBTP)
