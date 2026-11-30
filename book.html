@@ -109,6 +109,26 @@ h2{font-size:clamp(38px,5.4vw,64px);margin:16px 0 16px}
   .types{justify-content:center}
   .hook .btn{width:100%;max-width:420px;letter-spacing:.16em;padding:21px 18px}
 }
+/* quiz result: the first thing he sees after the quiz. His type, his fix, the checkout. */
+section.yt{padding:56px 0 64px;border-top:0;border-bottom:1px solid var(--line);background:radial-gradient(90% 60% at 50% 0%,rgba(140,19,34,.18),transparent 72%)}
+.yt .wrap{max-width:720px}
+.yt .sent{margin:0 0 26px;padding:13px 18px;border:1px solid #1f3a26;background:#07120a;border-radius:14px;font-size:15px;color:#cfe8d4}
+.yt .cap{margin:20px 0 0;line-height:.92;outline:none}
+.yt .cap .pre{display:block;font-size:clamp(26px,7vw,40px);color:var(--soft);margin-bottom:6px}
+.yt .cap .name{display:block;font-size:clamp(64px,17vw,132px);white-space:nowrap}
+.yt .tag{font-family:var(--serif);font-style:italic;font-size:clamp(22px,5.6vw,30px);line-height:1.3;color:#dcd8d0;margin-top:18px}
+.yt .used{margin-top:30px;border-left:2px solid var(--red-soft);padding-left:16px}
+.yt .used h3,.yt .fix .sub{font-family:var(--body);font-style:normal;font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--red-soft);margin-bottom:6px}
+.yt .used p{color:#d3d5dc;font-size:17px}
+.yt .fix{margin-top:40px;padding:30px 22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.yt .fix .sub{color:var(--muted)}
+.yt .fix h3{font-size:clamp(34px,8.4vw,52px);margin:8px 0 14px}
+.yt .fix p{color:#d3d5dc}
+.yt .fix .btn{display:flex;width:100%;margin-top:24px;font-size:14px;padding:21px 18px;letter-spacing:.18em;text-align:center}
+.yt .fix .fine{margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.yt .more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:22px;font-size:14px}
+.yt .more a{color:var(--soft);text-decoration:none;border-bottom:1px solid #2a2a30;padding-bottom:2px}
+.yt .more a:hover{color:var(--ink)}
 .qbar{background:var(--surface);border-bottom:1px solid var(--line)}
 .qbar a{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;padding:11px 22px;font-size:14px;line-height:1.4;text-decoration:none;color:var(--soft);text-align:center}
 .qbar a b{color:var(--ink);font-weight:600}
@@ -381,6 +401,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div>
 
 <main id="top">
+
+<!-- QUIZ RESULT: shown instead of the quiz hook when he arrives from the quiz (book.html?type=..).
+     The text for each type is in the script at the bottom (RESULTS). -->
+<section class="yt" id="you" hidden>
+  <div class="wrap">
+    <p class="sent" id="youSent" role="status" hidden>Your result is on its way. Check your inbox (and spam, just in case).</p>
+    <div class="eyebrow"><b>Your result</b> · 10 answers</div>
+    <h2 class="cap" id="youCap" tabindex="-1"><span class="pre" id="youPre">You're a</span><span class="name r" id="youName"></span></h2>
+    <p class="tag" id="youTag"></p>
+    <div class="used"><h3>What people use against you</h3><p id="youUsed"></p></div>
+    <div class="fix">
+      <div class="sub">Your solution</div>
+      <h3 id="youFixHead"></h3>
+      <p id="youBook"></p>
+      <a class="btn buy" id="youBuy" href="#offer" data-umami-event="buy-click" data-umami-event-spot="result"><span id="youCta">Get the book</span> <span aria-hidden="true">→</span></a>
+      <p class="fine">€4.99 · Instant PDF · 14-day refund</p>
+    </div>
+    <div class="more">
+      <a href="#how">See what's inside ↓</a>
+      <a href="./">Retake the quiz</a>
+    </div>
+  </div>
+</section>
 
 <!-- 0 · QUIZ HOOK: the pawn sees a king. Hit a nerve, send him to the quiz, the book comes after -->
 <section class="hook" id="hook">
@@ -676,9 +719,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 (function(){ // scoped, so the page can be swapped in again without clashing names
 /* Settings (checkout link, analytics, email list) are in config.js */
 const GUMROAD_URL = window.GUMROAD_URL || "";
+// A Payhip product link (payhip.com/b/KEY) becomes its checkout link (payhip.com/buy?link=KEY),
+// so every buy button skips the Payhip product page and opens straight on payment.
+const payhipCheckout = u => {
+  const m = /^https:\/\/payhip\.com\/b\/([A-Za-z0-9]+)\/?$/.exec(u || "");
+  return m ? "https://payhip.com/buy?link=" + m[1] : u;
+};
 const BUY_URL = GUMROAD_URL
   ? GUMROAD_URL + (GUMROAD_URL.includes("?") ? "&" : "?") + "wanted=true"   // open straight on the payment step
-  : (window.BUY_URL || "");
+  : payhipCheckout(window.BUY_URL || "");
 
 // Buy buttons
 document.querySelectorAll("a.buy").forEach(a => {
@@ -768,22 +817,88 @@ if (GUMROAD_URL) {
   }, { passive: true });
 })();
 
-// Quiz result: if the visitor came from the quiz, name their type in the banner and highlight their message
+/* ===== Quiz results: what each type sees at the top of the page. Edit the text here. ===== */
+const RESULTS = {
+  ng: {
+    name: "Nice Guy", a: "a",
+    tag: "Liked by everyone. Respected by no one.",
+    used: "Guilt. Anyone who knows you hate letting people down can steer you with one sigh.",
+    fixHead: "Build a frame nobody can bend",
+    book: "Part 1 teaches you to be fine alone and stop needing approval. The 12-week body plan gives you proof that you keep promises to yourself, and that's where real confidence comes from.",
+    cta: "Fix my frame"
+  },
+  ot: {
+    name: "Overthinker", a: "an",
+    tag: "Sees every move. Makes none.",
+    used: "Doubt. One “are you sure?” and you'll talk yourself out of anything.",
+    fixHead: "Get out of your head",
+    book: "Part 1's 4-step method turns replaying into deciding. The 12-week body plan gives your mind a scoreboard: three workouts a week, ticked off, no debate.",
+    cta: "Fix my overthinking"
+  },
+  hh: {
+    name: "Hothead", a: "a",
+    tag: "Strong. And easy to control.",
+    used: "Provocation. One comment and you do exactly what they wanted you to do.",
+    fixHead: "Turn the fire into control",
+    book: "Part 2's rounds on ego, pain and pressure come straight from the ring and teach you to stay calm when it counts. The 12-week plan puts that fire into training you can see.",
+    cta: "Fix my temper"
+  },
+  dr: {
+    name: "Dreamer", a: "a",
+    tag: "Big plans. Every Monday.",
+    used: "Hype. Anyone selling a shortcut gets your attention, because the shortcut skips the boring part.",
+    fixHead: "Turn plans into proof",
+    book: "Part 3's 12-week plan gives you 36 workouts to tick off and a test at the start and the end, so you see every week you actually showed up.",
+    cta: "Start my 12 weeks"
+  }
+};
+
+// Straight from the quiz (book.html?type=..): open on his type, his fix and the checkout button.
+// Came back later with a type saved from an earlier quiz: a slim "You're a ..." banner instead.
 (function(){
-  const NAMES = {ng:"Nice Guy", ot:"Overthinker", hh:"Hothead", dr:"Dreamer"};
-  const AN = {ot:true};
-  let t = new URLSearchParams(location.search).get("type");
-  if (!NAMES[t]) { try { t = localStorage.getItem("gType"); } catch(e) { t = null; } }
-  if (!NAMES[t]) return;
-  document.getElementById("qbar").hidden = false;
-  const txt = document.querySelector("#qbar .txt");
-  txt.textContent = AN[t] ? "You're an " : "You're a ";
-  const b = document.createElement("b"); b.textContent = NAMES[t] + "."; txt.append(b, " The book has your fix.");
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  let t = q.get("type"), fresh = !!RESULTS[t];
+  if (!fresh) { try { t = localStorage.getItem("gType"); } catch(e) { t = null; } }
+  const R = RESULTS[t];
+  if (!R) return;
+
   const msg = document.querySelector('.msg[data-type="' + t + '"]');
   if (msg) msg.classList.add("you");
-  document.getElementById("quizlink").textContent = "Want to retake the quiz? →";
-  document.getElementById("hook").hidden = true;
-  document.getElementById("topquiz").textContent = "Retake quiz";
+  $("quizlink").textContent = "Want to retake the quiz? →";
+  $("hook").hidden = true;
+  $("topquiz").textContent = "Retake quiz";
+
+  if (!fresh) {
+    $("qbar").hidden = false;
+    const txt = document.querySelector("#qbar .txt");
+    txt.textContent = "You're " + R.a + " ";
+    const b = document.createElement("b"); b.textContent = R.name + "."; txt.append(b, " The book has your fix.");
+    return;
+  }
+
+  $("youPre").textContent = "You're " + R.a;
+  $("youName").textContent = R.name + ".";
+  $("youTag").textContent = R.tag;
+  $("youUsed").textContent = R.used;
+  $("youFixHead").textContent = R.fixHead;
+  $("youBook").textContent = R.book;
+  $("youCta").textContent = R.cta;
+  $("youBuy").setAttribute("data-umami-event-type", R.name);
+  $("youSent").hidden = q.get("sent") !== "1";
+  $("you").hidden = false;
+  if (window.track) track("result-view", { type: R.name });
+
+  // Long names like Overthinker: shrink the caption until it fits the screen
+  const fit = () => {
+    const el = $("youName");
+    el.style.fontSize = "";
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 30) { fs -= 2; el.style.fontSize = fs + "px"; }
+  };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  $("youCap").focus({ preventScroll: true });
 })();
 })();
 </script>

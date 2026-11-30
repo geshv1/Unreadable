@@ -104,52 +104,7 @@ main{flex:1}
 .enter{animation:enter .45s cubic-bezier(.2,.7,.1,1) both}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-/* result card (made to be screenshotted) */
-.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:30px 22px 18px;background:radial-gradient(70% 60% at 50% -10%,rgba(140,19,34,.12),transparent 70%),var(--surface)}
-.card .type{font-size:clamp(52px,14vw,92px);line-height:.95;margin:16px 0 10px}
-.tagline{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.3;color:var(--soft)}
-.bd{display:grid;gap:11px;margin:24px 0 8px}
-.row{display:grid;grid-template-columns:128px 1fr 46px;gap:12px;align-items:center;font-size:14px}
-.row .name{color:#97969a}
-.row .track{height:4px;background:#141418;border-radius:4px;overflow:hidden}
-.row .fill{display:block;height:100%;width:0;background:#44454b;border-radius:4px;transition:width 1.1s cubic-bezier(.2,.7,.1,1)}
-.row .pct{text-align:right;font-family:var(--display);font-variant-numeric:lining-nums tabular-nums;font-size:22px;font-variant-numeric:tabular-nums;color:#97969a}
-.row.win .name{color:var(--ink);font-weight:600}
-.row.win .fill{background:var(--red-soft);box-shadow:0 0 10px var(--glow)}
-.row.win .pct{color:var(--ink)}
-.based{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-.card-foot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:13px;font-family:var(--body);font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-.card-foot b{color:var(--ink);font-weight:700}
-.card-foot b i{font-style:normal;color:var(--red-soft)}
-.hint{font-size:14px;color:var(--muted);text-align:center;margin:14px 0 40px}
-
-.blocks{display:grid;gap:30px}
-.blk h3{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.blk p{color:#d3d5dc;font-size:18px}
-.blk.truth p{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.35;color:var(--ink)}
-.blk.today p{color:var(--ink);font-weight:600}
-.blk.used{border-left:2px solid var(--red-soft);padding-left:16px}
-.blk.used h3{color:var(--red-soft)}
-
-.fixbox{margin-top:52px;padding-top:36px;border-top:1px solid var(--line)}
-.fixbox h2{font-size:clamp(38px,9vw,56px);font-style:italic;margin:14px 0 14px}
-.fixbox p{color:#d3d5dc;margin-bottom:22px}
-.fixbox .btn{width:100%}
-.fixbox small{display:block;margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
-.after{display:flex;gap:28px;margin-top:22px}
-
-/* email capture */
-.mail{margin-top:52px;padding:30px 22px 26px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
-.mail h2{font-size:clamp(34px,8vw,48px);font-style:italic;margin:14px 0 10px}
-.mail p{color:#d3d5dc;margin-bottom:20px}
-.mail-row{display:flex;gap:10px}
-.mail input{flex:1;min-width:0;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid #222228;border-radius:999px;padding:16px 20px;outline:none}
-.mail input:focus{border-color:var(--red-soft)}
-.mail input[aria-invalid="true"]{border-color:var(--red-soft)}
-.mail .btn{padding:16px 24px;flex:none}
-.mail small{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
-.mail .mail-ok{margin:16px 0 0;color:var(--ink);font-weight:600}
-/* "where should I send it?" step */
+/* "where should I send it?" step (the result itself is shown at the top of book.html) */
 .send{text-align:center}
 .send h1{font-size:clamp(46px,11.5vw,84px);margin:22px 0 0}
 .send .lede{margin-top:26px}
@@ -160,7 +115,6 @@ main{flex:1}
 .send-form .btn{width:100%}
 .send-form small{font-size:13px;color:var(--muted);line-height:1.45;margin-top:4px}
 .send .ghost{margin-top:18px}
-.sent{margin:0 0 18px;padding:14px 18px;border:1px solid #1f3a26;background:#07120a;border-radius:14px;font-size:15px;color:#cfe8d4}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 footer{padding:28px 0 calc(34px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
@@ -170,9 +124,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   .eyebrow{letter-spacing:.26em;gap:10px}
   .stage{margin-left:-22px;margin-right:-22px}
   .eyebrow::before,.eyebrow::after{flex-basis:18px}
-  .row{grid-template-columns:112px 1fr 40px;gap:10px;font-size:13px}
-  .mail-row{flex-direction:column}
-  .mail .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -237,55 +188,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </section>
 
-<!-- RESULT -->
-<section class="screen" id="result" hidden>
-  <div class="wrap">
-    <p class="sent" id="sent" role="status" hidden></p>
-    <div class="card" id="card">
-      <div class="eyebrow">The type of guy I am</div>
-      <h1 class="type" id="rType" tabindex="-1"></h1>
-      <p class="tagline" id="rTag"></p>
-      <div class="bd" id="bd"></div>
-      <p class="based" id="based">Based on all 10 of my answers</p>
-      <div class="card-foot"><b>@GESHV<i>1</i></b><span>Find yours · link in bio</span></div>
-    </div>
-    <p class="hint">Screenshot your card and tag @geshv1</p>
-
-    <div class="blocks">
-      <div class="blk"><h3>Your strength</h3><p id="rStr"></p></div>
-      <div class="blk"><h3>Your weakness</h3><p id="rWeak"></p></div>
-      <div class="blk used"><h3>What people use against you</h3><p id="rUsed"></p></div>
-      <div class="blk truth"><h3>The truth</h3><p id="rTruth"></p></div>
-      <div class="blk today"><h3>Do this today</h3><p id="rToday"></p></div>
-    </div>
-
-    <form class="mail" id="mail" hidden novalidate>
-      <div class="eyebrow">Free · by email</div>
-      <h2>Keep your result.</h2>
-      <p>Get your type, what people use against you and how to fix it, plus my best training tips, straight to your inbox.</p>
-      <div class="mail-row">
-        <label class="sr" for="mailInput">Your email</label>
-        <input type="email" id="mailInput" name="email_address" placeholder="Your email" autocomplete="email" inputmode="email" required>
-        <button class="btn" id="mailBtn" type="submit">Send it <span aria-hidden="true">→</span></button>
-      </div>
-      <small id="mailNote">No spam. Unsubscribe anytime.</small>
-      <p class="mail-ok" id="mailOk" role="status" hidden>You're in. Check your inbox (and your spam folder, just in case).</p>
-    </form>
-
-    <div class="fixbox">
-      <div class="eyebrow">Where the book fixes it</div>
-      <h2 id="rFixHead"></h2>
-      <p id="rBook"></p>
-      <a class="btn" id="rCta" href="book.html" data-umami-event="quiz-to-book"><span id="rCtaText">See the fix</span> <span aria-hidden="true">→</span></a>
-    </div>
-
-    <div class="after">
-      <button class="btn ghost" id="share" type="button">Share the quiz</button>
-      <button class="btn ghost" id="retake" type="button">Take it again</button>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer>
@@ -298,56 +200,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 <script>
 (function(){ // scoped, so the page can be swapped in again without clashing names
-/* ===== The four types of guy. Edit the text here. ===== */
+/* ===== The four types of guy. The result text (caption, solution, checkout) is in book.html. ===== */
 const TYPES = {
-  ng: {
-    name: "Nice Guy", a: "a",
-    tag: "Liked by everyone. Respected by no one.",
-    strength: "You're loyal and you can feel what people need. People feel safe around you.",
-    weakness: "You trade respect for approval. You say yes when you mean no.",
-    used: "Guilt. Anyone who knows you hate letting people down can steer you with one sigh.",
-    truth: "Nice isn't the same as good. A man who can't say no isn't kind. He's easy to control.",
-    today: "Say no to one small thing today. No excuse, no long explanation.",
-    fixHead: "Build a frame nobody can bend",
-    book: "Part 1 teaches you to be fine alone and stop needing approval. The 12-week body plan gives you proof that you keep promises to yourself, and that's where real confidence comes from.",
-    cta: "Fix my frame"
-  },
-  ot: {
-    name: "Overthinker", a: "an",
-    tag: "Sees every move. Makes none.",
-    strength: "You notice what others miss: tone, timing, the look on someone's face.",
-    weakness: "You wait for certainty that never comes, so you never move.",
-    used: "Doubt. One “are you sure?” and you'll talk yourself out of anything.",
-    truth: "Thinking feels like progress. It isn't. Your mind is your best weapon and your toughest opponent.",
-    today: "Next time you catch yourself replaying something, do one small thing within 5 seconds.",
-    fixHead: "Get out of your head",
-    book: "Part 1's 4-step method turns replaying into deciding. The 12-week body plan gives your mind a scoreboard: three workouts a week, ticked off, no debate.",
-    cta: "Fix my overthinking"
-  },
-  hh: {
-    name: "Hothead", a: "a",
-    tag: "Strong. And easy to control.",
-    strength: "You don't back down and you protect your people. There's real fire in you.",
-    weakness: "Whoever makes you angry is in control of you.",
-    used: "Provocation. One comment and you do exactly what they wanted you to do.",
-    truth: "The calmest man in the ring is the most dangerous. Anger makes you predictable, and predictable gets knocked out.",
-    today: "Next time something gets to you, wait 10 seconds before you answer. Just 10.",
-    fixHead: "Turn the fire into control",
-    book: "Part 2's rounds on ego, pain and pressure come straight from the ring and teach you to stay calm when it counts. The 12-week plan puts that fire into training you can see.",
-    cta: "Fix my temper"
-  },
-  dr: {
-    name: "Dreamer", a: "a",
-    tag: "Big plans. Every Monday.",
-    strength: "You think big and you believe things can change. Most people stopped believing that.",
-    weakness: "Motivation runs out by Wednesday, and so do you.",
-    used: "Hype. Anyone selling a shortcut gets your attention, because the shortcut skips the boring part.",
-    truth: "Motivation shows up when it wants and leaves without warning. Discipline isn't for the good days. The good days don't need it.",
-    today: "Pick one non-negotiable thing. Same time every day, however you feel.",
-    fixHead: "Turn plans into proof",
-    book: "Part 3's 12-week plan gives you 36 workouts to tick off and a test at the start and the end, so you see every week you actually showed up.",
-    cta: "Start my 12 weeks"
-  }
+  ng: { name: "Nice Guy" },
+  ot: { name: "Overthinker" },
+  hh: { name: "Hothead" },
+  dr: { name: "Dreamer" }
 };
 const ORDER = ["ng", "ot", "hh", "dr"];
 
@@ -424,7 +282,7 @@ function score(picks){
 
 /* ===== App ===== */
 const $ = id => document.getElementById(id);
-const screens = { intro: $("intro"), quiz: $("quiz"), send: $("send"), result: $("result") };
+const screens = { intro: $("intro"), quiz: $("quiz"), send: $("send") };
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let picks = new Array(QUESTIONS.length).fill(null);
 let orders = [];
@@ -437,8 +295,6 @@ function shuffle(n){
 }
 function show(name){
   Object.entries(screens).forEach(([k, el]) => el.hidden = k !== name);
-  // top-right button: "Skip" while there's a quiz to skip, "The solution" once it's done
-  document.querySelector(".skip").firstChild.textContent = name === "result" ? "The solution " : "Skip ";
   window.scrollTo(0, 0);
 }
 function store(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
@@ -478,78 +334,30 @@ function choose(type, btn){
   }, reduce ? 60 : 260);
 }
 
-// Long names like OVERTHINKER: shrink the title until it fits the card
-function fitType(){
-  const el = $("rType");
-  el.style.fontSize = "";
-  let fs = parseFloat(getComputedStyle(el).fontSize);
-  while (el.scrollWidth > el.clientWidth + 1 && fs > 26) { fs -= 2; el.style.fontSize = fs + "px"; }
-}
-
 function finish(){
-  const { counts, winner } = score(picks);
-  const T = TYPES[winner];
+  const { winner } = score(picks);
   store("gType", winner);
   lastType = winner;
-  track("quiz-finish", { type: T.name });
-  $("rType").textContent = T.name;
-  $("rTag").textContent = T.tag;
-  $("rStr").textContent = T.strength;
-  $("rWeak").textContent = T.weakness;
-  $("rUsed").textContent = T.used;
-  $("rTruth").textContent = T.truth;
-  $("rToday").textContent = T.today;
-  $("rFixHead").textContent = T.fixHead;
-  $("rBook").textContent = T.book;
-  $("rCtaText").textContent = T.cta;
-  $("rCta").href = "book.html?type=" + winner;
-
-  // breakdown: all four types, highest first, winner on top
-  const total = picks.length;
-  const rows = [...ORDER].sort((a, b) => (b === winner) - (a === winner) || counts[b] - counts[a]);
-  const bd = $("bd"); bd.innerHTML = "";
-  rows.forEach(t => {
-    const pct = Math.round(counts[t] / total * 100);
-    const row = document.createElement("div");
-    row.className = "row" + (t === winner ? " win" : "");
-    row.innerHTML = '<span class="name"></span><span class="track"><span class="fill"></span></span><span class="pct"></span>';
-    row.querySelector(".name").textContent = TYPES[t].name;
-    row.querySelector(".pct").textContent = pct + "%";
-    row.setAttribute("aria-label", TYPES[t].name + ": " + pct + " percent, " + counts[t] + " of " + total + " answers");
-    row.dataset.w = pct;
-    bd.appendChild(row);
-  });
-  // Be open about ties: say which type it tied with and how it was decided
-  const tiedWith = rows.filter(t => t !== winner && counts[t] === counts[winner]).map(t => TYPES[t].name);
-  $("based").textContent = tiedWith.length
-    ? "Tied with " + tiedWith.join(" & ") + ". My most honest answers decided it."
-    : "Based on all 10 of my answers";
-
+  track("quiz-finish", { type: TYPES[winner].name });
   // Ask where to send the result first, unless no email list is connected or he already signed up
   if (window.KIT_FORM_ID && !subscribed()) { show("send"); return; }
-  showResult();
+  toBook();
 }
 
-function showResult(){
-  const bd = $("bd");
-  show("result");
-  fitType();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitType);
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    bd.querySelectorAll(".row").forEach(r => r.querySelector(".fill").style.width = r.dataset.w + "%");
-  }));
-  $("rType").focus({ preventScroll: true });
+// Straight to the book page, which opens on "You're a ..." with the fix and the checkout button.
+// Done as a link click so router.js swaps the page in (TikTok's browser blocks normal page changes).
+function toBook(sent){
+  const a = document.createElement("a");
+  a.href = "book.html?type=" + lastType + (sent ? "&sent=1" : "");
+  a.hidden = true;
+  document.body.appendChild(a);
+  a.click();
 }
 
 $("start").addEventListener("click", () => { cur = 0; show("quiz"); render(); track("quiz-start"); });
 $("back").addEventListener("click", () => {
   if (cur > 0) { cur--; render(); }
   else show("intro");
-});
-$("retake").addEventListener("click", () => {
-  picks = new Array(QUESTIONS.length).fill(null); orders = []; cur = 0;
-  $("sent").hidden = true;
-  show("quiz"); render();
 });
 
 // Email: sends the address and the type of guy to the Kit form set in config.js.
@@ -583,37 +391,10 @@ function emailForm(form, input, btn, note, label, onDone){
   });
 }
 if (window.KIT_FORM_ID) {
-  // 1) right after the quiz
-  emailForm($("sendForm"), $("sendInput"), $("sendBtn"), $("sendNote"), "Send my result ", email => {
-    const s = $("sent"); s.textContent = "Sent to " + email + ". Check your inbox (and spam, just in case)."; s.hidden = false;
-    $("mail").hidden = true;
-    showResult();
-  });
-  $("sendSkip").addEventListener("click", () => { track("email-skip"); $("mail").hidden = false; showResult(); });
-  // 2) second chance at the bottom of the result, for anyone who skipped
-  emailForm($("mail"), $("mailInput"), $("mailBtn"), $("mailNote"), "Send it ", () => {
-    $("mail").querySelector(".mail-row").hidden = true;
-    $("mailNote").hidden = true;
-    $("mailOk").hidden = false;
-  });
-  if (!subscribed()) $("mail").hidden = false;
+  // Right after the quiz; either way he lands on the book page next
+  emailForm($("sendForm"), $("sendInput"), $("sendBtn"), $("sendNote"), "Send my result ", () => toBook(true));
+  $("sendSkip").addEventListener("click", () => { track("email-skip"); toBook(); });
 }
-
-// Share: native share sheet if the browser has one, otherwise copy the link
-$("share").addEventListener("click", async () => {
-  const url = location.origin + location.pathname;
-  const text = "I just found out who I am when I'm by myself. Find out who you are:";
-  const btn = $("share");
-  try {
-    if (navigator.share) { await navigator.share({ title: "Who are you when you're by yourself?", text, url }); return; }
-    await navigator.clipboard.writeText(url);
-    btn.textContent = "Link copied";
-  } catch (e) {
-    if (e && e.name === "AbortError") return;
-    btn.textContent = url.replace(/^https?:\/\//, "");
-  }
-  setTimeout(() => btn.textContent = "Share the quiz", 2500);
-});
 })();
 </script>
 </body>
