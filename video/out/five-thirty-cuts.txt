@@ -1,0 +1,21 @@
+five-thirty — scene transitions (32.899s @ 30fps)
+
+00:00.00  frame   0  hook
+00:03.92  frame 118  u-bed
+00:08.03  frame 241  u-gym
+00:11.66  frame 350  u-proof
+00:14.24  frame 427  r-bed
+00:18.69  frame 561  r-phone
+00:20.96  frame 629  r-mirror
+00:24.08  frame 722  verdict
+00:27.61  frame 828  cta
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:03.92  (3.92s, frame 118)  -> u-bed
+  00:08.03  (8.03s, frame 241)  -> u-gym
+  00:11.66  (11.66s, frame 350)  -> u-proof
+  00:14.24  (14.24s, frame 427)  -> r-bed
+  00:18.69  (18.69s, frame 561)  -> r-phone
+  00:20.96  (20.96s, frame 629)  -> r-mirror
+  00:24.08  (24.08s, frame 722)  -> verdict
+  00:27.61  (27.61s, frame 828)  -> cta

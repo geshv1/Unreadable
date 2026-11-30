@@ -1,0 +1,18 @@
+five-thirty — sound-effect cues (16)
+
+  3.20s  frame  96  bump         -9.0 dB  
+  3.98s  frame 119  notify      -12.0 dB  
+  4.72s  frame 142  notify      -12.0 dB  
+  5.39s  frame 162  bump        -16.0 dB  
+  8.43s  frame 253  punch       -15.0 dB  
+  8.63s  frame 259  punch       -13.0 dB  
+  9.48s  frame 284  punch       -15.0 dB  
+  9.66s  frame 290  punch       -12.0 dB  
+ 10.53s  frame 316  punch       -14.0 dB  
+ 14.29s  frame 429  notify      -12.0 dB  
+ 15.04s  frame 451  notify      -12.0 dB  
+ 15.79s  frame 474  notify      -12.0 dB  
+ 16.63s  frame 499  bump        -11.0 dB  
+ 22.93s  frame 688  bump         -8.0 dB  
+  0.00s  voiceover  episodes/ep18-alarm/vo/alarm-final.wav
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -15.70 LUFS, -1.01 dBTP)
