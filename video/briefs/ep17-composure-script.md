@@ -98,9 +98,9 @@ These replace "They're waiting." The replies stay the same and now land harder:
 Delivery: **dramatic, confident, authoritative.** Slower than the hook. Every full stop is a beat. Never angry, never whispering.
 | File | Line | Delivery | Target |
 |---|---|---|---|
-| **C1** | "Pressure will find you. In the ring. At work. In every room you walk into." | Measured. Each place is its own beat. | 4.0 s |
+| **C1** | "Pressure will find you. Everywhere." | Measured. A beat before "Everywhere." | 2.2 s |
 | **C2** | "The panic isn't the problem. Obeying it is." | The verdict. Heavy pause before "Obeying". | 3.0 s |
-| **C3** | "And how you answer it is decided long before that moment… in the hours no one sees." | Lower, closer, almost private. A breath before "in the hours". | 4.5 s |
+| **C3** | "That's decided in the hours no one sees." | Lower, closer, almost private. | 2.4 s |
 
 C3 hands straight into the CTA you already recorded (N4): "Who are you really, when no one's watching? Take the free quiz from my bio and find out."
 
