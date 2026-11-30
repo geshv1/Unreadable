@@ -1,52 +1,26 @@
-# EP. 18 "THE 5:30 ALARM": recording script (workflow D, "Two men, one moment")
-Principle (book, Part 2 · Discipline): *"Not 'Do I feel like it today?' but 'Did I commit to this?'
-He doesn't feel less resistance than you. He just gives it less authority."*
+# EP. 18 "THE 5:30 ALARM": recording script (workflow D, short cut ≈ 25 s)
+Principle (book, Part 2 · Discipline): *"Not 'Do I feel like it today?' but 'Did I commit to this?'"*
+One principle per character:
+- **The Unreadable** keeps his word, whatever he feels.
+- **The Reactive** obeys his feelings.
 
-**The narration runs through the whole video, all in one voice: Brian.** Target ≈ 45 s.
+**All lines in one voice: Brian** `nPczCjzI2devNBz1zQrb` · Multilingual v2 · stability 50 · similarity 80 · style 15–20 ·
+speaker boost on · speed 1.0 · **no tags**. Confident, never whispery or angry. Leave ~0.3 s of silence at each end. One
+file per line, named exactly as below. The punctuation is the timing.
 
-## Voice and settings (all files)
-**Brian** `nPczCjzI2devNBz1zQrb` · Multilingual v2 · stability 50 · similarity 80 · style 15–20 · speaker boost on ·
-speed 1.0 · **no tags**. Confident, never whispery or angry. Leave ~0.3 s of silence at each end. One file per line,
-named exactly as below. The punctuation is the timing.
+| File | Scene | Line | Delivery |
+|---|---|---|---|
+| **H1** | Narrator on screen | "Two men. Same moment. One wins, one fails." | Slow and certain. A beat at each full stop. |
+| *— short black —* | | | |
+| **U1** | The Unreadable: alarm, feet on the floor | "The first one… The Unreadable." | Dramatic, heavily authoritative. A beat on the ellipsis. |
+| **U2** | Cold water, empty gym | "He doesn't ask if he feels like it. He keeps his word." | Measured. Land on "word." |
+| **U3** | 90 days later | "Ninety days later: proof." | Quiet confidence. |
+| *— short black —* | | | |
+| **R1** | The Reactive: the same alarm | "The second one… The Reactive." | The same weight as U1. |
+| **R2** | Snooze, phone glow | "He obeys his feelings. Snooze. Tomorrow." | Flat beats. No mocking. |
+| **R3** | 90 days later | "Ninety days later: excuses." | Serious. Let it sit. |
+| *— short black —* | | | |
+| **N1** | Narrator on screen | "Decide tonight. Not when the feeling votes." | Firm and warm: the solution. |
+| CTA | Narrator + quiz card | (reused from Ep. 17) "Who are you really, when no one's watching? Take the free quiz from my bio and find out." | |
 
-## 1 · HOOK: the narrator ON SCREEN (his first scene)
-| File | Line | Delivery |
-|---|---|---|
-| **H1** | "Two men. Exact same moment." | Slow and certain. A beat between the sentences. |
-| **H2** | "One of them succeeds… the other only fails." | A pause on the ellipsis, heavy on "fails." |
-
-*— short black —*
-
-## 2 · THE UNREADABLE (alarm → feet on the floor → cold water → empty gym → 90 days later)
-| File | Line | Delivery |
-|---|---|---|
-| **U1** | "The first one… The Unreadable." | **Dramatic, cinematic, heavily authoritative.** A long beat on the ellipsis. |
-| **U2** | "At 5:30, he doesn't ask: do I feel like it? He asks: did I commit to this?" | Measured. Each question its own beat. |
-| **U3** | "Feet on the floor. No debate. No audience." | Short, clipped and calm. |
-| **U4** | "Ninety days later, he doesn't need motivation. He has proof." | Quiet confidence. Land on "proof." |
-
-*— short black —*
-
-## 3 · THE REACTIVE (the same alarm → snooze → phone glow → "tomorrow" → 90 days later)
-| File | Line | Delivery |
-|---|---|---|
-| **R1** | "The second one… The Reactive." | The same weight as U1. |
-| **R2** | "He does what he feels like. And at 5:30, he feels like sleeping." | A touch dry, no mocking. |
-| **R3** | "Snooze. Scroll. Tomorrow." | Three beats, flat. |
-| **R4** | "Ninety days later: same body, same excuses. He calls it bad luck." | Serious. Let "bad luck" sit. |
-
-*— short black —*
-
-## 4 · THE NARRATOR returns on screen (talks to the viewer)
-| File | Line | Delivery |
-|---|---|---|
-| **N1** | "Same alarm. Same ninety days. One decision." | Slow, deliberate. |
-| **N2** | "He doesn't feel less resistance than you. He just gives it less authority." | Lean in; the key line. |
-| **N3** | "So decide tonight. Not at 5:30, when the feeling votes." | Firm and warm: the solution. |
-
-## 5 · CTA (already recorded, reused from Ep. 17's N4)
-"Who are you really, when no one's watching? Take the free quiz from my bio and find out."
-It connects directly: 5:30 a.m. is exactly when no one is watching.
-
----
-**Files to send (13):** H1, H2, U1, U2, U3, U4, R1, R2, R3, R4, N1, N2, N3.
+**Files to send (8):** H1, U1, U2, U3, R1, R2, R3, N1.
