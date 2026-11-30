@@ -1,17 +1,23 @@
-composure — sound-effect cues (15)
+composure — sound-effect cues (21)
 
   1.66s  frame  50  bump         -5.0 dB  
-  7.17s  frame 215  bump         -3.0 dB  
-  9.25s  frame 278  punch        -6.0 dB  
- 11.96s  frame 359  punch        -1.0 dB  
- 12.69s  frame 381  bump         -8.0 dB  
- 17.52s  frame 526  bump         -4.0 dB  
- 17.54s  frame 526  phone_down  -10.0 dB  
- 21.52s  frame 646  bump         -3.0 dB  
- 23.89s  frame 717  bump        -12.0 dB  
- 27.18s  frame 815  punch        +0.0 dB  
- 28.25s  frame 847  bump         -9.0 dB  
- 33.33s  frame 1000  phone_down  -13.0 dB  
- 39.40s  frame 1182  bump         -6.0 dB  
+  6.97s  frame 209  bump         -3.0 dB  
+  9.65s  frame 290  punch        -6.0 dB  
+ 12.36s  frame 371  punch        -1.0 dB  
+ 13.09s  frame 393  bump         -8.0 dB  
+ 21.17s  frame 635  bump         -4.0 dB  
+ 21.19s  frame 636  phone_down  -10.0 dB  
+ 25.17s  frame 755  bump         -3.0 dB  
+ 28.15s  frame 844  bump        -12.0 dB  
+ 31.43s  frame 943  punch        +0.0 dB  
+ 32.50s  frame 975  bump         -9.0 dB  
+ 40.83s  frame 1225  phone_down  -13.0 dB  
+ 46.39s  frame 1392  bump         -6.0 dB  
+ 49.40s  frame 1482  bump         -6.0 dB  
+ 51.54s  frame 1546  punch       -15.0 dB  
+ 51.74s  frame 1552  punch       -13.0 dB  
+ 52.44s  frame 1573  punch       -15.0 dB  
+ 52.62s  frame 1579  punch       -12.0 dB  
+ 53.42s  frame 1603  punch       -14.0 dB  
   0.00s  voiceover  episodes/ep17-composure/vo/composure-final.wav
-loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -15.95 LUFS, -1.01 dBTP)
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -15.85 LUFS, -1.01 dBTP)
