@@ -1,0 +1,15 @@
+reactive-vs-unreadable-consistency — scene transitions (19.2s @ 30fps)
+
+00:00.00  frame   0  hook
+00:01.40  frame  42  day1
+00:04.70  frame 141  day4
+00:07.90  frame 237  day30
+00:11.10  frame 333  day365
+00:14.40  frame 432  end
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:01.40  (1.40s, frame 42)  -> day1
+  00:04.70  (4.70s, frame 141)  -> day4
+  00:07.90  (7.90s, frame 237)  -> day30
+  00:11.10  (11.10s, frame 333)  -> day365
+  00:14.40  (14.40s, frame 432)  -> end
