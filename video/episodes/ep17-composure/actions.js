@@ -39,6 +39,7 @@
       g.font = `400 62px ${V.FONT.serif}`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
       const w = g.measureText(d.text).width, sz = w > 900 ? 62 * 900 / w : 62;
       g.font = `400 ${sz}px ${V.FONT.serif}`;
+      const half = Math.min(w, 900) / 2 + 40; g.translate(V.clamp(sx, half, V.W - half) - sx, 0);   // keep the whole line in frame
       g.shadowColor = 'rgba(0,0,0,0.95)'; g.shadowBlur = 18; g.fillStyle = WHITE; g.fillText(d.text, 0, 62);
       g.font = `800 22px ${V.FONT.sans}`; g.letterSpacing = '6px'; g.fillStyle = col; g.fillText(label, 3, 0);
       g.shadowBlur = 0; g.fillStyle = col; g.globalAlpha = a * 0.9; g.fillRect(-18, 12, 36, 2.5);
@@ -215,6 +216,19 @@
   }
   // everyone else breathes and shifts their weight
   const alive = (p, tl, ph = 0) => { const o = V.shift(p, Math.sin(tl * 0.9 + ph) * 0.8, -1.1 * (0.5 + 0.5 * Math.sin(tl * 2.6 + ph))); o.hd = [(o.hd || [0, 0])[0] + Math.sin(tl * 0.7 + ph) * 0.5, (o.hd || [0, 0])[1]]; return o; };
+  // slow motion: inside [a, b] the choreography runs at k speed; afterwards it carries on (late by what it lost)
+  const slowmo = (T, a, b, k) => (T < a ? T : T < b ? a + (T - a) * k : a + (b - a) * k + (T - b));
+  // the emotional grade of an outcome, over the picture only: 'cold' drains the colour and cools it (a loss),
+  // 'warm' lifts it toward gold (control). Drawn under the text.
+  function mood(g, kind, a) {
+    if (a <= 0) return;
+    g.save(); g.beginPath(); g.rect(0, 540, V.W, 810); g.clip();
+    if (kind === 'cold') { g.globalCompositeOperation = 'saturation'; g.globalAlpha = 0.8 * a; g.fillStyle = '#808080'; g.fillRect(0, 0, V.W, V.H);
+      g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.4 * a; g.fillStyle = '#56667c'; g.fillRect(0, 0, V.W, V.H); }
+    else { g.globalCompositeOperation = 'soft-light'; g.globalAlpha = 0.5 * a; g.fillStyle = '#f5b942'; g.fillRect(0, 0, V.W, V.H);
+      g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.07 * a; g.fillStyle = '#ffcf80'; g.fillRect(0, 0, V.W, V.H); }
+    g.restore();
+  }
   // foreground plates (blurred once, cached): out-of-focus crowd heads + a ring post / a chair back and a glass reflection
   function fgPlate(key, draw, blur) {
     if (CACHE[key]) return CACHE[key];
@@ -242,29 +256,30 @@
   const RING = { wide: { z: 0.98, cx: 550, cy: F - 300 }, partner: { z: 1.55, cx: 735, cy: F - 430 }, me: { z: 1.55, cx: 365, cy: F - 430 } };
 
   // ─────────────────────────────── 3 · REACTIVE · the ring: jab → "Too slow." → "Come on!" → charges wild → eats the counter → knocked down
-  V.actions.z_ringR = function (tl, sc) {
+  V.actions.z_ringR = function (T, sc) {
     const JAB = sc.jab, S = W(sc, 'S1a', 0), SE = W(sc, 'S1a', -1, true), ROAR = W(sc, 'R1', 0), CHARGE = ROAR + 0.25, HIT = W(sc, 'R1', 1, true) + 0.3, DOWN = HIT + 0.3;
+    const tl = slowmo(T, HIT - 0.04, HIT + 0.3, 0.32);   // the counter lands in slow motion
     const KEYS = [[0, { z: 0.96, cx: 550, cy: F - 300 }], [0, { z: 1.04, cx: 550, cy: F - 310 }, S - 0.3], [S - 0.28, RING.partner, 0.32], [SE + 0.02, Object.assign({ r: -0.045 }, RING.me), 0.3],
-      [CHARGE - 0.1, { z: 1.0, cx: 560, cy: F - 300 }, 0.3], [HIT + 0.25, { z: 1.2, cx: 420, cy: F - 250 }, 1.0]];
-    const shot = shotAt(tl, KEYS);
-    const cam = camOf(shot, tl); cam.z *= punch(tl, HIT, 0.1, 0.4);
+      [CHARGE - 0.1, { z: 1.0, cx: 560, cy: F - 300 }, 0.3], [HIT + 0.25, { z: 1.2, cx: 420, cy: F - 250 }, 0.6], [HIT + 0.85, { z: 1.75, cx: 352, cy: F - 330 }, 1.5]];   // then hold on him, down
+    const shot = shotAt(T, KEYS);
+    const cam = camOf(shot, T); cam.z *= punch(T, HIT, 0.1, 0.4);
     const cx = tl < CHARGE ? 365 + Math.sin(tl * 2.2) * 12 : tl < HIT ? V.lerp(365, 560, ease.in(seg(tl, CHARGE, HIT - 0.05))) : V.lerp(560, 340, ease.out(seg(tl, HIT, HIT + 0.55)));
     const r = ME('reactive', { x: cx, beam: 0,
       pose: tl < JAB ? bounce(PO.guard, tl) : tl < ROAR ? poseAt(tl, [[JAB, PO.flinch], [JAB + 0.3, bounce(PO.guard, tl)], [ROAR - 0.15, bounce(V.shift(PO.guard, 0, -2), tl, 0, 3.5, 3.2)]])
         : tl < CHARGE ? poseAt(tl, [[ROAR, PO.guard], [ROAR + 0.15, PO.shout]]) : tl < HIT ? poseAt(tl, [[CHARGE, PO.shout], [CHARGE + 0.12, PO.wild], [CHARGE + 0.32, PO.wild2], [CHARGE + 0.52, PO.wild], [HIT, PO.wild2]])
         : poseAt(tl, [[HIT, PO.stumble], [DOWN - 0.08, PO.stumble], [DOWN + 0.2, PO.kneel], [99, alive(PO.kneel, tl)]]),
-      expr: tl < JAB + 0.05 ? 'focus' : tl < ROAR ? 'angry' : tl < HIT ? 'shout' : 'dizzy' });
+      expr: tl < JAB + 0.05 ? 'focus' : tl < ROAR ? 'angry' : tl < HIT ? 'shout' : tl < DOWN + 0.7 ? 'dizzy' : 'shame' });
     const o = ME('other', { x: tl < JAB ? 735 - Math.sin(tl * 2.2) * 12 : tl < HIT - 0.2 ? 735 : 735 + 8 * ease.out(seg(tl, HIT - 0.2, HIT)), face: -1, beam: 0,
       pose: tl < JAB + 0.25 ? poseAt(tl, [[0, bounce(PO.guard, tl, 0.5)], [JAB - 0.08, PO.jab], [JAB + 0.14, bounce(PO.guard, tl, 0.5)]]) : tl < CHARGE ? poseAt(tl, [[JAB + 0.25, bounce(PO.guard, tl, 0.5)], [S - 0.05, PO.wave], [SE + 0.1, bounce(PO.wave, tl, 0.5, 1.2)], [CHARGE - 0.1, bounce(PO.guard, tl, 0.5)]])
         : tl < HIT - 0.12 ? poseAt(tl, [[CHARGE, PO.guard], [HIT - 0.3, PO.slip]]) : poseAt(tl, [[HIT - 0.12, PO.cross2], [HIT + 0.3, PO.guard], [DOWN + 0.1, PO.guard], [DOWN + 0.5, alive(PO.stand, tl, 1)]]),
       expr: 'sneer' });
     return {
-      figs: [o, r], shake: (tl > JAB && tl < JAB + 0.08 ? 4 : 0) + (tl > HIT && tl < HIT + 0.16 ? 12 : 0), cam,
+      figs: [o, r], shake: (T > JAB && T < JAB + 0.08 ? 4 : 0) + (T > HIT && T < HIT + 0.2 ? 12 : 0), cam,
       back(g) { gym(g, tl); }, mid(g) { dof(g, shot.z); },
       front(g) { impactAt(g, r, tl, HIT); if (tl > JAB - 0.02 && tl < JAB + 0.2) { const h = V.figPoint(r, 'H'); g.save(); g.translate(h[0], h[1]); g.scale(0.4, 0.4); V.impact(g, 0, 0, (tl - JAB) / 0.2); g.restore(); } },
       fg(g) { drawFG(g, ringFG(), cam); },
-      overlay(g) { flash(g, tl, HIT, '255,255,255', 0.25); slug(g, tl, [[0.05, HIT + 0.05, 'THE PRESSURE', 'A hit. Then the taunt.', RED], [HIT + 0.35, 99, 'THE RESULT', 'Knocked down.', RED]]);
-        sub(g, sc, tl, { reactive: 365, partner: 735 }, (t) => camOf(shotAt(t, KEYS), t)); },
+      overlay(g) { mood(g, 'cold', ease.inOut(seg(T, HIT + 0.45, HIT + 1.4))); flash(g, T, HIT, '255,255,255', 0.25); slug(g, T, [[0.05, HIT + 0.05, 'THE PRESSURE', 'A hit. Then the taunt.', RED], [HIT + 0.35, 99, 'THE RESULT', 'Knocked down.', RED]]);
+        sub(g, sc, T, { reactive: 365, partner: 735 }, (t) => camOf(shotAt(t, KEYS), t)); },
     };
   };
 
@@ -316,7 +331,7 @@
   V.actions.z_officeR = function (tl, sc) {
     const DIE = sc.die, B = W(sc, 'B1a', 0), ARE = W(sc, 'R2', 0), SLAM = W(sc, 'R2', 2) + 0.02, TURN = SLAM + 0.45;
     const KEYS = [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.08, cx: 420, cy: F - 360 }, 0.25], [B - 0.2, OFF.boss, 0.28], [ARE - 0.2, Object.assign({ r: 0.05 }, OFF.me), 0.3],
-      [SLAM + 0.2, { z: 1.0, cx: 620, cy: F - 330 }, 0.5], [TURN + 0.7, { z: 1.16, cx: 560, cy: F - 340 }, 0.9]];
+      [SLAM + 0.2, { z: 1.0, cx: 620, cy: F - 330 }, 0.5], [TURN + 0.85, { z: 1.65, cx: 548, cy: F - 430 }, 1.4]];   // the room empties; hold on him
     const shot = shotAt(tl, KEYS);
     const cam = camOf(shot, tl); cam.z *= punch(tl, SLAM, 0.06, 0.35);
     const on = dying(tl, DIE);
@@ -330,32 +345,33 @@
       figs: [b, r], shake: tl > SLAM && tl < SLAM + 0.14 ? 8 : 0, cam,
       back(g) { office(g, tl, on); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, tl < SLAM - 0.04 ? 1 : 0, on); },
       fg(g) { drawFG(g, officeFG(), cam); },
-      overlay(g) { slug(g, tl, [[0.08, TURN + 0.1, 'THE PRESSURE', 'The screen dies mid-pitch.', RED], [TURN + 0.35, 99, 'THE RESULT', 'He loses the room.', RED]]);
+      overlay(g) { mood(g, 'cold', ease.inOut(seg(tl, TURN + 0.4, TURN + 1.3))); slug(g, tl, [[0.08, TURN + 0.1, 'THE PRESSURE', 'The screen dies mid-pitch.', RED], [TURN + 0.35, 99, 'THE RESULT', 'He loses the room.', RED]]);
         sub(g, sc, tl, { reactive: 525, boss: 870 }, (t) => camOf(shotAt(t, KEYS), t)); },
     };
   };
 
   // ─────────────────────────────── 5 · UNREADABLE · the same ring: "Too slow." → he breathes out (time slows, the lens closes in) → "Then move." slip + one clean counter
-  V.actions.z_ringU = function (tl, sc) {
+  V.actions.z_ringU = function (T, sc) {
     const JAB = sc.jab, S = W(sc, 'S1b', 0), SE = W(sc, 'S1b', -1, true), BR = W(sc, 'U2', 0), FE = W(sc, 'U2', 1, true), THEN = W(sc, 'U2', 2), MOVE = W(sc, 'U2', 3), HIT = MOVE + 0.06;
-    const slow = V.clamp(seg(tl, BR - 0.1, BR + 0.25)) * (1 - seg(tl, HIT - 0.05, HIT + 0.05));
+    const tl = slowmo(T, HIT - 0.02, HIT + 0.3, 0.32);   // the clean shot, in slow motion
+    const slow = V.clamp(seg(T, BR - 0.1, BR + 0.25)) * (1 - seg(T, HIT - 0.05, HIT + 0.05));
     const KEYS = [[0, { z: 0.96, cx: 540, cy: F - 300 }], [0, { z: 1.04, cx: 540, cy: F - 310 }, S - 0.3], [S - 0.28, Object.assign({}, RING.partner, { cx: 690 }), 0.32],
-      [BR - 0.2, { z: 1.75, cx: 375, cy: F - 470 }, 0.7], [THEN - 0.08, { z: 1.15, cx: 530, cy: F - 320 }, 0.25], [HIT + 0.3, { z: 1.08, cx: 480, cy: F - 300 }, 1.0]];
-    const shot = shotAt(tl, KEYS);
-    const cam = camOf(shot, tl); cam.z *= punch(tl, HIT, 0.1, 0.4);
+      [BR - 0.2, { z: 1.75, cx: 375, cy: F - 470 }, 0.7], [THEN - 0.08, { z: 1.15, cx: 530, cy: F - 320 }, 0.25], [HIT + 0.3, { z: 1.1, cx: 480, cy: F - 300 }, 0.6], [HIT + 0.9, { z: 1.7, cx: 425, cy: F - 470 }, 1.5]];   // then his face: nothing to prove
+    const shot = shotAt(T, KEYS);
+    const cam = camOf(shot, T); cam.z *= punch(T, HIT, 0.1, 0.4);
     const st = ME('steady', { x: tl < HIT ? 370 + (tl < BR ? Math.sin(tl * 2.2 + 1) * 8 : 0) : V.lerp(370, 420, ease.out(seg(tl, HIT, HIT + 0.25))), beam: 0,
       pose: tl < THEN ? (tl > BR - 0.1 ? V.shift(PO.guard, 0, -2.6 * Math.sin(V.clamp(seg(tl, BR, FE + 0.2)) * Math.PI)) : bounce(PO.guard, tl, 0.3, 1.6, 1.6))
         : poseAt(tl, [[THEN, PO.guard], [THEN + 0.14, PO.slip], [MOVE - 0.03, PO.slip], [HIT, PO.cross2], [HIT + 0.35, PO.guard], [HIT + 0.65, PO.guard], [HIT + 1.0, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]),
-      expr: says(sc, 'U2', tl) ? 'talk' : 'focus' });
+      expr: says(sc, 'U2', T) ? 'talk' : T > HIT + 1.0 ? 'neutral' : 'focus' });
     const o = ME('other', { x: tl < JAB ? 690 - Math.sin(tl * 2.2) * 12 : tl < HIT ? 690 : V.lerp(690, 850, ease.out(seg(tl, HIT, HIT + 0.6))), face: -1, beam: 0,
       pose: tl < JAB + 0.25 ? poseAt(tl, [[0, bounce(PO.guard, tl, 0.5)], [JAB - 0.08, PO.jab], [JAB + 0.14, bounce(PO.guard, tl, 0.5)]]) : tl < BR ? poseAt(tl, [[JAB + 0.25, bounce(PO.guard, tl, 0.5)], [S - 0.05, PO.wave], [SE + 0.1, bounce(PO.wave, tl, 0.5, 1.2)], [BR - 0.05, PO.guard]])
         : tl < HIT ? poseAt(tl, [[FE - 0.1, PO.guard], [THEN + 0.24, PO.lunge], [HIT, PO.lunge]]) : poseAt(tl, [[HIT, PO.stumble], [HIT + 0.5, PO.stumble], [HIT + 0.85, PO.kneel], [99, alive(PO.kneel, tl)]]),
       expr: tl < HIT ? 'sneer' : 'dizzy' });
     return {
-      figs: [o, st], shake: (tl > JAB && tl < JAB + 0.06 ? 3 : 0) + (tl > HIT && tl < HIT + 0.14 ? 11 : 0), cam,
+      figs: [o, st], shake: (T > JAB && T < JAB + 0.06 ? 3 : 0) + (T > HIT && T < HIT + 0.18 ? 11 : 0), cam,
       back(g) { gym(g, tl + 2, slow); }, mid(g) { dof(g, shot.z); },
       front(g) {
-        const bu = seg(tl, BR, BR + 0.9);   // the breath out: a slow, cool plume
+        const bu = seg(T, BR, BR + 0.9);   // the breath out: a slow, cool plume
         if (bu > 0 && bu < 1) { const h = V.figPoint(st, 'H'); g.save(); g.globalCompositeOperation = 'screen';
           for (let i = 0; i < 6; i++) { const k = V.clamp(bu * 1.4 - i * 0.08); if (k <= 0) continue; glow(g, h[0] + 40 + k * 150 + i * 6, h[1] + 30 - k * 30 + Math.sin(i * 2 + tl * 3) * 8, 22 + k * 60, `rgba(215,232,255,${0.42 * (1 - k)})`); }
           g.restore(); }
@@ -363,10 +379,11 @@
       },
       fg(g) { drawFG(g, ringFG(), cam); },
       overlay(g) {
+        mood(g, 'warm', ease.inOut(seg(T, HIT + 0.45, HIT + 1.4)));
         if (slow > 0) { g.save(); g.globalAlpha = 0.5 * slow; g.fillStyle = lin(g, 0, 0, 0, V.H, ['rgba(0,10,30,0.6)', 'rgba(0,0,0,0)', 'rgba(0,10,30,0.6)']); g.fillRect(0, 0, V.W, V.H); g.restore(); }
-        flash(g, tl, HIT, '255,255,255', 0.28);
-        slug(g, tl, [[0.05, HIT + 0.05, 'THE PRESSURE', 'Same hit. Same taunt.', WHITE], [HIT + 0.35, 99, 'THE RESULT', 'One clean shot.', GOLD]]);
-        sub(g, sc, tl, { steady: 370, partner: 690 }, (t) => camOf(shotAt(t, KEYS), t));
+        flash(g, T, HIT, '255,255,255', 0.28);
+        slug(g, T, [[0.05, HIT + 0.05, 'THE PRESSURE', 'Same hit. Same taunt.', WHITE], [HIT + 0.35, 99, 'THE RESULT', 'One clean shot.', GOLD]]);
+        sub(g, sc, T, { steady: 370, partner: 690 }, (t) => camOf(shotAt(t, KEYS), t));
       },
     };
   };
@@ -375,7 +392,7 @@
   V.actions.z_officeU = function (tl, sc) {
     const DIE = sc.die, B = W(sc, 'B1b', 0), EVEN = W(sc, 'U1', 0), LET = W(sc, 'U1', 2), SHOW = W(sc, 'U1', 4), NOD = SHOW + 0.35;
     const KEYS = [[0, { z: 0.92, cx: 500, cy: F - 330 }], [0, OFF.wide, DIE], [DIE - 0.02, { z: 1.08, cx: 420, cy: F - 360 }, 0.25], [B - 0.2, OFF.boss, 0.28], [EVEN - 0.25, { z: 1.4, cx: 590, cy: F - 410 }, 0.32],
-      [LET - 0.05, { z: 1.0, cx: 470, cy: F - 340 }, 0.55], [NOD, { z: 1.14, cx: 560, cy: F - 340 }, 1.0]];
+      [LET - 0.05, { z: 1.0, cx: 470, cy: F - 340 }, 0.55], [NOD + 0.15, { z: 1.5, cx: 470, cy: F - 430 }, 1.4]];   // the plan behind him, the boss in, hold
     const shot = shotAt(tl, KEYS);
     const cam = camOf(shot, tl);
     const on = dying(tl, DIE);
@@ -396,7 +413,7 @@
       figs: [b, st], cam,
       back(g) { office(g, tl, on, draw); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, lid, on); },
       fg(g) { drawFG(g, officeFG(), cam); },
-      overlay(g) { slug(g, tl, [[0.08, NOD - 0.05, 'THE PRESSURE', 'Same dead screen.', WHITE], [NOD + 0.15, 99, 'THE RESULT', 'He owns the room.', GOLD]]);
+      overlay(g) { mood(g, 'warm', ease.inOut(seg(tl, NOD, NOD + 0.9))); slug(g, tl, [[0.08, NOD - 0.05, 'THE PRESSURE', 'Same dead screen.', WHITE], [NOD + 0.15, 99, 'THE RESULT', 'He owns the room.', GOLD]]);
         sub(g, sc, tl, { steady: 520, boss: 870 }, (t) => camOf(shotAt(t, KEYS), t)); },
     };
   };

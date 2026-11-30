@@ -48,16 +48,16 @@ WHO = {'S1': 'partner', 'R1': 'reactive', 'B1': 'boss', 'R2': 'reactive', 'U1': 
 CAM = lambda z0, z1, y: "{ zoom: [%s, %s], y: %d, ease: 'inOut' }" % (z0, z1, y)
 Z1 = "{ zoom: 1 }"   # story scenes: the camera is directed per frame by the action (shot lists in actions.js)
 SCENES = [
-    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.32, {'cam': CAM(0.96, 1.06, 150)}),
-    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.38, {'cam': CAM(0.9, 0.96, 140)}),
-    ('card-r', 'z_cardR', [('A1', 'A1', 0.1)], 0.42, {}),
-    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.95), ('R1', 'R1', '+0.3')], 1.35, {'jab': 0.55, 'cam': Z1}),
-    ('office-r', 'z_officeR', [('B1a', 'B1', 1.0), ('R2', 'R2', '+0.32')], 1.4, {'die': 0.5, 'cam': Z1}),
-    ('card-u', 'z_cardU', [('A2', 'A2', 0.1)], 0.42, {}),
-    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.95), ('U2', 'U2', '+0.32')], 1.3, {'jab': 0.55, 'cam': Z1}),
-    ('office-u', 'z_officeU', [('B1b', 'B1', 1.0), ('U1', 'U1', '+0.35')], 1.4, {'die': 0.5, 'cam': Z1}),
-    ('panic', 'z_panic', [('N3', 'N3', 0.15)], 0.5, {'cam': CAM(0.96, 1.06, 150)}),
-    ('cta', 'z_cta', [('N4', 'N4', 0.15)], 0.85, {'cam': CAM(0.92, 0.97, 140)}),
+    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.6, {'cam': CAM(0.96, 1.06, 150)}),
+    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.45, {'cam': CAM(0.9, 0.96, 140)}),
+    ('card-r', 'z_cardR', [('A1', 'A1', 0.1)], 0.55, {}),
+    ('ring-r', 'z_ringR', [('S1a', 'S1', 0.95), ('R1', 'R1', '+0.3')], 2.45, {'jab': 0.55, 'cam': Z1}),
+    ('office-r', 'z_officeR', [('B1a', 'B1', 1.0), ('R2', 'R2', '+0.32')], 2.25, {'die': 0.5, 'cam': Z1}),
+    ('card-u', 'z_cardU', [('A2', 'A2', 0.1)], 0.6, {}),
+    ('ring-u', 'z_ringU', [('S1b', 'S1', 0.95), ('U2', 'U2', '+0.32')], 2.3, {'jab': 0.55, 'cam': Z1}),
+    ('office-u', 'z_officeU', [('B1b', 'B1', 1.0), ('U1', 'U1', '+0.35')], 2.15, {'die': 0.5, 'cam': Z1}),
+    ('panic', 'z_panic', [('N3', 'N3', 0.15)], 0.85, {'cam': CAM(0.96, 1.06, 150)}),
+    ('cta', 'z_cta', [('N4', 'N4', 0.15)], 0.95, {'cam': CAM(0.92, 0.97, 140)}),
 ]
 # narrator captions: (cue, word range, text, red words, style, accent)
 NARR = [
@@ -164,21 +164,25 @@ def main():
         cue('card-r', Wt('A1', 1) - 0.01, 'air', -11, seed=45, d=1.2, peak=0.04, lo=28, hi=140),
         cue('card-u', Wt('A2', 1) - 0.01, 'bump', -3, seed=54, heavy=2.2),
         cue('card-u', Wt('A2', 1) - 0.01, 'air', -10, seed=55, d=1.6, peak=0.04, lo=25, hi=130),
-        cue('ring-r', S['ring-r'], 'air', -27, seed=86, d=round(X['ring-r']['dur'], 2), peak=0.5, lo=80, hi=700),   # arena room tone
+        cue('ring-r', S['ring-r'], 'air', -27, seed=86, d=round(R1E + 0.4 - S['ring-r'], 2), peak=0.5, lo=80, hi=700),
+        cue('ring-r', R1E + 0.55, 'air', -13, seed=120, d=1.9, peak=0.35, lo=28, hi=120),                 # aftermath: low swell   # arena room tone
         cue('ring-r', S['ring-r'] + X['ring-r']['jab'], 'punch', -6, seed=46, pan=-0.15),                    # the jab
         cue('ring-r', R1E + 0.3, 'punch', -1, seed=49, pan=-0.1),                                          # the counter
-        cue('ring-r', R1E + 0.78, 'bump', -8, seed=50, heavy=1.3),                                         # knee hits the canvas
-        cue('office-r', S['office-r'], 'air', -28, seed=94, d=round(X['office-r']['dur'], 2), peak=0.5, lo=60, hi=400),
+        cue('ring-r', R1E + 1.03, 'bump', -8, seed=50, heavy=1.3),                                         # knee hits the canvas
+        cue('office-r', S['office-r'], 'air', -28, seed=94, d=round(Wt('R2', 2) + 0.9 - S['office-r'], 2), peak=0.5, lo=60, hi=400),
+        cue('office-r', Wt('R2', 2) + 0.8, 'air', -14, seed=121, d=1.7, peak=0.35, lo=28, hi=120),
         cue('office-r', Wt('R2', 2) + 0.02, 'bump', -4, seed=52, heavy=1.5),                               # the slam
         cue('office-r', Wt('R2', 2) + 0.04, 'phone_down', -10, seed=53),
-        cue('ring-u', S['ring-u'], 'air', -27, seed=99, d=round(X['ring-u']['dur'], 2), peak=0.5, lo=80, hi=700),
+        cue('ring-u', S['ring-u'], 'air', -27, seed=99, d=round(U2M + 0.4 - S['ring-u'], 2), peak=0.5, lo=80, hi=700),
+        cue('ring-u', U2M + 0.6, 'air', -17, seed=122, d=1.8, peak=0.4, lo=40, hi=220),
         cue('ring-u', S['ring-u'] + X['ring-u']['jab'], 'bump', -12, seed=56, heavy=0.8),                   # jab on the guard
         cue('ring-u', Wt('U2', 0) - 0.05, 'air', -14, seed=57, d=1.0, peak=0.3, lo=300, hi=2400),           # the breath out
         cue('ring-u', U2M + 0.06, 'punch', 0, seed=58, pan=0.15),                                          # the clean counter
-        cue('ring-u', U2M + 0.9, 'bump', -9, seed=106, heavy=1.1),                                         # partner goes down
+        cue('ring-u', U2M + 1.13, 'bump', -9, seed=106, heavy=1.1),                                         # partner goes down
         cue('office-u', S['office-u'], 'air', -28, seed=107, d=round(X['office-u']['dur'], 2), peak=0.5, lo=60, hi=400),
         cue('office-u', Wt('U1', 1, True) + 0.18, 'phone_down', -13, seed=60),                             # lid closed, calmly
-        cue('panic', Wt('N3', 5) - 0.03, 'bump', -6, seed=68, heavy=1.6),                                  # "Obeying"
+        cue('panic', Wt('N3', 5) - 0.03, 'bump', -6, seed=68, heavy=1.6),
+        cue('panic', Wt('N3', 5) + 0.05, 'air', -16, seed=123, d=1.4, peak=0.2, lo=28, hi=120),                                  # "Obeying"
     ]
     scl = []
     for s in scenes:
