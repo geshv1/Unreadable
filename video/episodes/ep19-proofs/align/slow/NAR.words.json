@@ -1,0 +1,197 @@
+{
+"words": [
+{
+"text": "He's",
+"type": "word",
+"start": 0.08,
+"end": 0.22
+},
+{
+"text": "said",
+"type": "word",
+"start": 0.26,
+"end": 0.42
+},
+{
+"text": "that",
+"type": "word",
+"start": 0.46,
+"end": 0.581
+},
+{
+"text": "before.",
+"type": "word",
+"start": 0.621,
+"end": 0.981
+},
+{
+"text": "Every",
+"type": "word",
+"start": 1.662,
+"end": 1.842
+},
+{
+"text": "time",
+"type": "word",
+"start": 1.902,
+"end": 2.102
+},
+{
+"text": "he",
+"type": "word",
+"start": 2.162,
+"end": 2.222
+},
+{
+"text": "quits,",
+"type": "word",
+"start": 2.342,
+"end": 2.623
+},
+{
+"text": "his",
+"type": "word",
+"start": 2.943,
+"end": 3.063
+},
+{
+"text": "word",
+"type": "word",
+"start": 3.143,
+"end": 3.303
+},
+{
+"text": "means",
+"type": "word",
+"start": 3.383,
+"end": 3.604
+},
+{
+"text": "less.",
+"type": "word",
+"start": 3.704,
+"end": 3.924
+},
+{
+"text": "The",
+"type": "word",
+"start": 4.504,
+"end": 4.585
+},
+{
+"text": "other",
+"type": "word",
+"start": 4.665,
+"end": 4.825
+},
+{
+"text": "one",
+"type": "word",
+"start": 4.925,
+"end": 5.005
+},
+{
+"text": "doesn't",
+"type": "word",
+"start": 5.085,
+"end": 5.345
+},
+{
+"text": "promise.",
+"type": "word",
+"start": 5.385,
+"end": 5.726
+},
+{
+"text": "He",
+"type": "word",
+"start": 6.366,
+"end": 6.446
+},
+{
+"text": "proves.",
+"type": "word",
+"start": 6.526,
+"end": 6.887
+},
+{
+"text": "Ten",
+"type": "word",
+"start": 7.567,
+"end": 7.728
+},
+{
+"text": "pages.",
+"type": "word",
+"start": 7.828,
+"end": 8.188
+},
+{
+"text": "Twenty",
+"type": "word",
+"start": 8.649,
+"end": 8.889
+},
+{
+"text": "push-ups.",
+"type": "word",
+"start": 9.049,
+"end": 9.469
+},
+{
+"text": "Bad",
+"type": "word",
+"start": 10.15,
+"end": 10.33
+},
+{
+"text": "day?",
+"type": "word",
+"start": 10.41,
+"end": 10.63
+},
+{
+"text": "Five.",
+"type": "word",
+"start": 11.511,
+"end": 11.812
+},
+{
+"text": "Small",
+"type": "word",
+"start": 12.512,
+"end": 12.773
+},
+{
+"text": "proofs,",
+"type": "word",
+"start": 12.853,
+"end": 13.133
+},
+{
+"text": "until",
+"type": "word",
+"start": 13.473,
+"end": 13.673
+},
+{
+"text": "he",
+"type": "word",
+"start": 13.714,
+"end": 13.754
+},
+{
+"text": "trusts",
+"type": "word",
+"start": 13.814,
+"end": 14.074
+},
+{
+"text": "himself.",
+"type": "word",
+"start": 14.094,
+"end": 14.434
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

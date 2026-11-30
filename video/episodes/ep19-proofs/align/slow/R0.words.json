@@ -1,0 +1,41 @@
+{
+"words": [
+{
+"text": "This",
+"type": "word",
+"start": 0.08,
+"end": 0.221
+},
+{
+"text": "Monday.",
+"type": "word",
+"start": 0.321,
+"end": 0.602
+},
+{
+"text": "For",
+"type": "word",
+"start": 1.023,
+"end": 1.144
+},
+{
+"text": "real",
+"type": "word",
+"start": 1.204,
+"end": 1.425
+},
+{
+"text": "this",
+"type": "word",
+"start": 1.485,
+"end": 1.625
+},
+{
+"text": "time!",
+"type": "word",
+"start": 1.685,
+"end": 1.886
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}
