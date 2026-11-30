@@ -20,6 +20,25 @@ none of it has to be explained again.
 signature looks: the red-cap Reactive (`kind:'reactive'`) and the white Unreadable/Steady (`kind:'steady'`). Side
 characters use `kind:'other'`; the boss wears a tie via `drawHeld: tie`.
 
+## 1b · Variant B: the COLD-OPEN ANNOUNCEMENT (owner's request, for future episodes)
+Same style, same quality, same minimalism and every rule in this file. Only the order changes, so the video opens on the
+hook that grabs attention:
+1. **Cold open: the cinematic announcement.** The deep trailer announcer opens the video on black (or over a striking
+   first image) with a short, powerful announcement. **Ask the owner what the announcement says**; never invent it
+   without asking. The first frame is already gripping, with the title slamming in on the word.
+2. **THE REACTIVE**: his announcement card, **in a different visual style from the cold open** (vary the type
+   treatment, reveal and motion), then his scenes doing his thing.
+3. **THE UNREADABLE**: his announcement card (again a different style), then the same situations handled his way.
+4. **The narrator explains the situation**: what we just watched and why it happened (the principle).
+5. **The conclusion**: 2–3 short, strong lines about the life principle, the last one handing into the CTA.
+6. **The CTA**: the four-types quiz card.
+
+## 0 · Before starting ANY new video: ask which workflow
+Ask the owner first which workflow to use, and don't start until they answer:
+- **A. Narrator style** (`briefs/narrator-style.md`, template Ep. 11)
+- **B. Story format, narrator first** (this file §1, template Ep. 17)
+- **C. Story format, cold-open announcement** (this file §1b). For C, also ask what the opening announcement is.
+
 ## 2 · Voices (the owner records them in ElevenLabs; I write the script with files, voices and settings)
 | Role | Voice (ID) | Settings |
 |---|---|---|

@@ -1,6 +1,11 @@
 # Project notes for Claude
 
 - TikTok series for @GESHV1, rendered with the canvas engine in `video/` (see `video/README.md`).
+- **Before starting ANY new video, ASK which workflow to use** (and wait for the answer):
+  A. Narrator style · B. Story format, narrator first (Ep. 17) · C. Story format, COLD-OPEN ANNOUNCEMENT
+  (the announcer opens the video → Reactive card + scenes → Unreadable card + scenes, each card in a different style →
+  the narrator explains the situation → conclusion → CTA). For C, also ask what the opening announcement says.
+  Details: `video/briefs/cinematic-story-style.md` §0, §1 and §1b.
 - **Story format "The Reactive / The Unreadable"** (narrator → cards → the same two situations for both men → conclusion → quiz CTA):
   read `video/briefs/cinematic-story-style.md` FIRST — it holds the whole workflow (voices + script, build.py pipeline,
   pacing, transitions, camera, realistic animation, faces, subtitles, sound rules, render/QA). Template: `video/episodes/ep17-composure/`.
