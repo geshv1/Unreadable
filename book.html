@@ -56,10 +56,6 @@ h2{font-size:clamp(38px,5.4vw,64px);margin:16px 0 16px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.26em;text-transform:uppercase;padding:19px 34px;border-radius:999px;box-shadow:0 16px 44px -16px var(--glow);transition:background .2s,box-shadow .2s}
 .btn:hover{background:#70101c;box-shadow:0 18px 50px -14px var(--glow)}
-/* Payhip's script styles its buttons: keep ours */
-a.btn.payhip-buy-button{display:inline-flex;background:var(--red);color:#fff;text-decoration:none;font-family:var(--body);border:0}
-a.btn.payhip-buy-button:hover{background:#70101c}
-.yt .fix a.btn.payhip-buy-button{display:flex}
 .textlink{color:var(--red-soft);font-weight:600;font-size:15px;text-decoration:none}
 .textlink:hover{text-decoration:underline;text-underline-offset:4px}
 
@@ -113,6 +109,17 @@ a.btn.payhip-buy-button:hover{background:#70101c}
   .types{justify-content:center}
   .hook .btn{width:100%;max-width:420px;letter-spacing:.16em;padding:21px 18px}
 }
+/* Payhip pop-up: inside TikTok/Instagram the buy buttons open Payhip in a sheet on this page,
+   because their in-app browsers block leaving the site */
+.paysheet{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
+.paysheet .panel{width:100%;max-width:560px;height:calc(100% - 28px);height:calc(100dvh - 28px);background:#fff;border-radius:18px 18px 0 0;overflow:hidden;display:flex;flex-direction:column;animation:sheetup .32s cubic-bezier(.2,.7,.1,1)}
+.paysheet .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 18px;background:var(--surface);color:var(--soft);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.paysheet .bar b{color:var(--ink);font-weight:600}
+.paysheet .x{width:38px;height:38px;border-radius:50%;border:1px solid #2a2a30;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.paysheet iframe{flex:1;width:100%;border:0;background:#fff}
+.paysheet .help{padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--surface);color:var(--muted);font-size:13px;text-align:center}
+.paysheet .help button{background:none;border:0;font:inherit;color:var(--red-soft);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+@keyframes sheetup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 /* quiz result: the first thing he sees after the quiz. His type, his fix, the checkout. */
 section.yt{padding:56px 0 64px;border-top:0;border-bottom:1px solid var(--line);background:radial-gradient(90% 60% at 50% 0%,rgba(140,19,34,.18),transparent 72%)}
 .yt .wrap{max-width:720px}
@@ -743,21 +750,43 @@ const BUY_URL = GUMROAD_URL
 document.querySelectorAll("a.buy").forEach(a => {
   if (BUY_URL) { a.href = BUY_URL; a.rel = "noopener"; }
 });
-// Payhip: open the checkout on top of this page instead of going to payhip.com.
-// TikTok's in-app browser blocks leaving the site ("Open this link in your browser"), but an
-// overlay stays on the page. If Payhip's script can't load, the link still opens payhip.com.
-const payhipKey = !GUMROAD_URL && (/^https:\/\/payhip\.com\/b\/([A-Za-z0-9]+)/.exec(BUY_URL) || [])[1];
-if (payhipKey) {
-  document.querySelectorAll("a.buy").forEach(a => {
-    a.classList.add("payhip-buy-button");
-    a.setAttribute("data-product", payhipKey);
-    a.setAttribute("data-theme", "none");          // keep our own button design
-    a.setAttribute("data-method", "overlay");      // checkout opens on top of the page
+// Inside TikTok (and Instagram/Facebook) the in-app browser blocks going to payhip.com
+// ("Open this link in your browser"). There, the buy buttons open the Payhip page in a sheet
+// on top of this page instead, so the buyer never leaves the site. Normal browsers just follow the link.
+const IN_APP = /musical_ly|BytedanceWebview|TikTok|trill_|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+if (BUY_URL && !GUMROAD_URL && IN_APP) {
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.buy");
+    if (!a) return;
+    e.preventDefault();
+    openPaySheet(BUY_URL, a);
   });
-  const ph = document.createElement("script");
-  ph.src = "https://payhip.com/payhip.js";
-  document.body.appendChild(ph);
 }
+function openPaySheet(url, from){
+  if (document.querySelector(".paysheet")) return;
+  const sheet = document.createElement("div");
+  sheet.className = "paysheet";
+  sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", "Checkout");
+  sheet.innerHTML = '<div class="panel"><div class="bar"><span><b>Secure checkout</b> · Payhip</span><button class="x" type="button" aria-label="Close">×</button></div>' +
+    '<iframe title="Payhip checkout" allow="payment *"></iframe>' +
+    '<p class="help">Not loading? <button type="button" class="copy">Copy the link</button> and open it in Safari or Chrome.</p></div>';
+  sheet.querySelector("iframe").src = url;
+  const close = () => { sheet.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", esc); if (from) from.focus({ preventScroll: true }); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  sheet.querySelector(".x").addEventListener("click", close);
+  sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
+  sheet.querySelector(".copy").addEventListener("click", async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; }
+    catch (err) { b.textContent = url.replace(/^https?:\/\//, ""); }
+  });
+  document.addEventListener("keydown", esc);
+  document.documentElement.style.overflow = "hidden";
+  document.body.appendChild(sheet);
+  sheet.querySelector(".x").focus({ preventScroll: true });
+  if (window.track) track("checkout-open", { spot: (from && from.getAttribute("data-umami-event-spot")) || "" });
+}
+
 // Gumroad's script turns those links into a checkout that opens on top of this page
 if (GUMROAD_URL) {
   const g = document.createElement("script");
