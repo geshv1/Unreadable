@@ -33,14 +33,14 @@
   },
   {
    "scene": "wake",
-   "at": 2.3,
+   "at": 2.33,
    "id": "notify",
    "gain": -10,
    "args": {
     "seed": 402,
     "chime": false
    },
-   "t": 3.6
+   "t": 3.63
   }
  ],
  "voiceover": null,
