@@ -39,7 +39,7 @@
   //    gestures, expressions) is averaged over a short gaussian window of the action's own timeline, so keyframed
   //    poses ease in and out with natural follow-through instead of snapping. The centre sample keeps everything else.
   let dissolveCanvas = null;
-  const SMOOTH_SKIP = new Set(['face', 'kind', 'expr', 'depth', 'outfit', 'mouth', 'blink']);
+  const SMOOTH_SKIP = new Set(['face', 'kind', 'expr', 'depth', 'outfit', 'mouth', 'blink', 'speak']);
   function avgInto(c, samples, w) {
     for (const k of Object.keys(c)) {
       if (SMOOTH_SKIP.has(k)) continue;

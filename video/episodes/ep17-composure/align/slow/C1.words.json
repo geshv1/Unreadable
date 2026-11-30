@@ -1,0 +1,35 @@
+{
+"words": [
+{
+"text": "Pressure",
+"type": "word",
+"start": 0.101,
+"end": 0.403
+},
+{
+"text": "will",
+"type": "word",
+"start": 0.423,
+"end": 0.585
+},
+{
+"text": "find",
+"type": "word",
+"start": 0.625,
+"end": 0.826
+},
+{
+"text": "you.",
+"type": "word",
+"start": 0.887,
+"end": 0.968
+},
+{
+"text": "Everywhere.",
+"type": "word",
+"start": 1.451,
+"end": 1.834
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

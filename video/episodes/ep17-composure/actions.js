@@ -20,6 +20,8 @@
   const PC = 945;   // panel centre (screen y) the camera frames on
   const W = (sc, cue, i = 0, end = false) => { const w = V.ep.vo[cue].words; const x = w[i < 0 ? w.length + i : i]; return (end ? x.e : x.t) - sc.start; };
   const says = (sc, cue, tl) => { const t = tl + sc.start; return V.ep.vo[cue].words.some((w) => t >= w.t - 0.03 && t < w.e + 0.04); };
+  // how open the mouth is right now for a speaking character (syllable rhythm inside each spoken word, closed between words)
+  const speak = (sc, cue, tl) => { const t = tl + sc.start; for (const w of V.ep.vo[cue].words) if (t >= w.t - 0.02 && t < w.e + 0.03) return 0.35 + 0.65 * Math.abs(Math.sin((t - w.t) * Math.PI * 4.2 + 0.4)); return 0; };
   const mouthFlap = (sc, cue, tl) => (says(sc, cue, tl) ? (Math.sin((tl + sc.start) * 26) > -0.2 ? 'talk' : null) : null);
 
   // ── movie subtitles under the speaking character (screen space, in the black band under the panel)
@@ -285,7 +287,7 @@
       : tl < CHARGE ? poseAt(tl, [[ROAR, PO.guard], [ROAR + 0.15, PO.shout]]) : tl < HIT ? poseAt(tl, [[CHARGE, PO.shout], [CHARGE + 0.14, PO.wild], [CHARGE + 0.34, PO.wild2], [CHARGE + 0.54, PO.wild], [HIT, PO.wild2]])
       : poseAt(tl, [[HIT, PO.stumble], [DOWN - 0.05, PO.stumble], [DOWN + 0.25, PO.kneel], [99, alive(PO.kneel, tl)]]);
     const r = ME('reactive', { x: cx, beam: 0, pose: snapBack(snapBack(rBase, tl, JAB, 1), tl, HIT, 1.5),
-      expr: tl < JAB ? 'focus' : tl < JAB + 0.35 ? 'shock' : tl < ROAR ? 'angry' : tl < HIT ? 'shout' : tl < DOWN + 0.7 ? 'dizzy' : 'shame' });
+      expr: tl < JAB ? 'focus' : tl < JAB + 0.35 ? 'shock' : tl < ROAR ? 'angry' : tl < HIT ? 'shout' : tl < DOWN + 0.7 ? 'dizzy' : 'shame', mouth: tl < HIT ? Math.max(0.5, speak(sc, 'R1', T)) : 1 });
     const ox = kf(tl, [[0, PX + 10], [JAB - 0.24, PX], [JAB - 0.03, 612], [JAB + 0.12, 612], [JAB + 0.45, PX], [CHARGE, PX], [HIT - 0.3, PX + 14], [HIT, 700], [HIT + 0.5, 700], [DOWN + 0.4, 716], [99, 716]], ease.inOut)
       + (tl < JAB - 0.24 ? -Math.sin(tl * 2.2) * 10 : 0);
     const o = ME('other', { x: ox, face: -1, beam: 0,
@@ -294,7 +296,7 @@
         : tl < CHARGE ? poseAt(tl, [[JAB + 0.5, bounce(PO.guard, tl, 0.5)], [S - 0.1, PO.wave], [SE + 0.15, bounce(PO.wave, tl, 0.5, 1.2)], [CHARGE - 0.05, bounce(PO.guard, tl, 0.5)]])
         : tl < HIT - 0.1 ? poseAt(tl, [[CHARGE, PO.guard], [HIT - 0.35, PO.slip], [HIT - 0.1, V.shift(PO.slip, -1, 0)]])
         : poseAt(tl, [[HIT - 0.1, V.shift(PO.slip, -1, 0)], [HIT - 0.02, PO.cross2], [HIT + 0.07, PO.cross2], [HIT + 0.32, PO.guard], [DOWN + 0.25, PO.guard], [DOWN + 0.7, alive(PO.stand, tl, 1)], [99, alive(PO.stand, tl, 1)]]),
-      expr: 'sneer' });
+      expr: 'sneer', speak: speak(sc, 'S1a', T) });
     return {
       figs: [o, r], shake: (T > JAB && T < JAB + 0.08 ? 4 : 0) + (T > HIT && T < HIT + 0.2 ? 12 : 0), cam,
       back(g) { gym(g, tl); }, mid(g) { dof(g, shot.z); },
@@ -360,13 +362,13 @@
     const r = ME('reactive', { x: ME_X + 30 * ease.inOut(seg(tl, ARE, SLAM)), beam: 0.5, face: tl < DIE + 0.15 ? -1 : 1,
       pose: tl < DIE ? alive(V.set(PO.point, 'hF', [40, -96 + 5 * Math.sin(tl * 4)]), tl) : tl < ARE ? poseAt(tl, [[DIE + 0.05, PO.flinch], [DIE + 0.45, alive(PO.stand, tl)], [ARE - 0.1, alive(V.set(PO.stand, 'hd', [1, -1]), tl)]])
         : poseAt(tl, [[ARE, PO.handsUp], [SLAM - 0.18, PO.hammerUp], [SLAM, PO.hammerDown], [TURN + 0.25, PO.hammerDown], [TURN + 0.6, PO.facepalm], [99, alive(PO.facepalm, tl)]]),
-      expr: tl < DIE ? 'neutral' : tl < ARE ? 'shock' : tl < TURN + 0.3 ? 'shout' : 'tearful' });
+      expr: tl < DIE ? 'neutral' : tl < DIE + 0.5 ? 'shock' : tl < W(sc, 'B1a', 5) ? 'nervous' : tl < ARE ? 'fear' : tl < TURN + 0.3 ? 'shout' : 'tearful', mouth: speak(sc, 'R2', tl) });
     // the boss: arms folded, a disappointed head turn away, then he turns and walks out — even, unhurried steps
     const bd = 250 * ramp(tl - TURN - 0.22, 0.3);
     const b = ME('other', { x: BOSSX + bd, face: tl < TURN + 0.12 ? -1 : 1, beam: 0.35, drawHeld: tie,
       pose: tl < TURN ? alive(says(sc, 'B1a', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross, tl, 2)
         : tl < TURN + 0.22 ? poseAt(tl, [[TURN, V.set(PO.cross, 'hd', [-1.5, 1])], [TURN + 0.12, V.set(PO.stand, 'hd', [1, 0.5])], [TURN + 0.22, gait(PO.stand, 0, 9)]])
-        : gait(PO.stand, bd / (4.3 * 9), 9), expr: says(sc, 'B1a', tl) ? 'talk' : tl > ARE ? 'angry' : 'neutral' });
+        : gait(PO.stand, bd / (4.3 * 9), 9), expr: tl > ARE ? 'angry' : tl > DIE + 0.2 ? 'focus' : 'neutral', speak: speak(sc, 'B1a', tl) });
     return {
       figs: [b, r], shake: tl > SLAM && tl < SLAM + 0.14 ? 8 : 0, cam,
       back(g) { office(g, tl, on); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, tl < SLAM - 0.04 ? 1 : 0, on); },
@@ -395,7 +397,7 @@
       pose: snapBack(tl < BR - 0.15 ? bounce(PO.guard, tl, 0.3, 1.7, 1.5) : tl < THEN ? poseAt(tl, [[BR - 0.15, bounce(PO.guard, tl, 0.3, 1.7, 1.5)], [BR + 0.2, breathing()], [99, breathing()]])
         : poseAt(tl, [[THEN, breathing()], [THEN + 0.18, PO.slip], [MOVE - 0.05, V.shift(PO.slip, 2, 0)], [HIT - 0.02, PO.cross2], [HIT + 0.08, V.shift(PO.cross2, 2.5, -1)],
           [HIT + 0.5, PO.guard], [HIT + 0.9, V.shift(PO.guard, 0, 1.5)], [HIT + 1.35, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]), tl, JAB, 0.35),
-      expr: says(sc, 'U2', T) ? 'talk' : T > HIT + 0.9 ? 'assured' : T > THEN ? 'focus' : T > BR - 0.2 ? 'resolve' : T > S + 0.15 ? 'knowing' : 'neutral' });
+      expr: T > HIT + 0.9 ? 'assured' : T > THEN ? 'focus' : T > BR - 0.2 ? 'resolve' : T > S + 0.15 ? 'knowing' : 'neutral', speak: speak(sc, 'U2', T) });
     const PX = 690;
     const ox = kf(tl, [[0, PX + 10], [JAB - 0.24, PX], [JAB - 0.03, 676], [JAB + 0.12, 676], [JAB + 0.45, PX], [FE - 0.1, PX], [THEN + 0.24, 636], [HIT, 640], [HIT + 0.6, 830], [99, 830]], ease.inOut)
       + (tl < JAB - 0.24 ? -Math.sin(tl * 2.2) * 10 : 0);
@@ -405,7 +407,7 @@
         : tl < BR ? poseAt(tl, [[JAB + 0.5, bounce(PO.guard, tl, 0.5)], [S - 0.1, PO.wave], [SE + 0.15, bounce(PO.wave, tl, 0.5, 1.2)], [BR - 0.05, PO.guard]])
         : tl < HIT ? poseAt(tl, [[FE - 0.1, PO.guard], [FE + 0.1, V.shift(PO.guard, -1.5, 0.5)], [THEN + 0.24, PO.lunge], [HIT, PO.lunge]])
         : poseAt(tl, [[HIT, PO.stumble], [HIT + 0.5, PO.stumble], [HIT + 0.85, PO.kneel], [99, alive(PO.kneel, tl)]]), tl, HIT, 1.6),
-      expr: tl < HIT ? 'sneer' : 'dizzy' });
+      expr: tl < HIT ? 'sneer' : 'dizzy', speak: tl < HIT ? speak(sc, 'S1b', T) : 0 });
     return {
       figs: [o, st], shake: (T > JAB && T < JAB + 0.06 ? 3 : 0) + (T > HIT && T < HIT + 0.18 ? 11 : 0), cam,
       back(g) { gym(g, tl + 2, slow); }, mid(g) { dof(g, shot.z); },
@@ -448,12 +450,12 @@
         : tl < EVEN + 0.62 ? poseAt(tl, [[EVEN, V.set(V.shift(PO.stand, 2, 1), 'hF', [36, -66])], [EVEN + 0.22, lean], [EVEN + 0.5, lean], [EVEN + 0.62, alive(PO.stand, tl)]])
         : walk < 1 ? gait(PO.stand, (ME_X - V.lerp(ME_X, 470, ease.inOut(walk))) / (4.3 * 6), 6)
         : poseAt(tl, [[LET + 0.25, alive(V.set(PO.point, 'hF', [40, -96]), tl)], [LET + 0.6, alive(V.set(PO.point, 'hF', [44 + 3 * Math.sin(draw * 11), -86 + 8 * Math.sin(draw * 8)]), tl)], [9, alive(V.set(PO.point, 'hF', [42, -82]), tl)]]),
-      expr: says(sc, 'U1', tl) ? (tl < LET ? (Math.sin(tl * 26) > 0.3 ? 'talk' : 'knowing') : 'talk') : tl > NOD + 0.1 ? 'assured' : tl > LET ? 'focus' : tl > EVEN - 0.3 ? 'knowing' : tl > B ? 'resolve' : 'neutral',
+      expr: tl > NOD + 0.1 ? 'assured' : tl > W(sc, 'U1', -1, true) + 0.1 ? 'focus' : tl > LET - 0.1 ? 'assured' : tl > EVEN - 0.3 ? 'knowing' : tl > B ? 'resolve' : 'neutral', speak: speak(sc, 'U1', tl),
       headTilt: tl > DIE + 0.3 && tl < EVEN ? 0.07 : 0 });
     const nod = tl > NOD ? Math.sin(seg(tl, NOD, NOD + 0.6) * Math.PI * 2) * 2.5 : 0;
     const b = ME('other', { x: BOSSX, face: -1, beam: 0.35, drawHeld: tie,
       pose: tl < NOD - 0.25 ? alive(says(sc, 'B1b', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross, tl, 2) : poseAt(tl, [[NOD - 0.25, PO.cross], [NOD + 0.1, V.set(PO.stand, 'hd', [0, nod])], [99, V.set(alive(PO.stand, tl, 2), 'hd', [0, nod])]]),
-      expr: says(sc, 'B1b', tl) ? 'talk' : tl > NOD ? 'smile' : 'neutral' });
+      expr: tl > NOD ? 'smile' : tl > DIE + 0.2 ? 'focus' : 'neutral', speak: speak(sc, 'B1b', tl) });
     return {
       figs: [b, st], cam,
       back(g) { office(g, tl, on, draw); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, lid, on); },
@@ -467,7 +469,7 @@
   V.actions.z_panic = function (tl, sc) {
     // the verdict. He arrives head down, arms folded; lifts his eyes to the lens on "panic"; a slow head shake through
     // "isn't the problem"; then steps in on "Obeying" with one hard, measured chop — the alarm dies with it; he settles, folds his arms.
-    const T0 = W(sc, 'N3', 0), PAN = W(sc, 'N3', 1), ISN = W(sc, 'N3', 2), PROB = W(sc, 'N3', 4), OB = W(sc, 'N3', 5), IS = W(sc, 'N3', 7, true);
+    const T0 = W(sc, 'N3', 0), PAN = W(sc, 'N3', 1), ISN = W(sc, 'N3', 2), PROB = W(sc, 'N3', 4), OB = W(sc, 'N3', 6), IS = W(sc, 'N3', -1, true);   // "…the problem. But obeying it is."
     const alarm = 1 - ease.out(seg(tl, OB - 0.02, OB + 0.12));
     const step = ease.inOut(seg(tl, OB - 0.2, OB + 0.25));
     const shake = tl > ISN && tl < PROB + 0.35 ? 0.16 * Math.sin(seg(tl, ISN, PROB + 0.35) * Math.PI * 2) * Math.sin(seg(tl, ISN, PROB + 0.35) * Math.PI) : 0;
@@ -489,6 +491,71 @@
         beam(g, 540, tl, '235,240,255', 0.06 + 0.1 * (1 - alarm));
         void PROB;
       },
+    };
+  };
+
+  // ─────────────────────────────── 7a · "Pressure will find you. Everywhere." — three windows light up behind him, one per beat
+  // (the ring, the office, a phone in a dark bedroom); on "Everywhere." they all burn red and his hands open.
+  function vignette(g, x0, y0, w, h, k, kind, hot, tl) {
+    if (k <= 0) return;
+    g.save(); g.globalAlpha = k; g.beginPath(); V.roundRect(g, x0, y0, w, h, 10); g.clip();
+    g.fillStyle = kind === 'ring' ? '#140a0c' : kind === 'office' ? '#0a1020' : '#0b0b12'; g.fillRect(x0, y0, w, h);
+    const cx = x0 + w / 2, fy = y0 + h - 40;
+    const sil = (x, y, s, cap) => { g.fillStyle = '#050507'; g.beginPath(); g.arc(x, y - 120 * s, 26 * s, 0, 6.283); g.fill(); V.roundRect(g, x - 22 * s, y - 96 * s, 44 * s, 96 * s, 14 * s); g.fill(); if (cap) { g.fillStyle = '#b01a22'; g.beginPath(); g.arc(x, y - 128 * s, 26 * s, Math.PI, 0); g.fill(); } };
+    if (kind === 'ring') { g.strokeStyle = 'rgba(229,33,43,0.7)'; g.lineWidth = 4; for (const yy of [fy - 150, fy - 100, fy - 50]) { g.beginPath(); g.moveTo(x0, yy); g.lineTo(x0 + w, yy); g.stroke(); } glow(g, cx, y0 + 40, 160, 'rgba(255,230,200,0.25)'); sil(cx - 45, fy, 1, true); sil(cx + 55, fy, 1, false); }
+    if (kind === 'office') { g.fillStyle = 'rgba(160,190,255,0.25)'; g.fillRect(x0 + 24, y0 + 60, w - 48, 110); g.fillStyle = '#1a1e2a'; g.fillRect(x0 + 20, fy - 80, w - 40, 10); sil(cx - 30, fy, 1, true); sil(cx + 60, fy, 1.05, false); }
+    if (kind === 'home') { g.fillStyle = 'rgba(40,60,110,0.5)'; g.fillRect(x0 + 30, y0 + 50, w - 60, 140); g.fillStyle = '#121420'; g.fillRect(x0 + 10, fy - 50, w - 20, 50); sil(cx, fy - 30, 0.9, true); glow(g, cx + 22, fy - 140, 60, 'rgba(160,200,255,0.6)'); }
+    if (hot > 0) { g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(229,33,43,${0.35 * hot})`; g.fillRect(x0, y0, w, h); }
+    g.restore();
+    g.save(); g.globalAlpha = k; g.strokeStyle = hot > 0 ? `rgba(255,80,80,${0.5 + 0.5 * hot})` : 'rgba(220,224,235,0.45)'; g.lineWidth = 3; V.roundRect(g, x0, y0, w, h, 10); g.stroke(); g.restore();
+  }
+  V.actions.z_everywhere = function (tl, sc) {
+    const P = W(sc, 'C1', 0), FI = W(sc, 'C1', 2), YO = W(sc, 'C1', 3), EV = W(sc, 'C1', 4);
+    const hot = ease.out(seg(tl, EV - 0.04, EV + 0.25));
+    const n = host(tl, sc, { gesture: V.frontGesture(tl, [[0, 'hips'], [P - 0.1, 'explain'], [EV - 0.12, 'palms']]), firm: true, calm: true, narrow: tl > EV ? 0.3 : 0.15,
+      browUp: tl > EV && tl < EV + 0.7 ? 1 : 0, smile: false, s: 1.08 });
+    return {
+      figs: [n], cam: { z: 1 + 0.05 * ease.inOut(seg(tl, EV - 0.1, EV + 0.6)) },
+      back(g) {
+        bg(g, '#08070a', '#0e0c12', '#060507'); floor(g, '#0e0c10', '#030203');
+        vignette(g, 52, 640, 250, 470, ease.out(seg(tl, P - 0.05, P + 0.25)), 'ring', hot, tl);
+        vignette(g, 778, 640, 250, 470, ease.out(seg(tl, FI - 0.05, FI + 0.25)), 'office', hot, tl);
+        vignette(g, 395, 600, 290, 300, ease.out(seg(tl, YO - 0.05, YO + 0.25)), 'home', hot, tl);
+        glow(g, 540, 900, 600, `rgba(229,33,43,${0.12 * hot})`);
+        beam(g, 540, tl, '255,236,220', 0.12);
+      },
+    };
+  };
+
+  // ─────────────────────────────── 7c · "That's decided in the hours no one sees." — an empty gym before sunrise: one bulb, the bag,
+  // the Unreadable training alone. Nobody watching. (The narrator is only a voice here.)
+  V.actions.z_hours = function (tl, sc) {
+    const HITS = [0.42, 0.62, 1.32, 1.5, 2.3];
+    const last = HITS.filter((h) => tl >= h).pop(), sinceHit = last == null ? 9 : tl - last;
+    const swing = HITS.reduce((a, h) => a + (tl >= h ? 0.09 * Math.exp(-(tl - h) * 2.2) * Math.sin((tl - h) * 7) : 0), 0);
+    const strikeAt = (h, i) => (i % 2 === 0 ? PO.jab : PO.cross2);
+    let pose = bounce(PO.guard, tl, 0.2, 1.6, 1.4);
+    for (let i = 0; i < HITS.length; i++) { const h = HITS[i]; if (tl > h - 0.12 && tl < h + 0.22) pose = poseAt(tl, [[h - 0.12, bounce(PO.guard, tl, 0.2, 1.6, 1.4)], [h - 0.01, strikeAt(h, i)], [h + 0.05, strikeAt(h, i)], [h + 0.22, bounce(PO.guard, tl, 0.2, 1.6, 1.4)]]); }
+    if (tl > 2.75) pose = poseAt(tl, [[2.75, pose], [3.2, alive(V.shift(PO.stand, 0, 1), tl)], [99, alive(V.shift(PO.stand, 0, 1), tl)]]);
+    const st = ME('steady', { x: 420, beam: 0, pose, expr: tl > 2.9 ? 'assured' : 'focus' });
+    return {
+      figs: [st], cam: { z: 1 + 0.06 * ease.inOut(V.clamp(tl / sc.dur)), x: -20 },
+      back(g) {
+        bg(g, '#050506', '#0a0909', '#040404'); floor(g, '#0e0d0d', '#030303', 'rgba(255,220,170,0.08)');
+        // the window: first light, barely
+        g.fillStyle = lin(g, 0, 640, 0, 900, ['#0b1020', '#1d2235']); g.fillRect(80, 640, 220, 260); g.strokeStyle = '#151515'; g.lineWidth = 10; g.strokeRect(80, 640, 220, 260); g.beginPath(); g.moveTo(190, 640); g.lineTo(190, 900); g.stroke();
+        text(g, '5:12', 860, 700, 38, 'rgba(255,90,80,0.75)', { font: V.FONT.sans, weight: 700, ls: '3px', shadow: 'rgba(255,60,60,0.6)', blur: 14 });
+        // the bulb and its pool of light
+        g.strokeStyle = '#1a1a1a'; g.lineWidth = 3; g.beginPath(); g.moveTo(560, 420); g.lineTo(560, 610); g.stroke();
+        glow(g, 560, 620, 520, 'rgba(255,196,120,0.20)'); glow(g, 560, 620, 34, 'rgba(255,235,190,0.95)');
+        beam(g, 560, tl, '255,214,160', 0.13, 300);
+        // the heavy bag, swinging from each hit
+        g.save(); g.translate(660, 560); g.rotate(swing); g.strokeStyle = '#2a2a2a'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 240); g.stroke();
+        g.fillStyle = '#4a1418'; g.strokeStyle = '#16171c'; g.lineWidth = 5; V.roundRect(g, -62, 240, 124, 380, 26); g.fill(); g.stroke();
+        g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(-48, 260, 18, 340); g.fillStyle = '#16171c'; g.fillRect(-62, 330, 124, 8); g.fillRect(-62, 520, 124, 8); g.restore();
+        void sinceHit;
+      },
+      overlay(g) { mood(g, 'warm', 0.45); },
     };
   };
 

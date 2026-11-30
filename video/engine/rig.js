@@ -280,12 +280,12 @@
       g.quadraticCurveTo(12, -9, 12, -4); g.quadraticCurveTo(4, -10, -3, -4); g.quadraticCurveTo(-8, 0, -13.5, 2); g.closePath();
       g.fillStyle = '#17181d'; g.fill(); g.strokeStyle = OL; g.lineWidth = 1.2; g.lineJoin = 'round'; g.stroke();
     }
-    face(g, f, pal.ink);
+    face(g, f, pal.ink, pal.head);
     g.restore();
   }
 
   // Simple expressive faces (drawn only when f.expr is set — default rig is faceless like the original)
-  function face(g, f, inkCol) {
+  function face(g, f, inkCol, skin) {
     const e = f.expr; if (!e) return;
     const ink = inkCol || '#101116';
     const lx = (f.look || 0) * 1.6;
@@ -366,6 +366,14 @@
       case 'dizzy':
         ln([[2, 1], [5, 4]], 1.5); ln([[5, 1], [2, 4]], 1.5); ln([[8, 1], [11, 4]], 1.5); ln([[11, 1], [8, 4]], 1.5);
         mouthOpen(7.5, 9.2, 2.4, 1.6); break;
+    }
+    // f.speak (0..1): the character is talking. The expression stays on the eyes and brows; the mouth opens with the syllables.
+    const OWN_MOUTH = ['talk', 'shout', 'shock', 'laugh', 'pant', 'fear', 'dizzy', 'grin', 'strain'];
+    if (f.speak > 0.04 && !OWN_MOUTH.includes(e)) {
+      g.fillStyle = skin || '#f3f4f6'; g.beginPath(); g.ellipse(7.6, 8.5, 4.6, 2.3, 0, 0, Math.PI * 2); g.fill();
+      const k = f.speak, tilt = e === 'knowing' || e === 'assured' || e === 'sneer' ? 0.6 : 0;
+      g.beginPath(); g.ellipse(7.6 + tilt * 0.4, 8.7, 2.3 + 0.9 * k, 0.45 + 1.9 * k, -0.08 * tilt, 0, Math.PI * 2);
+      g.fillStyle = '#3a0d14'; g.fill(); g.strokeStyle = ink; g.lineWidth = 1.1; g.stroke(); g.fillStyle = ink;
     }
   }
 

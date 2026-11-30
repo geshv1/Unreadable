@@ -1,0 +1,1 @@
+atempo=1.0,equalizer=f=140:t=q:w=0.9:g=3,equalizer=f=3200:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=1.5

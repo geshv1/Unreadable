@@ -1,0 +1,53 @@
+{
+"words": [
+{
+"text": "That's",
+"type": "word",
+"start": 0.1,
+"end": 0.281
+},
+{
+"text": "decided",
+"type": "word",
+"start": 0.342,
+"end": 0.804
+},
+{
+"text": "in",
+"type": "word",
+"start": 0.864,
+"end": 0.904
+},
+{
+"text": "the",
+"type": "word",
+"start": 0.965,
+"end": 1.025
+},
+{
+"text": "hours",
+"type": "word",
+"start": 1.085,
+"end": 1.326
+},
+{
+"text": "no",
+"type": "word",
+"start": 1.407,
+"end": 1.467
+},
+{
+"text": "one",
+"type": "word",
+"start": 1.567,
+"end": 1.648
+},
+{
+"text": "sees.",
+"type": "word",
+"start": 1.708,
+"end": 1.949
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

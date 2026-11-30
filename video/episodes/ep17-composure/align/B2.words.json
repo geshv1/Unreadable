@@ -1,0 +1,65 @@
+{
+"words": [
+{
+"text": "The",
+"type": "word",
+"start": 0.121,
+"end": 0.181
+},
+{
+"text": "whole",
+"type": "word",
+"start": 0.262,
+"end": 0.443
+},
+{
+"text": "board",
+"type": "word",
+"start": 0.543,
+"end": 0.744
+},
+{
+"text": "is",
+"type": "word",
+"start": 0.825,
+"end": 0.905
+},
+{
+"text": "watching.",
+"type": "word",
+"start": 0.986,
+"end": 1.308
+},
+{
+"text": "Lose",
+"type": "word",
+"start": 1.77,
+"end": 2.012
+},
+{
+"text": "this,",
+"type": "word",
+"start": 2.112,
+"end": 2.293
+},
+{
+"text": "and",
+"type": "word",
+"start": 2.716,
+"end": 2.796
+},
+{
+"text": "you're",
+"type": "word",
+"start": 2.856,
+"end": 3.098
+},
+{
+"text": "done.",
+"type": "word",
+"start": 3.138,
+"end": 3.379
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

@@ -17,10 +17,10 @@ RED, GOLD, WHITE = '#E5212B', '#F5B942', '#F4F5F7'
 # Voices are slowed to a natural, still-dynamic pace (the raw takes were too fast to follow). Each file is slowed with
 # ffmpeg atempo (WSOLA: waveform-matched overlap-add, clean on speech; the phase-vocoder stretch sounded echoey/robotic)
 # into vo/slow/, then re-aligned with CTC.
-TEMPO = {'N1': 0.97, 'N2': 0.95, 'N3': 0.9, 'N4': 0.92, 'A1': 1.0, 'A2': 1.0, 'S1': 1.0, 'R1': 1.0, 'B1': 0.92, 'R2': 0.95, 'U1': 0.92, 'U2': 0.94}
+TEMPO = {'N1': 0.97, 'N2': 0.95, 'N3': 0.9, 'N4': 0.92, 'A1': 1.0, 'A2': 1.0, 'S1': 1.0, 'R1': 1.0, 'B1': 0.92, 'R2': 0.95, 'U1': 0.92, 'U2': 0.94, 'B2': 1.0, 'C1': 1.0, 'C2': 1.0, 'C3': 1.0}
 RB = 'atempo={}'
 # the verdict gets weight: a touch more chest (low shelf) and a firmer, leveled delivery
-VOICE_FX = {'N3': ',equalizer=f=140:t=q:w=0.9:g=3,equalizer=f=3200:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=1.5'}
+VOICE_FX = {k: ',equalizer=f=140:t=q:w=0.9:g=3,equalizer=f=3200:t=q:w=1:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=6:release=90:makeup=1.5' for k in ('N3', 'C1', 'C2', 'C3')}
 AF = lambda f: RB.format(TEMPO[f]) + VOICE_FX.get(f, '')
 
 # clip: file, pieces (seconds in the ORIGINAL take), gaps between pieces, level offset (dB)
@@ -37,14 +37,21 @@ CLIPS = {
     'R2': ('R2', [(0.13, 1.23)], [], -1),
     'U1': ('U1', [(0.04, 0.64), (1.34, 2.10)], [0.2], -0.5),
     'U2': ('U2', [(0.04, 0.85), (1.36, 2.08)], [0.38], -0.5),   # the gap is the slip: "Then move." lands on the counter
+    # pickups (v3): the boss's threat, the three-line conclusion — taken at their natural pace and pauses
+    'B2': ('B2', [(0.06, 3.43)], [], -1),
+    'C1': ('C1', [(0.06, 1.9)], [], 0),
+    'C2': ('C2', [(0.07, 2.63)], [], 0),
+    'C3': ('C3', [(0.05, 2.0)], [], 0),
 }
 TEXT = {
     'N1': "Pressure doesn't change you. It exposes you.", 'N2': 'One reacts with emotion. Other reacts with logic.',
     'N3': "The panic isn't the problem. Obeying it is.", 'N4': "Who are you really, when no one's watching? Take the free quiz from my bio and find out.",
     'A1': 'The Reactive.', 'A2': 'The Unreadable.', 'S1': 'Too slow.', 'R1': 'Come on!', 'B1': "They're waiting.",
     'R2': 'Are you serious?!', 'U1': 'Even better. Let me show you.', 'U2': 'Breathe first. Then move.',
+    'B2': "The whole board is watching. Lose this, and you're done.", 'C1': 'Pressure will find you. Everywhere.',
+    'C2': "The panic isn't the problem. But obeying it is.", 'C3': "That's decided in the hours no one sees.",
 }
-WHO = {'S1': 'partner', 'R1': 'reactive', 'B1': 'boss', 'R2': 'reactive', 'U1': 'steady', 'U2': 'steady'}
+WHO = {'S1': 'partner', 'R1': 'reactive', 'B1': 'boss', 'B2': 'boss', 'R2': 'reactive', 'U1': 'steady', 'U2': 'steady'}
 
 # scenes: id, action, [(cue id, clip, at)], tail after the last word, extra.  at = seconds into the scene, or '+x' = x s after
 # the previous cue's last word. Lean: a beat to read the room, the line, a held reaction, cut.
@@ -58,12 +65,14 @@ SCENES = [
     ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.62, {'fadeOut': 0.06, 'cam': CAM(0.9, 0.95, 140)}),
     ('card-r', 'z_cardR', [('A1', 'A1', 0.1)], 0.8, {'fadeIn': 0.04, 'fadeOut': 0.05}),
     ('ring-r', 'z_ringR', [('S1a', 'S1', 1.65), ('R1', 'R1', '+0.35')], 3.07, {'jab': 1.25, 'fadeIn': 0.14, 'fadeOut': 0.16, 'cam': Z1}),
-    ('office-r', 'z_officeR', [('B1a', 'B1', 1.8), ('R2', 'R2', '+0.35')], 2.92, {'die': 1.25, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.2, 'cam': Z1}),
+    ('office-r', 'z_officeR', [('B1a', 'B2', 1.8), ('R2', 'R2', '+0.35')], 2.92, {'die': 1.25, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.2, 'cam': Z1}),
     ('card-u', 'z_cardU', [('A2', 'A2', 0.12)], 0.85, {'fadeIn': 0.04, 'blackHold': 0.18, 'fadeOut': 0.05}),
     ('ring-u', 'z_ringU', [('S1b', 'S1', 1.65), ('U2', 'U2', '+0.38')], 2.92, {'jab': 1.25, 'fadeIn': 0.14, 'fadeOut': 0.16, 'cam': Z1}),
-    ('office-u', 'z_officeU', [('B1b', 'B1', 1.8), ('U1', 'U1', '+0.4')], 2.82, {'die': 1.25, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.45, 'cam': Z1}),
-    ('panic', 'z_panic', [('N3', 'N3', 0.55)], 1.32, {'fadeIn': 0.4, 'blackHold': 0.3, 'fadeOut': 0.12, 'cam': CAM(0.95, 1.08, 150)}),
-    ('cta', 'z_cta', [('N4', 'N4', 0.25)], 1.27, {'fadeIn': 0.14, 'cam': CAM(0.92, 0.97, 140)}),
+    ('office-u', 'z_officeU', [('B1b', 'B2', 1.8), ('U1', 'U1', '+0.4')], 2.82, {'die': 1.25, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.45, 'cam': Z1}),
+    ('everywhere', 'z_everywhere', [('C1', 'C1', 0.5)], 0.7, {'fadeIn': 0.4, 'blackHold': 0.3, 'cam': CAM(0.96, 1.04, 150)}),
+    ('panic', 'z_panic', [('N3', 'C2', 0.2)], 0.95, {'fadeOut': 0.18, 'cam': CAM(0.95, 1.08, 150)}),
+    ('hours', 'z_hours', [('C3', 'C3', 0.5)], 0.75, {'fadeIn': 0.22, 'blackHold': 0.12, 'fadeOut': 0.12, 'cam': CAM(1.0, 1.08, 140)}),
+    ('cta', 'z_cta', [('N4', 'N4', 0.2)], 1.27, {'fadeIn': 0.14, 'cam': CAM(0.92, 0.97, 140)}),
 ]
 # narrator captions: (cue, word range, text, red words, style, accent)
 NARR = [
@@ -71,8 +80,11 @@ NARR = [
     ('N1', (4, 7), 'It exposes you.', ['exposes'], "style: 'redact', size: 92", RED),
     ('N2', (0, 4), 'One reacts with emotion.', ['emotion.'], "style: 'pop', size: 66", RED),
     ('N2', (4, 8), 'Other reacts with logic.', ['logic.'], "style: 'stack'", GOLD),
+    ('C1', (0, 4), 'Pressure will find you.', ['Pressure'], "style: 'type', size: 66", RED),
+    ('C1', (4, 5), 'Everywhere.', ['Everywhere.'], "style: 'giant', size: 120", RED),
     ('N3', (0, 5), "The panic isn't the problem.", ['problem.'], "style: 'strike', size: 70", RED),
-    ('N3', (5, 8), 'Obeying it is.', ['Obeying'], "style: 'underline', size: 92", RED),
+    ('N3', (5, 9), 'But obeying it is.', ['obeying'], "style: 'underline', size: 88", RED),
+    ('C3', (0, 8), "That's decided in the hours no one sees.", ['hours'], "style: 'whisper', size: 58", GOLD),
     ('N4', (0, 8), "Who are you really, when no one's watching?", ['really,'], "style: 'quote', size: 64", GOLD),
     ('N4', (8, 18), 'Take the free quiz from my bio and find out.', ['free', 'quiz'], "style: 'karaoke', size: 54", RED),
 ]
@@ -146,14 +158,20 @@ def main():
         nar.append(f"    {{ at: {at}, times: {[round(w['t'] - at, 3) for w in ws]}, text: {q}{txt}{q}, red: {json.dumps(red)}, {sty}, accent: '{acc}'"
                    + (f", end: {end}" if end else '') + ' },')
     dia = []
-    cues = [c for c in vo if c in WHO or vo[c]['clip'] in WHO]
-    for k, cid in enumerate(cues):
-        v = vo[cid]; ck = v['clip']; ws = v['words']
-        end = ws[-1]['e'] + 0.32   # on with the first word, off just after the last
-        if k + 1 < len(cues) and vo[cues[k + 1]]['scene'] == v['scene']: end = min(end, vo[cues[k + 1]]['words'][0]['t'] - 0.06)
-        end = min(end, sc_end[v['scene']] - 0.02)
-        txt = TEXT[ck]; q = '"' if "'" in txt else "'"
-        dia.append(f"    {{ id: '{cid}', scene: '{v['scene']}', who: '{WHO[ck]}', at: {round(ws[0]['t'] - 0.02, 3)}, end: {round(end, 3)}, text: {q}{txt}{q} }},")
+    # movie subtitles: one card per sentence, on with its first word, off just after its last (or just before the next card)
+    cards = []
+    for cid in [c for c in vo if c in WHO or vo[c]['clip'] in WHO]:
+        v = vo[cid]; ws = v['words']; cur = []
+        for w in ws:
+            cur.append(w)
+            if w['w'][-1] in '.?!' or w is ws[-1]:
+                cards.append(dict(cid=cid, scene=v['scene'], who=WHO[v['clip']], ws=cur)); cur = []
+    for k, c in enumerate(cards):
+        ws = c['ws']; end = ws[-1]['e'] + 0.32
+        if k + 1 < len(cards) and cards[k + 1]['scene'] == c['scene']: end = min(end, cards[k + 1]['ws'][0]['t'] - 0.04)
+        end = min(end, sc_end[c['scene']] - 0.02)
+        txt = ' '.join(w['w'] for w in ws); q = '"' if "'" in txt else "'"
+        dia.append(f"    {{ id: '{c['cid']}', scene: '{c['scene']}', who: '{c['who']}', at: {round(ws[0]['t'] - 0.02, 3)}, end: {round(end, 3)}, text: {q}{txt}{q} }},")
 
     def cue(scene, at, sid, gain, **args):
         st = next(s for s in scenes if s['id'] == scene)['start']
@@ -176,7 +194,9 @@ def main():
         cue('ring-u', U2M + 0.06, 'punch', 0, seed=58, pan=0.15),                                          # the clean counter
         cue('ring-u', U2M + 1.13, 'bump', -9, seed=106, heavy=1.1),                                         # partner goes down
         cue('office-u', Wt('U1', 1, True) + 0.18, 'phone_down', -13, seed=60),                             # lid closed, calmly
-        cue('panic', Wt('N3', 5) - 0.03, 'bump', -6, seed=68, heavy=1.6),
+        cue('panic', Wt('N3', 6) - 0.03, 'bump', -6, seed=68, heavy=1.6),                                  # "obeying"
+        cue('everywhere', Wt('C1', 4) - 0.02, 'bump', -6, seed=124, heavy=1.5),                            # "Everywhere."
+        *[cue('hours', S['hours'] + t, 'punch', g, seed=125 + k, pan=0.2) for k, (t, g) in enumerate([(0.42, -15), (0.62, -13), (1.32, -15), (1.5, -12), (2.3, -14)])],   # the bag, alone
     ]
     scl = []
     for s in scenes:
