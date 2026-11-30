@@ -1,0 +1,5 @@
+small-proofs — sound-effect cues (3)
+
+ 12.55s  frame 376  bump        -14.0 dB  
+  0.00s  voiceover  episodes/ep19-proofs/vo/proofs-final.wav
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -14.98 LUFS, -0.95 dBTP)

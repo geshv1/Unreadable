@@ -1,0 +1,17 @@
+small-proofs — scene transitions (22.524s @ 30fps)
+
+00:00.00  frame   0  v7
+00:02.17  frame  65  history
+00:03.50  frame 105  mirror
+00:06.62  frame 199  lace
+00:09.66  frame 290  proofs
+00:14.36  frame 431  jar
+00:17.28  frame 519  cta
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:02.17  (2.17s, frame 65)  -> history
+  00:03.50  (3.50s, frame 105)  -> mirror
+  00:06.62  (6.62s, frame 199)  -> lace
+  00:09.66  (9.66s, frame 290)  -> proofs
+  00:14.36  (14.36s, frame 431)  -> jar
+  00:17.28  (17.28s, frame 519)  -> cta
