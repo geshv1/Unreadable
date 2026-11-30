@@ -216,6 +216,20 @@
   }
   // everyone else breathes and shifts their weight
   const alive = (p, tl, ph = 0) => { const o = V.shift(p, Math.sin(tl * 0.9 + ph) * 0.8, -1.1 * (0.5 + 0.5 * Math.sin(tl * 2.6 + ph))); o.hd = [(o.hd || [0, 0])[0] + Math.sin(tl * 0.7 + ph) * 0.5, (o.hd || [0, 0])[1]]; return o; };
+  // getting hit: the head snaps away from the punch and the torso recoils, then it all comes back (k: 0..1 envelope)
+  const snapK = (tl, at, d = 0.55) => { const u = tl - at; return u < 0 || u > d ? 0 : Math.sin(V.clamp(u / 0.09) * Math.PI / 2) * Math.exp(-Math.max(0, u - 0.06) * 6); };
+  function snapBack(p, tl, at, amt = 1) { const k = snapK(tl, at) * amt; if (k <= 0) return p; const o = V.shift(p, -4.5 * k, 1.2 * k); const hd = p.hd || [0, 0]; o.hd = [hd[0] - 6 * k, hd[1] - 2.5 * k]; return o; }
+  // walking: feet planted while in contact (phase comes from distance travelled, so nothing slides), body highest at
+  // mid-stance, a slight forward lean, arms swinging against the legs, the head riding it
+  function gait(base, ph, A = 9) {
+    const sn = Math.sin(ph), cs = Math.cos(ph);
+    const p = V.shift(base, 1.6, -1.6 * (1 - Math.abs(sn)) + 0.5);
+    p.fF = [base.fF[0] + A * sn, -5 - 5 * Math.max(0, cs)]; p.fB = [base.fB[0] - A * sn, -5 - 5 * Math.max(0, -cs)];
+    p.hF = [base.hF[0] + 1.6 - 8 * sn, base.hF[1] - 1.5 * Math.abs(sn)]; p.hB = [base.hB[0] + 1.6 + 8 * sn, base.hB[1] - 1.5 * Math.abs(sn)];
+    p.hd = [(base.hd || [0, 0])[0] + 0.6, (base.hd || [0, 0])[1] + 0.6 * Math.abs(sn)];
+    return p;
+  }
+  const ramp = (u, a) => (u <= 0 ? 0 : u < a ? (u * u) / (2 * a) : u - a / 2);   // distance under a smooth start, unit speed
   // slow motion: inside [a, b] the choreography runs at k speed; afterwards it carries on (late by what it lost)
   const slowmo = (T, a, b, k) => (T < a ? T : T < b ? a + (T - a) * k : a + (b - a) * k + (T - b));
   // the emotional grade of an outcome, over the picture only: 'cold' drains the colour and cools it (a loss),
@@ -263,15 +277,23 @@
       [CHARGE - 0.15, { z: 1.0, cx: 560, cy: F - 300 }, 0.4], [HIT + 0.35, { z: 1.12, cx: 430, cy: F - 260 }, 0.7], [HIT + 1.0, { z: 1.48, cx: 360, cy: F - 320 }, 1.8]];   // then hold on him, down
     const shot = shotAt(T, KEYS);
     const cam = camOf(shot, T); cam.z *= punch(T, HIT, 0.035, 0.35);
-    const cx = tl < CHARGE ? 365 + Math.sin(tl * 2.2) * 12 : tl < HIT ? V.lerp(365, 560, ease.in(seg(tl, CHARGE, HIT - 0.05))) : V.lerp(560, 340, ease.out(seg(tl, HIT, HIT + 0.55)));
-    const r = ME('reactive', { x: cx, beam: 0,
-      pose: tl < JAB ? bounce(PO.guard, tl) : tl < ROAR ? poseAt(tl, [[JAB, PO.flinch], [JAB + 0.3, bounce(PO.guard, tl)], [ROAR - 0.15, bounce(V.shift(PO.guard, 0, -2), tl, 0, 3.5, 3.2)]])
-        : tl < CHARGE ? poseAt(tl, [[ROAR, PO.guard], [ROAR + 0.15, PO.shout]]) : tl < HIT ? poseAt(tl, [[CHARGE, PO.shout], [CHARGE + 0.12, PO.wild], [CHARGE + 0.32, PO.wild2], [CHARGE + 0.52, PO.wild], [HIT, PO.wild2]])
-        : poseAt(tl, [[HIT, PO.stumble], [DOWN - 0.08, PO.stumble], [DOWN + 0.2, PO.kneel], [99, alive(PO.kneel, tl)]]),
-      expr: tl < JAB + 0.05 ? 'focus' : tl < ROAR ? 'angry' : tl < HIT ? 'shout' : tl < DOWN + 0.7 ? 'dizzy' : 'shame' });
-    const o = ME('other', { x: tl < JAB ? 735 - Math.sin(tl * 2.2) * 12 : tl < HIT - 0.2 ? 735 : 735 + 8 * ease.out(seg(tl, HIT - 0.2, HIT)), face: -1, beam: 0,
-      pose: tl < JAB + 0.25 ? poseAt(tl, [[0, bounce(PO.guard, tl, 0.5)], [JAB - 0.08, PO.jab], [JAB + 0.14, bounce(PO.guard, tl, 0.5)]]) : tl < CHARGE ? poseAt(tl, [[JAB + 0.25, bounce(PO.guard, tl, 0.5)], [S - 0.05, PO.wave], [SE + 0.1, bounce(PO.wave, tl, 0.5, 1.2)], [CHARGE - 0.1, bounce(PO.guard, tl, 0.5)]])
-        : tl < HIT - 0.12 ? poseAt(tl, [[CHARGE, PO.guard], [HIT - 0.3, PO.slip]]) : poseAt(tl, [[HIT - 0.12, PO.cross2], [HIT + 0.3, PO.guard], [DOWN + 0.1, PO.guard], [DOWN + 0.5, alive(PO.stand, tl, 1)]]),
+    // distances are real: the partner steps into range so the jab lands on his face; his head snaps back. The charge
+    // stops where the partner's counter meets his chin.
+    const RX = 400, PX = 690, CONTACT = 505;
+    const cx = tl < CHARGE ? RX + Math.sin(tl * 2.2) * 8 - 22 * snapK(tl, JAB) : tl < HIT ? V.lerp(RX, CONTACT, ease.in(seg(tl, CHARGE, HIT - 0.04))) : kf(tl, [[HIT, CONTACT], [HIT + 0.55, 392], [99, 392]], ease.out);
+    const rBase = tl < ROAR ? poseAt(tl, [[0, bounce(PO.guard, tl)], [JAB + 0.12, V.shift(PO.guard, -2, 1)], [JAB + 0.5, bounce(PO.guard, tl)], [ROAR - 0.15, bounce(V.shift(PO.guard, 0, -2), tl, 0, 3.5, 3.2)]])
+      : tl < CHARGE ? poseAt(tl, [[ROAR, PO.guard], [ROAR + 0.15, PO.shout]]) : tl < HIT ? poseAt(tl, [[CHARGE, PO.shout], [CHARGE + 0.14, PO.wild], [CHARGE + 0.34, PO.wild2], [CHARGE + 0.54, PO.wild], [HIT, PO.wild2]])
+      : poseAt(tl, [[HIT, PO.stumble], [DOWN - 0.05, PO.stumble], [DOWN + 0.25, PO.kneel], [99, alive(PO.kneel, tl)]]);
+    const r = ME('reactive', { x: cx, beam: 0, pose: snapBack(snapBack(rBase, tl, JAB, 1), tl, HIT, 1.5),
+      expr: tl < JAB ? 'focus' : tl < JAB + 0.35 ? 'shock' : tl < ROAR ? 'angry' : tl < HIT ? 'shout' : tl < DOWN + 0.7 ? 'dizzy' : 'shame' });
+    const ox = kf(tl, [[0, PX + 10], [JAB - 0.24, PX], [JAB - 0.03, 612], [JAB + 0.12, 612], [JAB + 0.45, PX], [CHARGE, PX], [HIT - 0.3, PX + 14], [HIT, 700], [HIT + 0.5, 700], [DOWN + 0.4, 716], [99, 716]], ease.inOut)
+      + (tl < JAB - 0.24 ? -Math.sin(tl * 2.2) * 10 : 0);
+    const o = ME('other', { x: ox, face: -1, beam: 0,
+      pose: tl < JAB - 0.24 ? bounce(PO.guard, tl, 0.5)
+        : tl < JAB + 0.5 ? poseAt(tl, [[JAB - 0.24, bounce(PO.guard, tl, 0.5)], [JAB - 0.09, V.shift(PO.guard, -1.5, 0.5)], [JAB - 0.02, PO.jab], [JAB + 0.06, PO.jab], [JAB + 0.26, PO.guard], [JAB + 0.5, bounce(PO.guard, tl, 0.5)]])
+        : tl < CHARGE ? poseAt(tl, [[JAB + 0.5, bounce(PO.guard, tl, 0.5)], [S - 0.1, PO.wave], [SE + 0.15, bounce(PO.wave, tl, 0.5, 1.2)], [CHARGE - 0.05, bounce(PO.guard, tl, 0.5)]])
+        : tl < HIT - 0.1 ? poseAt(tl, [[CHARGE, PO.guard], [HIT - 0.35, PO.slip], [HIT - 0.1, V.shift(PO.slip, -1, 0)]])
+        : poseAt(tl, [[HIT - 0.1, V.shift(PO.slip, -1, 0)], [HIT - 0.02, PO.cross2], [HIT + 0.07, PO.cross2], [HIT + 0.32, PO.guard], [DOWN + 0.25, PO.guard], [DOWN + 0.7, alive(PO.stand, tl, 1)], [99, alive(PO.stand, tl, 1)]]),
       expr: 'sneer' });
     return {
       figs: [o, r], shake: (T > JAB && T < JAB + 0.08 ? 4 : 0) + (T > HIT && T < HIT + 0.2 ? 12 : 0), cam,
@@ -279,7 +301,7 @@
       front(g) { impactAt(g, r, tl, HIT); if (tl > JAB - 0.02 && tl < JAB + 0.2) { const h = V.figPoint(r, 'H'); g.save(); g.translate(h[0], h[1]); g.scale(0.4, 0.4); V.impact(g, 0, 0, (tl - JAB) / 0.2); g.restore(); } },
       fg(g) { drawFG(g, ringFG(), cam); },
       overlay(g) { mood(g, 'cold', ease.inOut(seg(T, HIT + 0.45, HIT + 1.4))); flash(g, T, HIT, '255,255,255', 0.25); slug(g, T, [[0.05, HIT + 0.05, 'THE PRESSURE', 'A hit. Then the taunt.', RED], [HIT + 0.35, 99, 'THE RESULT', 'Knocked down.', RED]]);
-        sub(g, sc, T, { reactive: 365, partner: 735 }, (t) => camOf(shotAt(t, KEYS), t)); },
+        sub(g, sc, T, { reactive: 400, partner: 690 }, (t) => camOf(shotAt(t, KEYS), t)); },
     };
   };
 
@@ -339,8 +361,12 @@
       pose: tl < DIE ? alive(V.set(PO.point, 'hF', [40, -96 + 5 * Math.sin(tl * 4)]), tl) : tl < ARE ? poseAt(tl, [[DIE + 0.05, PO.flinch], [DIE + 0.45, alive(PO.stand, tl)], [ARE - 0.1, alive(V.set(PO.stand, 'hd', [1, -1]), tl)]])
         : poseAt(tl, [[ARE, PO.handsUp], [SLAM - 0.18, PO.hammerUp], [SLAM, PO.hammerDown], [TURN + 0.25, PO.hammerDown], [TURN + 0.6, PO.facepalm], [99, alive(PO.facepalm, tl)]]),
       expr: tl < DIE ? 'neutral' : tl < ARE ? 'shock' : tl < TURN + 0.3 ? 'shout' : 'tearful' });
-    const b = ME('other', { x: tl < TURN ? BOSSX : V.lerp(BOSSX, 1180, ease.inOut(seg(tl, TURN + 0.15, TURN + 1.2))), face: tl < TURN ? -1 : 1, beam: 0.35, drawHeld: tie,
-      pose: tl < TURN ? alive(says(sc, 'B1a', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross, tl, 2) : tl < TURN + 0.15 ? PO.stand : V.walkPose((tl - TURN) * 8.5, PO.stand, 10), expr: says(sc, 'B1a', tl) ? 'talk' : tl > ARE ? 'angry' : 'neutral' });
+    // the boss: arms folded, a disappointed head turn away, then he turns and walks out — even, unhurried steps
+    const bd = 250 * ramp(tl - TURN - 0.22, 0.3);
+    const b = ME('other', { x: BOSSX + bd, face: tl < TURN + 0.12 ? -1 : 1, beam: 0.35, drawHeld: tie,
+      pose: tl < TURN ? alive(says(sc, 'B1a', tl) ? V.set(PO.cross, 'hd', [0, 1]) : PO.cross, tl, 2)
+        : tl < TURN + 0.22 ? poseAt(tl, [[TURN, V.set(PO.cross, 'hd', [-1.5, 1])], [TURN + 0.12, V.set(PO.stand, 'hd', [1, 0.5])], [TURN + 0.22, gait(PO.stand, 0, 9)]])
+        : gait(PO.stand, bd / (4.3 * 9), 9), expr: says(sc, 'B1a', tl) ? 'talk' : tl > ARE ? 'angry' : 'neutral' });
     return {
       figs: [b, r], shake: tl > SLAM && tl < SLAM + 0.14 ? 8 : 0, cam,
       back(g) { office(g, tl, on); }, mid(g) { dof(g, shot.z); deskLaptop(g, DESK, tl < SLAM - 0.04 ? 1 : 0, on); },
@@ -363,14 +389,22 @@
     // straight into the counter with follow-through, and he comes back to a loose, unbothered stance
     const ex = Math.sin(V.clamp(seg(tl, BR, FE + 0.3)) * Math.PI), sway = Math.sin(tl * 1.4) * 0.9;
     const breathing = () => { const p = V.shift(PO.guard, -1.2 * ex + sway, 2.4 * ex); p.hd = [0.8 * ex, 1.8 * ex]; p.hF = [p.hF[0] + sway * 0.6, p.hF[1] + 2.2 * ex]; p.hB = [p.hB[0] + sway * 0.4, p.hB[1] + 2.6 * ex]; return p; };
-    const st = ME('steady', { x: tl < HIT ? 370 + (tl < BR ? Math.sin(tl * 1.9 + 1) * 9 : sway * 2) : V.lerp(370, 396, ease.inOut(seg(tl, HIT + 0.1, HIT + 0.7))), beam: 0,
-      pose: tl < BR - 0.15 ? bounce(PO.guard, tl, 0.3, 1.7, 1.5) : tl < THEN ? poseAt(tl, [[BR - 0.15, bounce(PO.guard, tl, 0.3, 1.7, 1.5)], [BR + 0.2, breathing()], [99, breathing()]])
-        : poseAt(tl, [[THEN, breathing()], [THEN + 0.18, PO.slip], [MOVE - 0.05, V.shift(PO.slip, 2, 0)], [HIT, PO.cross2], [HIT + 0.16, V.shift(PO.cross2, 2.5, -1)],
-          [HIT + 0.5, PO.guard], [HIT + 0.9, V.shift(PO.guard, 0, 1.5)], [HIT + 1.35, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]),
+    const SX = 400;
+    const stx = tl < THEN ? SX + (tl < BR ? Math.sin(tl * 1.9 + 1) * 8 : sway * 2) - 8 * snapK(tl, JAB) : kf(tl, [[THEN, SX], [MOVE - 0.02, SX + 6], [HIT, SX + 26], [HIT + 0.35, SX + 26], [HIT + 1.0, SX + 12], [99, SX + 12]], ease.inOut);
+    const st = ME('steady', { x: stx, beam: 0,
+      pose: snapBack(tl < BR - 0.15 ? bounce(PO.guard, tl, 0.3, 1.7, 1.5) : tl < THEN ? poseAt(tl, [[BR - 0.15, bounce(PO.guard, tl, 0.3, 1.7, 1.5)], [BR + 0.2, breathing()], [99, breathing()]])
+        : poseAt(tl, [[THEN, breathing()], [THEN + 0.18, PO.slip], [MOVE - 0.05, V.shift(PO.slip, 2, 0)], [HIT - 0.02, PO.cross2], [HIT + 0.08, V.shift(PO.cross2, 2.5, -1)],
+          [HIT + 0.5, PO.guard], [HIT + 0.9, V.shift(PO.guard, 0, 1.5)], [HIT + 1.35, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]), tl, JAB, 0.35),
       expr: says(sc, 'U2', T) ? 'talk' : T > HIT + 1.0 ? 'neutral' : 'focus' });
-    const o = ME('other', { x: tl < JAB ? 690 - Math.sin(tl * 2.2) * 12 : tl < HIT ? 690 : V.lerp(690, 850, ease.out(seg(tl, HIT, HIT + 0.6))), face: -1, beam: 0,
-      pose: tl < JAB + 0.25 ? poseAt(tl, [[0, bounce(PO.guard, tl, 0.5)], [JAB - 0.08, PO.jab], [JAB + 0.14, bounce(PO.guard, tl, 0.5)]]) : tl < BR ? poseAt(tl, [[JAB + 0.25, bounce(PO.guard, tl, 0.5)], [S - 0.05, PO.wave], [SE + 0.1, bounce(PO.wave, tl, 0.5, 1.2)], [BR - 0.05, PO.guard]])
-        : tl < HIT ? poseAt(tl, [[FE - 0.1, PO.guard], [THEN + 0.24, PO.lunge], [HIT, PO.lunge]]) : poseAt(tl, [[HIT, PO.stumble], [HIT + 0.5, PO.stumble], [HIT + 0.85, PO.kneel], [99, alive(PO.kneel, tl)]]),
+    const PX = 690;
+    const ox = kf(tl, [[0, PX + 10], [JAB - 0.24, PX], [JAB - 0.03, 676], [JAB + 0.12, 676], [JAB + 0.45, PX], [FE - 0.1, PX], [THEN + 0.24, 636], [HIT, 640], [HIT + 0.6, 830], [99, 830]], ease.inOut)
+      + (tl < JAB - 0.24 ? -Math.sin(tl * 2.2) * 10 : 0);
+    const o = ME('other', { x: ox, face: -1, beam: 0,
+      pose: snapBack(tl < JAB - 0.24 ? bounce(PO.guard, tl, 0.5)
+        : tl < JAB + 0.5 ? poseAt(tl, [[JAB - 0.24, bounce(PO.guard, tl, 0.5)], [JAB - 0.09, V.shift(PO.guard, -1.5, 0.5)], [JAB - 0.02, PO.jab], [JAB + 0.06, PO.jab], [JAB + 0.26, PO.guard], [JAB + 0.5, bounce(PO.guard, tl, 0.5)]])
+        : tl < BR ? poseAt(tl, [[JAB + 0.5, bounce(PO.guard, tl, 0.5)], [S - 0.1, PO.wave], [SE + 0.15, bounce(PO.wave, tl, 0.5, 1.2)], [BR - 0.05, PO.guard]])
+        : tl < HIT ? poseAt(tl, [[FE - 0.1, PO.guard], [FE + 0.1, V.shift(PO.guard, -1.5, 0.5)], [THEN + 0.24, PO.lunge], [HIT, PO.lunge]])
+        : poseAt(tl, [[HIT, PO.stumble], [HIT + 0.5, PO.stumble], [HIT + 0.85, PO.kneel], [99, alive(PO.kneel, tl)]]), tl, HIT, 1.6),
       expr: tl < HIT ? 'sneer' : 'dizzy' });
     return {
       figs: [o, st], shake: (T > JAB && T < JAB + 0.06 ? 3 : 0) + (T > HIT && T < HIT + 0.18 ? 11 : 0), cam,
@@ -388,7 +422,7 @@
         if (slow > 0) { g.save(); g.globalAlpha = 0.5 * slow; g.fillStyle = lin(g, 0, 0, 0, V.H, ['rgba(0,10,30,0.6)', 'rgba(0,0,0,0)', 'rgba(0,10,30,0.6)']); g.fillRect(0, 0, V.W, V.H); g.restore(); }
         flash(g, T, HIT, '255,255,255', 0.28);
         slug(g, T, [[0.05, HIT + 0.05, 'THE PRESSURE', 'Same hit. Same taunt.', WHITE], [HIT + 0.35, 99, 'THE RESULT', 'One clean shot.', GOLD]]);
-        sub(g, sc, T, { steady: 370, partner: 690 }, (t) => camOf(shotAt(t, KEYS), t));
+        sub(g, sc, T, { steady: 400, partner: 690 }, (t) => camOf(shotAt(t, KEYS), t));
       },
     };
   };
@@ -412,7 +446,7 @@
       pose: tl < DIE ? alive(V.set(V.shift(PO.point, -1.5, 0), 'hF', [40 + 3 * Math.sin(tl * 2.3), -96 + 5 * Math.sin(tl * 3.1)]), tl)
         : tl < EVEN ? poseAt(tl, [[DIE + 0.05, V.set(PO.point, 'hF', [36, -90])], [DIE + 0.45, alive(V.set(PO.stand, 'hd', [-1, 1]), tl)], [B, alive(V.set(PO.stand, 'hd', [1, 0.5]), tl)], [EVEN - 0.15, alive(V.set(PO.stand, 'hd', [1, 1]), tl)]])
         : tl < EVEN + 0.62 ? poseAt(tl, [[EVEN, V.set(V.shift(PO.stand, 2, 1), 'hF', [36, -66])], [EVEN + 0.22, lean], [EVEN + 0.5, lean], [EVEN + 0.62, alive(PO.stand, tl)]])
-        : walk < 1 ? V.walkPose(tl * 8, PO.stand, 9)
+        : walk < 1 ? gait(PO.stand, (ME_X - V.lerp(ME_X, 470, ease.inOut(walk))) / (4.3 * 6), 6)
         : poseAt(tl, [[LET + 0.25, alive(V.set(PO.point, 'hF', [40, -96]), tl)], [LET + 0.6, alive(V.set(PO.point, 'hF', [44 + 3 * Math.sin(draw * 11), -86 + 8 * Math.sin(draw * 8)]), tl)], [9, alive(V.set(PO.point, 'hF', [42, -82]), tl)]]),
       expr: says(sc, 'U1', tl) ? 'talk' : 'neutral', headTilt: tl > DIE + 0.3 && tl < EVEN ? 0.07 : 0 });
     const nod = tl > NOD ? Math.sin(seg(tl, NOD, NOD + 0.6) * Math.PI * 2) * 2.5 : 0;

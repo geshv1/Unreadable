@@ -54,16 +54,16 @@ Z1 = "{ zoom: 1 }"   # story scenes: the camera is directed per frame by the act
 # Cards hit almost instantly (a flicker of black, then the title slams); story scenes are separated by a short black
 # breath; the conclusion arrives through a slow, dramatic fade.
 SCENES = [
-    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.6, {'cam': CAM(0.96, 1.05, 150)}),
-    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.5, {'fadeOut': 0.06, 'cam': CAM(0.9, 0.95, 140)}),
-    ('card-r', 'z_cardR', [('A1', 'A1', 0.1)], 0.6, {'fadeIn': 0.04, 'fadeOut': 0.05}),
-    ('ring-r', 'z_ringR', [('S1a', 'S1', 1.05), ('R1', 'R1', '+0.35')], 2.75, {'jab': 0.65, 'fadeIn': 0.14, 'fadeOut': 0.16, 'cam': Z1}),
-    ('office-r', 'z_officeR', [('B1a', 'B1', 1.15), ('R2', 'R2', '+0.35')], 2.6, {'die': 0.6, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.2, 'cam': Z1}),
-    ('card-u', 'z_cardU', [('A2', 'A2', 0.12)], 0.65, {'fadeIn': 0.04, 'blackHold': 0.18, 'fadeOut': 0.05}),
-    ('ring-u', 'z_ringU', [('S1b', 'S1', 1.05), ('U2', 'U2', '+0.38')], 2.6, {'jab': 0.65, 'fadeIn': 0.14, 'fadeOut': 0.16, 'cam': Z1}),
-    ('office-u', 'z_officeU', [('B1b', 'B1', 1.15), ('U1', 'U1', '+0.4')], 2.5, {'die': 0.6, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.45, 'cam': Z1}),
-    ('panic', 'z_panic', [('N3', 'N3', 0.55)], 1.0, {'fadeIn': 0.4, 'blackHold': 0.3, 'fadeOut': 0.12, 'cam': CAM(0.95, 1.08, 150)}),
-    ('cta', 'z_cta', [('N4', 'N4', 0.25)], 0.95, {'fadeIn': 0.14, 'cam': CAM(0.92, 0.97, 140)}),
+    ('pressure', 'z_pressure', [('N1', 'N1', 0.0)], 0.92, {'cam': CAM(0.96, 1.05, 150)}),
+    ('two-ways', 'z_twoWays', [('N2', 'N2', 0.12)], 0.82, {'fadeOut': 0.06, 'cam': CAM(0.9, 0.95, 140)}),
+    ('card-r', 'z_cardR', [('A1', 'A1', 0.1)], 0.8, {'fadeIn': 0.04, 'fadeOut': 0.05}),
+    ('ring-r', 'z_ringR', [('S1a', 'S1', 1.05), ('R1', 'R1', '+0.35')], 3.07, {'jab': 0.65, 'fadeIn': 0.14, 'fadeOut': 0.16, 'cam': Z1}),
+    ('office-r', 'z_officeR', [('B1a', 'B1', 1.15), ('R2', 'R2', '+0.35')], 2.92, {'die': 0.6, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.2, 'cam': Z1}),
+    ('card-u', 'z_cardU', [('A2', 'A2', 0.12)], 0.85, {'fadeIn': 0.04, 'blackHold': 0.18, 'fadeOut': 0.05}),
+    ('ring-u', 'z_ringU', [('S1b', 'S1', 1.05), ('U2', 'U2', '+0.38')], 2.92, {'jab': 0.65, 'fadeIn': 0.14, 'fadeOut': 0.16, 'cam': Z1}),
+    ('office-u', 'z_officeU', [('B1b', 'B1', 1.15), ('U1', 'U1', '+0.4')], 2.82, {'die': 0.6, 'fadeIn': 0.2, 'blackHold': 0.14, 'fadeOut': 0.45, 'cam': Z1}),
+    ('panic', 'z_panic', [('N3', 'N3', 0.55)], 1.32, {'fadeIn': 0.4, 'blackHold': 0.3, 'fadeOut': 0.12, 'cam': CAM(0.95, 1.08, 150)}),
+    ('cta', 'z_cta', [('N4', 'N4', 0.25)], 1.27, {'fadeIn': 0.14, 'cam': CAM(0.92, 0.97, 140)}),
 ]
 # narrator captions: (cue, word range, text, red words, style, accent)
 NARR = [
