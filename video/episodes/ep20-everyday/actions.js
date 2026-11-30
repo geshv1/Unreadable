@@ -790,13 +790,13 @@
   V.actions.z20_title = function (tl) {
     return { figs: [], overlay(g) {
       g.fillStyle = '#000'; g.fillRect(0, 0, V.W, V.H);
-      const k = ease.out(V.clamp(tl / 0.22)), s2 = 1.08 - 0.08 * k;
-      g.save(); g.translate(540, 940); g.rotate(-0.045); g.scale(s2, s2);
-      g.font = `400 150px ${MARKER}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.shadowColor = 'rgba(255,255,255,0.18)'; g.shadowBlur = 30; g.fillStyle = '#F4F5F7';
-      g.fillText('Everyday', 0, -78); g.fillText('Life', 40, 78);
-      g.shadowBlur = 0; g.strokeStyle = RED; g.lineWidth = 9; g.lineCap = 'round';
-      const u = ease.out(V.clamp((tl - 0.25) / 0.35)); g.beginPath(); g.moveTo(-60, 170); g.quadraticCurveTo(60, 182, 60 + 160 * u, 160 - 6 * u); g.stroke();
+      const k = ease.out(V.clamp(tl / 0.18)), s2 = 1.1 - 0.1 * k;
+      g.save(); g.translate(540, 930); g.rotate(-0.05); g.scale(s2, s2);
+      g.font = `400 215px ${MARKER}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+      for (const [txt, x, y] of [['EVERYDAY', 0, -115], ['LIFE', 40, 110]]) {   // big and bold: a thick stroke under a solid fill
+        g.strokeStyle = '#F4F5F7'; g.lineWidth = 14; g.strokeText(txt, x, y); g.fillStyle = '#F4F5F7'; g.fillText(txt, x, y); }
+      g.strokeStyle = RED; g.lineWidth = 16; g.lineCap = 'round';
+      const u = ease.out(V.clamp((tl - 0.2) / 0.3)); g.beginPath(); g.moveTo(-150, 245); g.quadraticCurveTo(40, 262, -150 + 400 * u, 236 - 8 * u); g.stroke();
       g.restore();
     } };
   };
@@ -1013,6 +1013,165 @@
       figs: [], cam: { z: 1 },
       back(g) { bg(g, '#0c0a10', '#120c16', '#060508'); ground(g, '#100c14', '#040305'); glow(g, 540, 960, 520, 'rgba(242,193,78,0.14)'); },
       front(g) { quizCard4(g, 540, 960, 1.15 * k, tl, 0.1, scan); },
+    };
+  };
+
+  // walking (from Ep. 17): planted feet, phase from distance travelled
+  function gait(base, ph, A = 9) {
+    const sn = Math.sin(ph), cs = Math.cos(ph);
+    const p = V.shift(base, 1.6, -1.6 * (1 - Math.abs(sn)) + 0.5);
+    p.fF = [base.fF[0] + A * sn, -5 - 5 * Math.max(0, cs)]; p.fB = [base.fB[0] - A * sn, -5 - 5 * Math.max(0, -cs)];
+    p.hF = [base.hF[0] + 1.6 - 8 * sn, base.hF[1] - 1.5 * Math.abs(sn)]; p.hB = [base.hB[0] + 1.6 + 8 * sn, base.hB[1] - 1.5 * Math.abs(sn)];
+    p.hd = [(base.hd || [0, 0])[0] + 0.6, (base.hd || [0, 0])[1] + 0.6 * Math.abs(sn)];
+    return p;
+  }
+  const ramp = (u, a) => (u <= 0 ? 0 : u < a ? (u * u) / (2 * a) : u - a / 2);   // distance under a smooth start, unit speed
+  // ══════════════════════════════ EP. 20 v2 · ONE CONTINUOUS TAKE — the camera follows him through his day, room to room ══════════════════════════════
+  // Rooms sit side by side (a cut-away house), each 1300 px wide; local x 0..1080 is what the lens frames. Rooms connect: he walks out
+  // of one, the camera glides with him into the next. No cuts, no zoom moves, no captions.
+  const RW = 1300, X = (i) => i * RW;
+  const ROOMS = [   // [start, end] of the time he spends in each room (seconds into the take), and where he stands
+    { id: 'bed', t0: 0.0, t1: 2.7 }, { id: 'bath', t0: 3.2, t1: 5.4 }, { id: 'bus', t0: 5.9, t1: 8.2 }, { id: 'office', t0: 8.7, t1: 11.0 },
+    { id: 'gym', t0: 11.5, t1: 13.4 }, { id: 'couch', t0: 13.9, t1: 16.1 }, { id: 'stairs', t0: 16.6, t1: 18.8 }, { id: 'loop', t0: 19.3, t1: 22.2 }, { id: 'cta', t0: 22.7, t1: 25 },
+  ];
+  // camera: holds on a room, then glides (eased) to the next while he walks across the threshold
+  function camX(T) {
+    for (let i = 0; i < ROOMS.length; i++) { const r = ROOMS[i], n = ROOMS[i + 1];
+      if (T <= r.t1 || !n) return X(i) + 540 - 540;
+      if (T < n.t0) return V.lerp(X(i), X(i + 1), ease.inOut((T - r.t1) / (n.t0 - r.t1))); }
+    return X(ROOMS.length - 1);
+  }
+  const roomAt = (T) => { let k = 0; ROOMS.forEach((r, i) => { if (T >= r.t0 - 0.25) k = i; }); return k; };
+  function inRoom(g, i, draw) { g.save(); g.translate(X(i), 0); g.beginPath(); g.rect(-110, 300, RW, 1700); g.clip(); draw(); g.restore();
+    g.save(); g.fillStyle = '#07080c'; g.fillRect(X(i) + 1180, 300, 20, F - 300); g.restore(); }   // the wall between rooms
+
+  // ── the rooms
+  function roomBed(g, tl, calendar, cycle = 0) {
+    const warm = cycle ? 0.5 + 0.5 * Math.sin(tl * 9) : 0.75;
+    bedroom(g, tl, warm); V.wallClock(g, 300, 820, 78, cycle ? 7 + tl * 20 : 7);
+    g.save(); g.translate(560, 760); g.fillStyle = '#e8e9ee'; g.fillRect(-60, -64, 120, 128); g.fillStyle = RED; g.fillRect(-60, -64, 120, 28);   // the wall calendar
+    text(g, 'DAY', 0, -50, 16, '#fff', { ls: '4px' }); text(g, calendar, 0, 14, calendar.length > 3 ? 34 : 50, '#16171c', { font: MARKER, weight: 400 }); g.restore();
+  }
+  function roomBath(g, tl) {
+    bg(g, '#0e2228', '#0a1a20', '#061014'); ground(g, '#0d1e24', '#040a0c', 'rgba(255,255,255,0.1)');
+    g.save(); g.strokeStyle = 'rgba(160,220,230,0.14)'; g.lineWidth = 2; for (let x = -100; x < 1200; x += 70) { g.beginPath(); g.moveTo(x, 600); g.lineTo(x, F); g.stroke(); } for (let y = 600; y < F; y += 70) { g.beginPath(); g.moveTo(-100, y); g.lineTo(1200, y); g.stroke(); } g.restore();   // tiles
+    g.fillStyle = '#0c1418'; g.strokeStyle = '#c9cbd3'; g.lineWidth = 8; g.fillRect(560, 700, 300, 330); g.strokeRect(560, 700, 300, 330); glow(g, 710, 760, 260, 'rgba(200,240,255,0.10)');   // mirror
+    g.fillStyle = '#e8eaee'; g.fillRect(540, F - 270, 340, 26); g.fillStyle = '#16171c'; g.fillRect(560, F - 244, 300, 244);   // sink
+    g.fillStyle = '#c9cbd3'; g.fillRect(700, F - 300, 14, 32);
+  }
+  function roomBus(g, tl, busX) {
+    bg(g, '#141a2a', '#1b2238', '#0b0e18'); ground(g, '#1a1f2c', '#06080c', 'rgba(255,255,255,0.2)');
+    skyline(g, 21, '#0c0f1a', ['rgba(255,214,150,0.35)', 'rgba(170,190,230,0.3)'], F - 120, 160, 360);
+    g.fillStyle = '#2a3040'; g.fillRect(-110, F - 40, 1300, 40);   // kerb
+    g.strokeStyle = '#c9cbd3'; g.lineWidth = 8; g.beginPath(); g.moveTo(180, F); g.lineTo(180, F - 420); g.lineTo(560, F - 440); g.stroke();   // the shelter
+    g.fillStyle = 'rgba(160,190,230,0.12)'; g.fillRect(180, F - 420, 380, 380);
+    g.fillStyle = '#F2C14E'; g.beginPath(); g.arc(640, F - 470, 34, 0, 6.283); g.fill(); text(g, 'BUS', 640, F - 470, 18, '#16171c');
+    rainIn(g, 540, 960, 1300, 800, tl, 60, 'rgba(190,210,255,0.4)');
+  }
+  function busDraw(g, busX) {
+    if (busX != null) { g.save(); g.translate(busX, F - 30); g.fillStyle = '#c8262f'; g.strokeStyle = '#16171c'; g.lineWidth = 6; V.roundRect(g, -20, -330, 820, 300, 26); g.fill(); g.stroke();
+      g.fillStyle = '#ffe9b0'; for (let k = 0; k < 6; k++) g.fillRect(20 + k * 128, -300, 104, 110); g.fillStyle = '#16171c'; for (const w of [120, 640]) { g.beginPath(); g.arc(w, -30, 46, 0, 6.283); g.fill(); } g.restore(); }
+  }
+  function roomOffice(g, tl) {
+    bg(g, '#0f1a22', '#0b141b', '#060a0e'); ground(g, '#0e161d', '#04070a', 'rgba(255,255,255,0.08)');
+    V.wallClock(g, 860, 760, 90, 9 + tl * 4);
+    g.save(); g.strokeStyle = 'rgba(127,224,160,0.13)'; g.lineWidth = 2; for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) g.strokeRect(60 + c * 76, 660 + r * 36 + ((tl * 60) % 36), 70, 32); g.restore();   // the spreadsheet wall
+    // a bar chart that never grows
+    g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(500, 640, 220, 150); [[520, 40], [565, 42], [610, 40], [655, 41]].forEach(([x, h]) => { g.fillStyle = 'rgba(244,245,247,0.5)'; g.fillRect(x, 780 - h, 30, h); });
+  }
+  function roomGym(g, tl) {
+    bg(g, '#0a0a10', '#101018', '#06060a'); ground(g, '#121218', '#040406', 'rgba(255,255,255,0.12)');
+    g.fillStyle = '#16161e'; g.fillRect(380, 640, 620, 420); g.save(); g.beginPath(); g.rect(400, 660, 580, 380); g.clip();   // the lit gym window
+    g.fillStyle = lin(g, 660, 1040, ['#3a2a1a', '#1a120c']); g.fillRect(400, 660, 580, 380); glow(g, 690, 760, 360, 'rgba(255,200,120,0.35)');
+    for (const [x, ph] of [[500, 0], [690, 1.3], [880, 2.4]]) { const f = { kind: 'ally', x, y: 1040, s: 0.55, face: 1, pose: poseAt((tl + ph) % 1.2, [[0, PO.liftChest || PO.armsUp], [0.6, PO.press || PO.armsUp], [1.2, PO.liftChest || PO.armsUp]]) }; V.drawFigure(g, f); }
+    g.restore(); g.strokeStyle = '#c9cbd3'; g.lineWidth = 8; g.strokeRect(400, 660, 580, 380);
+    g.save(); g.translate(690, 600); g.fillStyle = '#F2C14E'; g.fillRect(-90, -10, 180, 20); g.fillRect(-110, -34, 26, 68); g.fillRect(84, -34, 26, 68); g.restore();   // the dumbbell sign
+  }
+  function roomCouch(g, tl, h) {
+    bg(g, '#0a0a14', '#0e0e1c', '#06060c'); ground(g, '#0e0e18', '#030306');
+    g.fillStyle = '#2a2234'; V.roundRect(g, 150, F - 160, 380, 110, 18); g.fill(); g.fillStyle = '#342a40'; V.roundRect(g, 140, F - 250, 400, 100, 22); g.fill();
+    g.save(); g.beginPath(); V.roundRect(g, 640, 640, 360, 540, 30); g.clip(); g.fillStyle = 'rgba(12,13,18,0.92)'; g.fillRect(640, 640, 360, 540);   // his feed: other people's lives
+    ['car', 'plane', 'trophy', 'watch', 'money', 'car'].forEach((k, i) => { const y = 760 + i * 200 - (tl * 300) % 1200; if (y < 560 || y > 1300) return; g.fillStyle = 'rgba(255,255,255,0.06)'; V.roundRect(g, 660, y - 80, 320, 170, 18); g.fill(); V.icon(g, k, 790, y, k === 'car' ? 1.0 : 1.2); V.heart(g, 950, y + 55, 1.2, 1); });
+    g.restore(); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 4; V.roundRect(g, 640, 640, 360, 540, 30); g.stroke();
+  }
+  function roomStairs(g, tl) {
+    bedroom(g, tl, 0);
+    for (let i = 0; i < 7; i++) { const x = 140 + i * 95, y = F - 260 - i * 70, lit = 0.35 + 0.65 * Math.max(0, Math.sin(tl * 2.4 - i * 0.5));
+      g.fillStyle = `rgba(242,193,78,${0.1 + 0.3 * lit})`; g.strokeStyle = `rgba(242,193,78,${0.45 + 0.4 * lit})`; g.lineWidth = 3; g.fillRect(x, y, 100, 46); g.strokeRect(x, y, 100, 46); }
+    glow(g, 900, 620, 140, 'rgba(242,193,78,0.5)'); V.icon(g, 'star', 900, 620, 1.2);
+  }
+  function roomCTA(g) { bg(g, '#0c0a10', '#120c16', '#060508'); ground(g, '#100c14', '#040305'); glow(g, 540, 960, 520, 'rgba(242,193,78,0.14)'); }
+
+  // ── him, through the whole day (world x; walking uses the gait so his feet never slide)
+  function him(T) {
+    const R = ROOMS, slump = Object.assign({}, PO.sitHigh, { C: [8, -62], hd: [4, 8], hF: [24, -40], hB: [20, -38] });
+    const walkTo = (x0, x1, a, b, face = 1) => { const d = (x1 - x0) * ease.inOut(seg(T, a, b)); return { x: x0 + d, pose: gait(PO.stand, Math.abs(d) / (4.3 * 9), 9), face }; };
+    const rest = (o) => Object.assign({ face: 1, expr: 'neutral' }, o);
+    if (T < R[0].t1 + 0.25) { const tl = T;   // bedroom: lying → sits up → stands → walks out
+      if (tl < 1.0) return rest({ x: 700, y: BED_TOP - 36, s: 0.76, rot: -Math.PI / 2, noReflect: true, pose: V.shift(PO.lie, 0, -Math.sin(tl * 1.5) * 0.6), expr: tl < 0.6 ? 'sleepy' : 'neutral' });
+      if (tl < 1.9) return rest({ x: 720, pose: V.breathe(slump, tl, 1, 1.4), expr: 'sleepy' });
+      return rest(Object.assign(walkTo(720, X(1) + 300, 1.9, R[1].t0 + 0.2), { expr: 'sleepy' })); }
+    if (T < R[1].t1) { const tl = T - R[1].t0;   // bathroom: brushing his teeth at the mirror, the dream comes up
+      return rest({ x: X(1) + 300 + (tl < 0.2 ? 0 : 0), pose: V.set(PO.stand, 'hF', [16, -100 + Math.sin(tl * 22) * 3]), expr: 'neutral' }); }
+    if (T < R[2].t0 + 0.4) return rest(Object.assign(walkTo(X(1) + 300, X(2) + 360, R[1].t1, R[2].t0 + 0.4), { expr: 'neutral' }));
+    if (T < R[2].t1) { const tl = T - R[2].t0;   // bus stop: waits, the bus comes, he steps in
+      if (tl < 1.3) return rest({ x: X(2) + 360, pose: V.breathe(PO.stand, tl, 1, 2), expr: 'neutral' });
+      return rest(Object.assign(walkTo(X(2) + 360, X(2) + 700, 1.3 + R[2].t0, 2.0 + R[2].t0), { alpha: 1 - seg(tl, 1.8, 2.0) })); }
+    if (T < R[3].t0) return rest({ x: X(3) - 400, pose: PO.stand, alpha: 0 });
+    if (T < R[3].t1) { const tl = T - R[3].t0;   // office: typing, the clock races
+      return rest({ x: X(3) + 380, pose: V.set(PO.type, 'hF', [36, -60 + Math.sin(tl * 9) * 1.2]), expr: 'sleepy' }); }
+    if (T < R[4].t1 + 0.4) { const a = R[3].t1;   // walks home past the gym — looks in, keeps walking
+      const w = walkTo(X(3) + 380, X(4) + 1000, a, R[4].t1 + 0.4); const look = seg(T, R[4].t0 + 0.4, R[4].t0 + 0.8) * (1 - seg(T, R[4].t1 - 0.5, R[4].t1 - 0.1));
+      w.pose.hd = [-2 * look, -1 * look]; return rest(Object.assign(w, { expr: look > 0.5 ? 'nervous' : 'neutral' })); }
+    if (T < R[5].t0 + 0.3) return rest(Object.assign(walkTo(X(5) - 200, X(5) + 340, R[4].t1 + 0.4, R[5].t0 + 0.3), {}));
+    if (T < R[5].t1) { const tl = T - R[5].t0; return rest({ x: X(5) + 340, y: F - 70, pose: V.breathe(PO.sit, tl, 0.6, 1.4), expr: 'neutral' }); }
+    if (T < R[6].t1 + 0.3) { const tl = T - R[6].t0;   // bed under the stairs: scrolling, the dream again
+      return rest({ x: X(6) + 700, y: BED_TOP - 36, s: 0.76, rot: -Math.PI / 2, noReflect: true, pose: V.shift(PO.lieScroll, 0, Math.sin(tl * 3) * 0.6), expr: 'neutral' }); }
+    if (T < R[7].t1 + 0.3) { const tl = T - R[7].t0;   // the loop: days flicker past; at the end he lies there again
+      const flick = Math.floor(tl * 6) % 3;
+      if (tl < 2.0 && flick === 1) return rest({ x: X(7) + 720, pose: slump, expr: 'sleepy' });
+      if (tl < 2.0 && flick === 2) return rest({ x: X(7) + 950, pose: gait(PO.stand, tl * 9, 9), expr: 'sleepy' });
+      return rest({ x: X(7) + 700, y: BED_TOP - 36, s: 0.76, rot: -Math.PI / 2, noReflect: true, pose: V.shift(PO.lie, 0, -Math.sin(tl * 1.5) * 0.6), expr: tl > 2.5 ? 'tearful' : 'neutral', tint: 0.25 * seg(tl, 0, 2) }); }
+    return rest({ x: X(8) - 400, pose: PO.stand, alpha: 0 });
+  }
+
+  V.actions.z20_day = function (T) {
+    const cx = camX(T), r = roomAt(T);
+    const p = him(T), me = ME(Object.assign({ beam: 0 }, p));
+    const busX = T < ROOMS[2].t0 + 0.6 ? null : T < ROOMS[2].t0 + 1.4 ? V.lerp(X(2) + 1400, X(2) + 480, ease.out(seg(T, ROOMS[2].t0 + 0.6, ROOMS[2].t0 + 1.4))) - X(2)
+      : T < ROOMS[2].t0 + 2.1 ? 480 : V.lerp(480, -1100, ease.in(seg(T, ROOMS[2].t0 + 2.1, ROOMS[2].t1 + 0.5)));
+    const loopT = T - ROOMS[7].t0, days = loopT < 0 ? 1 : Math.min(3650, Math.round(1 + 3649 * Math.pow(V.clamp(loopT / 2.0), 2.2)));
+    return {
+      figs: p.alpha === 0 ? [] : [me], cam: { x: cx, z: 1 },
+      back(g) {
+        for (let i = Math.max(0, r - 1); i <= Math.min(ROOMS.length - 1, r + 1); i++) inRoom(g, i, () => {
+          const tl = T - ROOMS[i].t0;
+          if (i === 0) roomBed(g, tl, '1'); if (i === 1) roomBath(g, tl); if (i === 2) roomBus(g, tl, null); if (i === 3) roomOffice(g, tl);
+          if (i === 4) roomGym(g, tl); if (i === 5) roomCouch(g, tl); if (i === 6) roomStairs(g, tl);
+          if (i === 7) roomBed(g, tl, days.toLocaleString('en-US'), loopT > 0 && loopT < 2.0 ? 1 : 0);
+          if (i === 8) { roomCTA(g); const ct = T - ROOMS[8].t0; quizCard4(g, 540, 1060, 1.3 * (ct > -0.6 ? 1 : 0), Math.max(0, ct), 0, ct > 1.0 ? Math.floor((ct - 1.0) / 0.16) % 4 : -1); }
+        });
+      },
+      mid(g) {
+        for (const i of [0, 6, 7]) { g.save(); g.translate(X(i), 0); V.bed(g, 290, 740, BED_TOP, true, '#2b3f6b'); V.pillow(g, 350, BED_TOP - 4);
+          if (i !== 6) { g.fillStyle = '#1d2440'; g.strokeStyle = '#c9cbd3'; g.lineWidth = 6; g.fillRect(150, F - 170, 120, 170); g.strokeRect(150, F - 170, 120, 170);
+            const lt = T - ROOMS[i].t0; alarmClock(g, 210, F - 226, lt, i === 0 ? lt < 0.6 : (lt > 0 && lt < 2.0 && Math.floor(lt * 6) % 3 === 0)); } g.restore(); }
+        g.save(); g.translate(X(3), 0); V.desk(g, 560, true, 1); const n = 3 + Math.floor(Math.max(0, T - ROOMS[3].t0) * 5); g.fillStyle = '#e8eaee'; g.strokeStyle = '#16171c'; g.lineWidth = 2;
+        for (let i = 0; i < Math.min(n, 16); i++) { g.fillRect(620, F - 250 - i * 7, 70, 6); g.strokeRect(620, F - 250 - i * 7, 70, 6); } g.restore();
+        if (r >= 1 && r <= 3) { g.save(); g.translate(X(2), 0); g.beginPath(); g.rect(-110, 300, RW, 1700); g.clip(); busDraw(g, busX); g.restore(); }   // the bus
+      },
+      front(g) {
+        for (const i of [0, 6, 7]) { if (Math.abs(i - r) > 1) continue; g.save(); g.translate(X(i), 0); if (!(i === 7 && Math.floor((T - ROOMS[7].t0) * 6) % 3 !== 0 && T - ROOMS[7].t0 < 2)) V.bedBlanket(g, 480, 740, BED_TOP, '#2f4a80'); g.restore(); }
+        if (r === 5) { const h = V.figPoint(me, 'hF'); V.phone(g, h[0] + 6, h[1] - 30, 0.15, 90, 'on'); glow(g, h[0], h[1], 200, 'rgba(160,190,255,0.25)'); }
+        if (r === 6) { const h = V.figPoint(me, 'hF'); V.phone(g, h[0] - 6, h[1] + 14, 1.4, 60, 'on'); }
+        // the dream, at the moments he stops and wants: bed, mirror, desk, bed under the stairs, and the last one, which pops
+        const D = [[0, 1.0, 2.0, 0], [1, 0.4, 2.0, 1], [3, 0.6, 2.0, 1], [6, 0.5, 2.0, 0], [7, 2.2, 2.75, 0]];
+        for (const [i, a, b, side] of D) { const tl = T - ROOMS[i].t0; if (tl < a || tl > b + 0.3) continue; const h = V.figPoint(me, 'H'); const pop = i === 7 ? ease.out(seg(tl, 2.6, 2.85)) : ease.out(seg(tl, b, b + 0.25)); dream(g, h[0], h[1], ease.out(seg(tl, a, a + 0.4)), tl, pop, side); }
+      },
+      overlay(g) {
+        const lt = T - ROOMS[7].t0; if (lt > 2.6 && lt < 3.4) { g.save(); g.globalCompositeOperation = 'saturation'; g.globalAlpha = 0.75 * seg(lt, 2.6, 3.0); g.fillStyle = '#808080'; g.fillRect(0, 540, V.W, 810); g.restore(); }
+
+      },
     };
   };
 })();
