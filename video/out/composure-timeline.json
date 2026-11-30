@@ -1,42 +1,42 @@
 {
  "title": "composure",
- "duration": 33.984,
+ "duration": 42.854000000000006,
  "fps": 30,
  "cuts": [
   {
-   "t": 2.791,
+   "t": 3.341,
    "scene": "two-ways"
   },
   {
-   "t": 5.917,
+   "t": 7.177,
    "scene": "card-r"
   },
   {
-   "t": 7.299,
+   "t": 9.379,
    "scene": "ring-r"
   },
   {
-   "t": 10.949,
+   "t": 13.889,
    "scene": "office-r"
   },
   {
-   "t": 14.766,
+   "t": 18.726,
    "scene": "card-u"
   },
   {
-   "t": 16.707,
+   "t": 21.547,
    "scene": "ring-u"
   },
   {
-   "t": 21.292,
+   "t": 27.202,
    "scene": "office-u"
   },
   {
-   "t": 25.851,
+   "t": 32.971,
    "scene": "panic"
   },
   {
-   "t": 28.419,
+   "t": 36.619,
    "scene": "cta"
   }
  ],
@@ -57,14 +57,14 @@
   },
   {
    "scene": "pressure",
-   "at": 1.767,
+   "at": 2.067,
    "id": "bump",
    "gain": -6,
    "args": {
     "seed": 42,
     "heavy": 1.6
    },
-   "t": 1.767
+   "t": 2.067
   },
   {
    "scene": "two-ways",
@@ -78,7 +78,7 @@
     "lo": 50,
     "hi": 400
    },
-   "t": 2.811
+   "t": 3.361
   },
   {
    "scene": "card-r",
@@ -89,7 +89,7 @@
     "seed": 44,
     "heavy": 1.8
    },
-   "t": 5.997
+   "t": 7.257
   },
   {
    "scene": "card-r",
@@ -103,91 +103,91 @@
     "lo": 30,
     "hi": 180
    },
-   "t": 5.997
+   "t": 7.257
   },
   {
    "scene": "ring-r",
-   "at": 0.35,
+   "at": 0.55,
    "id": "punch",
    "gain": -6,
    "args": {
     "seed": 46,
     "pan": 0.1
    },
-   "t": 7.649
+   "t": 9.929
   },
   {
    "scene": "ring-r",
-   "at": 1.806,
+   "at": 2.316,
    "id": "scuff",
    "gain": -12,
    "args": {
     "seed": 47
    },
-   "t": 9.105
+   "t": 11.695
   },
   {
    "scene": "ring-r",
-   "at": 2.076,
+   "at": 2.586,
    "id": "scuff",
    "gain": -14,
    "args": {
     "seed": 48
    },
-   "t": 9.375
+   "t": 11.965
   },
   {
    "scene": "ring-r",
-   "at": 2.85,
+   "at": 3.36,
    "id": "punch",
    "gain": -2,
    "args": {
     "seed": 49,
     "pan": -0.1
    },
-   "t": 10.149
+   "t": 12.739
   },
   {
    "scene": "ring-r",
-   "at": 3.4,
+   "at": 4.06,
    "id": "bump",
    "gain": -9,
    "args": {
     "seed": 50,
     "heavy": 1.2
    },
-   "t": 10.699
+   "t": 13.439
   },
   {
    "scene": "office-r",
-   "at": 0.38,
+   "at": 0.6,
    "id": "tick",
    "gain": -16,
    "args": {
     "seed": 51
    },
-   "t": 11.329
+   "t": 14.489
   },
   {
    "scene": "office-r",
-   "at": 2.333,
+   "at": 2.903,
    "id": "bump",
    "gain": -5,
    "args": {
     "seed": 52,
     "heavy": 1.4
    },
-   "t": 13.282
+   "t": 16.792
   },
   {
    "scene": "office-r",
-   "at": 2.353,
+   "at": 2.923,
    "id": "phone_down",
    "gain": -10,
    "args": {
     "seed": 53
    },
-   "t": 13.302
+   "t": 16.812
   },
   {
    "scene": "card-u",
@@ -198,7 +198,7 @@
     "seed": 54,
     "heavy": 2
    },
-   "t": 14.846
+   "t": 18.806
   },
   {
    "scene": "card-u",
@@ -212,22 +212,22 @@
     "lo": 28,
     "hi": 150
    },
-   "t": 14.846
+   "t": 18.806
   },
   {
    "scene": "ring-u",
-   "at": 0.33,
+   "at": 0.55,
    "id": "bump",
    "gain": -11,
    "args": {
     "seed": 56,
     "heavy": 0.8
    },
-   "t": 17.037
+   "t": 22.097
   },
   {
    "scene": "ring-u",
-   "at": 1.722,
+   "at": 2.242,
    "id": "air",
    "gain": -15,
    "args": {
@@ -237,93 +237,93 @@
     "lo": 300,
     "hi": 2400
    },
-   "t": 18.429
+   "t": 23.789
   },
   {
    "scene": "ring-u",
-   "at": 3.512,
+   "at": 4.132,
    "id": "punch",
    "gain": -1,
    "args": {
     "seed": 58,
     "pan": 0.15
    },
-   "t": 20.219
+   "t": 25.679
   },
   {
    "scene": "office-u",
-   "at": 0.38,
+   "at": 0.6,
    "id": "tick",
    "gain": -16,
    "args": {
     "seed": 59
    },
-   "t": 21.672
+   "t": 27.802
   },
   {
    "scene": "office-u",
-   "at": 2.519,
+   "at": 3.099,
    "id": "phone_down",
    "gain": -14,
    "args": {
     "seed": 60
    },
-   "t": 23.811
+   "t": 30.301
   },
   {
    "scene": "office-u",
-   "at": 3.446,
+   "at": 4.156,
    "id": "page_flip",
    "gain": -22,
    "args": {
     "seed": 61,
     "d": 0.12
    },
-   "t": 24.738
+   "t": 31.358
   },
   {
    "scene": "office-u",
-   "at": 3.686,
+   "at": 4.396,
    "id": "page_flip",
    "gain": -22,
    "args": {
     "seed": 62,
     "d": 0.12
    },
-   "t": 24.978
+   "t": 31.598
   },
   {
    "scene": "office-u",
-   "at": 3.926,
+   "at": 4.636,
    "id": "page_flip",
    "gain": -22,
    "args": {
     "seed": 63,
     "d": 0.12
    },
-   "t": 25.218
+   "t": 31.838
   },
   {
    "scene": "office-u",
-   "at": 4.166,
+   "at": 4.876,
    "id": "page_flip",
    "gain": -22,
    "args": {
     "seed": 64,
     "d": 0.12
    },
-   "t": 25.458
+   "t": 32.078
   },
   {
    "scene": "office-u",
-   "at": 4.406,
+   "at": 5.116,
    "id": "page_flip",
    "gain": -22,
    "args": {
     "seed": 65,
     "d": 0.12
    },
-   "t": 25.698
+   "t": 32.318
   },
   {
    "scene": "panic",
@@ -334,7 +334,7 @@
     "seed": 66,
     "heavy": 0.9
    },
-   "t": 25.901
+   "t": 33.021
   },
   {
    "scene": "panic",
@@ -345,18 +345,18 @@
     "seed": 67,
     "heavy": 0.8
    },
-   "t": 26.351
+   "t": 33.471
   },
   {
    "scene": "panic",
-   "at": 1.583,
+   "at": 2.313,
    "id": "bump",
    "gain": -6,
    "args": {
     "seed": 68,
     "heavy": 1.5
    },
-   "t": 27.434
+   "t": 35.284
   },
   {
    "scene": "cta",
@@ -370,17 +370,17 @@
     "lo": 40,
     "hi": 300
    },
-   "t": 28.469
+   "t": 36.669
   },
   {
    "scene": "cta",
-   "at": 2.626,
+   "at": 2.996,
    "id": "phone_down",
    "gain": -12,
    "args": {
     "seed": 70
    },
-   "t": 31.045
+   "t": 39.615
   }
  ],
  "voiceover": {
@@ -396,52 +396,52 @@
   {
    "id": "pressure",
    "start": 0,
-   "end": 2.791
+   "end": 3.341
   },
   {
    "id": "two-ways",
-   "start": 2.791,
-   "end": 5.917
+   "start": 3.341,
+   "end": 7.177
   },
   {
    "id": "card-r",
-   "start": 5.917,
-   "end": 7.2989999999999995
+   "start": 7.177,
+   "end": 9.379
   },
   {
    "id": "ring-r",
-   "start": 7.2989999999999995,
-   "end": 10.949
+   "start": 9.379,
+   "end": 13.889
   },
   {
    "id": "office-r",
-   "start": 10.949,
-   "end": 14.766
+   "start": 13.889,
+   "end": 18.726
   },
   {
    "id": "card-u",
-   "start": 14.766,
-   "end": 16.707
+   "start": 18.726,
+   "end": 21.547
   },
   {
    "id": "ring-u",
-   "start": 16.707,
-   "end": 21.292
+   "start": 21.547,
+   "end": 27.202
   },
   {
    "id": "office-u",
-   "start": 21.292,
-   "end": 25.851000000000003
+   "start": 27.202,
+   "end": 32.971000000000004
   },
   {
    "id": "panic",
-   "start": 25.851000000000003,
-   "end": 28.419000000000004
+   "start": 32.971000000000004,
+   "end": 36.61900000000001
   },
   {
    "id": "cta",
-   "start": 28.419000000000004,
-   "end": 33.984
+   "start": 36.61900000000001,
+   "end": 42.854000000000006
   }
  ]
 }
