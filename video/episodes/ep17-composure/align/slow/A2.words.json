@@ -4,13 +4,13 @@
 "text": "The",
 "type": "word",
 "start": 0.101,
-"end": 0.223
+"end": 0.222
 },
 {
 "text": "Unreadable.",
 "type": "word",
-"start": 0.467,
-"end": 1.461
+"start": 0.464,
+"end": 1.413
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

@@ -3,14 +3,14 @@
 {
 "text": "Too",
 "type": "word",
-"start": 0.281,
-"end": 1.005
+"start": 0.264,
+"end": 0.487
 },
 {
 "text": "slow.",
 "type": "word",
-"start": 1.085,
-"end": 1.165
+"start": 0.67,
+"end": 1.035
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

@@ -3,50 +3,50 @@
 {
 "text": "One",
 "type": "word",
-"start": 0.1,
-"end": 0.2
+"start": 0.121,
+"end": 0.201
 },
 {
 "text": "reacts",
 "type": "word",
-"start": 0.26,
-"end": 0.581
+"start": 0.261,
+"end": 0.563
 },
 {
 "text": "with",
 "type": "word",
-"start": 0.621,
-"end": 0.761
+"start": 0.623,
+"end": 0.744
 },
 {
 "text": "emotion.",
 "type": "word",
-"start": 0.821,
-"end": 1.202
+"start": 0.824,
+"end": 1.186
 },
 {
 "text": "Other",
 "type": "word",
-"start": 1.583,
-"end": 1.763
+"start": 1.588,
+"end": 1.749
 },
 {
 "text": "reacts",
 "type": "word",
-"start": 1.823,
-"end": 2.164
+"start": 1.829,
+"end": 2.151
 },
 {
 "text": "with",
 "type": "word",
-"start": 2.204,
-"end": 2.344
+"start": 2.211,
+"end": 2.352
 },
 {
 "text": "logic.",
 "type": "word",
-"start": 2.424,
-"end": 2.764
+"start": 2.432,
+"end": 2.754
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

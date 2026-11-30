@@ -3,14 +3,14 @@
 {
 "text": "The",
 "type": "word",
-"start": 0.102,
-"end": 0.203
+"start": 0.1,
+"end": 0.201
 },
 {
 "text": "Reactive.",
 "type": "word",
-"start": 0.305,
-"end": 0.914
+"start": 0.301,
+"end": 0.924
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"

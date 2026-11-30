@@ -4,13 +4,13 @@
 "text": "Come",
 "type": "word",
 "start": 0.161,
-"end": 0.827
+"end": 0.844
 },
 {
 "text": "on!",
 "type": "word",
-"start": 0.847,
-"end": 0.887
+"start": 0.864,
+"end": 0.905
 }
 ],
 "source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
