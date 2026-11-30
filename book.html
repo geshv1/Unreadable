@@ -124,7 +124,17 @@ section.yt{padding:56px 0 64px;border-top:0;border-bottom:1px solid var(--line);
 .yt .fix .sub{color:var(--muted)}
 .yt .fix h3{font-size:clamp(34px,8.4vw,52px);margin:8px 0 14px}
 .yt .fix p{color:#d3d5dc}
-.yt .wins{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.yt .path{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+.yt .path li{padding:16px 0;border-bottom:1px solid var(--line)}
+.yt .path .k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.yt .path .k b{color:var(--ink);font-weight:600}
+.yt .path p{font-size:15.5px;line-height:1.5;margin-top:6px;color:#bdbbb7}
+.yt .path li.key{position:relative;padding-left:16px;background:linear-gradient(90deg,rgba(196,50,63,.08),transparent 70%)}
+.yt .path li.key::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:2px;background:var(--red-soft);box-shadow:0 0 10px var(--glow)}
+.yt .path li.key p{color:var(--ink)}
+.yt .path .badge{font-size:10px;letter-spacing:.16em;color:#fff;background:var(--red);border-radius:999px;padding:3px 9px}
+.yt .inside{margin-top:18px;font-size:13px;line-height:1.6;color:var(--muted);text-align:center}
+.yt .wins{margin-top:24px}
 .yt .wins .sub{color:var(--red-soft)}
 .yt .wins ul{list-style:none;display:grid;gap:12px;margin-top:10px}
 .yt .wins li{position:relative;padding-left:30px;color:var(--ink);font-size:16.5px;line-height:1.45}
@@ -419,8 +429,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="fix">
       <div class="sub">Your solution</div>
       <h3 id="youFixHead"></h3>
-      <p id="youBook"></p>
-      <div class="wins"><div class="sub">In 12 weeks</div><ul id="youWins"></ul></div>
+      <p id="youIntro"></p>
+      <ol class="path" id="youPath" aria-label="Your path through the book"></ol>
+      <div class="wins"><div class="sub">Where you'll be in 12 weeks</div><ul id="youWins"></ul></div>
+      <p class="inside">The full book: 58-page interactive PDF · 283 tap-to-fill boxes · 12-week tracker · no gym needed</p>
       <a class="btn buy" id="youBuy" href="#offer" data-umami-event="buy-click" data-umami-event-spot="result"><span id="youCta">Get the book</span> <span aria-hidden="true">→</span></a>
       <p class="fine">€4.99 · Instant PDF · 14-day refund</p>
     </div>
@@ -819,13 +831,28 @@ if (GUMROAD_URL) {
 })();
 
 /* ===== Quiz results: what each type sees at the top of the page. Edit the text here. ===== */
+// The four parts of the book, in reading order. Each type gets its own line for every part (path),
+// and its most important part (key) is highlighted.
+const PARTS = [
+  { when: "Week 1",       name: "The Code" },
+  { when: "Weeks 2–5",    name: "The Mind Game" },
+  { when: "Weeks 6–9",    name: "The Fighter's Mind" },
+  { when: "All 12 weeks", name: "The Blueprint" }
+];
 const RESULTS = {
   ng: {
     name: "Nice Guy", a: "a",
     tag: "Liked by everyone. Respected by no one.",
     used: "Guilt. Anyone who knows you hate letting people down can steer you with one sigh.",
     fixHead: "Be the guy they respect, not just like",
-    book: "Your part of the book is the Mind Game. You'll learn to spot the guilt trip the moment it starts, and you get the exact words to say no without explaining yourself. The body plan gives you what approval never will: proof that you keep your promises to yourself.",
+    intro: "You've been the easy yes long enough. Here's your path through the book, built around the one thing holding you back: needing people to be okay with you.",
+    key: 1,
+    path: [
+      "Five rules I live by, each with the real story behind it. Then you write and sign your own, and stop living by everyone else's.",
+      "The guilt trip and 10 other moves, named, with the exact words to answer each one. Saying no without a reason, and holding your frame when they push back.",
+      "10 rounds from the ring on fear and composure, each with a drill, so the awkward silence after a no doesn't make you take it back.",
+      "36 bodyweight workouts. Every one you finish is a promise you kept to yourself, and that's where confidence comes from."
+    ],
     wins: ["Say no without a long excuse, and without the guilt after", "Spot the guilt trip before it works on you", "Be fine on your own, without needing anyone's approval"],
     cta: "Fix my frame"
   },
@@ -834,7 +861,14 @@ const RESULTS = {
     tag: "Sees every move. Makes none.",
     used: "Doubt. One “are you sure?” and you'll talk yourself out of anything.",
     fixHead: "Turn replaying into deciding",
-    book: "Your part starts with a 4-step method that takes the thing you keep replaying and ends it with a decision. Then the Fighter's Mind teaches you to move while you're still unsure, the way you have to in the ring. Every workout is already planned, so there's nothing left to overthink.",
+    intro: "Your mind already sees everything. It just never lets you move. Here's your path through the book, built to turn all that thinking into action.",
+    key: 1,
+    path: [
+      "Five rules I live by, decided once and signed by you, so you stop re-deciding the same things every day.",
+      "The 4-step method that ends a replay with a decision. Plus the 11 moves people use to plant doubt, and how to read people instead of guessing what they think.",
+      "10 rounds from the ring on fear and pressure, each with a drill: how to move forward while you're still not sure.",
+      "Every one of the 36 workouts is already planned. You show up, you tick the box, there's nothing to think about."
+    ],
     wins: ["A method for the 1am replays that ends in a decision", "Act before you feel 100% sure", "Stop letting one “are you sure?” talk you out of things"],
     cta: "Fix my overthinking"
   },
@@ -843,7 +877,14 @@ const RESULTS = {
     tag: "Strong. And easy to control.",
     used: "Provocation. One comment and you do exactly what they wanted you to do.",
     fixHead: "Stay calm. Be the dangerous one.",
-    book: "Your part is the Fighter's Mind: rounds from the ring on ego, pain and pressure, each with a drill. You'll learn to see the bait coming and let it go past you, so whoever's trying to wind you up gets nothing. All that fire goes into training you can measure.",
+    intro: "Your fire is real. Right now anyone can light it. Here's your path through the book, built to put you back in control of it.",
+    key: 2,
+    path: [
+      "Five rules I live by, each with the real story behind it. Rules hold when your temper doesn't, so you write and sign your own.",
+      "The bait and 10 other moves, named, with the exact words to answer calmly. You'll see the provocation coming before it lands.",
+      "10 rounds from the ring on ego, pain and composure, each with a drill. Where I learned to stay calm while someone tries to get a reaction out of me.",
+      "36 workouts to put the fire into. Hard sessions, tested on day 1 and again in week 12, so you see it turn into strength."
+    ],
     wins: ["See the bait before you bite", "Keep your face and voice steady when someone pushes", "Pressure that used to set you off, used as fuel instead"],
     cta: "Fix my temper"
   },
@@ -852,7 +893,14 @@ const RESULTS = {
     tag: "Big plans. Every Monday.",
     used: "Hype. Anyone selling a shortcut gets your attention, because the shortcut skips the boring part.",
     fixHead: "This time, you finish",
-    book: "The Mind Game shows you how hype and shortcuts get sold to you, so you stop chasing the next big thing. The Code gives you five rules for the days you don't feel like it. Then the Blueprint turns it all into 12 weeks you tick off one box at a time, no motivation needed.",
+    intro: "You don't need a bigger plan. You need one you can't quit by Wednesday. Here's your path through the book, built so the plan does the work motivation can't.",
+    key: 3,
+    path: [
+      "Five rules I live by, one a day for your first week. Then you sign your own, for the days the motivation doesn't show up.",
+      "How hype and shortcuts get sold to you, plus 10 other moves, each named with a counter. You stop chasing the next big thing.",
+      "10 rounds from the ring on pain and pressure, each with a drill: staying in the hard round instead of quitting halfway.",
+      "A level test on day 1, three phases, 36 workouts and a final test in week 12. A finish line you can actually see, one box at a time."
+    ],
     wins: ["Stop falling for the next shortcut", "Keep going on the days the motivation is gone", "Finish something: 12 weeks, before and after numbers on paper"],
     cta: "Start my 12 weeks"
   }
@@ -887,7 +935,18 @@ const RESULTS = {
   $("youTag").textContent = R.tag;
   $("youUsed").textContent = R.used;
   $("youFixHead").textContent = R.fixHead;
-  $("youBook").textContent = R.book;
+  $("youIntro").textContent = R.intro;
+  const path = $("youPath"); path.innerHTML = "";
+  PARTS.forEach((part, i) => {
+    const li = document.createElement("li");
+    if (i === R.key) li.className = "key";
+    const k = document.createElement("div"); k.className = "k";
+    const nm = document.createElement("b"); nm.textContent = part.name;
+    k.append(part.when + " · ", nm);
+    if (i === R.key) { const bd = document.createElement("span"); bd.className = "badge"; bd.textContent = "Your key part"; k.append(bd); }
+    const t = document.createElement("p"); t.textContent = R.path[i];
+    li.append(k, t); path.appendChild(li);
+  });
   const wins = $("youWins"); wins.innerHTML = "";
   R.wins.forEach(w => { const li = document.createElement("li"); li.textContent = w; wins.appendChild(li); });
   $("youCta").textContent = R.cta;
