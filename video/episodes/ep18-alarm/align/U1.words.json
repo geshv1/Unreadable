@@ -1,0 +1,35 @@
+{
+"words": [
+{
+"text": "The",
+"type": "word",
+"start": 0.101,
+"end": 0.242
+},
+{
+"text": "first",
+"type": "word",
+"start": 0.303,
+"end": 0.505
+},
+{
+"text": "one.",
+"type": "word",
+"start": 0.606,
+"end": 1.474
+},
+{
+"text": "The",
+"type": "word",
+"start": 1.535,
+"end": 1.636
+},
+{
+"text": "Unreadable.",
+"type": "word",
+"start": 1.676,
+"end": 2.1
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

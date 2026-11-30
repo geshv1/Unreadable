@@ -1,0 +1,35 @@
+{
+"words": [
+{
+"text": "Why",
+"type": "word",
+"start": 0.141,
+"end": 0.301
+},
+{
+"text": "does",
+"type": "word",
+"start": 0.382,
+"end": 0.543
+},
+{
+"text": "nothing",
+"type": "word",
+"start": 0.703,
+"end": 1.045
+},
+{
+"text": "ever",
+"type": "word",
+"start": 1.246,
+"end": 1.407
+},
+{
+"text": "change?!",
+"type": "word",
+"start": 1.568,
+"end": 2.07
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

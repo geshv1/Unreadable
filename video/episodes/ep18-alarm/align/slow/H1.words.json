@@ -1,0 +1,65 @@
+{
+"words": [
+{
+"text": "Two",
+"type": "word",
+"start": 0.1,
+"end": 0.241
+},
+{
+"text": "men.",
+"type": "word",
+"start": 0.341,
+"end": 0.522
+},
+{
+"text": "Exact",
+"type": "word",
+"start": 0.944,
+"end": 1.306
+},
+{
+"text": "same",
+"type": "word",
+"start": 1.366,
+"end": 1.547
+},
+{
+"text": "moment.",
+"type": "word",
+"start": 1.627,
+"end": 1.888
+},
+{
+"text": "One",
+"type": "word",
+"start": 2.35,
+"end": 2.45
+},
+{
+"text": "wins,",
+"type": "word",
+"start": 2.511,
+"end": 2.832
+},
+{
+"text": "the",
+"type": "word",
+"start": 2.892,
+"end": 2.973
+},
+{
+"text": "other",
+"type": "word",
+"start": 3.013,
+"end": 3.174
+},
+{
+"text": "fails.",
+"type": "word",
+"start": 3.254,
+"end": 3.575
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

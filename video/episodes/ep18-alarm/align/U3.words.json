@@ -1,0 +1,29 @@
+{
+"words": [
+{
+"text": "Ninety",
+"type": "word",
+"start": 0.141,
+"end": 0.422
+},
+{
+"text": "days",
+"type": "word",
+"start": 0.502,
+"end": 0.703
+},
+{
+"text": "later:",
+"type": "word",
+"start": 0.803,
+"end": 1.124
+},
+{
+"text": "proof.",
+"type": "word",
+"start": 1.425,
+"end": 1.666
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

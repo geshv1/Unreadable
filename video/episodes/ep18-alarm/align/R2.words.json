@@ -1,0 +1,29 @@
+{
+"words": [
+{
+"text": "He",
+"type": "word",
+"start": 0.121,
+"end": 0.201
+},
+{
+"text": "obeys",
+"type": "word",
+"start": 0.342,
+"end": 0.644
+},
+{
+"text": "his",
+"type": "word",
+"start": 0.724,
+"end": 0.845
+},
+{
+"text": "feelings.",
+"type": "word",
+"start": 0.926,
+"end": 1.348
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

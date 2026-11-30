@@ -1,0 +1,77 @@
+{
+"words": [
+{
+"text": "He",
+"type": "word",
+"start": 0.141,
+"end": 0.201
+},
+{
+"text": "doesn't",
+"type": "word",
+"start": 0.241,
+"end": 0.522
+},
+{
+"text": "ask",
+"type": "word",
+"start": 0.663,
+"end": 0.763
+},
+{
+"text": "if",
+"type": "word",
+"start": 0.884,
+"end": 0.964
+},
+{
+"text": "he",
+"type": "word",
+"start": 1.004,
+"end": 1.064
+},
+{
+"text": "feels",
+"type": "word",
+"start": 1.165,
+"end": 1.426
+},
+{
+"text": "like",
+"type": "word",
+"start": 1.506,
+"end": 1.667
+},
+{
+"text": "it.",
+"type": "word",
+"start": 1.747,
+"end": 1.787
+},
+{
+"text": "He",
+"type": "word",
+"start": 2.129,
+"end": 2.189
+},
+{
+"text": "keeps",
+"type": "word",
+"start": 2.289,
+"end": 2.551
+},
+{
+"text": "his",
+"type": "word",
+"start": 2.591,
+"end": 2.691
+},
+{
+"text": "word.",
+"type": "word",
+"start": 2.751,
+"end": 2.952
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

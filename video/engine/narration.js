@@ -288,8 +288,9 @@
   V.drawNarration = function (g, t) {
     const ep = V.ep;
     const all = V.narrationWords(ep);
-    const cur = all.filter((w) => t >= ep.narration[w.phrase].at - 0.02 && t < w.end);
+    let cur = all.filter((w) => t >= ep.narration[w.phrase].at - 0.02 && t < w.end);
     if (!cur.length) return;
+    const last = Math.max(...cur.map((w) => w.phrase)); cur = cur.filter((w) => w.phrase === last);   // only the current line (no 1-frame overlap at a hand-off)
     const p = ep.narration[cur[0].phrase];
     if (ep.narrationBox) { CX = (ep.narrationBox.x0 + ep.narrationBox.x1) / 2; MAXW = ep.narrationBox.x1 - ep.narrationBox.x0 - 20; }
     const fade = cur[0].end !== Infinity ? V.clamp((cur[0].end - t) / 0.12) : 1;

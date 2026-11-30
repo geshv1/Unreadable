@@ -1,0 +1,29 @@
+{
+"words": [
+{
+"text": "Ugh,",
+"type": "word",
+"start": 0.382,
+"end": 0.463
+},
+{
+"text": "five",
+"type": "word",
+"start": 1.027,
+"end": 1.329
+},
+{
+"text": "more",
+"type": "word",
+"start": 1.389,
+"end": 1.55
+},
+{
+"text": "minutes!",
+"type": "word",
+"start": 1.631,
+"end": 1.993
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

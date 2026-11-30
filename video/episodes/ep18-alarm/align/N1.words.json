@@ -1,0 +1,47 @@
+{
+"words": [
+{
+"text": "Decide",
+"type": "word",
+"start": 0.121,
+"end": 0.544
+},
+{
+"text": "tonight.",
+"type": "word",
+"start": 0.624,
+"end": 1.007
+},
+{
+"text": "Not",
+"type": "word",
+"start": 1.47,
+"end": 1.672
+},
+{
+"text": "when",
+"type": "word",
+"start": 1.732,
+"end": 1.873
+},
+{
+"text": "the",
+"type": "word",
+"start": 1.954,
+"end": 2.014
+},
+{
+"text": "feeling",
+"type": "word",
+"start": 2.095,
+"end": 2.417
+},
+{
+"text": "votes.",
+"type": "word",
+"start": 2.518,
+"end": 2.84
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

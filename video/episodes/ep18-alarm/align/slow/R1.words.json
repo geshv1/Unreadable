@@ -1,0 +1,35 @@
+{
+"words": [
+{
+"text": "The",
+"type": "word",
+"start": 0.14,
+"end": 0.221
+},
+{
+"text": "second",
+"type": "word",
+"start": 0.321,
+"end": 0.642
+},
+{
+"text": "one.",
+"type": "word",
+"start": 0.782,
+"end": 0.903
+},
+{
+"text": "The",
+"type": "word",
+"start": 1.124,
+"end": 1.204
+},
+{
+"text": "Reactive.",
+"type": "word",
+"start": 1.264,
+"end": 1.786
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}

@@ -1,0 +1,23 @@
+{
+"words": [
+{
+"text": "Five-thirty.",
+"type": "word",
+"start": 0.121,
+"end": 0.645
+},
+{
+"text": "Let's",
+"type": "word",
+"start": 0.886,
+"end": 1.068
+},
+{
+"text": "go.",
+"type": "word",
+"start": 1.108,
+"end": 1.309
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}
