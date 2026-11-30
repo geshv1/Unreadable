@@ -814,11 +814,11 @@
     if (ringing) { g.save(); g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 4; g.lineCap = 'round'; for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { const R = 64 + i * 18; g.beginPath(); g.arc(x, y - 6, R, s > 0 ? -0.6 : Math.PI - 0.4, s > 0 ? 0.4 : Math.PI + 0.6); g.stroke(); } g.restore(); }
   }
   // the dream: a soft thought cloud with the things he wants cycling through it — cash, the car, the plane, the watch
-  function dream(g, hx, hy, k, tl, pop) {
+  function dream(g, hx, hy, k, tl, pop, side = 0) {   // side 1 = beside the head (for a standing man), not above it
     if (k <= 0) return;
     g.save(); if (pop > 0) g.globalAlpha = 1 - pop;
     [[hx + 30, hy - 40, 10], [hx + 64, hy - 92, 17], [hx + 100, hy - 152, 25]].forEach(([x, y, rr], i) => { if (k > 0.2 + i * 0.2) { g.fillStyle = '#f4f5f7'; g.beginPath(); g.arc(x, y, rr, 0, 6.283); g.fill(); } });
-    const cx = hx + 200, cy = hy - 300, r = 150 * k * (1 + pop * 0.3);
+    const cx = hx + 200 + 90 * side, cy = hy - 300 + 210 * side, r = (150 - 25 * side) * k * (1 + pop * 0.3);
     g.translate(cx, cy);
     g.fillStyle = '#f4f5f7'; g.shadowColor = 'rgba(242,193,78,0.55)'; g.shadowBlur = 40;
     g.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + 0.2, lr = r * (0.36 + 0.06 * Math.sin(i * 2.3)), px = Math.cos(a) * r * 0.97, py = Math.sin(a) * r * 0.74; g.moveTo(px + lr, py); g.arc(px, py, lr, 0, 6.283); }
@@ -826,10 +826,10 @@
     const kinds = ['money', 'car', 'plane', 'watch'], kind = kinds[Math.floor(tl / 0.5) % 4];
     const ik = ease.out(V.clamp(((tl % 0.5)) / 0.15));
     glow(g, 0, 0, r * 0.9, 'rgba(242,193,78,0.35)');
-    V.icon(g, kind, 0, 6, (kind === 'car' ? 1.6 : 1.9) * k * (0.85 + 0.15 * ik));
+    V.icon(g, kind, 0, 6, (kind === 'car' ? 1.6 : 1.9) * (1 - 0.15 * side) * k * (0.85 + 0.15 * ik), 1 - pop);
     g.restore();
   }
-  const dayLabel = (g, txt, a = 1) => { g.save(); g.globalAlpha = a; g.translate(540, 430); g.rotate(-0.03); text(g, txt, 0, 0, 66, '#F4F5F7', { font: MARKER, weight: 400 }); g.restore(); };
+  const dayLabel = (g, txt, a = 1) => { g.save(); g.globalAlpha = a; g.translate(540, 1395); g.rotate(-0.03); text(g, txt, 0, 0, 66, '#F4F5F7', { font: MARKER, weight: 400 }); g.restore(); };
 
   // 7:00. The alarm → he lies there, eyes open, dreaming of more → it rings again: the dream pops → the edge of the bed. Day 1.
   V.actions.z20_wake = function (tl) {
@@ -847,6 +847,172 @@
         g.fillStyle = '#1d2440'; g.strokeStyle = '#c9cbd3'; g.lineWidth = 6; g.fillRect(150, F - 170, 120, 170); g.strokeRect(150, F - 170, 120, 170); alarmClock(g, 210, F - 226, tl, ringing); },
       front(g) { if (tl < SIT) { V.bedBlanket(g, 480, 740, BED_TOP, '#2f4a80'); const h = V.figPoint(me, 'H'); dream(g, h[0], h[1], dk * (1 - pop) + (pop > 0 ? 1 - pop : 0) * 0, tl - 0.9, pop); } },
       overlay(g) { if (tl >= SIT) dayLabel(g, 'Day 1', ease.out(V.clamp((tl - SIT - 0.1) / 0.2))); },
+    };
+  };
+
+  // ── the four-types quiz card (from Ep. 17)
+  const WHITE = '#F4F5F7';
+  const TYPES = [['NICE GUY', 'Liked by everyone,', 'respected by no one.'], ['OVERTHINKER', 'Sees every move,', 'makes none.'],
+    ['HOTHEAD', 'Strong, and', 'easy to control.'], ['DREAMER', 'Big plans', 'every Monday.']];
+  function quizCard4(g, x, y, k, tl, t0, scan) {
+    if (k <= 0) return;
+    const CW = 430, CH = 600;
+    g.save(); g.translate(x, y); g.scale(k, k); g.rotate(0.02);
+    g.shadowColor = 'rgba(0,0,0,0.75)'; g.shadowBlur = 50; g.fillStyle = '#101116'; V.roundRect(g, -CW / 2, -CH / 2, CW, CH, 24); g.fill(); g.shadowBlur = 0;
+    g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 3.5; g.stroke();
+    g.fillStyle = RED; V.roundRect(g, -CW / 2 + 24, -CH / 2 + 24, 104, 40, 20); g.fill(); text(g, 'FREE', -CW / 2 + 76, -CH / 2 + 45, 21, '#fff', { ls: '5px' });
+    g.fillStyle = 'rgba(255,255,255,0.12)'; V.roundRect(g, CW / 2 - 128, -CH / 2 + 24, 104, 40, 20); g.fill(); text(g, '2 MIN', CW / 2 - 76, -CH / 2 + 45, 18, '#E8EAEE', { ls: '3px' });
+    text(g, 'PERSONALITY QUIZ', 0, -CH / 2 + 104, 17, '#9a9da7', { ls: '6px' });
+    text(g, 'Which one are you?', 0, -CH / 2 + 150, 44, WHITE, { font: V.FONT.serif, weight: 'italic 400' });
+    const TW = 186, TH = 150, GX = 12, GY = 12, top = -CH / 2 + 196;
+    TYPES.forEach(([name, l1, l2], i) => {
+      const u = V.pop(tl - t0 - 0.12 - i * 0.12, 0.18); if (u <= 0) return;
+      const cx = (i % 2 ? 1 : -1) * (TW / 2 + GX / 2), cy = top + TH / 2 + Math.floor(i / 2) * (TH + GY), on = scan === i;
+      g.save(); g.translate(cx, cy); g.scale(u, u);
+      g.fillStyle = on ? 'rgba(245,185,66,0.14)' : 'rgba(255,255,255,0.05)'; V.roundRect(g, -TW / 2, -TH / 2, TW, TH, 14); g.fill();
+      g.strokeStyle = on ? GOLD : 'rgba(255,255,255,0.22)'; g.lineWidth = on ? 3.5 : 1.5; if (on) { g.shadowColor = GOLD; g.shadowBlur = 18; } g.stroke(); g.shadowBlur = 0;
+      text(g, '0' + (i + 1), -TW / 2 + 22, -TH / 2 + 22, 14, on ? GOLD : '#6c6f78', { weight: 700 });
+      text(g, 'THE', 0, -TH / 2 + 46, 13, '#9a9da7', { ls: '5px', weight: 700 });
+      g.save(); g.font = `800 25px ${V.FONT.sans}`; const nw = g.measureText(name).width; g.restore();
+      text(g, name, 0, -TH / 2 + 74, Math.min(25, 25 * (TW - 22) / nw), on ? GOLD : WHITE, { ls: '0.5px' });
+      text(g, l1, 0, TH / 2 - 46, 19, '#c9ccd4', { font: V.FONT.serif, weight: 'italic 400' });
+      text(g, l2, 0, TH / 2 - 24, 19, '#c9ccd4', { font: V.FONT.serif, weight: 'italic 400' });
+      g.restore();
+    });
+    g.fillStyle = WHITE; V.roundRect(g, -150, CH / 2 - 82, 300, 58, 29); g.fill(); text(g, 'TAKE IT · LINK IN BIO  →', 0, CH / 2 - 53, 19, '#0d0e12', { ls: '2px' });
+    g.restore();
+  }
+
+  // ─────────────────────────────── 3 · the tram in the rain: the neon city slides past, he hangs from the strap, dreaming of a plane
+  V.actions.z20_bus = function (tl) {
+    const me = ME({ x: 470, pose: V.breathe(V.set(PO.reachUp || PO.stand, 'hF', [10, -128]), tl, 1, 2.2), expr: 'neutral', headTilt: 0.08 * Math.sin(tl * 2) });
+    const sway = Math.sin(tl * 3.2) * 6;
+    return {
+      figs: [Object.assign(me, { x: 470 + sway })], cam: { z: 1.02 },
+      back(g) {
+        bg(g, '#120a24', '#1c0f36', '#0a0614'); ground(g, '#1a1426', '#06040a', 'rgba(255,255,255,0.1)');
+        g.save(); g.beginPath(); V.roundRect(g, 90, 660, 900, 420, 26); g.clip();   // the long tram window, the city sliding by
+        g.fillStyle = '#0d0a1e'; g.fillRect(90, 660, 900, 420);
+        g.translate(-((tl * 420) % 700), 0); skyline(g, 11, '#0a0816', ['rgba(255,80,180,0.6)', 'rgba(80,220,255,0.55)', 'rgba(255,214,150,0.4)'], 1080, 160, 380); g.translate(700, 0); skyline(g, 11, '#0a0816', ['rgba(255,80,180,0.6)', 'rgba(80,220,255,0.55)', 'rgba(255,214,150,0.4)'], 1080, 160, 380);
+        g.restore(); rainIn(g, 540, 870, 900, 420, tl, 40, 'rgba(190,210,255,0.45)');
+        g.strokeStyle = '#c9cbd3'; g.lineWidth = 10; g.beginPath(); V.roundRect(g, 90, 660, 900, 420, 26); g.stroke();
+        g.strokeStyle = '#8a8d96'; g.lineWidth = 6; g.beginPath(); g.moveTo(-100, 600); g.lineTo(1200, 600); g.stroke();   // the rail + straps
+        for (const x of [230, 470, 710, 950]) { g.beginPath(); g.moveTo(x, 600); g.lineTo(x, 640); g.stroke(); g.beginPath(); g.arc(x, 655, 15, 0, 6.283); g.stroke(); }
+        glow(g, 540, 900, 600, 'rgba(255,80,180,0.10)');
+      },
+      front(g) { const h = V.figPoint(me, 'H'); dream(g, h[0], h[1], ease.out(seg(tl, 0.5, 0.9)), 0.5, 0, 1); },
+    };
+  };
+
+  // ─────────────────────────────── 4 · the office: endless rows, a clock whose hands race, the paper stack grows
+  V.actions.z20_desk = function (tl) {
+    const me = ME({ x: 380, pose: V.set(PO.type, 'hF', [36, -60 + Math.sin(tl * 9) * 1.2]), expr: 'sleepy' });
+    return {
+      figs: [me], cam: { z: 1.0 + 0.04 * V.clamp(tl / 2.6) },
+      back(g) {
+        bg(g, '#0f1a22', '#0b141b', '#060a0e'); ground(g, '#0e161d', '#04070a', 'rgba(255,255,255,0.08)');
+        V.wallClock(g, 820, 760, 90, 9 + tl * 4);
+        g.save(); g.translate(540, 700); g.strokeStyle = 'rgba(127,224,160,0.12)'; g.lineWidth = 2;   // the spreadsheet on the wall, row after row
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 4; c++) g.strokeRect(-430 + c * 70, -40 + r * 34 + ((tl * 60) % 34), 66, 30);
+        g.restore();
+      },
+      mid(g) { V.desk(g, 560, true, 1);
+        const n = 3 + Math.floor(tl * 6); g.fillStyle = '#e8eaee'; g.strokeStyle = '#16171c'; g.lineWidth = 2;
+        for (let i = 0; i < n; i++) { g.fillRect(620 + (i % 2) * 2, F - 250 - i * 7, 70, 6); g.strokeRect(620 + (i % 2) * 2, F - 250 - i * 7, 70, 6); } },
+      front(g) { const h = V.figPoint(me, 'H'); dream(g, h[0], h[1], ease.out(seg(tl, 0.7, 1.1)), 1.0, 0, 1); },
+    };
+  };
+
+  // ─────────────────────────────── 5 · the wheel: a giant ring, he runs inside it and the world doesn't move
+  V.actions.z20_wheel = function (tl) {
+    const cx = 540, cy = F - 330, R = 330, rot = tl * 3.2;
+    const me = ME({ x: cx, pose: V.walkPose(tl * 16, PO.stand, 16), expr: 'strain', y: F - 2 });
+    return {
+      figs: [me], cam: { z: 0.98 },
+      back(g) {
+        bg(g, '#16082a', '#22103e', '#0c0418'); ground(g, '#180a28', '#05020a');
+        glow(g, cx, cy, 600, 'rgba(170,90,255,0.18)');
+        g.save(); g.translate(cx, cy); g.rotate(rot); g.strokeStyle = 'rgba(200,170,255,0.9)'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, R, 0, 6.283); g.stroke();
+        g.lineWidth = 4; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; g.beginPath(); g.moveTo(Math.cos(a) * 40, Math.sin(a) * 40); g.lineTo(Math.cos(a) * R, Math.sin(a) * R); g.stroke(); }
+        g.fillStyle = '#c8aaff'; g.beginPath(); g.arc(0, 0, 26, 0, 6.283); g.fill(); g.restore();
+        g.strokeStyle = 'rgba(200,170,255,0.6)'; g.lineWidth = 8; g.beginPath(); g.moveTo(cx - 60, F); g.lineTo(cx, cy); g.lineTo(cx + 60, F); g.stroke();
+      },
+    };
+  };
+
+  // ─────────────────────────────── 6 · the couch at night: the phone glows, other people's wins scroll past, he double-taps
+  V.actions.z20_scroll = function (tl) {
+    const me = ME({ x: 340, y: F - 70, pose: V.breathe(PO.sit, tl, 0.6, 1.4), expr: 'neutral' });
+    const h = V.figPoint(me, 'hF');
+    return {
+      figs: [me], cam: { z: 1.0 },
+      back(g) {
+        bg(g, '#0a0a14', '#0e0e1c', '#06060c'); ground(g, '#0e0e18', '#030306');
+        g.fillStyle = '#2a2234'; V.roundRect(g, 150, F - 160, 380, 110, 18); g.fill(); g.fillStyle = '#342a40'; V.roundRect(g, 140, F - 250, 400, 100, 22); g.fill();   // the couch
+        glow(g, h[0], h[1], 260, 'rgba(160,190,255,0.25)');
+      },
+      front(g) {
+        V.phone(g, h[0] + 6, h[1] - 30, 0.15, 90, 'on');
+        g.save(); g.beginPath(); V.roundRect(g, 600, 640, 380, 560, 30); g.clip(); g.fillStyle = 'rgba(12,13,18,0.92)'; g.fillRect(600, 640, 380, 560);   // his feed, other people's lives
+        const kinds = ['car', 'plane', 'trophy', 'watch', 'money', 'car'];
+        kinds.forEach((k, i) => { const y = 760 + i * 200 - (tl * 300) % 1200; if (y < 560 || y > 1300) return; g.fillStyle = 'rgba(255,255,255,0.06)'; V.roundRect(g, 620, y - 80, 340, 170, 18); g.fill();
+          V.icon(g, k, 760, y, k === 'car' ? 1.1 : 1.3); V.heart(g, 920, y + 55, 1.2, 1); });
+        g.restore(); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 4; V.roundRect(g, 600, 640, 380, 560, 30); g.stroke();
+      },
+    };
+  };
+
+  // ─────────────────────────────── 7 · the stairs: a glowing staircase to a star; he sits on the first step, looking up
+  V.actions.z20_stairs = function (tl) {
+    const me = ME({ x: 250, y: F - 50, pose: V.breathe(PO.sit, tl, 0.6, 1.4), expr: 'neutral', look: 0.6, headTilt: -0.12 });
+    return {
+      figs: [me], cam: { z: 0.96 },
+      back(g) {
+        bg(g, '#0a0d1e', '#101634', '#05060f'); ground(g, '#0d1128', '#03040a');
+        for (let i = 0; i < 8; i++) { const x = 220 + i * 95, y = F - 50 - i * 80, lit = 0.35 + 0.65 * Math.max(0, Math.sin(tl * 2.4 - i * 0.5));
+          g.fillStyle = `rgba(242,193,78,${0.12 + 0.3 * lit})`; g.strokeStyle = `rgba(242,193,78,${0.5 + 0.4 * lit})`; g.lineWidth = 3; g.fillRect(x - 10, y, 105, 50); g.strokeRect(x - 10, y, 105, 50); }
+        const sx = 220 + 8 * 95 + 30, sy = F - 50 - 8 * 80 - 30; glow(g, sx, sy, 160, 'rgba(242,193,78,0.45)'); V.icon(g, 'star', sx, sy, 1.4);
+      },
+    };
+  };
+
+  // ─────────────────────────────── 8 · the calendar storm: the days fly off — Day 2 … Day 365 … Day 3,650
+  V.actions.z20_days = function (tl, sc) {
+    const STEPS = [[0, 2], [0.28, 3], [0.5, 47], [0.78, 365], [1.25, 1000], [1.5, 3650]];   // readable stops, each held
+    const n = STEPS.filter(([t0]) => tl >= t0).pop()[1];
+    return {
+      figs: [], cam: { z: 1 },
+      back(g) {
+        bg(g, '#0c0c12', '#121218', '#08080c'); ground(g, '#101016', '#040406');
+        for (let i = 0; i < 26; i++) { const r = V.rng(i + 40), u = (tl * (0.9 + r()) + r()) % 1, x = 100 + r() * 880 + u * 260 * (r() - 0.5), y = 620 + u * 700;
+          g.save(); g.translate(x, y); g.rotate((r() - 0.5) * 3 * u); g.globalAlpha = 0.9 * (1 - u); g.fillStyle = '#e8e9ee'; g.fillRect(-46, -54, 92, 108); g.fillStyle = RED; g.fillRect(-46, -54, 92, 22); g.restore(); }
+      },
+      overlay(g) { g.save(); g.translate(540, 960); g.rotate(-0.04); text(g, `Day ${n.toLocaleString('en-US')}`, 0, 0, 120, '#F4F5F7', { font: MARKER, weight: 400 }); g.restore(); },
+    };
+  };
+
+  // ─────────────────────────────── 9 · ten years later: the same room, the same alarm. The dream comes up once more — and pops into nothing.
+  V.actions.z20_final = function (tl) {
+    const POP = 1.2;
+    const me = lying({ x: 700, pose: V.shift(PO.lie, 0, -Math.sin(tl * 1.5) * 0.6), expr: tl > POP ? 'tearful' : 'neutral', tint: 0.3 });
+    const pop = ease.out(seg(tl, POP, POP + 0.25));
+    return {
+      figs: [me], cam: { z: 1 + 0.04 * V.clamp(tl / 2.2) },
+      back(g) { bedroom(g, tl, 0.75); V.wallClock(g, 300, 820, 78, 7); },
+      mid(g) { V.bed(g, 290, 740, BED_TOP, true, '#2b3f6b'); V.pillow(g, 350, BED_TOP - 4);
+        g.fillStyle = '#1d2440'; g.strokeStyle = '#c9cbd3'; g.lineWidth = 6; g.fillRect(150, F - 170, 120, 170); g.strokeRect(150, F - 170, 120, 170); alarmClock(g, 210, F - 226, tl, tl < 0.6); },
+      front(g) { V.bedBlanket(g, 480, 740, BED_TOP, '#2f4a80'); const h = V.figPoint(me, 'H'); dream(g, h[0], h[1], ease.out(seg(tl, 0.45, 0.85)), tl, pop); },
+      overlay(g) { dayLabel(g, 'Day 3,650'); const d = seg(tl, POP, POP + 0.6); if (d > 0) { g.save(); g.globalCompositeOperation = 'saturation'; g.globalAlpha = 0.7 * d; g.fillStyle = '#808080'; g.fillRect(0, 540, V.W, 810); g.restore(); } },
+    };
+  };
+
+  // ─────────────────────────────── 10 · CTA — the four-types quiz card, alone (no narrator)
+  V.actions.z20_cta = function (tl) {
+    const k = V.pop(tl - 0.1, 0.22), scan = tl > 1.6 ? Math.floor((tl - 1.6) / 0.16) % 4 : -1;
+    return {
+      figs: [], cam: { z: 1 },
+      back(g) { bg(g, '#0c0a10', '#120c16', '#060508'); ground(g, '#100c14', '#040305'); glow(g, 540, 960, 520, 'rgba(242,193,78,0.14)'); },
+      front(g) { quizCard4(g, 540, 960, 1.15 * k, tl, 0.1, scan); },
     };
   };
 })();
