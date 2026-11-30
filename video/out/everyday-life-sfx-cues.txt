@@ -1,0 +1,7 @@
+everyday-life — sound-effect cues (5)
+
+  0.00s  frame   0  bump         -4.0 dB  
+  1.32s  frame  40  notify      -11.0 dB  
+  3.63s  frame 109  notify      -10.0 dB  
+ 18.92s  frame 568  notify      -11.0 dB  
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -11.14 LUFS, -2.96 dBTP)
