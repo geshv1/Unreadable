@@ -328,16 +328,36 @@
   };
 
   // ─────────────────────────────── 8 · CTA — "Who are you really, when no one's watching?" the dark glass shows both of them; then the quiz
-  function quizCard(g, x, y, k) {
+  // the free quiz: the four types from the book (Part 1, "Which one are you?"), tiles land one by one; on "find out" a gold
+  // selector scans across them (the viewer's own answer is the missing piece)
+  const TYPES = [['NICE GUY', 'Liked by everyone,', 'respected by no one.'], ['OVERTHINKER', 'Sees every move,', 'makes none.'],
+    ['HOTHEAD', 'Strong, and', 'easy to control.'], ['DREAMER', 'Big plans', 'every Monday.']];
+  function quizCard(g, x, y, k, tl, t0, scan) {
     if (k <= 0) return;
-    g.save(); g.translate(x, y); g.scale(k, k); g.rotate(0.035);
-    g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 50; g.fillStyle = '#111217'; V.roundRect(g, -175, -235, 350, 470, 22); g.fill(); g.shadowBlur = 0;
+    const CW = 430, CH = 600;
+    g.save(); g.translate(x, y); g.scale(k, k); g.rotate(0.02);
+    g.shadowColor = 'rgba(0,0,0,0.75)'; g.shadowBlur = 50; g.fillStyle = '#101116'; V.roundRect(g, -CW / 2, -CH / 2, CW, CH, 24); g.fill(); g.shadowBlur = 0;
     g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 3.5; g.stroke();
-    g.fillStyle = RED; V.roundRect(g, -150, -207, 100, 40, 20); g.fill(); text(g, 'FREE', -100, -186, 22, '#fff', { ls: '5px' });
-    g.fillStyle = 'rgba(255,255,255,0.12)'; V.roundRect(g, 50, -207, 100, 40, 20); g.fill(); text(g, '2 MIN', 100, -186, 19, '#E8EAEE', { ls: '3px' });
-    text(g, 'WHO ARE YOU REALLY?', 0, -122, 19, '#9a9da7', { ls: '5px' });
-    [['Reactive', WHITE, 56], ['or', '#9a9da7', 32], ['Unreadable?', GOLD, 54]].forEach(([l, c, s], i) => text(g, l, 0, -56 + i * 58, s, c, { font: V.FONT.serif, weight: 'italic 400' }));
-    g.fillStyle = WHITE; V.roundRect(g, -140, 140, 280, 60, 30); g.fill(); text(g, 'LINK IN BIO  →', 0, 171, 22, '#0d0e12', { ls: '3px' });
+    g.fillStyle = RED; V.roundRect(g, -CW / 2 + 24, -CH / 2 + 24, 104, 40, 20); g.fill(); text(g, 'FREE', -CW / 2 + 76, -CH / 2 + 45, 21, '#fff', { ls: '5px' });
+    g.fillStyle = 'rgba(255,255,255,0.12)'; V.roundRect(g, CW / 2 - 128, -CH / 2 + 24, 104, 40, 20); g.fill(); text(g, '2 MIN', CW / 2 - 76, -CH / 2 + 45, 18, '#E8EAEE', { ls: '3px' });
+    text(g, 'PERSONALITY QUIZ', 0, -CH / 2 + 104, 17, '#9a9da7', { ls: '6px' });
+    text(g, 'Which one are you?', 0, -CH / 2 + 150, 44, WHITE, { font: V.FONT.serif, weight: 'italic 400' });
+    const TW = 186, TH = 150, GX = 12, GY = 12, top = -CH / 2 + 196;
+    TYPES.forEach(([name, l1, l2], i) => {
+      const u = V.pop(tl - t0 - 0.12 - i * 0.12, 0.18); if (u <= 0) return;
+      const cx = (i % 2 ? 1 : -1) * (TW / 2 + GX / 2), cy = top + TH / 2 + Math.floor(i / 2) * (TH + GY), on = scan === i;
+      g.save(); g.translate(cx, cy); g.scale(u, u);
+      g.fillStyle = on ? 'rgba(245,185,66,0.14)' : 'rgba(255,255,255,0.05)'; V.roundRect(g, -TW / 2, -TH / 2, TW, TH, 14); g.fill();
+      g.strokeStyle = on ? GOLD : 'rgba(255,255,255,0.22)'; g.lineWidth = on ? 3.5 : 1.5; if (on) { g.shadowColor = GOLD; g.shadowBlur = 18; } g.stroke(); g.shadowBlur = 0;
+      text(g, '0' + (i + 1), -TW / 2 + 22, -TH / 2 + 22, 14, on ? GOLD : '#6c6f78', { weight: 700 });
+      text(g, 'THE', 0, -TH / 2 + 46, 13, '#9a9da7', { ls: '5px', weight: 700 });
+      g.save(); g.font = `800 25px ${V.FONT.sans}`; const nw = g.measureText(name).width; g.restore();
+      text(g, name, 0, -TH / 2 + 74, Math.min(25, 25 * (TW - 22) / nw), on ? GOLD : WHITE, { ls: '0.5px' });
+      text(g, l1, 0, TH / 2 - 46, 19, '#c9ccd4', { font: V.FONT.serif, weight: 'italic 400' });
+      text(g, l2, 0, TH / 2 - 24, 19, '#c9ccd4', { font: V.FONT.serif, weight: 'italic 400' });
+      g.restore();
+    });
+    g.fillStyle = WHITE; V.roundRect(g, -150, CH / 2 - 82, 300, 58, 29); g.fill(); text(g, 'TAKE IT · LINK IN BIO  →', 0, CH / 2 - 53, 19, '#0d0e12', { ls: '2px' });
     g.restore();
   }
   V.actions.z_cta = function (tl, sc) {
@@ -350,7 +370,7 @@
     const away = ease.inOut(seg(tl, TAKE - 0.2, TAKE + 0.2));
     const mirror = (kind, x) => ME(kind, { x, y: F - 20, s: 0.86, beam: 0, depth: 'back', face: x < 540 ? 1 : -1, pose: V.breathe(PO.stand, tl, 0.6, 2), tint: 0.2 });
     return {
-      figs: [mirror('reactive', 170), mirror('steady', 910), n], cam: { z: punch(tl, YOU, 0.04) },
+      figs: away < 1 ? [mirror('reactive', 170), mirror('steady', 910), n] : [n], cam: { z: punch(tl, YOU, 0.04) },
       back(g) {
         bg(g, '#07070a', '#0d0d12', '#050507'); floor(g, '#0c0c10', '#020203', 'rgba(255,255,255,0.08)');
         g.save(); g.fillStyle = lin(g, 0, 620, 0, F, ['rgba(140,150,175,0.10)', 'rgba(140,150,175,0.03)']); g.fillRect(40, 620, 1000, F - 640);
@@ -361,7 +381,8 @@
         g.fillStyle = `rgba(6,6,9,${0.5 - 0.25 * dim + 0.5 * away})`; g.fillRect(42, 622, 996, F - 644);
         beam(g, n.x, tl, '255,236,220', 0.14 * (1 - 0.55 * dim));
       },
-      front(g) { const k = V.pop(tl - TAKE - 0.05, 0.22); if (k > 0) { glow(g, 760, 960, 380, 'rgba(245,185,66,0.12)'); quizCard(g, 760, 960, k); } },
+      front(g) { const k = V.pop(tl - TAKE - 0.05, 0.22); if (k > 0) { const sc0 = tl > FIND - 0.05 ? Math.floor((tl - FIND + 0.05) / 0.16) % 4 : -1;
+        glow(g, 765, 960, 400, 'rgba(245,185,66,0.12)'); quizCard(g, 765, 960, k, tl, TAKE + 0.05, sc0); } },
     };
   };
 })();
