@@ -162,7 +162,7 @@ Ask the owner first which workflow to use, and don't start until they answer:
 
 ## 8 · Faces
 - **The Unreadable:**
-  - default `neutral`/composed
+  - default **confident and focused** (`focus`/`resolve`, `assured` once he's handled it); `neutral` only in passing
   - `knowing` when baited (one brow up a touch, the corner of the mouth turns)
   - `resolve` under pressure
   - `assured` after handling it (relaxed lids, a small closed half-smile)

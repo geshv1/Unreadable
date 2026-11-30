@@ -701,7 +701,7 @@
     const SIT = Object.assign({}, PO.sitHigh, { C: [3, -72], hd: [1, 0], hF: [26, -44], hB: [20, -42], eF: [0.3, 1], eB: [0.3, 1] });
     const pose = tl < UP ? alive(SIT, tl) : poseAt(tl, [[UP, SIT], [UP + 0.45, alive(PO.stand, tl)], [99, alive(PO.stand, tl)]]);
     const st = ME('steady', { x: tl < UP + 0.4 ? 720 : V.lerp(720, 760, ease.inOut(seg(tl, UP + 0.4, UP + 0.9))), beam: 0, pose,
-      expr: tl > GO ? 'resolve' : 'neutral', speak: speak(sc, 'UV', tl) });
+      expr: tl > GO + 0.3 ? 'assured' : 'resolve', speak: speak(sc, 'UV', tl) });   // awake, focused, decided
     return {
       figs: tl >= WIDE ? [st] : [], cam,
       back(g) { bedroom(g, tl, 0.15); }, mid(g) { dof(g, shot.z); },
@@ -757,7 +757,7 @@
   // ─────────────────────────────── "Ninety days later: proof." — 90 crosses, a stronger body in the mirror, a quiet half-smile
   V.actions.z18_uProof = function (tl, sc) {
     const PROOF = W(sc, 'U3', 3);
-    const st = ME('steady', { x: 600, face: -1, beam: 0, jacked: true, pose: alive(V.set(PO.stand, 'hd', [1, 0]), tl), expr: tl > PROOF + 0.1 ? 'assured' : 'neutral' });
+    const st = ME('steady', { x: 600, face: -1, beam: 0, jacked: true, pose: alive(V.set(PO.stand, 'hd', [1, 0]), tl), expr: tl > PROOF + 0.1 ? 'assured' : 'focus' });
     const KEYS = [[0, { z: 1.0, cx: 560, cy: F - 330 }], [0, { z: 1.12, cx: 540, cy: F - 350 }, sc.dur]];
     const shot = shotAt(tl, KEYS);
     return {

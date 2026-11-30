@@ -91,7 +91,7 @@ The first 2 scenes are always the narrator.
 6. The full render also writes `out/<title>-sfx.mp4` (with voice). Commit and push, then send that file.
 
 ## Character notes (locked with Ep. 17)
-- **The Unreadable (Steady)**: default `neutral` — composed, unreadable. Confidence shows only when it is earned, never smug:
+- **The Unreadable (Steady)**: default **confident and focused** (`focus`/`resolve`; `neutral` only in passing) — composed, unreadable. Confidence shows only when it is earned, never smug:
   - `knowing` (one brow a touch up, the corner of the mouth turns) when someone tries to bait him;
   - `resolve` (level, slightly low brows, set mouth) under pressure;
   - `assured` (relaxed lids, small closed one-sided smile) after he has handled it — he knows his boundaries.
