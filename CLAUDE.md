@@ -9,6 +9,13 @@
   → black → "The first one… The Unreadable." (traits + he solves it) → black → "The second one… The Reactive." (same situation,
   he fails) → black → the narrator on screen explains both outcomes + how to be the Unreadable → CTA.
   Details: `video/briefs/cinematic-story-style.md` §0, §1, §1b and §1c.
+  E. **"TWO MEN. SAME AGE." — the owner's favourite style (Ep. 22 "Buttons", template `video/episodes/ep22-buttons/`)**:
+  ONE sophisticated, original life principle in ~25–30 s; the narrator (one take, owner records it; I give script + Brian settings, CTA = quiz then book in the same take)
+  → `build.py` aligns it (tools/ctc_align.py) and cuts one scene per sentence. Opens PITCH DARK: on "Two" the red projector bangs on
+  (flicker + `stage_light` sfx), on "men." the white one, the stage/haze light up, labels fade in. Then one scene per sentence with a
+  clear OBJECT/geometric metaphor (chest buttons, remote, scanner, data leak, seal…), the Ep. 2 floor + star dust, Ep. 2 brightness
+  (vignette 0.92, no dark grade), captions word-by-word WITH the voice (`captionGhost: 0, captionPop, captionRise 26`), italic serif styles,
+  hard cuts, no other sfx; ends on the quiz card, then the book ("Become Unreadable.").
 - **The "Same age. Same city." REACTIVE vs STEADY series** (Ep. 2 format: dark stage, red/white spotlights, REACTIVE / STEADY labels,
   top line + big italic headline (red key word) + subline per scene, red swipe between scenes, physical sound): the owner wants it
   continued with **ONE rule / life principle per video**, the same comparison and style, fresh scenes, the characters' newer mechanics
