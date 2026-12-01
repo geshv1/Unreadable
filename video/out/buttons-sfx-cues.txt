@@ -1,4 +1,6 @@
-buttons — sound-effect cues (2)
+buttons — sound-effect cues (4)
 
+  0.10s  frame   3  stage_light  -7.0 dB  
+  0.38s  frame  11  stage_light  -6.0 dB  
   0.00s  voiceover  episodes/ep22-buttons/vo/N_all.mp3
-loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -15.51 LUFS, -0.99 dBTP)
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -15.49 LUFS, -0.99 dBTP)
