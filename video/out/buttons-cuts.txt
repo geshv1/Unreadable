@@ -1,0 +1,21 @@
+buttons — scene transitions (30s @ 30fps)
+
+00:00.00  frame   0  hook
+00:02.15  frame  65  shows
+00:04.40  frame 132  buttons
+00:08.60  frame 258  press
+00:12.15  frame 365  second
+00:16.60  frame 498  find
+00:19.35  frame 581  info
+00:23.50  frame 705  quiz
+00:27.45  frame 824  book
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:02.15  (2.15s, frame 65)  -> shows
+  00:04.40  (4.40s, frame 132)  -> buttons
+  00:08.60  (8.60s, frame 258)  -> press
+  00:12.15  (12.15s, frame 365)  -> second
+  00:16.60  (16.60s, frame 498)  -> find
+  00:19.35  (19.35s, frame 581)  -> info
+  00:23.50  (23.50s, frame 705)  -> quiz
+  00:27.45  (27.45s, frame 824)  -> book
