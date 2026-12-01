@@ -69,6 +69,17 @@
     "pan": 0.1
    },
    "t": 1.96
+  },
+  {
+   "scene": "book",
+   "at": 0,
+   "id": "stage_light",
+   "gain": -9,
+   "args": {
+    "seed": 43,
+    "pan": 0
+   },
+   "t": 32.28
   }
  ],
  "voiceover": {
