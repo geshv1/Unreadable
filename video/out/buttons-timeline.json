@@ -1,0 +1,96 @@
+{
+ "title": "buttons",
+ "duration": 30,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 2.15,
+   "scene": "shows"
+  },
+  {
+   "t": 4.4,
+   "scene": "buttons"
+  },
+  {
+   "t": 8.6,
+   "scene": "press"
+  },
+  {
+   "t": 12.15,
+   "scene": "second"
+  },
+  {
+   "t": 16.6,
+   "scene": "find"
+  },
+  {
+   "t": 19.35,
+   "scene": "info"
+  },
+  {
+   "t": 23.5,
+   "scene": "quiz"
+  },
+  {
+   "t": 27.45,
+   "scene": "book"
+  }
+ ],
+ "sfx": [],
+ "voiceover": {
+  "file": "episodes/ep22-buttons/vo/N_all.mp3",
+  "at": 0,
+  "gain": 0
+ },
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 2.15
+  },
+  {
+   "id": "shows",
+   "start": 2.15,
+   "end": 4.4
+  },
+  {
+   "id": "buttons",
+   "start": 4.4,
+   "end": 8.600000000000001
+  },
+  {
+   "id": "press",
+   "start": 8.600000000000001,
+   "end": 12.150000000000002
+  },
+  {
+   "id": "second",
+   "start": 12.150000000000002,
+   "end": 16.6
+  },
+  {
+   "id": "find",
+   "start": 16.6,
+   "end": 19.35
+  },
+  {
+   "id": "info",
+   "start": 19.35,
+   "end": 23.5
+  },
+  {
+   "id": "quiz",
+   "start": 23.5,
+   "end": 27.45
+  },
+  {
+   "id": "book",
+   "start": 27.45,
+   "end": 30
+  }
+ ]
+}
