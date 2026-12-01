@@ -1,8 +1,7 @@
-loud-money — sound-effect cues (6)
+loud-money — sound-effect cues (5)
 
   0.10s  frame   3  stage_light  -7.0 dB  
   0.38s  frame  11  stage_light  -6.0 dB  
   1.96s  frame  59  punch        -9.0 dB  
- 32.28s  frame 968  stage_light  -9.0 dB  
   0.00s  voiceover  episodes/ep23-money/vo/N_all.mp3
-loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -16.34 LUFS, -1.01 dBTP)
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -16.37 LUFS, -1.01 dBTP)
