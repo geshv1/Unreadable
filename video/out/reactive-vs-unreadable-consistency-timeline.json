@@ -1,26 +1,26 @@
 {
  "title": "reactive-vs-unreadable-consistency",
- "duration": 19.2,
+ "duration": 19.8,
  "fps": 30,
  "cuts": [
   {
-   "t": 1.4,
+   "t": 2.3,
    "scene": "day1"
   },
   {
-   "t": 4.7,
+   "t": 5.6,
    "scene": "day4"
   },
   {
-   "t": 7.9,
+   "t": 8.8,
    "scene": "day30"
   },
   {
-   "t": 11.1,
+   "t": 12,
    "scene": "day365"
   },
   {
-   "t": 14.4,
+   "t": 15.3,
    "scene": "end"
   }
  ],
@@ -34,32 +34,32 @@
   {
    "id": "hook",
    "start": 0,
-   "end": 1.4
+   "end": 2.3
   },
   {
    "id": "day1",
-   "start": 1.4,
-   "end": 4.699999999999999
+   "start": 2.3,
+   "end": 5.6
   },
   {
    "id": "day4",
-   "start": 4.699999999999999,
-   "end": 7.8999999999999995
+   "start": 5.6,
+   "end": 8.8
   },
   {
    "id": "day30",
-   "start": 7.8999999999999995,
-   "end": 11.1
+   "start": 8.8,
+   "end": 12
   },
   {
    "id": "day365",
-   "start": 11.1,
-   "end": 14.399999999999999
+   "start": 12,
+   "end": 15.3
   },
   {
    "id": "end",
-   "start": 14.399999999999999,
-   "end": 19.2
+   "start": 15.3,
+   "end": 19.8
   }
  ]
 }
