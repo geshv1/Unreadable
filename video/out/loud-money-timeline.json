@@ -1,0 +1,119 @@
+{
+ "title": "loud-money",
+ "duration": 34.6,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 2.7,
+   "scene": "spends"
+  },
+  {
+   "t": 4.95,
+   "scene": "items"
+  },
+  {
+   "t": 9.6,
+   "scene": "earns"
+  },
+  {
+   "t": 14.3,
+   "scene": "second"
+  },
+  {
+   "t": 19.35,
+   "scene": "loud"
+  },
+  {
+   "t": 22.9,
+   "scene": "tax"
+  },
+  {
+   "t": 27.45,
+   "scene": "quiz"
+  },
+  {
+   "t": 32.1,
+   "scene": "book"
+  }
+ ],
+ "sfx": [
+  {
+   "scene": "hook",
+   "at": 0.1,
+   "id": "stage_light",
+   "gain": -7,
+   "args": {
+    "seed": 40,
+    "pan": -0.35
+   },
+   "t": 0.1
+  },
+  {
+   "scene": "hook",
+   "at": 0.38,
+   "id": "stage_light",
+   "gain": -6,
+   "args": {
+    "seed": 41,
+    "pan": 0.35
+   },
+   "t": 0.38
+  }
+ ],
+ "voiceover": {
+  "file": "episodes/ep23-money/vo/N_all.mp3",
+  "at": 0,
+  "gain": 0
+ },
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 2.7
+  },
+  {
+   "id": "spends",
+   "start": 2.7,
+   "end": 4.95
+  },
+  {
+   "id": "items",
+   "start": 4.95,
+   "end": 9.600000000000001
+  },
+  {
+   "id": "earns",
+   "start": 9.600000000000001,
+   "end": 14.3
+  },
+  {
+   "id": "second",
+   "start": 14.3,
+   "end": 19.35
+  },
+  {
+   "id": "loud",
+   "start": 19.35,
+   "end": 22.900000000000002
+  },
+  {
+   "id": "tax",
+   "start": 22.900000000000002,
+   "end": 27.450000000000003
+  },
+  {
+   "id": "quiz",
+   "start": 27.450000000000003,
+   "end": 32.1
+  },
+  {
+   "id": "book",
+   "start": 32.1,
+   "end": 34.6
+  }
+ ]
+}
