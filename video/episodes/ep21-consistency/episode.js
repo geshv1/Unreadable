@@ -9,7 +9,8 @@ V.EPISODE = {
   handle: '@GESHV1',
   title: 'reactive-vs-unreadable-consistency',
   fps: 30, width: 1080, height: 1920,
-  vignette: 0.92, zoom: 0.9, labelNames: { reactive: 'REACTIVE', steady: 'UNREADABLE' }, labels: false,   // labels only in the hook + DAY 365 smooth: 0.045,
+  vignette: 1.0, grade: { color: '#05070d', amount: 0.55 },   // darker, cinematic: crushed blacks, a cold edge (soft-light)
+  zoom: 0.9, labelNames: { reactive: 'REACTIVE', steady: 'UNREADABLE' }, labels: false,   // labels only in the hook + DAY 365 smooth: 0.045,
   stars: true, dust: true, grid: true, gridBoost: 0.9,
   hq: { motionBlur: 5, shutter: 0.55, bloom: 0.25 },
   loudness: { lufs: -14, tp: -1.5 },
@@ -25,7 +26,7 @@ V.EPISODE = {
       top: 'DAY 30', headline: 'Monday, again.', red: 'again.', sub: 'One keeps restarting. One never stopped.' },
     { id: 'day365', dur: 3.3, set: 'rooftop', action: 'c_day365', labels: true,
       top: 'DAY 365', headline: 'Same year. Different man.', red: 'Different', sub: 'Small. Daily. Unseen.' },
-    { id: 'end', dur: 4.5, set: 'stage', action: 'c_end', labels: false,
+    { id: 'end', dur: 4.5, set: 'stage', action: 'c_end', labels: false, grade: { color: '#05070d', amount: 0.3 },
       top: '', headline: "That's already day one.", red: 'day one.' },   // + "Who are you when no one's watching? Find out now." drawn by the action
   ],
   sfx: [],

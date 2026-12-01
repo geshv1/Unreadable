@@ -120,7 +120,7 @@
     g.restore();
 
     if (st.fg) st.fg(g);                       // foreground layer (screen space): blurred figures close to the lens
-    if (sc.grade) drawGrade(g, sc.grade, tl, sc.dur);
+    if (sc.grade || ep.grade) drawGrade(g, sc.grade || ep.grade, tl, sc.dur);   // ep.grade = the whole video's look (scene.grade overrides)
     // labels: scene setting wins (true/false), otherwise the episode setting
     if (ep.panel) V.drawPanel(g, ep.panel);
     if (sc.labels != null ? sc.labels : ep.labels !== false) V.drawLabels(g, z, px, sc.labels === 'reactive' || sc.labels === 'steady' ? sc.labels : null, ep.labelY, ep.labelNames);
