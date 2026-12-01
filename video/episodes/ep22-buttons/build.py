@@ -49,7 +49,7 @@ ep = {
     'stars': True, 'dust': True, 'grid': True, 'gridBoost': 0.9,
     'labels': False, 'labelNames': {'reactive': 'REACTIVE', 'steady': 'UNREADABLE'},
     'hq': {'motionBlur': 5, 'shutter': 0.55, 'bloom': 0.25},
-    'narrationY': 560, 'narrationBox': {'x0': 80, 'x1': 940}, 'accent': RED,
+    'narrationY': 560, 'captionGhost': 0, 'captionPop': True, 'captionRise': 26, 'captionIn': 0.22,   # words appear with the voice (pop + rise + de-blur) 'narrationBox': {'x0': 80, 'x1': 940}, 'accent': RED,
     'transition': {'type': 'cut'}, 'fadeOut': 0.35,
     'voiceover': {'file': 'episodes/ep22-buttons/vo/N_all.mp3', 'at': 0, 'gain': 0},
     'loudness': {'lufs': -14, 'tp': -1.5},

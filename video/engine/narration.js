@@ -28,7 +28,16 @@
   // ── caption styles: phrase.style (or episode.captionStyle) picks one. Each gets (g, t, words, phrase, fade, cy).
   const SANS = '"Archivo", "Helvetica Neue", Arial, sans-serif';
   const E = () => V.ease;
-  const prog = (t, w, d = 0.14) => V.clamp((t - w.t) / d);
+  const EP = () => V.ep || {};
+  const GH = (d) => (EP().captionGhost != null ? EP().captionGhost : d);           // ghost alpha of words not yet spoken
+  const RISE = () => (EP().captionRise != null ? EP().captionRise : 8);            // px a word rises as it lands
+  const prog = (t, w, d = 0.14) => V.clamp((t - w.t) / (EP().captionIn || d));
+  // ep.captionPop: each word lands with a small scale pop (0.78 → 1, back-ease) out of a blur; no-op otherwise
+  function popWord(g, w, u, size, draw) {
+    if (!EP().captionPop || u >= 1) return draw();
+    const k = 0.78 + 0.22 * E().back(Math.max(0, u)), cx = w.x + w.width / 2, cy = w.y - size * 0.32;
+    g.save(); g.translate(cx, cy); g.scale(k, k); g.translate(-cx, -cy); if (u < 1) g.filter = `blur(${((1 - E().out(u)) * 7).toFixed(1)}px)`; draw(); g.restore();
+  }
   // lay words out in centred lines with the current g.font; returns [{...w, txt, x, y, width}]
   function lay(g, words, size, lh = 1.08, cy = 430, o = {}) {
     const space = g.measureText(' ').width * (o.spaceMul || 1), maxW = o.maxW || MAXW;
@@ -55,8 +64,8 @@
   S.serif = (g, t, ws, p, fade, cy) => {
     const size = p.size || 86; g.font = serifFont(size);
     for (const w of lay(g, ws, size, 1.08, cy)) {
-      const u = prog(t, w); g.globalAlpha = (0.16 + 0.84 * E().out(u)) * fade; shadow(g, u > 0);
-      g.fillStyle = w.red && u > 0 ? ACC(p) : '#F4F5F7'; g.fillText(w.txt, w.x, w.y + (1 - E().out(u)) * 8);
+      const u = prog(t, w); g.globalAlpha = (GH(0.16) + (1 - GH(0.16)) * E().out(u)) * fade; shadow(g, u > 0);
+      g.fillStyle = w.red && u > 0 ? ACC(p) : '#F4F5F7'; popWord(g, w, u, size, () => g.fillText(w.txt, w.x, w.y + (1 - E().out(u)) * RISE()));
     }
   };
   // proverb: words come into focus out of a blur, a large faint quotation mark behind, an attribution line after
@@ -69,7 +78,7 @@
     g.font = serifFont(size, 500);
     for (const w of L) {
       const u = V.clamp((t - w.t + 0.04) / 0.32);
-      g.save(); g.globalAlpha = (0.1 + 0.9 * E().out(u)) * fade; g.filter = u < 1 ? `blur(${(1 - E().out(u)) * 9}px)` : 'none';
+      g.save(); g.globalAlpha = (GH(0.1) + (1 - GH(0.1)) * E().out(u)) * fade; g.filter = u < 1 ? `blur(${(1 - E().out(u)) * 9}px)` : 'none';
       shadow(g, u > 0.5); g.fillStyle = w.red && u > 0.3 ? ACC(p) : '#F4F5F7'; g.fillText(w.txt, w.x, w.y); g.restore();
     }
     if (p.attrib) {
@@ -123,10 +132,10 @@
       let x = w.x;
       for (const ch of w.txt) {
         const cw = g.measureText(ch).width, v = E().in(V.clamp((t - D - ci * 0.014) / 0.55)), r = (V.hash(ci, 7) + 1) / 2;
-        g.save(); g.globalAlpha = (0.16 + 0.84 * E().out(u)) * (1 - v) * fade;
+        g.save(); g.globalAlpha = (GH(0.16) + (1 - GH(0.16)) * E().out(u)) * (1 - v) * fade;
         if (v > 0) g.filter = `blur(${v * 8}px)`; shadow(g, u > 0 && v < 0.3);
         g.fillStyle = w.red && u > 0 ? ACC(p) : '#F4F5F7';
-        g.translate(x + cw / 2 + v * (20 + 40 * r), w.y - v * (40 + 60 * r) + (1 - E().out(u)) * 8); g.rotate(v * (r - 0.5) * 1.6);
+        g.translate(x + cw / 2 + v * (20 + 40 * r), w.y - v * (40 + 60 * r) + (1 - E().out(u)) * RISE()); g.rotate(v * (r - 0.5) * 1.6);
         g.fillText(ch, -cw / 2, 0); g.restore();
         x += cw; ci++;
       }
@@ -138,7 +147,7 @@
     const lead = ws.slice(0, k), key = ws.slice(k);
     g.font = `600 30px ${SANS}`; g.letterSpacing = '9px';
     for (const w of lay(g, lead, 30, 1.3, cy - 128, { upper: true, spaceMul: 1.3 })) {
-      const u = prog(t, w, 0.2); g.globalAlpha = (0.14 + 0.86 * E().out(u)) * fade; shadow(g, u > 0, 10);
+      const u = prog(t, w, 0.2); g.globalAlpha = (GH(0.14) + (1 - GH(0.14)) * E().out(u)) * fade; shadow(g, u > 0, 10);
       g.fillStyle = '#C9CBD3'; g.fillText(w.txt, w.x + (1 - E().out(u)) * -10, w.y);
     }
     g.letterSpacing = '0px';
@@ -151,7 +160,7 @@
     for (const w of lay(g, key, size, 1, base)) {
       const u = E().out(V.clamp((t - w.t + 0.03) / 0.3));
       g.save(); g.beginPath(); g.rect(0, base - size * 1.05, V.W, size * 1.35); g.clip();
-      g.globalAlpha = (0.1 + 0.9 * u) * fade; shadow(g, u > 0.3, 22);
+      g.globalAlpha = (GH(0.1) + (1 - GH(0.1)) * u) * fade; shadow(g, u > 0.3, 22);
       g.fillStyle = w.red && u > 0.2 ? ACC(p) : '#F4F5F7'; g.fillText(w.txt, w.x, w.y + (1 - u) * size * 0.55); g.restore();
     }
   };
@@ -162,7 +171,7 @@
     const last = ws[ws.length - 1].t;
     lay(g, ws, size, 1.1, cy, { lower: !!p.lower }).forEach((w, i) => {
       const u = prog(t, w, 0.3), out = p.fade ? E().inOut(V.clamp((t - last - 0.15 - i * 0.09) / 0.45)) : 0;
-      g.save(); g.globalAlpha = (0.12 + 0.78 * E().out(u)) * (1 - out) * fade; if (out > 0) g.filter = `blur(${out * 6}px)`;
+      g.save(); g.globalAlpha = (GH(0.12) + (0.9 - GH(0.12)) * E().out(u)) * (1 - out) * fade; if (out > 0) g.filter = `blur(${out * 6}px)`;
       shadow(g, u > 0, 16); g.fillStyle = w.red && u > 0 ? ACC(p) : '#E3E5EA'; g.fillText(w.txt, w.x, w.y - out * 14); g.restore();
     });
   };
@@ -170,8 +179,8 @@
   S.underline = (g, t, ws, p, fade, cy) => {
     const size = p.size || 86; g.font = serifFont(size);
     for (const w of lay(g, ws, size, 1.08, cy)) {
-      const u = prog(t, w); g.globalAlpha = (0.16 + 0.84 * E().out(u)) * fade; shadow(g, u > 0);
-      g.fillStyle = '#F4F5F7'; g.fillText(w.txt, w.x, w.y + (1 - E().out(u)) * 8);
+      const u = prog(t, w); g.globalAlpha = (GH(0.16) + (1 - GH(0.16)) * E().out(u)) * fade; shadow(g, u > 0);
+      g.fillStyle = '#F4F5F7'; popWord(g, w, u, size, () => g.fillText(w.txt, w.x, w.y + (1 - E().out(u)) * RISE()));
       if (w.red) {
         const v = E().inOut(V.clamp((t - w.t - 0.08) / 0.32)); if (v <= 0) continue;
         g.save(); g.globalAlpha = fade; shadow(g, false); g.strokeStyle = ACC(p); g.lineCap = 'round'; g.lineWidth = 8;
@@ -213,8 +222,8 @@
     const size = p.size || 86; g.font = serifFont(size);
     for (const w of lay(g, ws, size, 1.08, cy)) {
       const u = prog(t, w), v = w.red ? E().inOut(V.clamp((t - w.t - 0.12) / 0.2)) : 0;
-      g.globalAlpha = (0.16 + 0.84 * E().out(u)) * (1 - 0.5 * v) * fade; shadow(g, u > 0);
-      g.fillStyle = '#F4F5F7'; g.fillText(w.txt, w.x, w.y + (1 - E().out(u)) * 8);
+      g.globalAlpha = (GH(0.16) + (1 - GH(0.16)) * E().out(u)) * (1 - 0.5 * v) * fade; shadow(g, u > 0);
+      g.fillStyle = '#F4F5F7'; popWord(g, w, u, size, () => g.fillText(w.txt, w.x, w.y + (1 - E().out(u)) * RISE()));
       if (v > 0) { g.save(); g.globalAlpha = fade; shadow(g, false); g.strokeStyle = ACC(p); g.lineWidth = 7; g.lineCap = 'round'; const y = w.y - size * 0.26; g.beginPath(); g.moveTo(w.x - 8, y + 3); g.lineTo(w.x - 8 + (w.width + 16) * v, y - 3); g.stroke(); g.restore(); }
     }
   };
@@ -238,10 +247,10 @@
       const u = prog(t, w);
       if (w.red) {
         const v = E().inOut(V.clamp((t - w.t + 0.02) / 0.3));
-        g.save(); g.globalAlpha = fade; shadow(g, true); g.fillStyle = ACC(p); g.fillText(w.txt, w.x, w.y);
+        g.save(); g.globalAlpha = fade * (EP().captionGhost === 0 ? V.clamp((t - w.t + 0.2) / 0.1) : 1); shadow(g, true); g.fillStyle = ACC(p); g.fillText(w.txt, w.x, w.y);
         shadow(g, false); g.fillStyle = '#F4F5F7'; const bx = w.x - 8 + (w.width + 16) * v; g.fillRect(bx, w.y - size * 0.8, (w.width + 16) * (1 - v), size * 1.02);
         g.restore();
-      } else { g.globalAlpha = (0.16 + 0.84 * E().out(u)) * fade; shadow(g, u > 0); g.fillStyle = '#F4F5F7'; g.fillText(w.txt, w.x, w.y + (1 - E().out(u)) * 8); }
+      } else { g.globalAlpha = (GH(0.16) + (1 - GH(0.16)) * E().out(u)) * fade; shadow(g, u > 0); g.fillStyle = '#F4F5F7'; popWord(g, w, u, size, () => g.fillText(w.txt, w.x, w.y + (1 - E().out(u)) * RISE())); }
     }
   };
   S.none = () => {};   // narration kept only for word timing (captions drawn by V.drawCaptions)

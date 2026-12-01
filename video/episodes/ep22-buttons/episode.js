@@ -28,11 +28,10 @@ V.EPISODE = {
   "bloom": 0.25
  },
  "narrationY": 560,
- "narrationBox": {
-  "x0": 80,
-  "x1": 940
- },
- "accent": "#E5212B",
+ "captionGhost": 0,
+ "captionPop": true,
+ "captionRise": 26,
+ "captionIn": 0.22,
  "transition": {
   "type": "cut"
  },
