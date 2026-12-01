@@ -54,7 +54,7 @@ V.EPISODE = {
    "dur": 2.15,
    "set": "stage",
    "action": "k_hook",
-   "labels": true,
+   "labels": false,
    "cam": {
     "zoom": [
      0.86,

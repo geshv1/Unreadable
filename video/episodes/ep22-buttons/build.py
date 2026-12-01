@@ -38,7 +38,7 @@ scenes = []
 for k, (sid, t0, act) in enumerate(SCENES):
     t1 = starts[k + 1]
     sc = {'id': sid, 'dur': round(t1 - t0, 3), 'set': 'stage', 'action': act}
-    if sid == 'hook': sc.update({'labels': True, 'cam': {'zoom': [0.86, 0.98], 'ease': 'inOut'}})
+    if sid == 'hook': sc.update({'labels': False, 'cam': {'zoom': [0.86, 0.98], 'ease': 'inOut'}})   # labels fade in from the action, after the lights
     if sid == 'info': sc.update({'labels': True})
     scenes.append(sc)
 
