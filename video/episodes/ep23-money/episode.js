@@ -741,16 +741,6 @@ V.EPISODE = {
    }
   },
   {
-   "scene": "book",
-   "at": 0.0,
-   "id": "stage_light",
-   "gain": -9,
-   "args": {
-    "seed": 43,
-    "pan": 0.0
-   }
-  },
-  {
    "scene": "hook",
    "at": 1.96,
    "id": "punch",
