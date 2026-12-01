@@ -445,9 +445,25 @@ def page_flip(seed=32, d=0.22, pan=0.0):
     return room(stereo(norm(x + 0.8 * slap, 0.9), pan), rt=0.2, mix=0.08)
 
 
+def stage_light(seed=40, pan=0.0, heavy=1.0):
+    """A big theatre projector switching on: a heavy breaker KA-CHUNK (metal clack + low body) and the lamp's
+    electrical hum swelling in and settling. Physical, no whoosh."""
+    d = 1.3
+    clack = bp(white(d, seed), 1200, 5200) * env(d, 0.0003, 0.018)
+    clack2 = np.roll(bp(white(d, seed + 1), 700, 3000) * env(d, 0.0003, 0.03) * 0.7, int(0.028 * SR))   # the second half of the throw
+    body = sine_glide(d, 120, 62, 10) * env(d, 0.001, 0.09) * heavy
+    low = lp(white(d, seed + 2), 260) * env(d, 0.001, 0.07) * 0.8 * heavy
+    t = T(d); hz = 100.0
+    hum = (np.sin(2 * np.pi * hz * t) + 0.45 * np.sin(2 * np.pi * 2 * hz * t) + 0.2 * np.sin(2 * np.pi * 3 * hz * t))
+    hum *= np.interp(t, [0, 0.03, 0.12, 0.5, d], [0, 0.0, 0.28, 0.12, 0.0])
+    m = 0.9 * clack + 0.7 * clack2 + body + low + 0.5 * hum
+    m = np.tanh(1.8 * norm(m)) * 0.9
+    return fade(room(stereo(m, pan), 0.55, 0.2, tone=4200), 0.0005, 0.12)
+
+
 LIB = {
     'whoosh': whoosh, 'swing': swing, 'punch': punch, 'bump': bump, 'leash_on': leash_on, 'yank': yank,
     'notify': notify, 'typing': typing, 'send': send, 'phone_down': phone_down, 'scan': scan, 'confirm': confirm,
     'glitch': glitch, 'tick': tick, 'plop': plop, 'hop': hop, 'squeak': squeak, 'scuff': scuff, 'bell': bell, 'city': city,
-    'ember': ember, 'air': air, 'page_flip': page_flip,
+    'ember': ember, 'air': air, 'page_flip': page_flip, 'stage_light': stage_light,
 }

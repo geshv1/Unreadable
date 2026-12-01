@@ -74,14 +74,15 @@
   V.actions.k_hook = function (tl, sc) {
     // pitch dark → the red projector bangs on with "Two" (a short flicker), the white one with "men." — each light reveals its man
     const lamp = (t0) => { const d = tl - t0; return d < 0 ? 0 : d < 0.05 ? 1 : d < 0.09 ? 0.25 : d < 0.14 ? 1 : d < 0.17 ? 0.6 : 1; };
-    const onR = lamp(0.1), onW = lamp(0.42), amb = Math.max(onR, onW);
+    const onR = lamp(0.1), onW = lamp(0.38), amb = 0.45 * onR + 0.55 * onW;   // the stage comes up with each light
     const hop = (t, hz, h) => -Math.abs(Math.sin(t * Math.PI * hz)) * h;
     let rp = V.shift(Object.assign({}, PO.guard, { C: [4, -83], P: [-4, -51], fB: [-26, -5], fF: [18, -5], hB: [14, -76], hF: [26, -80], hd: [3, 1] }), Math.sin(tl * 19) * 1.4, hop(tl, 2.8, 6), true);
     let sp = V.shift(Object.assign({}, PO.guard, { C: [-2, -84], P: [-6, -52], fB: [-24, -5], fF: [15, -5], hB: [12, -78], hF: [22, -82] }), 0, hop(tl + 0.2, 1.9, 3.5), true);
     const r = V.R({ x: RX + 10 * Math.sin(tl * 4.4), pose: rp, expr: 'angry', beam: onR, tint: 1 - onR, alpha: 0.35 + 0.65 * onR });
     const st = V.St({ x: SX - 6 * Math.sin(tl * 3.1), pose: sp, expr: tl > 1.2 ? 'assured' : 'focus', beam: onW, tint: 1 - onW, alpha: 0.35 + 0.65 * onW });
     return { figs: [r, st],
-      back(g) { g.save(); g.fillStyle = `rgba(0,0,0,${(0.92 * (1 - amb) + 0.0).toFixed(3)})`; g.fillRect(-1500, -1500, 4100, 4500); g.restore(); },   // the stage itself is dark until a light hits
+      back(g) { g.save(); g.fillStyle = `rgba(0,0,0,${(0.94 * (1 - amb)).toFixed(3)})`; g.fillRect(-1500, -1500, 4100, 4500); g.restore();
+        glow(g, RX, F - 420, 520, `rgba(229,33,43,${(0.07 * onR).toFixed(3)})`); glow(g, SX, F - 420, 520, `rgba(235,240,255,${(0.06 * onW).toFixed(3)})`); },   // the haze behind them lights up too   // the stage itself is dark until a light hits
       fg: (g) => { if (tl < 0.1) { g.save(); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(0, 0, V.W, V.H); g.restore(); } edges(g, 0.3 + 0.2 * ease.inOut(seg(tl, 0, sc.dur))); },
       overlay(g) { const a = ease.inOut(seg(tl, 0.75, 1.15)); if (a > 0) { g.save(); g.globalAlpha = a; V.drawLabels(g, V.cam.z, V.cam.px, null, V.ep.labelY, V.ep.labelNames); g.restore(); } },
     };

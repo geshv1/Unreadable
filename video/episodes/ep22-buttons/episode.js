@@ -369,5 +369,26 @@ V.EPISODE = {
    "size": 112
   }
  ],
- "sfx": []
+ "sfx": [
+  {
+   "scene": "hook",
+   "at": 0.1,
+   "id": "stage_light",
+   "gain": -7,
+   "args": {
+    "seed": 40,
+    "pan": -0.35
+   }
+  },
+  {
+   "scene": "hook",
+   "at": 0.38,
+   "id": "stage_light",
+   "gain": -6,
+   "args": {
+    "seed": 41,
+    "pan": 0.35
+   }
+  }
+ ]
 };
