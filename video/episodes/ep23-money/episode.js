@@ -23,15 +23,21 @@ V.EPISODE = {
   "steady": "UNREADABLE"
  },
  "hq": {
-  "motionBlur": 5,
-  "shutter": 0.55,
-  "bloom": 0.25
+  "motionBlur": 1,
+  "shutter": 0,
+  "bloom": 0.15
  },
  "narrationY": 560,
  "captionGhost": 0,
  "captionPop": true,
  "captionRise": 26,
  "captionIn": 0.22,
+ "captionBlur": false,
+ "narrationBox": {
+  "x0": 80,
+  "x1": 940
+ },
+ "accent": "#E5212B",
  "transition": {
   "type": "cut"
  },
@@ -123,7 +129,7 @@ V.EPISODE = {
    "red": [
     "worlds."
    ],
-   "style": "serif",
+   "style": "underline",
    "accent": "#E5212B",
    "end": 2.92,
    "size": 80
@@ -180,7 +186,7 @@ V.EPISODE = {
    "red": [
     "audience."
    ],
-   "style": "quote",
+   "style": "serif",
    "accent": "#E5212B",
    "end": 9.81,
    "size": 80
@@ -256,7 +262,7 @@ V.EPISODE = {
    "red": [
     "quiet."
    ],
-   "style": "dissolve",
+   "style": "serif",
    "accent": "#F5B942",
    "end": 19.63,
    "size": 86
@@ -272,10 +278,10 @@ V.EPISODE = {
    "red": [
     "disappears."
    ],
-   "style": "dissolve",
+   "style": "strike",
    "accent": "#E5212B",
    "end": 21.354,
-   "size": 82
+   "size": 84
   },
   {
    "at": 21.374,
@@ -387,6 +393,332 @@ V.EPISODE = {
    "size": 112
   }
  ],
+ "words": [
+  [
+   "Two",
+   0.1
+  ],
+  [
+   "men.",
+   0.36
+  ],
+  [
+   "Two",
+   1.221
+  ],
+  [
+   "different",
+   1.561
+  ],
+  [
+   "worlds.",
+   1.961
+  ],
+  [
+   "The",
+   3.002
+  ],
+  [
+   "first",
+   3.142
+  ],
+  [
+   "one",
+   3.502
+  ],
+  [
+   "spends",
+   3.722
+  ],
+  [
+   "to",
+   4.063
+  ],
+  [
+   "be",
+   4.183
+  ],
+  [
+   "seen.",
+   4.323
+  ],
+  [
+   "New",
+   5.243
+  ],
+  [
+   "watch.",
+   5.484
+  ],
+  [
+   "New",
+   6.164
+  ],
+  [
+   "car.",
+   6.404
+  ],
+  [
+   "New",
+   7.225
+  ],
+  [
+   "debt.",
+   7.425
+  ],
+  [
+   "It's",
+   8.306
+  ],
+  [
+   "all",
+   8.486
+  ],
+  [
+   "for",
+   8.646
+  ],
+  [
+   "the",
+   8.786
+  ],
+  [
+   "audience.",
+   8.946
+  ],
+  [
+   "So",
+   9.887
+  ],
+  [
+   "he",
+   10.067
+  ],
+  [
+   "earns",
+   10.287
+  ],
+  [
+   "more,",
+   10.587
+  ],
+  [
+   "and",
+   11.047
+  ],
+  [
+   "keeps",
+   11.167
+  ],
+  [
+   "nothing.",
+   11.448
+  ],
+  [
+   "His",
+   12.328
+  ],
+  [
+   "salary",
+   12.548
+  ],
+  [
+   "pays",
+   13.049
+  ],
+  [
+   "for",
+   13.289
+  ],
+  [
+   "the",
+   13.409
+  ],
+  [
+   "act.",
+   13.609
+  ],
+  [
+   "The",
+   14.59
+  ],
+  [
+   "second",
+   14.79
+  ],
+  [
+   "one",
+   15.21
+  ],
+  [
+   "buys",
+   15.41
+  ],
+  [
+   "nothing",
+   15.851
+  ],
+  [
+   "to",
+   16.171
+  ],
+  [
+   "impress.",
+   16.331
+  ],
+  [
+   "Not",
+   17.352
+  ],
+  [
+   "cheap.",
+   17.612
+  ],
+  [
+   "Just",
+   18.352
+  ],
+  [
+   "quiet.",
+   18.592
+  ],
+  [
+   "Loud",
+   19.713
+  ],
+  [
+   "money",
+   20.033
+  ],
+  [
+   "disappears.",
+   20.273
+  ],
+  [
+   "Quiet",
+   21.414
+  ],
+  [
+   "money",
+   21.814
+  ],
+  [
+   "grows.",
+   22.055
+  ],
+  [
+   "Buying",
+   23.235
+  ],
+  [
+   "to",
+   23.576
+  ],
+  [
+   "impress",
+   23.756
+  ],
+  [
+   "is",
+   24.276
+  ],
+  [
+   "a",
+   24.416
+  ],
+  [
+   "tax",
+   24.516
+  ],
+  [
+   "on",
+   24.877
+  ],
+  [
+   "insecurity.",
+   24.997
+  ],
+  [
+   "Stop",
+   26.157
+  ],
+  [
+   "paying",
+   26.538
+  ],
+  [
+   "it.",
+   26.918
+  ],
+  [
+   "Want",
+   27.818
+  ],
+  [
+   "to",
+   27.999
+  ],
+  [
+   "know",
+   28.119
+  ],
+  [
+   "what's",
+   28.279
+  ],
+  [
+   "really",
+   28.599
+  ],
+  [
+   "driving",
+   28.899
+  ],
+  [
+   "your",
+   29.239
+  ],
+  [
+   "spending?",
+   29.4
+  ],
+  [
+   "Take",
+   30.38
+  ],
+  [
+   "the",
+   30.6
+  ],
+  [
+   "free",
+   30.76
+  ],
+  [
+   "quiz",
+   31.001
+  ],
+  [
+   "in",
+   31.301
+  ],
+  [
+   "my",
+   31.401
+  ],
+  [
+   "bio.",
+   31.541
+  ],
+  [
+   "Become",
+   32.341
+  ],
+  [
+   "Unreadable.",
+   32.962
+  ]
+ ],
  "sfx": [
   {
    "scene": "hook",
@@ -410,7 +742,7 @@ V.EPISODE = {
   },
   {
    "scene": "hook",
-   "at": 1.62,
+   "at": 1.96,
    "id": "punch",
    "gain": -9,
    "args": {

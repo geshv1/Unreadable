@@ -36,7 +36,7 @@
   function popWord(g, w, u, size, draw) {
     if (!EP().captionPop || u >= 1) return draw();
     const k = 0.78 + 0.22 * E().back(Math.max(0, u)), cx = w.x + w.width / 2, cy = w.y - size * 0.32;
-    g.save(); g.translate(cx, cy); g.scale(k, k); g.translate(-cx, -cy); if (u < 1) g.filter = `blur(${((1 - E().out(u)) * 7).toFixed(1)}px)`; draw(); g.restore();
+    g.save(); g.translate(cx, cy); g.scale(k, k); g.translate(-cx, -cy); if (u < 1 && EP().captionBlur !== false) g.filter = `blur(${((1 - E().out(u)) * 7).toFixed(1)}px)`; draw(); g.restore();
   }
   // lay words out in centred lines with the current g.font; returns [{...w, txt, x, y, width}]
   function lay(g, words, size, lh = 1.08, cy = 430, o = {}) {
