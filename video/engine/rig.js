@@ -290,10 +290,15 @@
       g.beginPath(); g.moveTo(8, -3); g.quadraticCurveTo(20, -4.5, 26, -1); g.quadraticCurveTo(20, 1.5, 8, 0.5); g.closePath();
       g.fillStyle = '#c22233'; g.fill(); g.strokeStyle = OL; g.lineWidth = 1.5; g.stroke();
     } else if (pal.extra === 'hair' && (f.hair || (f.kind === 'steady' && V.ep && V.ep.steadyHair)) === 'buzz') {
-      // buzz cut: a close-cropped dark cap that follows the skull, a crisp hairline, fine stubble texture
-      g.beginPath(); g.arc(0, 0, 14.1, Math.PI * 0.93, Math.PI * 1.83); g.arc(1.2, 1.6, 12.1, Math.PI * 1.78, Math.PI * 0.97, true); g.closePath();
-      g.fillStyle = '#2b2c33'; g.fill(); g.strokeStyle = OL; g.lineWidth = 1.1; g.lineJoin = 'round'; g.stroke();
-      g.fillStyle = 'rgba(255,255,255,0.13)'; for (let i = 0; i < 16; i++) { const a = Math.PI * (0.98 + 0.8 * i / 15), rr = 12.6 + (i % 3) * 0.5; g.fillRect(Math.cos(a) * rr - 0.3, Math.sin(a) * rr - 0.3, 0.7, 0.7); }
+      // buzz cut (owner's reference): a solid dark crop over the top and back of the skull, a clean straight hairline across the
+      // forehead, the back edge low behind the ear, and the small light notch of the ear/sideburn cut into it
+      g.save(); g.beginPath(); g.arc(0, 0, 13.5, 0, 6.283); g.clip();
+      g.beginPath(); g.moveTo(-15, 4); g.lineTo(-15, -16); g.lineTo(15, -16); g.lineTo(15, -6.5); g.quadraticCurveTo(8, -5.2, 2, -5.6);
+      g.lineTo(-3.2, -5.6); g.lineTo(-3.2, -1.2); g.lineTo(-8.6, -1.2); g.lineTo(-8.6, 1.2); g.quadraticCurveTo(-12, 2.4, -15, 4); g.closePath();
+      g.fillStyle = '#17181d'; g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.ellipse(-3, -11, 6, 2.2, -0.2, 0, 6.283); g.fill();   // a soft sheen on the crop
+      g.restore();
+      g.beginPath(); g.arc(0, 0, 13.5, Math.PI * 0.86, Math.PI * 1.86); g.strokeStyle = OL; g.lineWidth = 1.6; g.stroke();
     } else if (pal.extra === 'hair') {
       g.beginPath(); g.moveTo(-13.5, 2); g.quadraticCurveTo(-15, -8, -9, -13); g.lineTo(-4, -8); g.lineTo(-1, -15); g.lineTo(3, -9); g.lineTo(8, -14);
       g.quadraticCurveTo(12, -9, 12, -4); g.quadraticCurveTo(4, -10, -3, -4); g.quadraticCurveTo(-8, 0, -13.5, 2); g.closePath();
