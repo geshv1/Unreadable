@@ -330,7 +330,7 @@
     const r = V.clamp((T - FIN.raise) / 0.6), rr = r * r * (3 - 2 * r) + 0.04 * Math.sin(Math.PI * r) * (r > 0.6 ? 1 : 0);   // smooth, human: eases in and settles
     let pose = moving ? gait(hold, dist * Math.PI / 2 / (9 * 4.3 * FIN.S), A) : alive(hold, T, 1);
     pose = V.lerpPose(pose, alive(show, T, 1), Math.min(1, rr));
-    const s = V.St({ x, s: FIN.S, face: 1, pose, expr: r > 0.35 ? 'smile' : 'assured', beam: 0.4 + 0.75 * u, beamX: x + 40, beamW: 1.1 });
+    const s = V.St({ x, s: FIN.S, face: 1, pose, expr: 'assured',   // the owner's pick: this quietly confident face to the end beam: 0.4 + 0.75 * u, beamX: x + 40, beamW: 1.1 });
     return { card, s, raise: r, walk: u };
   }
   function finaleBack(g, T) {   // the same soft red / white light under both scenes; the white one gathers as he arrives
