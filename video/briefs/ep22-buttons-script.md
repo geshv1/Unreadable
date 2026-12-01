@@ -27,8 +27,12 @@ The second one gives nothing away. Not cold. Just quiet.
 You can't push buttons you can't find.
 
 Every reaction is information. Stop giving it away for free.
+
+Want to know which buttons you're showing? Take the free quiz in my bio.
+
+Then read the book. How to Become Unreadable.
 ```
-**CTA:** reuse `ep18-alarm/vo/CTA.mp3` ("Who are you really, when no one's watching? Take the free quiz from my bio and find out.").
+**CTA** is in the same take: the quiz first, then the book. On screen: the four-types quiz card big, scanning, then the book cover slides in beside it.
 
 ## Visuals (one line → one idea)
 | Line | What we see |
