@@ -70,7 +70,21 @@
   }
 
   // ─────────────────────────────── HOOK — both square up on their toes; one twitchy, one compact
-  V.actions.c_hook = function (tl, sc) { return V.actions.squareUp(tl, sc); };
+  // Hook (2.3 s): they square up. Reactive irritated → a snarl; Unreadable focused → quietly assured. Slow dramatic push-in, edges sink to black.
+  V.actions.c_hook = function (tl, sc) {
+    const o = V.actions.squareUp(tl, sc), [r, st] = o.figs;
+    const low = (p, dx, dy) => { const q = Object.assign({}, p); q.hF = [p.hF[0] + dx, p.hF[1] + dy]; q.hB = [p.hB[0] + dx, p.hB[1] + dy]; return q; };   // guards a touch lower: the faces read
+    r.pose = low(r.pose, 5, 15); st.pose = low(st.pose, 5, 14);
+    r.expr = tl > 0.8 && tl < 1.35 ? 'shout' : 'angry'; r.mouth = 0.25;
+    st.expr = tl > 1.4 ? 'assured' : 'focus';
+    o.fg = (g) => edges(g, 0.75 + 0.25 * ease.inOut(seg(tl, 0, sc.dur)));
+    return o;
+  };
+  function edges(g, a) {   // screen space: black closing in from every edge
+    g.save(); const r = g.createRadialGradient(540, 980, 240, 540, 980, 1050);
+    r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(0.45, `rgba(0,0,0,${0.5 * a})`); r.addColorStop(1, `rgba(0,0,0,${a})`);
+    g.translate(540, 980); g.scale(0.72, 1.05); g.translate(-540, -980); g.fillStyle = r; g.fillRect(-600, -600, 2400, 3200); g.restore();
+  }
 
   // ─────────────────────────────── DAY 1 — GYM: Reactive loads the bar way too heavy, grinds wild reps, drops it, sweating, selfie: "NEW ME!".
   // Steady: calm, even curls with dumbbells. Rep counters over both.
@@ -194,16 +208,34 @@
     g.fillStyle = WHITE; V.roundRect(g, -150, CH / 2 - 82, 300, 58, 29); g.fill(); text(g, 'TAKE IT · LINK IN BIO  →', 0, CH / 2 - 53, 19, '#0d0e12', { ls: '2px' });
     g.restore();
   }
+  // END: no characters. Their red and white light, blurred, behind one object: the quiz card, alive (it floats, the selector scans the four
+  // types, lands on one with a tap, the button pulses). The headline stays; under it: "Who are you when no one's watching? Find out now."
   V.actions.c_end = function (tl) {
-    const reactive = V.R({ x: RX - 190, pose: alive(PO.stand, tl), expr: 'neutral', look: 0.5 });
-    const steady = V.St({ x: SX + 210, face: -1, jacked: true, pose: alive(PO.stand, tl, 1), expr: tl > 1.0 ? 'assured' : 'knowing' });
-    const k = V.pop(tl - 0.2, 0.22), b = V.pop(tl - 0.9, 0.22), scan = tl > 1.4 ? Math.floor((tl - 1.4) / 0.16) % 4 : -1;
+    const k = V.pop(tl - 0.15, 0.24), scan = tl < 0.9 ? -1 : tl < 2.6 ? Math.floor((tl - 0.9) / 0.2) % 4 : 1;
+    const tap = tl > 2.6 ? Math.exp(-(tl - 2.6) / 0.18) : 0;
     return {
-      figs: [reactive, steady],
-      front(g) {
-        glow(g, 520, 960, 420, 'rgba(242,193,78,0.18)');
-        quizCard4(g, 515, 1035, 0.74 * k, tl, 0.2, scan);
-        if (V.img.cover && b > 0) V.bookCover(g, V.img.cover, 685, 1190, 190, b, 0.08);
+      figs: [],
+      back(g) {
+        g.save(); g.filter = 'blur(60px)';
+        for (const [x, c] of [[RX - 40, 'rgba(229,33,43,0.55)'], [SX + 40, 'rgba(240,243,250,0.6)']]) {
+          const gr = g.createLinearGradient(0, 200, 0, F); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, c); g.fillStyle = gr;
+          g.beginPath(); g.moveTo(x - 90, -300); g.lineTo(x + 90, -300); g.lineTo(x + 300, F + 80); g.lineTo(x - 300, F + 80); g.closePath(); g.fill();
+        }
+        g.restore();
+      },
+      fg(g) {
+        const y = 1290 + Math.sin(tl * 1.7) * 7;
+        glow(g, 540, y, 520, `rgba(242,193,78,${0.10 + 0.1 * tap})`);
+        quizCard4(g, 540, y, 1.3 * k * (1 + 0.025 * tap), tl, 0.15, scan);
+        if (tl > 2.6) {   // the tap ripple on the chosen tile + the button breathing
+          const u = (tl - 2.6) / 0.6; if (u < 1) { g.save(); g.strokeStyle = `rgba(242,193,78,${1 - u})`; g.lineWidth = 4; g.beginPath(); g.arc(540 + 130, y - 18, 30 + 100 * u, 0, 6.283); g.stroke(); g.restore(); }
+          const p = 0.5 + 0.5 * Math.sin((tl - 2.6) * 6); g.save(); g.shadowColor = '#fff'; g.shadowBlur = 30 * p; g.strokeStyle = `rgba(255,255,255,${0.5 * p})`; g.lineWidth = 3; V.roundRect(g, 540 - 200, y + 1.3 * 218 - 2, 400, 80, 40); g.stroke(); g.restore();
+        }
+      },
+      overlay(g) {
+        const a = ease.out(seg(tl, 0.35, 0.75));
+        text(g, "Who are you when no one's watching?", 540, 760, 54, WHITE, { font: V.FONT.serif, weight: 'italic 400', alpha: a });
+        text(g, 'Find out now.', 540, 832, 56, RED, { font: V.FONT.serif, weight: 'italic 700', alpha: ease.out(seg(tl, 0.8, 1.2)) });
       },
     };
   };

@@ -15,7 +15,7 @@ V.EPISODE = {
   loudness: { lufs: -14, tp: -1.5 },
   assets: { cover: 'assets/cover-unreadable.jpg' },
   scenes: [
-    { id: 'hook', dur: 1.4, set: 'stage', action: 'c_hook',
+    { id: 'hook', dur: 2.3, set: 'stage', action: 'c_hook', cam: { zoom: [0.86, 1.0], ease: 'inOut' },
       top: 'SAME AGE. SAME CITY. — RULE V', headline: 'One rule: consistency.', red: 'consistency.' },
     { id: 'day1', dur: 3.3, set: 'gym', action: 'c_day1',
       top: 'DAY 1', headline: 'Consistency beats intensity.', red: 'intensity.', sub: 'One goes all in. One just starts.' },
@@ -25,9 +25,8 @@ V.EPISODE = {
       top: 'DAY 30', headline: 'Monday, again.', red: 'again.', sub: 'One keeps restarting. One never stopped.' },
     { id: 'day365', dur: 3.3, set: 'rooftop', action: 'c_day365',
       top: 'DAY 365', headline: 'Same year. Different man.', red: 'Different', sub: 'Small. Daily. Unseen.' },
-    { id: 'end', dur: 4.8, set: 'stage', action: 'c_end',
-      top: 'YOU WATCHED TILL THE END', headline: "That's already day one.", red: 'day one.',
-      sub: 'Take the free quiz — then get the book. Link in bio.', subColor: '#F4F5F7', sub2: '@GESHV1' },
+    { id: 'end', dur: 4.5, set: 'stage', action: 'c_end', labels: false,
+      top: '', headline: "That's already day one.", red: 'day one.' },   // + "Who are you when no one's watching? Find out now." drawn by the action
   ],
   sfx: [],
 };
