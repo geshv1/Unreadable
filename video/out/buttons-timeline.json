@@ -36,7 +36,30 @@
    "scene": "book"
   }
  ],
- "sfx": [],
+ "sfx": [
+  {
+   "scene": "hook",
+   "at": 0.1,
+   "id": "stage_light",
+   "gain": -7,
+   "args": {
+    "seed": 40,
+    "pan": -0.35
+   },
+   "t": 0.1
+  },
+  {
+   "scene": "hook",
+   "at": 0.38,
+   "id": "stage_light",
+   "gain": -6,
+   "args": {
+    "seed": 41,
+    "pan": 0.35
+   },
+   "t": 0.38
+  }
+ ],
  "voiceover": {
   "file": "episodes/ep22-buttons/vo/N_all.mp3",
   "at": 0,
