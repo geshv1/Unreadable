@@ -1,0 +1,491 @@
+{
+"words": [
+{
+"text": "Two",
+"type": "word",
+"start": 0.1,
+"end": 0.24
+},
+{
+"text": "men.",
+"type": "word",
+"start": 0.36,
+"end": 0.54
+},
+{
+"text": "Two",
+"type": "word",
+"start": 1.221,
+"end": 1.381
+},
+{
+"text": "different",
+"type": "word",
+"start": 1.561,
+"end": 1.901
+},
+{
+"text": "worlds.",
+"type": "word",
+"start": 1.961,
+"end": 2.302
+},
+{
+"text": "The",
+"type": "word",
+"start": 3.002,
+"end": 3.082
+},
+{
+"text": "first",
+"type": "word",
+"start": 3.142,
+"end": 3.362
+},
+{
+"text": "one",
+"type": "word",
+"start": 3.502,
+"end": 3.622
+},
+{
+"text": "spends",
+"type": "word",
+"start": 3.722,
+"end": 4.003
+},
+{
+"text": "to",
+"type": "word",
+"start": 4.063,
+"end": 4.123
+},
+{
+"text": "be",
+"type": "word",
+"start": 4.183,
+"end": 4.243
+},
+{
+"text": "seen.",
+"type": "word",
+"start": 4.323,
+"end": 4.543
+},
+{
+"text": "New",
+"type": "word",
+"start": 5.243,
+"end": 5.384
+},
+{
+"text": "watch.",
+"type": "word",
+"start": 5.484,
+"end": 5.764
+},
+{
+"text": "New",
+"type": "word",
+"start": 6.164,
+"end": 6.284
+},
+{
+"text": "car.",
+"type": "word",
+"start": 6.404,
+"end": 6.664
+},
+{
+"text": "New",
+"type": "word",
+"start": 7.225,
+"end": 7.345
+},
+{
+"text": "debt.",
+"type": "word",
+"start": 7.425,
+"end": 7.645
+},
+{
+"text": "It's",
+"type": "word",
+"start": 8.306,
+"end": 8.426
+},
+{
+"text": "all",
+"type": "word",
+"start": 8.486,
+"end": 8.586
+},
+{
+"text": "for",
+"type": "word",
+"start": 8.646,
+"end": 8.726
+},
+{
+"text": "the",
+"type": "word",
+"start": 8.786,
+"end": 8.846
+},
+{
+"text": "audience.",
+"type": "word",
+"start": 8.946,
+"end": 9.246
+},
+{
+"text": "So",
+"type": "word",
+"start": 9.887,
+"end": 9.967
+},
+{
+"text": "he",
+"type": "word",
+"start": 10.067,
+"end": 10.127
+},
+{
+"text": "earns",
+"type": "word",
+"start": 10.287,
+"end": 10.507
+},
+{
+"text": "more,",
+"type": "word",
+"start": 10.587,
+"end": 10.807
+},
+{
+"text": "and",
+"type": "word",
+"start": 11.047,
+"end": 11.127
+},
+{
+"text": "keeps",
+"type": "word",
+"start": 11.167,
+"end": 11.368
+},
+{
+"text": "nothing.",
+"type": "word",
+"start": 11.448,
+"end": 11.728
+},
+{
+"text": "His",
+"type": "word",
+"start": 12.328,
+"end": 12.448
+},
+{
+"text": "salary",
+"type": "word",
+"start": 12.548,
+"end": 12.969
+},
+{
+"text": "pays",
+"type": "word",
+"start": 13.049,
+"end": 13.229
+},
+{
+"text": "for",
+"type": "word",
+"start": 13.289,
+"end": 13.369
+},
+{
+"text": "the",
+"type": "word",
+"start": 13.409,
+"end": 13.489
+},
+{
+"text": "act.",
+"type": "word",
+"start": 13.609,
+"end": 13.689
+},
+{
+"text": "The",
+"type": "word",
+"start": 14.59,
+"end": 14.67
+},
+{
+"text": "second",
+"type": "word",
+"start": 14.79,
+"end": 15.07
+},
+{
+"text": "one",
+"type": "word",
+"start": 15.21,
+"end": 15.31
+},
+{
+"text": "buys",
+"type": "word",
+"start": 15.41,
+"end": 15.63
+},
+{
+"text": "nothing",
+"type": "word",
+"start": 15.851,
+"end": 16.131
+},
+{
+"text": "to",
+"type": "word",
+"start": 16.171,
+"end": 16.251
+},
+{
+"text": "impress.",
+"type": "word",
+"start": 16.331,
+"end": 16.671
+},
+{
+"text": "Not",
+"type": "word",
+"start": 17.352,
+"end": 17.492
+},
+{
+"text": "cheap.",
+"type": "word",
+"start": 17.612,
+"end": 17.832
+},
+{
+"text": "Just",
+"type": "word",
+"start": 18.352,
+"end": 18.512
+},
+{
+"text": "quiet.",
+"type": "word",
+"start": 18.592,
+"end": 18.913
+},
+{
+"text": "Loud",
+"type": "word",
+"start": 19.713,
+"end": 19.933
+},
+{
+"text": "money",
+"type": "word",
+"start": 20.033,
+"end": 20.213
+},
+{
+"text": "disappears.",
+"type": "word",
+"start": 20.273,
+"end": 20.894
+},
+{
+"text": "Quiet",
+"type": "word",
+"start": 21.414,
+"end": 21.714
+},
+{
+"text": "money",
+"type": "word",
+"start": 21.814,
+"end": 21.995
+},
+{
+"text": "grows.",
+"type": "word",
+"start": 22.055,
+"end": 22.415
+},
+{
+"text": "Buying",
+"type": "word",
+"start": 23.235,
+"end": 23.516
+},
+{
+"text": "to",
+"type": "word",
+"start": 23.576,
+"end": 23.676
+},
+{
+"text": "impress",
+"type": "word",
+"start": 23.756,
+"end": 24.176
+},
+{
+"text": "is",
+"type": "word",
+"start": 24.276,
+"end": 24.356
+},
+{
+"text": "a",
+"type": "word",
+"start": 24.416,
+"end": 24.436
+},
+{
+"text": "tax",
+"type": "word",
+"start": 24.516,
+"end": 24.716
+},
+{
+"text": "on",
+"type": "word",
+"start": 24.877,
+"end": 24.917
+},
+{
+"text": "insecurity.",
+"type": "word",
+"start": 24.997,
+"end": 25.537
+},
+{
+"text": "Stop",
+"type": "word",
+"start": 26.157,
+"end": 26.418
+},
+{
+"text": "paying",
+"type": "word",
+"start": 26.538,
+"end": 26.858
+},
+{
+"text": "it.",
+"type": "word",
+"start": 26.918,
+"end": 26.958
+},
+{
+"text": "Want",
+"type": "word",
+"start": 27.818,
+"end": 27.939
+},
+{
+"text": "to",
+"type": "word",
+"start": 27.999,
+"end": 28.059
+},
+{
+"text": "know",
+"type": "word",
+"start": 28.119,
+"end": 28.219
+},
+{
+"text": "what's",
+"type": "word",
+"start": 28.279,
+"end": 28.439
+},
+{
+"text": "really",
+"type": "word",
+"start": 28.599,
+"end": 28.839
+},
+{
+"text": "driving",
+"type": "word",
+"start": 28.899,
+"end": 29.219
+},
+{
+"text": "your",
+"type": "word",
+"start": 29.239,
+"end": 29.359
+},
+{
+"text": "spending?",
+"type": "word",
+"start": 29.4,
+"end": 29.74
+},
+{
+"text": "Take",
+"type": "word",
+"start": 30.38,
+"end": 30.54
+},
+{
+"text": "the",
+"type": "word",
+"start": 30.6,
+"end": 30.66
+},
+{
+"text": "free",
+"type": "word",
+"start": 30.76,
+"end": 30.921
+},
+{
+"text": "quiz",
+"type": "word",
+"start": 31.001,
+"end": 31.221
+},
+{
+"text": "in",
+"type": "word",
+"start": 31.301,
+"end": 31.341
+},
+{
+"text": "my",
+"type": "word",
+"start": 31.401,
+"end": 31.461
+},
+{
+"text": "bio.",
+"type": "word",
+"start": 31.541,
+"end": 31.821
+},
+{
+"text": "Become",
+"type": "word",
+"start": 32.341,
+"end": 32.722
+},
+{
+"text": "Unreadable.",
+"type": "word",
+"start": 32.962,
+"end": 33.502
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}
