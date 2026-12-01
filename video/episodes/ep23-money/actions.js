@@ -319,15 +319,15 @@
   // ─────────── 8 + 9 · ONE CONTINUOUS SHOT across the cut. Same stage and light in both scenes; everything runs on absolute time.
   // Right after "quiz" the quiz card is pulled away to the right, and from the left the Unreadable walks into his own white light,
   // book held at his side, decelerating to a natural stop in the centre; on "Unreadable" he lifts the book to his chest, toward the viewer.
-  const FIN = { slide0: 31.3, slide1: 31.95, walk0: 31.25, walk1: 32.55, x0: -170, x1: 450, raise: 32.98, S: 1.2 };   // he enters right after "quiz"
+  const FIN = { slide0: 31.3, slide1: 31.95, walk0: 31.25, walk1: 32.45, x0: -170, x1: 230, raise: 32.96, S: 1.2 };   // enters after "quiz", stops left of centre, points up on "Unreadable"   // he enters right after "quiz"
   function finale(T) {
     const card = ease.inOut(V.clamp((T - FIN.slide0) / (FIN.slide1 - FIN.slide0)));
     if (T < FIN.walk0) return { card, s: null, walk: 0 };
     const u = V.clamp((T - FIN.walk0) / (FIN.walk1 - FIN.walk0)), dist = (FIN.x1 - FIN.x0) * (1 - Math.pow(1 - u, 2.2));   // walks in, eases to a stop
     const x = FIN.x0 + dist, moving = u < 1, A = 9 * (moving ? Math.min(1, (1 - u) * 3 + 0.25) : 0);
-    const hold = Object.assign({}, PO.stand, { hF: [6, -50], hB: [-3, -50], eF: [0.3, 1], eB: [0.3, 1] });              // arms relaxed, book hanging at his side
-    const show = Object.assign({}, PO.stand, { hF: [26, -82], hB: [-3, -50], eF: [0, 1], eB: [0.3, 1], C: [2, -89] });   // forearm up, book at the chest
-    const r = ease.inOut(V.clamp((T - FIN.raise) / 0.38));
+    const hold = Object.assign({}, PO.stand, { hF: [6, -50], hB: [-3, -50], eF: [0.3, 1], eB: [0.3, 1] });                      // arms relaxed
+    const show = Object.assign({}, PO.stand, { hF: [30, -138], hB: [-3, -50], eF: [0.2, -0.4], eB: [0.3, 1], C: [1, -89], hd: [1, -1] });   // points up at the book
+    const r = ease.out(V.clamp((T - FIN.raise + 0.05) / 0.28));
     let pose = moving ? gait(hold, dist * Math.PI / 2 / (9 * 4.3 * FIN.S), A) : alive(hold, T, 1);
     pose = V.lerpPose(pose, alive(show, T, 1), r);
     const s = V.St({ x, s: FIN.S, face: 1, pose, expr: 'assured', beam: 0.4 + 0.75 * u, beamX: x + 40, beamW: 1.1 });
@@ -340,10 +340,9 @@
       g.beginPath(); g.moveTo(x - 90, -300); g.lineTo(x + 90, -300); g.lineTo(x + 300, F + 80); g.lineTo(x - 300, F + 80); g.closePath(); g.fill();
     }
   }
-  function finaleBook(g, f, raise) {   // the book in his front hand: small and vertical at his side → up at the chest, facing out
-    if (!f || !V.img.cover) return; const h = V.figPoint(f, 'hF');
-    const size = V.lerp(120, 330, raise), dx = V.lerp(6, 70, raise), dy = V.lerp(40, -40, raise), tilt = V.lerp(0.08, -0.05, raise);
-    V.bookCover(g, V.img.cover, h[0] + dx, h[1] + dy, size, 1, tilt);
+  function finaleBook(g, T) {   // the book appears in the centre as he points: crisp, native size (643×1040 art drawn at ~1:1), gentle float
+    const k = ease.out(V.clamp((T - FIN.raise + 0.05) / 0.3)); if (k <= 0 || !V.img.cover) return;
+    g.save(); g.imageSmoothingQuality = 'high'; g.globalAlpha = k; V.bookCover(g, V.img.cover, 610, 1010 + 30 * (1 - k) + Math.sin(T * 1.6) * 5, 640, 0.94 + 0.06 * k, 0); g.restore();
   }
 
   // ─────────── 8 · "Want to know what's really driving your spending? Take the free quiz in my bio." — the card pops on "Want"; its four
@@ -355,7 +354,6 @@
     return {
       figs: fin.s ? [fin.s] : [],
       back(g) { finaleBack(g, T); },
-      front(g) { finaleBook(g, fin.s, fin.raise || 0); },
       fg(g) {
         if (fin.card >= 1) return;
         const y = 1230 + Math.sin(tl * 1.7) * 7; g.save(); g.translate(1000 * fin.card, -40 * fin.card); g.rotate(0.12 * fin.card);
@@ -368,20 +366,20 @@
   };
 
   // ─────────── 9 · "Become Unreadable." — the same shot continues (no cut to black): the card finishes leaving, he stops in his light,
-  // and on "Unreadable" lifts the book to the viewer. UNREADABLE under him, LINK IN BIO below; a slow push-in.
+  // on "Unreadable" he points up and the book appears in the centre. UNREADABLE under him, LINK IN BIO below; a slow push-in.
   V.actions.m_book = function (tl, sc) {
     const T = tl + sc.start, fin = finale(T), UN = wordAt(sc, 'unreadable'), push = ease.inOut(seg(tl, 0.7, sc.dur));
     return {
       figs: fin.s ? [fin.s] : [], cam: { z: 1 + 0.06 * push, y: -30 * push },
       back(g) { finaleBack(g, T); },
-      front(g) { finaleBook(g, fin.s, fin.raise || 0); },
-      fg(g) {   // the last of the card leaving
+      fg(g) {   // the last of the card leaving, then the book
+        finaleBook(g, T);
         if (fin.card >= 1) return; g.save(); g.translate(1000 * fin.card, -40 * fin.card); g.rotate(0.12 * fin.card);
         quizCard4(g, 540, 1230, 1.3, 99, 0, -1, false); g.restore();
       },
       overlay(g) {
         const a = ease.out(seg(tl, UN + 0.1, UN + 0.4));
-        if (a > 0) { g.save(); g.globalAlpha = a; V.drawLabels(g, 1 + 0.06 * push, 0, null, V.ep.labelY, { reactive: '', steady: 'UNREADABLE' }); g.restore(); }
+        if (a > 0 && fin.s) { const lx = 540 + (fin.s.x - 540) * V.cam.z - V.cam.px * V.cam.z; text(g, 'UNREADABLE', lx + 6, 1452, 31, '#F4F5F7', { weight: 700, ls: '10px', alpha: a }); }
         text(g, 'LINK IN BIO', 540, 1640, 32, '#E8EAEE', { ls: '9px', alpha: a });
       },
     };
