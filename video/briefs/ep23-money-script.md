@@ -8,7 +8,7 @@ Record it as ONE take, each line as its own paragraph.
 
 ## Script
 ```
-Two men. Same age.
+Two men. Two different worlds.
 
 The first one spends to be seen.
 
