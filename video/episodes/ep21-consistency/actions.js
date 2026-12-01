@@ -73,13 +73,25 @@
   // ─────────────────────────────── HOOK — both square up on their toes; one twitchy, one compact
   // Hook (2.3 s): they square up. Reactive irritated → a snarl; Unreadable focused → quietly assured. Slow dramatic push-in, edges sink to black.
   V.actions.c_hook = function (tl, sc) {
-    const o = V.actions.squareUp(tl, sc), [r, st] = o.figs;
+    const hop = (t, hz, h) => -Math.abs(Math.sin(t * Math.PI * hz)) * h;
     const low = (p, dx, dy) => { const q = Object.assign({}, p); q.hF = [p.hF[0] + dx, p.hF[1] + dy]; q.hB = [p.hB[0] + dx, p.hB[1] + dy]; return q; };   // guards a touch lower: the faces read
-    r.pose = low(r.pose, 5, 15); st.pose = low(st.pose, 5, 14);
-    r.expr = tl > 0.8 && tl < 1.35 ? 'shout' : 'angry'; r.mouth = 0.25;
-    st.expr = tl > 1.4 ? 'assured' : 'focus';
-    o.fg = (g) => edges(g, 0.5 + 0.3 * ease.inOut(seg(tl, 0, sc.dur)));
-    return o;
+    // REACTIVE: hot, fast bounce, edging in; at 0.75 s a sharp feint (lunge step + half jab, snapped straight back); a shoulder twitch at 1.7 s
+    const rLean = low(Object.assign({}, PO.guard, { C: [4, -83], P: [-4, -51], fB: [-26, -5], fF: [18, -5], hB: [9, -90], hF: [21, -94], hd: [3, 1] }), 5, 15);
+    const fe = V.seg(tl, 0.72, 0.84) - V.seg(tl, 0.9, 1.08);              // out fast, back fast
+    const fk = ease.out(Math.max(0, fe));
+    let rp = V.lerpPose(rLean, low(Object.assign({}, PO.jab, { C: [9, -84], hd: [7, 2] }), 2, 10), fk);
+    const tw = Math.sin(V.seg(tl, 1.65, 1.85) * Math.PI);                 // shoulder twitch
+    rp = V.shift(rp, Math.sin(tl * 19) * 1.6 + tw * 4, hop(tl, 3.0, 7.5) * (1 - fk), true);
+    rp.hB = [rp.hB[0] + Math.sin(tl * 23) * 1.6, rp.hB[1] + Math.cos(tl * 19) * 1.6];
+    const rx = RX + 12 * Math.sin(tl * 4.6) + 22 * ease.out(V.seg(tl, 0, 1.4)) + 14 * fk;
+    // UNREADABLE: compact, slower rhythm, eyes locked. On the feint: no flinch, only a small slip of the head; then he steps IN.
+    let sp = low(Object.assign({}, PO.guard, { C: [-2, -84], P: [-6, -52], fB: [-24, -5], fF: [15, -5], hB: [7, -92], hF: [17, -96] }), 5, 14);
+    const slip = Math.sin(V.seg(tl, 0.76, 1.1) * Math.PI);
+    sp = V.shift(sp, 0, hop(tl + 0.2, 2.0, 4), true); sp.hd = [(sp.hd || [0, 0])[0] - 3 * slip, (sp.hd || [0, 0])[1] + 2 * slip];
+    const sx = SX - 6 * Math.sin(tl * 3.1 + 1) - 10 * ease.out(V.seg(tl, 0, 1.0)) - 16 * ease.inOut(V.seg(tl, 1.2, 1.7));
+    const r = V.R({ x: rx, pose: rp, expr: fk > 0.2 || (tl > 1.65 && tl < 1.9) ? 'shout' : 'angry', mouth: 0.3 });
+    const st = V.St({ x: sx, pose: sp, expr: tl > 1.45 ? 'assured' : 'focus' });
+    return { figs: [r, st], fg: (g) => edges(g, 0.5 + 0.3 * ease.inOut(seg(tl, 0, sc.dur))) };
   };
   function edges(g, a) {   // screen space: black closing in from every edge
     g.save(); const r = g.createRadialGradient(540, 980, 240, 540, 980, 1050);
