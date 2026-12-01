@@ -1,0 +1,21 @@
+loud-money — scene transitions (34.6s @ 30fps)
+
+00:00.00  frame   0  hook
+00:02.70  frame  81  spends
+00:04.95  frame 149  items
+00:09.60  frame 288  earns
+00:14.30  frame 429  second
+00:19.35  frame 581  loud
+00:22.90  frame 687  tax
+00:27.45  frame 824  quiz
+00:32.10  frame 963  book
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:02.70  (2.70s, frame 81)  -> spends
+  00:04.95  (4.95s, frame 149)  -> items
+  00:09.60  (9.60s, frame 288)  -> earns
+  00:14.30  (14.30s, frame 429)  -> second
+  00:19.35  (19.35s, frame 581)  -> loud
+  00:22.90  (22.90s, frame 687)  -> tax
+  00:27.45  (27.45s, frame 824)  -> quiz
+  00:32.10  (32.10s, frame 963)  -> book
