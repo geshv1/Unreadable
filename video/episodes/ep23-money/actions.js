@@ -332,15 +332,29 @@
     };
   };
 
-  // ─────────── 9 · "Become Unreadable." — the book appears on "Become"; LINK IN BIO on "Unreadable"
+  // ─────────── 9 · "Become Unreadable." — the stage goes dark; on "Become" one white projector snaps on and finds the Unreadable, alone,
+  // centre stage, arms folded, quietly sure of himself (a gold rim of light behind him). On "Unreadable" he unfolds and holds the book out
+  // to the viewer. Everything centred; a slow push-in; UNREADABLE under him, LINK IN BIO below.
   V.actions.m_book = function (tl, sc) {
-    const BE = wordAt(sc, 'become'), UN = wordAt(sc, 'unreadable'), k = V.pop(tl - BE, 0.26);
+    const BE = wordAt(sc, 'become'), UN = wordAt(sc, 'unreadable'), lit = V.clamp((tl - BE + 0.04) / 0.05);
+    const give = ease.inOut(seg(tl, UN, UN + 0.3)), X = 440;
+    const pose = alive(V.lerpPose(PO.cross, V.set(PO.present, 'hF', [34, -86]), give), tl, 1);
+    const s = V.St({ x: X, s: 1.22, face: 1, pose, expr: 'assured', beam: lit * 1.15, beamX: X + 50, beamW: 1.15, tint: 1 - lit });
+    const k = V.pop(tl - UN - 0.12, 0.22), push = ease.inOut(V.clamp(tl / sc.dur));
     return {
-      figs: [],
-      fg(g) {
-        glow(g, 540, 1150, 560, 'rgba(242,193,78,0.16)');
-        if (V.img.cover && k > 0) V.bookCover(g, V.img.cover, 540, 1150 + Math.sin(tl * 1.6) * 6, 720, k, -0.03);
-        text(g, 'LINK IN BIO', 540, 1600, 30, '#E8EAEE', { ls: '8px', alpha: ease.out(seg(tl, UN, UN + 0.3)) });
+      figs: lit > 0 ? [s] : [], cam: { z: 1 + 0.08 * push, y: -40 * push },
+      back(g) {
+        g.save(); g.fillStyle = `rgba(0,0,0,${(1 - 0.6 * lit).toFixed(3)})`; g.fillRect(-2000, -2000, 5100, 5500); g.restore();
+        if (lit > 0) { glow(g, 540, F - 340, 460, `rgba(242,193,78,${0.16 * lit})`); g.save(); g.strokeStyle = `rgba(242,193,78,${0.45 * lit})`; g.lineWidth = 3;
+          g.beginPath(); g.arc(540, F - 340, 300 + 6 * Math.sin(tl * 2), 0, 6.283); g.stroke(); g.restore(); }
+      },
+      front(g) {
+        if (k > 0) { const h = V.figPoint(s, 'hF'); V.bookCover(g, V.img.cover, h[0] + 70, h[1] - 40, 330, k, -0.05); }
+      },
+      overlay(g) {
+        const a = ease.out(seg(tl, UN, UN + 0.3));
+        if (lit > 0) { g.save(); g.globalAlpha = lit; V.drawLabels(g, 1, 0, 'steady', V.ep.labelY, V.ep.labelNames); g.restore(); }
+        text(g, 'LINK IN BIO', 540, 1640, 32, '#E8EAEE', { ls: '9px', alpha: a });
       },
     };
   };
