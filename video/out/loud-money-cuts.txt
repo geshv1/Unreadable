@@ -8,7 +8,6 @@ loud-money — scene transitions (34.6s @ 30fps)
 00:19.65  frame 590  loud
 00:23.17  frame 695  tax
 00:27.76  frame 833  quiz
-00:32.28  frame 968  book
 
 Cuts (whoosh starts ~0.16s before, bass hit on the cut):
   00:02.94  (2.94s, frame 88)  -> spends
@@ -18,4 +17,3 @@ Cuts (whoosh starts ~0.16s before, bass hit on the cut):
   00:19.65  (19.65s, frame 590)  -> loud
   00:23.17  (23.17s, frame 695)  -> tax
   00:27.76  (27.76s, frame 833)  -> quiz
-  00:32.28  (32.28s, frame 968)  -> book
