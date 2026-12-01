@@ -317,9 +317,9 @@
     p.hd = [(base.hd || [0, 0])[0] + 0.6, (base.hd || [0, 0])[1] + 0.6 * Math.abs(sn)]; return p;
   }
   // ─────────── 8 + 9 · ONE CONTINUOUS SHOT across the cut. Same stage and light in both scenes; everything runs on absolute time.
-  // After "…in my bio." the quiz card is pulled away to the right, and from the left the Unreadable walks into his own white light,
+  // Right after "quiz" the quiz card is pulled away to the right, and from the left the Unreadable walks into his own white light,
   // book held at his side, decelerating to a natural stop in the centre; on "Unreadable" he lifts the book to his chest, toward the viewer.
-  const FIN = { slide0: 31.9, slide1: 32.55, walk0: 31.8, walk1: 33.0, x0: -170, x1: 450, raise: 32.98, S: 1.2 };
+  const FIN = { slide0: 31.3, slide1: 31.95, walk0: 31.25, walk1: 32.55, x0: -170, x1: 450, raise: 32.98, S: 1.2 };   // he enters right after "quiz"
   function finale(T) {
     const card = ease.inOut(V.clamp((T - FIN.slide0) / (FIN.slide1 - FIN.slide0)));
     if (T < FIN.walk0) return { card, s: null, walk: 0 };
