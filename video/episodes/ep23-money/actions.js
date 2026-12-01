@@ -42,51 +42,75 @@
     g.fillStyle = '#121318'; g.beginPath(); g.arc(-20, 44, 4, 0, 6.283); g.fill();
     text(g, label, 6, 45, 20, col === RED ? WHITE : '#121318', { ls: '1px' }); g.restore();
   }
+  function bag(g, x, y, w, h, col, k) { if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k);
+    g.fillStyle = col; g.beginPath(); g.moveTo(-w / 2, -h); g.lineTo(w / 2, -h); g.lineTo(w / 2 + 6, 0); g.lineTo(-w / 2 - 6, 0); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(-w / 2, -h, w, 10); g.strokeStyle = '#121318'; g.lineWidth = 4; g.beginPath(); g.arc(0, -h, w * 0.22, Math.PI, 0); g.stroke(); g.restore(); }
+  function heart(g, x, y, s, a) { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.fillStyle = '#ff4d6d'; g.beginPath(); g.moveTo(0, 6);
+    g.bezierCurveTo(-14, -4, -8, -16, 0, -8); g.bezierCurveTo(8, -16, 14, -4, 0, 6); g.fill(); g.restore(); }
   // projector flicker: 0 → 1 with a stutter, like a big lamp catching
   const lampAt = (tl, t0) => { const d = tl - t0; return d < 0 ? 0 : d < 0.05 ? 1 : d < 0.09 ? 0.25 : d < 0.14 ? 1 : d < 0.17 ? 0.6 : 1; };
   const flashAt = (tl, t0) => (tl < t0 ? 0 : Math.exp(-(tl - t0) / 0.16));
 
-  // ─────────── 1 · HOOK "Two men. Two different worlds." — pitch black. The camera sits tight on the Reactive; on "Two" his projector
-  // bangs on in a flash that floods over him: bouncing, angry, throwing feints. On "men." the white one hits the Unreadable and the frame
-  // snaps open to both — the Unreadable controlled, serious, sure of himself, the whole scene. The stage + haze come up with the lights.
+  // ─────────── 1 · HOOK "Two men. Two different worlds." — pitch black. "Two": the red projector bangs on → the Reactive, bouncing, angry,
+  // feinting. "men.": the white one → the Unreadable (buzz cut), compact and controlled. Then the exchange: the Reactive throws a big
+  // right hand, the Unreadable sways back out of range and counters — the camera drops into slow motion as it lands (both projectors
+  // flare, a shockwave ring, floor dust), then time snaps back: the Reactive reels, the Unreadable resets his guard, quietly proud.
+  // Camera: one slow push from wide, drifting across the stage, with a small punch-in on the impact.
   V.actions.m_hook = function (tl, sc) {
     const onR = lampAt(tl, 0.1), onW = lampAt(tl, 0.38), fR = flashAt(tl, 0.1), fW = flashAt(tl, 0.38), amb = 0.45 * onR + 0.55 * onW;
+    // time warp: real time → action time, slow motion (×0.3) around the impact
+    const S0 = 1.36, SL = 0.5, RATE = 0.3, IMPACT = 1.46;
+    const at = tl < S0 ? tl : tl < S0 + SL ? S0 + (tl - S0) * RATE : S0 + SL * RATE + (tl - S0 - SL);
     const hop = (t, hz, h) => -Math.abs(Math.sin(t * Math.PI * hz)) * h;
-    // Reactive: hot bounce, edging in, a lunge feint at 0.75 s and a second, quicker one at 1.8 s
-    const rLean = Object.assign({}, PO.guard, { C: [4, -83], P: [-4, -51], fB: [-26, -5], fF: [18, -5], hB: [14, -76], hF: [26, -80], hd: [3, 1] });
-    const jab = Object.assign({}, PO.jab, { C: [9, -84], hd: [7, 2], hB: [10, -85], hF: [48, -88] });
-    const fe = Math.max(0, V.seg(tl, 0.72, 0.84) - V.seg(tl, 0.9, 1.08)), fe2 = Math.max(0, V.seg(tl, 1.78, 1.86) - V.seg(tl, 1.9, 2.04)), fk = ease.out(Math.max(fe, fe2 * 0.8));
-    let rp = V.lerpPose(rLean, jab, fk);
-    rp = V.shift(rp, Math.sin(tl * 19) * 1.5, hop(tl, 3.0, 7) * (1 - fk), true);
-    rp.hB = [rp.hB[0] + Math.sin(tl * 23) * 1.5, rp.hB[1] + Math.cos(tl * 19) * 1.5];
-    const rx = RX + 10 * Math.sin(tl * 4.6) + 14 * ease.out(V.seg(tl, 0.4, 1.6)) + 14 * fk;
-    // Unreadable: compact guard, slow rhythm, no flinch; the face stays controlled
-    let sp = Object.assign({}, PO.guard, { C: [-2, -84], P: [-6, -52], fB: [-24, -5], fF: [15, -5], hB: [12, -78], hF: [22, -82] });
-    sp = V.shift(sp, 0, hop(tl + 0.2, 1.9, 3.4), true);
-    const sx = SX - 6 * Math.sin(tl * 3.1 + 1) - 8 * ease.inOut(V.seg(tl, 1.0, 1.8));
-    const r = V.R({ x: rx, pose: rp, expr: fk > 0.25 ? 'shout' : 'angry', mouth: 0.3, beam: onR * (1 + 0.7 * fR), tint: 1 - onR, alpha: onR });
-    const st = V.St({ x: sx, pose: sp, expr: 'focus', beam: onW * (1 + 0.7 * fW), tint: 1 - onW, alpha: onW });
-    // camera: tight on the Reactive (punch on his flash) → snaps open to both on the second light → slow push
-    const open = ease.out(V.seg(tl, 0.38, 0.62)), punch = 0.07 * fR;
-    const z = V.lerp(1.5 + punch, 0.96, open) * (1 + 0.07 * ease.inOut(V.seg(tl, 0.62, sc.dur)));
-    const cx = V.lerp(RX - 540 + 10, 0, open), cy = V.lerp(-60, 0, open);
-    // nothing exists until its light hits it (pitch dark first frame)
-    return { figs: [onR > 0 ? r : null, onW > 0 ? st : null].filter(Boolean), cam: { z, x: cx, y: cy },
+    // ── Reactive: bounce + a quick feint (0.6), wind-up (0.95–1.1), the big right hand (1.1–1.24), eats the counter (1.46), reels, re-guards
+    const rG = Object.assign({}, PO.guard, { C: [4, -83], P: [-4, -51], fB: [-26, -5], fF: [18, -5], hB: [14, -76], hF: [26, -80], hd: [3, 1] });
+    const rFeint = Object.assign({}, rG, { C: [8, -84], hF: [40, -86], hd: [6, 2] });
+    const rWind = Object.assign({}, rG, { C: [-2, -84], P: [-6, -52], hF: [4, -84], hB: [16, -80], hd: [0, 1] });
+    const rPunch = Object.assign({}, rG, { C: [14, -82], P: [2, -51], fB: [-28, -5], fF: [26, -5], hF: [58, -88], hB: [12, -78], hd: [10, 3] });
+    const rHit = Object.assign({}, rG, { C: [-6, -84], P: [-6, -52], hF: [20, -70], hB: [6, -72], hd: [-9, -3] });
+    let rp = poseAt(at, [[0, rG], [0.58, rG], [0.66, rFeint], [0.76, rG], [0.95, rG], [1.1, rWind], [1.22, rPunch], [1.3, rPunch], [1.42, rG], [IMPACT, rHit], [1.62, rHit], [1.95, rG], [9, rG]]);
+    const busy = at > 0.9 && at < 1.9;
+    rp = V.shift(rp, busy ? 0 : Math.sin(at * 19) * 1.4, busy ? 0 : hop(at, 3.0, 6.5), true);
+    const rx = RX - 15 + 10 * Math.sin(at * 4.6) * (busy ? 0 : 1) + 46 * ease.inOut(V.seg(at, 1.08, 1.24)) - 36 * ease.out(V.seg(at, IMPACT, 1.62)) - 10 * ease.inOut(V.seg(at, 1.62, 2.2));
+    const rExpr = at < 1.05 ? (at > 0.6 && at < 0.78 ? 'shout' : 'angry') : at < IMPACT ? 'shout' : at < 1.9 ? 'shock' : 'angry';
+    // ── Unreadable: compact guard; sways back from the right hand (1.12–1.3), counters with a straight (1.32–1.46), resets; never rattled
+    const sG = Object.assign({}, PO.guard, { C: [-2, -84], P: [-6, -52], fB: [-24, -5], fF: [15, -5], hB: [12, -78], hF: [22, -82] });
+    const sBack = Object.assign({}, sG, { C: [-12, -82], P: [-8, -52], hd: [-6, 2], hB: [6, -80], hF: [16, -84] });
+    const sCounter = Object.assign({}, sG, { C: [8, -84], P: [-2, -52], fF: [20, -5], hF: [54, -90], hB: [10, -80], hd: [5, 1] });
+    let sp = poseAt(at, [[0, sG], [1.1, sG], [1.26, sBack], [1.32, sBack], [IMPACT, sCounter], [1.56, sCounter], [1.85, sG], [9, sG]]);
+    sp = V.shift(sp, 0, busy ? 0 : hop(at + 0.2, 1.9, 3.2), true);
+    const sx = SX + 25 - 5 * Math.sin(at * 3.1 + 1) * (busy ? 0 : 1) + 22 * ease.inOut(V.seg(at, 1.1, 1.28)) - 30 * ease.inOut(V.seg(at, 1.3, IMPACT)) + 8 * ease.inOut(V.seg(at, 1.6, 1.9));
+    const sExpr = at < 1.6 ? 'focus' : 'assured';
+    const hit = at >= IMPACT ? Math.exp(-(tl - (S0 + (IMPACT - S0) / RATE)) / 0.35) : 0;   // impact pulse (real time)
+    const r = V.R({ x: rx, pose: rp, expr: rExpr, mouth: 0.6, beam: onR * (1 + 0.7 * fR + 0.5 * hit), tint: 1 - onR });
+    const st = V.St({ x: sx, pose: sp, expr: sExpr, beam: onW * (1 + 0.7 * fW + 0.5 * hit), tint: 1 - onW });
+    // camera: slow push from wide with a lateral drift; a small punch-in + tilt on the impact
+    const push = ease.inOut(V.seg(tl, 0, sc.dur));
+    const z = (0.84 + 0.16 * push) * (1 + 0.07 * hit), cx = -40 + 60 * push, cy = -20 * push;
+    return { figs: [onR > 0 ? r : null, onW > 0 ? st : null].filter(Boolean), cam: { z, x: cx, y: cy, r: 0.018 * hit },
       back(g) { g.save(); g.fillStyle = `rgba(0,0,0,${(1 - amb).toFixed(3)})`; g.fillRect(-2000, -2000, 5100, 5500); g.restore();
-        glow(g, RX, F - 420, 520, `rgba(229,33,43,${(0.07 * onR).toFixed(3)})`); glow(g, SX, F - 420, 520, `rgba(235,240,255,${(0.06 * onW).toFixed(3)})`); },
-      front(g) {   // the flash: the light floods over the man it hits, then settles
-        g.save(); g.globalCompositeOperation = 'lighter';
+        glow(g, RX, F - 420, 520, `rgba(229,33,43,${(0.07 * onR + 0.05 * hit).toFixed(3)})`); glow(g, SX, F - 420, 520, `rgba(235,240,255,${(0.06 * onW + 0.05 * hit).toFixed(3)})`); },
+      front(g) {
+        g.save(); g.globalCompositeOperation = 'lighter';   // the projector flash floods over the man it hits
         if (fR > 0.01) glow(g, r.x, F - 300, 430, `rgba(255,110,110,${(0.55 * fR).toFixed(3)})`);
         if (fW > 0.01) glow(g, st.x, F - 300, 430, `rgba(255,255,255,${(0.55 * fW).toFixed(3)})`);
         g.restore();
+        if (at >= IMPACT && hit > 0.02) {   // the counter lands: shockwave ring + spark lines at the jaw, dust off the floor
+          const H = V.figPoint(r, 'H'), u = 1 - hit;
+          g.save(); g.strokeStyle = `rgba(255,255,255,${0.9 * hit})`; g.lineWidth = 6 * hit + 1; g.beginPath(); g.arc(H[0] + 20, H[1], 30 + 170 * u, 0, 6.283); g.stroke();
+          g.lineWidth = 4; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + 0.3, r0 = 40 + 120 * u, r1 = r0 + 40 * hit; g.beginPath(); g.moveTo(H[0] + 20 + Math.cos(a) * r0, H[1] + Math.sin(a) * r0); g.lineTo(H[0] + 20 + Math.cos(a) * r1, H[1] + Math.sin(a) * r1); g.stroke(); }
+          g.fillStyle = `rgba(200,200,210,${0.35 * hit})`; for (let k = 0; k < 10; k++) { const fx = (k < 5 ? r.x : st.x) + (k % 5 - 2) * 30 * (1 + u), fy = F - 6 - 30 * u * ((k * 7) % 3); g.beginPath(); g.arc(fx, fy, 6 + 10 * u, 0, 6.283); g.fill(); }
+          g.restore();
+        }
       },
-      fg: (g) => edges(g, 0.3 + 0.2 * ease.inOut(seg(tl, 0, sc.dur))),
-      overlay(g) { const a = ease.inOut(seg(tl, 0.9, 1.3)); if (a > 0) { g.save(); g.globalAlpha = a; V.drawLabels(g, V.cam.z, V.cam.px, null, V.ep.labelY, V.ep.labelNames); g.restore(); } },
+      fg: (g) => edges(g, 0.3 + 0.2 * push),
+      overlay(g) { const a = ease.inOut(seg(tl, 2.1, 2.5)); if (a > 0) { g.save(); g.globalAlpha = a; V.drawLabels(g, V.cam.z, V.cam.px, null, V.ep.labelY, V.ep.labelNames); g.restore(); } },
     };
   };
 
   // ─────────── 2 · "The first one spends to be seen." — a ring light, a phone filming him, price tags hanging off him; flashes on "seen"
   V.actions.m_spends = function (tl) {
+    tl += 0.24;   // the scene now starts on its sentence; beats stay on the words
     const r = V.R({ x: 600, s: 1.1, pose: alive(PO.selfie || PO.phoneUp || PO.phone, tl), expr: 'grin', mouth: 0.4 });
     return {
       figs: [r], cam: { z: 1.04 },
@@ -99,6 +123,8 @@
         const H = V.figPoint(r, 'hF'); V.phone(g, H[0], H[1] - 30, 0.15, 90, 'on', tl);
         const pts = [V.figPoint(r, 'hB'), V.figPoint(r, 'C'), V.figPoint(r, 'P'), V.figPoint(r, 'hF')], labs = ['$899', '$1,200', '$340', '$75'];
         pts.forEach((p, i) => tag(g, p[0] + (i % 2 ? 26 : -20), p[1] + 6, labs[i], V.pop(tl - 0.25 - i * 0.18, 0.2), Math.sin(tl * 3 + i) * 0.2, i === 1 ? RED : '#e8eaee'));
+        bag(g, 760, F, 70, 90, RED, V.pop(tl - 0.3, 0.2)); bag(g, 840, F, 60, 74, '#e8eaee', V.pop(tl - 0.45, 0.2)); bag(g, 905, F, 76, 104, GOLD, V.pop(tl - 0.6, 0.2));
+        for (let i = 0; i < 7; i++) { const u = ((tl - 0.3) * 0.9 + i / 7) % 1; if (tl < 0.3) break; heart(g, H[0] + 30 + Math.sin(i * 2 + tl * 3) * 30, H[1] - 60 - u * 260, 1.3 + (i % 3) * 0.3, (1 - u) * 0.9); }
         g.save(); g.fillStyle = Math.sin(tl * 8) > 0 ? RED : '#5a1a1e'; V.roundRect(g, 120, F - 760, 150, 52, 26); g.fill(); text(g, '● REC', 195, F - 734, 24, WHITE, { ls: '4px' }); g.restore();
         if (tl > 1.6) for (let i = 0; i < 3; i++) { const u = (tl - 1.6 - i * 0.14) / 0.25; if (u < 0 || u > 1) continue;
           const x = [820, 300, 900][i], y = [F - 640, F - 300, F - 260][i]; g.save(); g.globalCompositeOperation = 'lighter'; glow(g, x, y, 160, `rgba(255,255,255,${(1 - u) * 0.8})`); g.restore(); }
@@ -109,23 +135,26 @@
   // ─────────── 3 · "New watch. New car. New debt. It's all for the audience." — a gold watch snaps on, car keys spin, then a DEBT
   // ball-and-chain slams onto his ankle; "the audience": a row of dark heads with phones up, filming him
   V.actions.m_items = function (tl) {
+    tl += 0.23;   // the scene now starts on its sentence; beats stay on the words
     const W = 0.5, C = 1.42, D = 2.45, A = 3.35;
     const pose = tl < C ? PO.flex || PO.stand : tl < D ? PO.wave || PO.stand : tl < A ? PO.flinch || PO.stand : PO.selfie || PO.phone;
     const r = V.R({ x: 480, s: 1.15, pose: alive(pose, tl), expr: tl < D ? 'grin' : tl < A ? 'nervous' : 'grin', mouth: 0.5 });
     return {
       figs: [r], shake: tl > D && tl < D + 0.12 ? 9 : 0,
-      back(g) { const k = V.pop(tl - C, 0.22); if (k > 0) { glow(g, 820, F - 260, 300, 'rgba(242,193,78,0.12)'); V.icon(g, 'car', 820, F - 200, 2.6 * k, 0.9); } },
+      back(g) { const k = V.pop(tl - C, 0.22); if (k > 0) { glow(g, 820, F - 260, 300, 'rgba(242,193,78,0.12)'); V.icon(g, 'car', 820, F - 200, 2.6 * k, 0.9); tag(g, 900, F - 330, '$640/mo', k * 1.2, Math.sin(tl * 2.6) * 0.12); } },
       front(g) {
         const wk = V.pop(tl - W, 0.18); if (wk > 0) { const h = V.figPoint(r, 'hF'); g.save(); g.translate(h[0], h[1] + 6); g.scale(wk, wk);
           g.fillStyle = '#8a6a1c'; g.fillRect(-14, -26, 28, 52); g.fillStyle = GOLD; g.beginPath(); g.arc(0, 0, 18, 0, 6.283); g.fill(); g.fillStyle = '#16171d'; g.beginPath(); g.arc(0, 0, 12, 0, 6.283); g.fill();
           g.strokeStyle = GOLD; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -8); g.moveTo(0, 0); g.lineTo(6, 2); g.stroke();
+          g.restore(); g.save(); tag(g, h[0] + 40, h[1] - 60, '$899', V.pop(tl - W - 0.1, 0.2) * 1.2, Math.sin(tl * 3) * 0.15); g.restore(); g.save(); g.translate(h[0], h[1] + 6); g.scale(wk, wk);
           if (tl < W + 0.5) { g.globalCompositeOperation = 'lighter'; glow(g, 8, -8, 60, `rgba(255,230,160,${0.8 * (1 - (tl - W) / 0.5)})`); } g.restore(); }
         if (tl > C) { const h = V.figPoint(r, 'hB'), a = tl * 14; g.save(); g.translate(h[0], h[1]); g.strokeStyle = '#c9ccd4'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 14, 0, 6.283); g.stroke();
           for (const o of [0, Math.PI]) { g.save(); g.rotate(a + o); g.fillStyle = o ? '#9a9da7' : '#16171d'; V.roundRect(g, 10, -9, 46, 18, 6); g.fill(); g.restore(); } g.restore(); }
         if (tl > D) { const f = V.figPoint(r, 'fB'), u = ease.out(V.clamp((tl - D) / 0.14)), bx = f[0] + 250, by = F - 46;
           g.save(); g.strokeStyle = '#6a6e7c'; g.lineWidth = 6; for (let i = 0; i <= 7; i++) { const q = i / 7; g.beginPath(); g.ellipse(V.lerp(f[0], bx, q), V.lerp(f[1] - 10, by - 10, q) + Math.sin(q * Math.PI) * 18, 12, 7, i % 2 ? 0 : 1.4, 0, 6.283); g.stroke(); }
           g.fillStyle = '#111217'; g.beginPath(); g.arc(bx, by - (1 - u) * 260, 52, 0, 6.283); g.fill(); g.strokeStyle = '#3a3c48'; g.lineWidth = 4; g.stroke();
-          text(g, 'DEBT', bx, by - (1 - u) * 260 + 2, 26, RED, { ls: '3px' }); g.restore(); }
+          text(g, 'DEBT', bx, by - (1 - u) * 260 + 2, 26, RED, { ls: '3px' }); g.restore();
+          if (u >= 1) tag(g, bx + 40, by - 70, '-$18,400', V.pop(tl - D - 0.2, 0.2) * 1.2, -0.1, RED); }
       },
       fg(g) {   // the audience: dark heads in the foreground, phones raised, screens lit
         const k = ease.out(seg(tl, A - 0.05, A + 0.35)); if (k <= 0) return;
@@ -140,11 +169,17 @@
   // ─────────── 4 · "So he earns more, and keeps nothing. His salary pays for the act." — a SALARY tank fills, then drains through a
   // pipe into a funnel labelled THE ACT (watch, car, plane, cash flying in); under him: SAVED $0
   V.actions.m_earns = function (tl) {
+    tl += 0.23;   // the scene now starts on its sentence; beats stay on the words
     const fill = ease.inOut(seg(tl, 0.6, 1.25)) - ease.inOut(seg(tl, 1.55, 2.4)), ACT = 3.95;
     const r = V.R({ x: 300, s: 1.05, pose: alive(tl < 1.5 ? PO.stand : PO.shrug, tl), expr: tl < 1.5 ? 'grin' : tl < 3 ? 'nervous' : 'shame' });
     return {
       figs: [r],
       front(g) {
+        { const k = V.pop(tl - 0.3, 0.2), tear = ease.in(V.clamp((tl - 1.3) / 0.6)); if (k > 0) { g.save(); g.translate(900, 700); g.scale(k, k);
+          g.fillStyle = '#e8eaee'; V.roundRect(g, -70, -70, 140, 150, 10); g.fill(); g.fillStyle = RED; V.roundRect(g, -70, -70, 140, 38, 10); g.fill(); g.fillRect(-70, -44, 140, 12);
+          text(g, 'PAYDAY', 0, -51, 20, WHITE, { ls: '3px' }); text(g, '1', 0, 22, 62, '#121318');
+          if (tear > 0) { g.save(); g.translate(60 * tear, 300 * tear); g.rotate(0.8 * tear); g.globalAlpha = 1 - tear; g.fillStyle = '#d8d9de'; V.roundRect(g, -70, -32, 140, 112, 8); g.fill(); g.restore(); }
+          g.restore(); } }
         const tx = 640, top = F - 600, h = 520;
         g.save(); g.fillStyle = 'rgba(12,13,18,0.9)'; V.roundRect(g, tx - 85, top, 170, h, 20); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; g.stroke();
         const lv = Math.max(0, fill) * (h - 20); const lg = g.createLinearGradient(0, top + h - lv, 0, top + h); lg.addColorStop(0, '#f6d27a'); lg.addColorStop(1, '#c9952b');
@@ -168,6 +203,7 @@
   // ─────────── 5 · "The second one buys nothing to impress. Not cheap. Just quiet." — the Unreadable alone; a scanner finds NO LABELS;
   // a CHEAP tag pops up and is struck through; "Just quiet": a gold ring, a small, assured nod
   V.actions.m_second = function (tl) {
+    tl += 0.23;   // the scene now starts on its sentence; beats stay on the words
     const s = V.St({ x: 540, s: 1.15, face: -1, pose: alive(PO.stand, tl, 1), expr: tl < 3.9 ? 'focus' : 'assured' });
     if (tl > 4.0 && tl < 4.5) s.pose.hd = [s.pose.hd[0], s.pose.hd[1] + 2.5 * Math.sin(seg(tl, 4.0, 4.5) * Math.PI)];
     return {
@@ -176,6 +212,11 @@
       front(g) {
         const a = ease.out(seg(tl, 0.3, 0.6)) * (1 - ease.inOut(seg(tl, 2.7, 3.0)));
         if (a > 0) scan(g, s, seg(tl, 0.35, 2.6), tl > 1.9 ? 'NO LABELS' : 'SCANNING…', '#9fd3ff', a);
+        { const k = V.pop(tl - 0.6, 0.2); if (k > 0) { const jx = 230, jy = F - 150; g.save(); g.translate(jx, jy); g.scale(k, k);
+          g.strokeStyle = '#3b3e4a'; g.lineWidth = 8; g.beginPath(); g.moveTo(-50, 0); g.lineTo(-60, 150); g.moveTo(50, 0); g.lineTo(60, 150); g.stroke(); g.fillStyle = '#2a2c35'; g.fillRect(-70, -8, 140, 14);
+          const n = Math.min(9, Math.floor(V.clamp((tl - 0.8) / 4) * 9)); for (let i = 0; i < n; i++) coin(g, (i % 3 - 1) * 20, -24 - Math.floor(i / 3) * 18, 14, 1, 0.6);
+          g.strokeStyle = 'rgba(220,235,255,0.6)'; g.lineWidth = 4; V.roundRect(g, -48, -120, 96, 112, 18); g.stroke(); g.fillStyle = 'rgba(220,235,255,0.08)'; g.fill();
+          g.fillStyle = '#6a6e7c'; g.fillRect(-36, -132, 72, 14); text(g, 'SAVINGS', 0, 30, 18, '#9a9da7', { ls: '4px' }); g.restore(); } }
         const c = V.pop(tl - 3.0, 0.2), st = ease.out(seg(tl, 3.3, 3.55)), cf = 1 - ease.inOut(seg(tl, 3.85, 4.15));
         if (c > 0 && cf > 0) { g.save(); g.globalAlpha = cf; tag(g, 800, F - 480, 'CHEAP', c * 1.6, -0.12, '#e8eaee');
           if (st > 0) { g.strokeStyle = RED; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(720, F - 380); g.lineTo(720 + 170 * st, F - 450); g.stroke(); } g.restore(); }
@@ -188,18 +229,23 @@
   // ─────────── 6 · "Loud money disappears. Quiet money grows." — side by side: the Reactive's coins burst out and vanish; the
   // Unreadable's coins drop in silently and stack into a growing gold column
   V.actions.m_loud = function (tl) {
+    tl += 0.3;   // the scene now starts on its sentence; beats stay on the words
     const r = V.R({ x: RX, pose: alive(tl < 0.4 ? PO.stand : PO.shrug, tl), expr: tl < 0.4 ? 'grin' : 'shame' });
     const s = V.St({ x: SX - 40, pose: alive(PO.stand, tl, 1), expr: tl > 2.2 ? 'assured' : 'focus' });
     return {
       figs: [r, s],
       front(g) {
-        const H = V.figPoint(r, 'C'), rnd = V.rng(3);
+        const mh = V.figPoint(r, 'hF'), mk = V.pop(tl - 0.25, 0.18);
+        if (mk > 0) { g.save(); g.translate(mh[0], mh[1]); g.rotate(-0.5); g.scale(mk, mk); g.fillStyle = RED; g.beginPath(); g.moveTo(0, -12); g.lineTo(80, -40); g.lineTo(80, 40); g.lineTo(0, 12); g.closePath(); g.fill();
+          g.fillStyle = '#e8eaee'; g.beginPath(); g.ellipse(80, 0, 10, 40, 0, 0, 6.283); g.fill(); g.fillStyle = '#16171d'; g.fillRect(-26, -12, 28, 24); g.restore(); }
+        const H = mk > 0 ? [mh[0] + 60, mh[1] - 50] : V.figPoint(r, 'C'), rnd = V.rng(3);
         for (let i = 0; i < 16; i++) { const t0 = 0.35 + rnd() * 0.5, d = tl - t0; if (d < 0) continue; const vx = (rnd() - 0.5) * 900, vy = -500 - rnd() * 500;
           const x = H[0] + vx * d, y = H[1] + vy * d + 900 * d * d, a = Math.max(0, 1 - d / 0.9); if (a > 0) coin(g, x, y, 18, a, tl * 9 + i); }
         const n = Math.floor(V.clamp((tl - 2.0) / 1.2) * 14), bx = SX + 140;
         for (let i = 0; i < n; i++) coin(g, bx, F - 18 - i * 16, 26, 1, 0);
         if (tl > 2.0 && n < 14) { const d = ((tl - 2.0) * 14 / 1.2) % 1; coin(g, bx, V.lerp(F - 600, F - 18 - n * 16, ease.in(d)), 26, 1, 0); }
         if (n > 0) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, bx, F - n * 8, 120 + n * 6, 'rgba(242,193,78,0.18)'); g.restore(); }
+        if (n > 6) { const k = V.pop(tl - 2.7, 0.2); g.save(); g.translate(bx + 10, F - 18 - n * 16 - 70); g.scale(k, k); g.fillStyle = 'rgba(8,10,16,0.85)'; V.roundRect(g, -70, -26, 140, 52, 10); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 2; g.stroke(); text(g, '▲ +8% / yr', 0, 1, 22, GOLD, { ls: '2px' }); g.restore(); }
       },
     };
   };
@@ -207,7 +253,8 @@
   // ─────────── 7 · "Buying to impress is a tax on insecurity. Stop paying it." — a receipt prints beside him: the purchases, then the
   // line INSECURITY TAX in red; on "Stop paying it." the receipt is torn in half and falls away
   V.actions.m_tax = function (tl) {
-    const TAX = 1.6, RIP = 3.25;
+    tl += 0.27;   // the scene now starts on its sentence; beats stay on the words
+    const TAX = 1.6, RIP = 3.25;   // insecurity → stamped PAID (2.6) → torn
     const r = V.R({ x: 330, s: 1.1, pose: alive(tl < RIP ? PO.stand : PO.flinch || PO.stand, tl), expr: tl < TAX ? 'neutral' : tl < RIP ? 'nervous' : 'shock' });
     const rows = [['NEW WATCH', '$899'], ['CAR / MONTH', '$640'], ['DESIGNER FIT', '$420'], ['BOTTLE SERVICE', '$300']];
     return {
@@ -223,11 +270,14 @@
             g.textAlign = 'left'; g.fillText(a, -W / 2 + 22, y); g.textAlign = 'right'; g.fillText(b, W / 2 - 22, y); g.restore(); });
           if (tl > TAX && len > 420) { const k = V.pop(tl - TAX, 0.2); g.save(); g.translate(0, 360); g.scale(k, k); g.fillStyle = RED; g.fillRect(-W / 2 + 12, -30, W - 24, 60);
             text(g, 'INSECURITY TAX', 0, 1, 28, WHITE, { ls: '3px' }); g.restore(); }
+          if (tl > 2.57) { g.save(); g.translate(60, 360); g.rotate(-0.18); g.strokeStyle = RED; g.lineWidth = 5; V.roundRect(g, -80, -34, 160, 68, 8); g.stroke(); text(g, 'PAID', 0, 2, 42, RED, { ls: '6px', alpha: 0.9 }); g.restore(); }
           if (len > 520) { g.save(); g.strokeStyle = '#2a2c35'; g.setLineDash([6, 6]); g.lineWidth = 2; g.beginPath(); g.moveTo(-W / 2 + 20, 440); g.lineTo(W / 2 - 20, 440); g.stroke(); g.restore();
             g.save(); g.font = `800 26px ${V.FONT.sans}`; g.fillStyle = '#121318'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText('TOTAL', -W / 2 + 22, 490); g.textAlign = 'right'; g.fillText('EVERYTHING', W / 2 - 22, 490); g.restore(); }
           g.restore();
         };
         if (rip <= 0) draw(-W / 2 - 20, W / 2 + 20, 0, 0, 0);
+        if (rip <= 0 && tl > 2.45) { const d = tl - 2.45, down = d < 0.12 ? ease.in(d / 0.12) : 1, lift = ease.out(V.clamp((d - 0.25) / 0.3));
+          g.save(); g.translate(x + 60, top + 360 - 300 * (1 - down) - 260 * lift); g.fillStyle = '#5a3a2a'; V.roundRect(g, -22, -150, 44, 110, 12); g.fill(); g.fillStyle = '#2a2c35'; g.fillRect(-70, -44, 140, 40); g.fillStyle = '#8a1a24'; g.fillRect(-64, -6, 128, 10); g.restore(); }
         else { draw(-W / 2 - 20, 0, -60 * rip, 520 * rip, -0.5 * rip); draw(0, W / 2 + 20, 60 * rip, 560 * rip, 0.55 * rip); }
       },
     };
@@ -267,6 +317,7 @@
   // ─────────── 8 · "Want to know which buttons you're showing? Take the free quiz in my bio." — the quiz card, alive; its four types
   // glow like buttons on "buttons", then the selector scans; the button pulses on "Take the free quiz"
   V.actions.m_quiz = function (tl) {
+    tl += 0.31;   // the scene now starts on its sentence; beats stay on the words
     const k = V.pop(tl - 0.1, 0.24), scan = tl < 1.4 ? -1 : tl < 2.2 ? 9 : Math.floor((tl - 2.2) / 0.2) % 4;
     return {
       figs: [],
@@ -290,6 +341,7 @@
 
   // ─────────── 9 · "Become Unreadable." — the book, alone, in a gold light; held a beat after the voice
   V.actions.m_book = function (tl) {
+    tl += 0.18;   // the scene now starts on its sentence; beats stay on the words
     const k = V.pop(tl - 0.15, 0.26);
     return {
       figs: [],

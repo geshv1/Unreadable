@@ -17,6 +17,7 @@ V.EPISODE = {
  "grid": true,
  "gridBoost": 0.9,
  "labels": false,
+ "steadyHair": "buzz",
  "labelNames": {
   "reactive": "REACTIVE",
   "steady": "UNREADABLE"
@@ -50,7 +51,7 @@ V.EPISODE = {
  "scenes": [
   {
    "id": "hook",
-   "dur": 2.7,
+   "dur": 2.94,
    "set": "stage",
    "action": "m_hook",
    "labels": false,
@@ -60,7 +61,7 @@ V.EPISODE = {
   },
   {
    "id": "spends",
-   "dur": 2.25,
+   "dur": 2.24,
    "set": "stage",
    "action": "m_spends"
   },
@@ -78,32 +79,32 @@ V.EPISODE = {
   },
   {
    "id": "second",
-   "dur": 5.05,
+   "dur": 5.12,
    "set": "stage",
    "action": "m_second"
   },
   {
    "id": "loud",
-   "dur": 3.55,
+   "dur": 3.52,
    "set": "stage",
    "action": "m_loud",
    "labels": true
   },
   {
    "id": "tax",
-   "dur": 4.55,
+   "dur": 4.59,
    "set": "stage",
    "action": "m_tax"
   },
   {
    "id": "quiz",
-   "dur": 4.65,
+   "dur": 4.52,
    "set": "stage",
    "action": "m_quiz"
   },
   {
    "id": "book",
-   "dur": 2.5,
+   "dur": 2.32,
    "set": "stage",
    "action": "m_book"
   }
@@ -124,7 +125,7 @@ V.EPISODE = {
    ],
    "style": "serif",
    "accent": "#E5212B",
-   "end": 2.68,
+   "end": 2.92,
    "size": 80
   },
   {
@@ -144,7 +145,7 @@ V.EPISODE = {
    ],
    "style": "underline",
    "accent": "#E5212B",
-   "end": 4.93,
+   "end": 5.16,
    "size": 74
   },
   {
@@ -181,7 +182,7 @@ V.EPISODE = {
    ],
    "style": "quote",
    "accent": "#E5212B",
-   "end": 9.58,
+   "end": 9.81,
    "size": 80
   },
   {
@@ -220,7 +221,7 @@ V.EPISODE = {
    ],
    "style": "underline",
    "accent": "#E5212B",
-   "end": 14.28,
+   "end": 14.51,
    "size": 78
   },
   {
@@ -257,7 +258,7 @@ V.EPISODE = {
    ],
    "style": "dissolve",
    "accent": "#F5B942",
-   "end": 19.33,
+   "end": 19.63,
    "size": 86
   },
   {
@@ -289,7 +290,7 @@ V.EPISODE = {
    ],
    "style": "stack",
    "accent": "#F5B942",
-   "end": 22.88
+   "end": 23.15
   },
   {
    "at": 23.195,
@@ -325,7 +326,7 @@ V.EPISODE = {
    ],
    "style": "serif",
    "accent": "#E5212B",
-   "end": 27.43,
+   "end": 27.74,
    "size": 100
   },
   {
@@ -344,10 +345,10 @@ V.EPISODE = {
    "red": [
     "spending?"
    ],
-   "style": "quote",
+   "style": "serif",
    "accent": "#F5B942",
    "end": 30.32,
-   "size": 64
+   "size": 66
   },
   {
    "at": 30.34,
@@ -367,7 +368,7 @@ V.EPISODE = {
    ],
    "style": "underline",
    "accent": "#E5212B",
-   "end": 32.08,
+   "end": 32.26,
    "size": 64
   },
   {
@@ -405,6 +406,16 @@ V.EPISODE = {
    "args": {
     "seed": 41,
     "pan": 0.35
+   }
+  },
+  {
+   "scene": "hook",
+   "at": 1.62,
+   "id": "punch",
+   "gain": -9,
+   "args": {
+    "seed": 42,
+    "pan": 0.1
    }
   }
  ]
