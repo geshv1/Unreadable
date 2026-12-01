@@ -61,14 +61,14 @@
   },
   {
    "scene": "hook",
-   "at": 1.62,
+   "at": 1.96,
    "id": "punch",
    "gain": -9,
    "args": {
     "seed": 42,
     "pan": 0.1
    },
-   "t": 1.62
+   "t": 1.96
   }
  ],
  "voiceover": {
