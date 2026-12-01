@@ -76,7 +76,7 @@
     let rp = V.shift(Object.assign({}, PO.guard, { C: [4, -83], P: [-4, -51], fB: [-26, -5], fF: [18, -5], hB: [14, -76], hF: [26, -80], hd: [3, 1] }), Math.sin(tl * 19) * 1.4, hop(tl, 2.8, 6), true);
     let sp = V.shift(Object.assign({}, PO.guard, { C: [-2, -84], P: [-6, -52], fB: [-24, -5], fF: [15, -5], hB: [12, -78], hF: [22, -82] }), 0, hop(tl + 0.2, 1.9, 3.5), true);
     return { figs: [V.R({ x: RX + 10 * Math.sin(tl * 4.4), pose: rp, expr: 'angry' }), V.St({ x: SX - 6 * Math.sin(tl * 3.1), pose: sp, expr: tl > 1.2 ? 'assured' : 'focus' })],
-      fg: (g) => edges(g, 0.5 + 0.3 * ease.inOut(seg(tl, 0, sc.dur))) };
+      fg: (g) => edges(g, 0.3 + 0.2 * ease.inOut(seg(tl, 0, sc.dur))) };
   };
 
   // ─────────── 2 · "The first one shows everything." — the Reactive alone in a glass display case, a red LIVE light;
