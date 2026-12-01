@@ -48,6 +48,7 @@
     g.fillStyle = fg; g.fillRect(-400, V.FLOOR, W + 800, H - V.FLOOR + 700);
     if (!gridCache) gridCache = buildGrid();
     if (!(V.ep && V.ep.grid === false)) g.drawImage(gridCache, 0, V.FLOOR);
+    if (V.ep && V.ep.gridBoost) { g.save(); g.globalAlpha = V.ep.gridBoost; g.globalCompositeOperation = 'lighter'; g.drawImage(gridCache, 0, V.FLOOR); g.restore(); }   // a brighter floor grid (ep.gridBoost 0..1)
     g.strokeStyle = '#34363f'; g.lineWidth = 2.5;
     g.beginPath(); g.moveTo(-200, V.FLOOR); g.lineTo(W + 200, V.FLOOR); g.stroke();
   };

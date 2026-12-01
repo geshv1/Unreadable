@@ -33,7 +33,6 @@
       g.fillStyle = 'rgba(255,255,255,0.05)'; g.beginPath(); g.moveTo(120, 760); g.lineTo(260, 760); g.lineTo(60, 1180); g.lineTo(-80, 1180); g.closePath(); g.fill();
       g.beginPath(); g.moveTo(820, 760); g.lineTo(880, 760); g.lineTo(680, 1180); g.lineTo(620, 1180); g.closePath(); g.fill();
       for (const [x, r] of [[1290, 70], [1290, 52], [1290, 38]]) { g.strokeStyle = '#3a4250'; g.lineWidth = 14; g.beginPath(); g.arc(x, 1150 - r * 2.2, r, 0, 6.283); g.stroke(); }
-      g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 2; for (let x = -1400; x < 2500; x += 120) { g.beginPath(); g.moveTo(x, F); g.lineTo(x + (x - 540) * 0.5, F + 260); g.stroke(); }
     } else if (kind === 'room') {    // 5:58 a.m. — deep blue window, the city still asleep, a radiator
       { const sk = g.createLinearGradient(0, 200, 0, F); sk.addColorStop(0, '#07080c'); sk.addColorStop(1, '#0e1220'); g.fillStyle = sk; g.fillRect(L, TOP, Wd, F - TOP); }
       const wx = 640, wy = 640, ww = 380, wh = 420;
@@ -53,7 +52,6 @@
       g.save(); g.filter = 'blur(18px)'; const fl = g.createLinearGradient(0, 530, 0, F); fl.addColorStop(0, 'rgba(225,235,255,0.24)'); fl.addColorStop(1, 'rgba(225,235,255,0.04)');
       g.fillStyle = fl; g.beginPath(); g.moveTo(1110, 530); g.lineTo(1260, 530); g.lineTo(980, F); g.lineTo(380, F); g.closePath(); g.fill(); g.restore();
       g.fillStyle = '#f1f4ff'; g.shadowColor = '#dfe8ff'; g.shadowBlur = 40; g.fillRect(1110, 520, 150, 12); g.shadowBlur = 0;
-      g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = 5; g.beginPath(); g.moveTo(L, F + 120); g.lineTo(L + Wd, F + 120); g.moveTo(540, F); g.lineTo(540, F + 400); g.stroke();
     } else if (kind === 'roof') {    // rooftop at sunrise: a warm sky, the city skyline, the sun coming up between them
       const sk = g.createLinearGradient(0, 200, 0, 1150); sk.addColorStop(0, '#07060c'); sk.addColorStop(0.5, '#3a2236'); sk.addColorStop(1, '#c46a3c'); g.fillStyle = sk; g.fillRect(L, TOP, Wd, 1150 - TOP);
       const sy = 1110 - 120 * t; const sg = g.createRadialGradient(540, sy, 20, 540, sy, 520); sg.addColorStop(0, 'rgba(255,200,120,0.55)'); sg.addColorStop(1, 'rgba(255,170,100,0)'); g.fillStyle = sg; g.fillRect(L, 300, Wd, 900);
@@ -66,8 +64,11 @@
       for (let x = L; x < L + Wd; x += 60) { g.lineWidth = 3; g.beginPath(); g.moveTo(x, 1150); g.lineTo(x, 1220); g.stroke(); }
       g.beginPath(); g.moveTo(L, 1220); g.lineTo(L + Wd, 1220); g.stroke();
     }
+    if (kind !== 'room') stars(g, t, kind === 'roof' ? 760 : F - 40);   // the Ep. 2 star dust, over every place
     g.restore();
   }
+  const STARS = (() => { const r = V.rng(77), a = []; for (let i = 0; i < 190; i++) a.push([L + r() * Wd, -500 + r() * 1900, 1.2 + r() * 2.6, 0.18 + r() * 0.34, r() * 6.28]); return a; })();
+  function stars(g, t, maxY) { g.save(); g.fillStyle = '#c9ccd6'; for (const [x, y, rad, o, ph] of STARS) { if (y > maxY) continue; g.globalAlpha = o * (0.75 + 0.25 * Math.sin(t * 1.3 + ph)); g.beginPath(); g.arc(x, y, rad, 0, 6.283); g.fill(); } g.restore(); }
 
   // ─────────────────────────────── HOOK — both square up on their toes; one twitchy, one compact
   // Hook (2.3 s): they square up. Reactive irritated → a snarl; Unreadable focused → quietly assured. Slow dramatic push-in, edges sink to black.
@@ -77,7 +78,7 @@
     r.pose = low(r.pose, 5, 15); st.pose = low(st.pose, 5, 14);
     r.expr = tl > 0.8 && tl < 1.35 ? 'shout' : 'angry'; r.mouth = 0.25;
     st.expr = tl > 1.4 ? 'assured' : 'focus';
-    o.fg = (g) => edges(g, 0.75 + 0.25 * ease.inOut(seg(tl, 0, sc.dur)));
+    o.fg = (g) => edges(g, 0.5 + 0.3 * ease.inOut(seg(tl, 0, sc.dur)));
     return o;
   };
   function edges(g, a) {   // screen space: black closing in from every edge

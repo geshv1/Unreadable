@@ -1,0 +1,7 @@
+ep21-preview-floor — scene transitions (5s @ 30fps)
+
+00:00.00  frame   0  hook
+00:02.30  frame  69  day1
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:02.30  (2.30s, frame 69)  -> day1

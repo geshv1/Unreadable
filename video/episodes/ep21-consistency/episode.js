@@ -10,7 +10,7 @@ V.EPISODE = {
   title: 'reactive-vs-unreadable-consistency',
   fps: 30, width: 1080, height: 1920,
   vignette: 0.92, zoom: 0.9, labelNames: { reactive: 'REACTIVE', steady: 'UNREADABLE' }, labels: false,   // labels only in the hook + DAY 365 smooth: 0.045,
-  stars: false, dust: false, grid: false,
+  stars: true, dust: true, grid: true, gridBoost: 0.9,
   hq: { motionBlur: 5, shutter: 0.55, bloom: 0.25 },
   loudness: { lufs: -14, tp: -1.5 },
   assets: { cover: 'assets/cover-unreadable.jpg' },
