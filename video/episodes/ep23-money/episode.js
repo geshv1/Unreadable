@@ -104,15 +104,9 @@ V.EPISODE = {
   },
   {
    "id": "quiz",
-   "dur": 4.52,
+   "dur": 6.84,
    "set": "stage",
    "action": "m_quiz"
-  },
-  {
-   "id": "book",
-   "dur": 2.32,
-   "set": "stage",
-   "action": "m_book"
   }
  ],
  "narration": [
@@ -374,7 +368,7 @@ V.EPISODE = {
    ],
    "style": "underline",
    "accent": "#E5212B",
-   "end": 32.26,
+   "end": 32.281,
    "size": 64
   },
   {

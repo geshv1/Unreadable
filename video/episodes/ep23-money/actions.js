@@ -319,18 +319,18 @@
   // ─────────── 8 + 9 · ONE CONTINUOUS SHOT across the cut. Same stage and light in both scenes; everything runs on absolute time.
   // Right after "quiz" the quiz card is pulled away to the right, and from the left the Unreadable walks into his own white light,
   // book held at his side, decelerating to a natural stop in the centre; on "Unreadable" he lifts the book to his chest, toward the viewer.
-  const FIN = { slide0: 31.3, slide1: 31.95, walk0: 31.25, walk1: 32.45, x0: -170, x1: 230, raise: 32.96, S: 1.2 };   // enters after "quiz", stops left of centre, points up on "Unreadable"   // he enters right after "quiz"
+  const FIN = { slide0: 31.3, slide1: 31.95, walk0: 31.25, walk1: 32.45, x0: -170, x1: 220, raise: 32.9, S: 1.2 };   // enters after "quiz", stops left of centre, points up on "Unreadable"   // he enters right after "quiz"
   function finale(T) {
     const card = ease.inOut(V.clamp((T - FIN.slide0) / (FIN.slide1 - FIN.slide0)));
     if (T < FIN.walk0) return { card, s: null, walk: 0 };
     const u = V.clamp((T - FIN.walk0) / (FIN.walk1 - FIN.walk0)), dist = (FIN.x1 - FIN.x0) * (1 - Math.pow(1 - u, 2.2));   // walks in, eases to a stop
     const x = FIN.x0 + dist, moving = u < 1, A = 9 * (moving ? Math.min(1, (1 - u) * 3 + 0.25) : 0);
     const hold = Object.assign({}, PO.stand, { hF: [6, -50], hB: [-3, -50], eF: [0.3, 1], eB: [0.3, 1] });                      // arms relaxed
-    const show = Object.assign({}, PO.stand, { hF: [30, -138], hB: [-3, -50], eF: [0.2, -0.4], eB: [0.3, 1], C: [1, -89], hd: [1, -1] });   // points up at the book
-    const r = ease.out(V.clamp((T - FIN.raise + 0.05) / 0.28));
+    const show = Object.assign({}, PO.stand, { C: [3, -89], P: [-1, -56], hF: [55, -101], hB: [-3, -50], eF: [0.15, 1], eB: [0.3, 1], hd: [2, -0.5] });   // presents the book: arm out toward it, just under his chin line so the face stays clear
+    const r = V.clamp((T - FIN.raise) / 0.6), rr = r * r * (3 - 2 * r) + 0.04 * Math.sin(Math.PI * r) * (r > 0.6 ? 1 : 0);   // smooth, human: eases in and settles
     let pose = moving ? gait(hold, dist * Math.PI / 2 / (9 * 4.3 * FIN.S), A) : alive(hold, T, 1);
-    pose = V.lerpPose(pose, alive(show, T, 1), r);
-    const s = V.St({ x, s: FIN.S, face: 1, pose, expr: 'assured', beam: 0.4 + 0.75 * u, beamX: x + 40, beamW: 1.1 });
+    pose = V.lerpPose(pose, alive(show, T, 1), Math.min(1, rr));
+    const s = V.St({ x, s: FIN.S, face: 1, pose, expr: r > 0.35 ? 'smile' : 'assured', beam: 0.4 + 0.75 * u, beamX: x + 40, beamW: 1.1 });
     return { card, s, raise: r, walk: u };
   }
   function finaleBack(g, T) {   // the same soft red / white light under both scenes; the white one gathers as he arrives
@@ -341,20 +341,24 @@
     }
   }
   function finaleBook(g, T) {   // the book appears in the centre as he points: crisp, native size (643×1040 art drawn at ~1:1), gentle float
-    const k = ease.out(V.clamp((T - FIN.raise + 0.05) / 0.3)); if (k <= 0 || !V.img.cover) return;
-    g.save(); g.imageSmoothingQuality = 'high'; g.globalAlpha = k; V.bookCover(g, V.img.cover, 610, 1010 + 30 * (1 - k) + Math.sin(T * 1.6) * 5, 640, 0.94 + 0.06 * k, 0); g.restore();
+    const k = ease.out(V.clamp((T - FIN.raise - 0.12) / 0.45)); if (k <= 0 || !V.img.cover) return;
+    g.save(); g.imageSmoothingQuality = 'high'; g.globalAlpha = k; V.bookCover(g, V.img.cover, 690, 1060 + 24 * (1 - k) + Math.sin(T * 1.6) * 4, 500, 0.96 + 0.04 * k, 0); g.restore();
   }
 
-  // ─────────── 8 · "Want to know what's really driving your spending? Take the free quiz in my bio." — the card pops on "Want"; its four
-  // types light up on "driving", the selector scans from "spending"; the button pulses from "Take"; after "bio" it slides out (finale)
+  // ─────────── 8 + 9 · ONE SCENE, no cut: "Want to know what's really driving your spending? Take the free quiz in my bio. Become Unreadable."
+  // The card pops on "Want"; its types light on "driving"; the selector scans from "spending"; the button pulses from "Take". Right after
+  // "quiz" the card is pulled away right as the Unreadable walks in from the left and stops in his light; on "Unreadable" he presents —
+  // arm out toward the book as it appears, a confident smile. LINK IN BIO under the book; a slow push-in once he has stopped.
   V.actions.m_quiz = function (tl, sc) {
     const T = tl + sc.start, fin = finale(T);
-    const WA = wordAt(sc, 'want'), DR = wordAt(sc, 'driving'), SPN = wordAt(sc, 'spending'), TK = wordAt(sc, 'take');
+    const WA = wordAt(sc, 'want'), DR = wordAt(sc, 'driving'), SPN = wordAt(sc, 'spending'), TK = wordAt(sc, 'take'), UN = wordAt(sc, 'unreadable');
     const k = V.pop(tl - WA, 0.24), scan = tl < DR ? -1 : tl < SPN + 0.3 ? 9 : Math.floor((tl - SPN - 0.3) / 0.2) % 4;
+    const push = ease.inOut(V.clamp((T - FIN.walk1) / (sc.start + sc.dur - FIN.walk1)));
     return {
-      figs: fin.s ? [fin.s] : [],
+      figs: fin.s ? [fin.s] : [], cam: { z: 1 + 0.05 * push, y: -24 * push },
       back(g) { finaleBack(g, T); },
       fg(g) {
+        finaleBook(g, T);
         if (fin.card >= 1) return;
         const y = 1230 + Math.sin(tl * 1.7) * 7; g.save(); g.translate(1000 * fin.card, -40 * fin.card); g.rotate(0.12 * fin.card);
         quizCard4(g, 540, y, 1.3 * k, tl, WA, scan === 9 ? -1 : scan, scan === 9);
@@ -362,26 +366,7 @@
           V.roundRect(g, 540 - 200, y + 1.3 * 218 - 2, 400, 80, 40); g.stroke(); }
         g.restore();
       },
-    };
-  };
-
-  // ─────────── 9 · "Become Unreadable." — the same shot continues (no cut to black): the card finishes leaving, he stops in his light,
-  // on "Unreadable" he points up and the book appears in the centre. UNREADABLE under him, LINK IN BIO below; a slow push-in.
-  V.actions.m_book = function (tl, sc) {
-    const T = tl + sc.start, fin = finale(T), UN = wordAt(sc, 'unreadable'), push = ease.inOut(seg(tl, 0.7, sc.dur));
-    return {
-      figs: fin.s ? [fin.s] : [], cam: { z: 1 + 0.06 * push, y: -30 * push },
-      back(g) { finaleBack(g, T); },
-      fg(g) {   // the last of the card leaving, then the book
-        finaleBook(g, T);
-        if (fin.card >= 1) return; g.save(); g.translate(1000 * fin.card, -40 * fin.card); g.rotate(0.12 * fin.card);
-        quizCard4(g, 540, 1230, 1.3, 99, 0, -1, false); g.restore();
-      },
-      overlay(g) {
-        const a = ease.out(seg(tl, UN + 0.1, UN + 0.4));
-        if (a > 0 && fin.s) { const lx = 540 + (fin.s.x - 540) * V.cam.z - V.cam.px * V.cam.z; text(g, 'UNREADABLE', lx + 6, 1452, 31, '#F4F5F7', { weight: 700, ls: '10px', alpha: a }); }
-        text(g, 'LINK IN BIO', 540, 1640, 32, '#E8EAEE', { ls: '9px', alpha: a });
-      },
+      overlay(g) { text(g, 'LINK IN BIO', 690, 1400, 30, '#E8EAEE', { ls: '9px', alpha: ease.out(seg(tl, UN + 0.3, UN + 0.6)) }); },
     };
   };
 })();

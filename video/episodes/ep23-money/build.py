@@ -12,8 +12,7 @@ END = 34.6
 # scene cuts (absolute s), each at a silence in the take
 # each scene starts exactly as its sentence starts (first word − 0.06 s)
 SCENES = [('hook', 0.0, 'm_hook'), ('spends', 2.94, 'm_spends'), ('items', 5.18, 'm_items'), ('earns', 9.83, 'm_earns'),
-          ('second', 14.53, 'm_second'), ('loud', 19.65, 'm_loud'), ('tax', 23.17, 'm_tax'), ('quiz', 27.76, 'm_quiz'),
-          ('book', 32.28, 'm_book')]
+          ('second', 14.53, 'm_second'), ('loud', 19.65, 'm_loud'), ('tax', 23.17, 'm_tax'), ('quiz', 27.76, 'm_quiz')]   # quiz + book = ONE shot
 # captions: (number of words, style, red words, size, accent): italic serif styles first
 GOLD, RED = '#F5B942', '#E5212B'
 PHRASES = [(5, 'underline', ['worlds.'], 80, RED), (7, 'underline', ['seen.'], 74, RED), (6, 'serif', ['debt.'], 90, RED),
