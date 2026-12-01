@@ -1,0 +1,431 @@
+{
+"words": [
+{
+"text": "Two",
+"type": "word",
+"start": 0.12,
+"end": 0.26
+},
+{
+"text": "men.",
+"type": "word",
+"start": 0.36,
+"end": 0.52
+},
+{
+"text": "Same",
+"type": "word",
+"start": 1.181,
+"end": 1.401
+},
+{
+"text": "age.",
+"type": "word",
+"start": 1.481,
+"end": 1.641
+},
+{
+"text": "The",
+"type": "word",
+"start": 2.321,
+"end": 2.401
+},
+{
+"text": "first",
+"type": "word",
+"start": 2.461,
+"end": 2.661
+},
+{
+"text": "one",
+"type": "word",
+"start": 2.801,
+"end": 2.901
+},
+{
+"text": "shows",
+"type": "word",
+"start": 3.021,
+"end": 3.261
+},
+{
+"text": "everything.",
+"type": "word",
+"start": 3.522,
+"end": 3.822
+},
+{
+"text": "Angry.",
+"type": "word",
+"start": 4.662,
+"end": 4.962
+},
+{
+"text": "Hurt.",
+"type": "word",
+"start": 5.402,
+"end": 5.642
+},
+{
+"text": "Desperate.",
+"type": "word",
+"start": 6.223,
+"end": 6.643
+},
+{
+"text": "It's",
+"type": "word",
+"start": 7.183,
+"end": 7.303
+},
+{
+"text": "all",
+"type": "word",
+"start": 7.483,
+"end": 7.603
+},
+{
+"text": "on",
+"type": "word",
+"start": 7.703,
+"end": 7.743
+},
+{
+"text": "his",
+"type": "word",
+"start": 7.803,
+"end": 7.903
+},
+{
+"text": "face.",
+"type": "word",
+"start": 7.943,
+"end": 8.184
+},
+{
+"text": "So",
+"type": "word",
+"start": 8.884,
+"end": 8.984
+},
+{
+"text": "nobody",
+"type": "word",
+"start": 9.104,
+"end": 9.384
+},
+{
+"text": "argues",
+"type": "word",
+"start": 9.504,
+"end": 9.744
+},
+{
+"text": "with",
+"type": "word",
+"start": 9.784,
+"end": 9.904
+},
+{
+"text": "him.",
+"type": "word",
+"start": 9.964,
+"end": 10.024
+},
+{
+"text": "They",
+"type": "word",
+"start": 10.405,
+"end": 10.505
+},
+{
+"text": "just",
+"type": "word",
+"start": 10.565,
+"end": 10.685
+},
+{
+"text": "press",
+"type": "word",
+"start": 10.745,
+"end": 10.925
+},
+{
+"text": "the",
+"type": "word",
+"start": 10.985,
+"end": 11.065
+},
+{
+"text": "right",
+"type": "word",
+"start": 11.125,
+"end": 11.265
+},
+{
+"text": "button.",
+"type": "word",
+"start": 11.305,
+"end": 11.565
+},
+{
+"text": "The",
+"type": "word",
+"start": 12.305,
+"end": 12.385
+},
+{
+"text": "second",
+"type": "word",
+"start": 12.485,
+"end": 12.766
+},
+{
+"text": "one",
+"type": "word",
+"start": 12.906,
+"end": 13.006
+},
+{
+"text": "gives",
+"type": "word",
+"start": 13.086,
+"end": 13.266
+},
+{
+"text": "nothing",
+"type": "word",
+"start": 13.466,
+"end": 13.766
+},
+{
+"text": "away.",
+"type": "word",
+"start": 13.806,
+"end": 14.006
+},
+{
+"text": "Not",
+"type": "word",
+"start": 14.666,
+"end": 14.806
+},
+{
+"text": "cold.",
+"type": "word",
+"start": 14.906,
+"end": 15.147
+},
+{
+"text": "Just",
+"type": "word",
+"start": 15.727,
+"end": 15.867
+},
+{
+"text": "quiet.",
+"type": "word",
+"start": 15.987,
+"end": 16.267
+},
+{
+"text": "You",
+"type": "word",
+"start": 16.987,
+"end": 17.067
+},
+{
+"text": "can't",
+"type": "word",
+"start": 17.127,
+"end": 17.348
+},
+{
+"text": "push",
+"type": "word",
+"start": 17.408,
+"end": 17.608
+},
+{
+"text": "buttons",
+"type": "word",
+"start": 17.708,
+"end": 18.008
+},
+{
+"text": "you",
+"type": "word",
+"start": 18.028,
+"end": 18.108
+},
+{
+"text": "can't",
+"type": "word",
+"start": 18.168,
+"end": 18.368
+},
+{
+"text": "find.",
+"type": "word",
+"start": 18.428,
+"end": 18.708
+},
+{
+"text": "Every",
+"type": "word",
+"start": 19.689,
+"end": 19.869
+},
+{
+"text": "reaction",
+"type": "word",
+"start": 19.949,
+"end": 20.449
+},
+{
+"text": "is",
+"type": "word",
+"start": 20.529,
+"end": 20.589
+},
+{
+"text": "information.",
+"type": "word",
+"start": 20.669,
+"end": 21.189
+},
+{
+"text": "Stop",
+"type": "word",
+"start": 21.769,
+"end": 22.01
+},
+{
+"text": "giving",
+"type": "word",
+"start": 22.11,
+"end": 22.35
+},
+{
+"text": "it",
+"type": "word",
+"start": 22.39,
+"end": 22.43
+},
+{
+"text": "away",
+"type": "word",
+"start": 22.49,
+"end": 22.65
+},
+{
+"text": "for",
+"type": "word",
+"start": 22.73,
+"end": 22.83
+},
+{
+"text": "free.",
+"type": "word",
+"start": 22.91,
+"end": 23.13
+},
+{
+"text": "Want",
+"type": "word",
+"start": 23.89,
+"end": 24.03
+},
+{
+"text": "to",
+"type": "word",
+"start": 24.07,
+"end": 24.131
+},
+{
+"text": "know",
+"type": "word",
+"start": 24.171,
+"end": 24.291
+},
+{
+"text": "which",
+"type": "word",
+"start": 24.371,
+"end": 24.511
+},
+{
+"text": "buttons",
+"type": "word",
+"start": 24.591,
+"end": 24.851
+},
+{
+"text": "you're",
+"type": "word",
+"start": 24.871,
+"end": 25.011
+},
+{
+"text": "showing?",
+"type": "word",
+"start": 25.031,
+"end": 25.311
+},
+{
+"text": "Take",
+"type": "word",
+"start": 25.871,
+"end": 26.031
+},
+{
+"text": "the",
+"type": "word",
+"start": 26.091,
+"end": 26.151
+},
+{
+"text": "free",
+"type": "word",
+"start": 26.211,
+"end": 26.371
+},
+{
+"text": "quiz",
+"type": "word",
+"start": 26.452,
+"end": 26.652
+},
+{
+"text": "in",
+"type": "word",
+"start": 26.732,
+"end": 26.772
+},
+{
+"text": "my",
+"type": "word",
+"start": 26.812,
+"end": 26.892
+},
+{
+"text": "bio.",
+"type": "word",
+"start": 26.992,
+"end": 27.252
+},
+{
+"text": "Become",
+"type": "word",
+"start": 27.752,
+"end": 28.152
+},
+{
+"text": "Unreadable.",
+"type": "word",
+"start": 28.392,
+"end": 28.893
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}
