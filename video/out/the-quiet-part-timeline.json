@@ -1,0 +1,81 @@
+{
+ "title": "the-quiet-part",
+ "duration": 23.900000000000002,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 3.18,
+   "scene": "mirror"
+  },
+  {
+   "t": 6.26,
+   "scene": "curve"
+  },
+  {
+   "t": 11.16,
+   "scene": "quit"
+  },
+  {
+   "t": 13.87,
+   "scene": "early"
+  },
+  {
+   "t": 17.13,
+   "scene": "cta"
+  }
+ ],
+ "sfx": [
+  {
+   "scene": "roots",
+   "at": 0.08,
+   "id": "stage_light",
+   "gain": -8,
+   "args": {
+    "seed": 40,
+    "pan": 0
+   },
+   "t": 0.08
+  }
+ ],
+ "voiceover": {
+  "file": "episodes/ep24-quiet/vo/N_all.mp3",
+  "at": 0,
+  "gain": 0
+ },
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "roots",
+   "start": 0,
+   "end": 3.18
+  },
+  {
+   "id": "mirror",
+   "start": 3.18,
+   "end": 6.26
+  },
+  {
+   "id": "curve",
+   "start": 6.26,
+   "end": 11.16
+  },
+  {
+   "id": "quit",
+   "start": 11.16,
+   "end": 13.870000000000001
+  },
+  {
+   "id": "early",
+   "start": 13.870000000000001,
+   "end": 17.130000000000003
+  },
+  {
+   "id": "cta",
+   "start": 17.130000000000003,
+   "end": 23.900000000000002
+  }
+ ]
+}
