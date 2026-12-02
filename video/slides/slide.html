@@ -36,7 +36,7 @@ const P = new URLSearchParams(location.search), S = JSON.parse(P.get('s') || '{}
 document.getElementById('txt').style.top = (S.top || 880) + 'px';
 if (S.hs) document.documentElement.style.setProperty('--hs', S.hs + 'px');
 if (S.ps) document.documentElement.style.setProperty('--ps', S.ps + 'px');
-document.getElementById('txt').innerHTML = `<span class="pill">${S.pill}</span><div class="h">${S.h}</div><div class="sub">${S.sub}</div>${S.next ? `<div class="next">${S.next}</div>` : ''}`;
+document.getElementById('txt').innerHTML = `<span class="pill">${S.pill}</span><div class="h">${S.h}</div>${S.sub ? `<div class="sub">${S.sub}</div>` : ""}${S.next ? `<div class="next">${S.next}</div>` : ''}`;
 if (S.n) { document.getElementById('count').textContent = `${S.n} / ${S.of}`; document.getElementById('dots').innerHTML = Array.from({ length: S.of }, (_, i) => `<span class="${i + 1 === S.n ? 'on' : ''}"></span>`).join(''); }
 else document.getElementById('count').style.display = 'none';
 
