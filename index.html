@@ -1359,7 +1359,7 @@ function showResult(q, plain){
       const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ _subject: "geshv1 · " + topic, _template: "table", _captcha: "false", topic, email, message: text })
+        body: JSON.stringify({ _subject: "geshv1 · " + topic + " from " + email, _template: "table", _captcha: "false", _replyto: email, _autoresponse: "Thanks for reaching out. I got your message and I'll get back to you soon. Georgi, @geshv1", topic, email, message: text })
       });
       if (!r.ok) throw new Error(r.status);
       form.classList.add("done");
