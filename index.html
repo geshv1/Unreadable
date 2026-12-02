@@ -58,9 +58,12 @@ section,[id]{scroll-margin-top:58px}
 .logo b{color:var(--red-soft)}
 .nav{display:flex;align-items:center;gap:20px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .nav a{text-decoration:none;color:var(--soft)}
-.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.nav a{transition:color .25s,border-color .25s}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current],.nav a[aria-current]:hover{color:var(--red-soft)}
 .nav .pill{color:var(--ink);border:1px solid #2c2d33;border-radius:999px;padding:8px 15px}
 .nav .pill:hover,.nav .pill[aria-current]{border-color:var(--red-soft)}
+.nav .pill[aria-current]{box-shadow:0 0 18px -8px var(--glow)}
 
 main{flex:1}
 .view{animation:fade .5s ease both}
@@ -455,7 +458,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <a class="logo" href="./#top">GESHV<b>1</b></a>
     <nav class="nav" aria-label="Main">
-      <a href="./#top" data-view="home" data-umami-event="nav-home">Home</a>
+      <a href="./#top" data-view="home" data-umami-event="nav-home" aria-current="page">Home</a>
       <a href="./#about" data-view="about" data-umami-event="nav-about">About geshv1</a>
       <a href="./#results" data-view="results" data-umami-event="nav-results">Results</a>
       <a class="pill" href="./#contact" data-view="contact" data-umami-event="nav-contact">Contact</a>
@@ -1218,9 +1221,12 @@ const PAGE_IDS = ["about", "results", "contact"];
 const basePath = p => p.replace(/index\.html$/, "");
 
 function setView(name){
+  // the menu shows where you are: the open section's link turns red (Home on arrival)
+  document.querySelectorAll(".nav a[data-view]").forEach(a => {
+    if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
   if (!VIEWS[name].hidden) return;
   Object.entries(VIEWS).forEach(([k, el]) => el.hidden = k !== name);
-  document.querySelectorAll(".nav a[data-view]").forEach(a => a.toggleAttribute("aria-current", a.dataset.view === name));
   // replay the fade each time a view opens
   const v = VIEWS[name]; v.classList.remove("view"); void v.offsetWidth; v.classList.add("view");
 }
