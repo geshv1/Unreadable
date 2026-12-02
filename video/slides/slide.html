@@ -27,10 +27,11 @@ html,body{margin:0;width:1080px;height:1920px;background:#050505;overflow:hidden
 <div class="count" id="count"></div>
 <div class="txt" id="txt" style="top:880px"></div>
 <div class="dots" id="dots"></div>
-<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
-const P = new URLSearchParams(location.search), S = JSON.parse(decodeURIComponent(P.get('s') || '{}'));
+import { SCENES } from './scenes.js';
+const P = new URLSearchParams(location.search), S = JSON.parse(P.get('s') || '{}');
 // ── text
 document.getElementById('txt').style.top = (S.top || 880) + 'px';
 if (S.hs) document.documentElement.style.setProperty('--hs', S.hs + 'px');
@@ -108,6 +109,8 @@ const fill = new THREE.PointLight('#8fa6ff', 0.6, 8); fill.position.set(2.5, 1.5
 const haze = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), new THREE.MeshBasicMaterial({ map: tex(256, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h, 4, w / 2, h, w / 2); gr.addColorStop(0, 'rgba(200,20,35,0.38)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false }));
 haze.position.set(0, 0.9, -5.5); haze.scale.set(0.7, 0.7, 1); scene.add(haze);
 if (SC === 'mic') { key.position.set(0.6, 4.6, 0.8); key.target.position.set(0, 1.4, 0); key.angle = 0.2; key.penumbra = 0.6; key.intensity = 90; rim.position.set(-0.6, 1.9, -1.6); rim.target.position.set(0, 1.5, 0); rim.intensity = 30; rim.angle = 0.35; fill.intensity = 0.25; haze.position.set(0, 1.4, -6); }
-document.fonts.ready.then(() => { back.needsUpdate = true; face.needsUpdate = true; r.render(scene, cam); window.READY = true; });
+await document.fonts.ready;
+if (SCENES[SC]) await SCENES[SC]({ THREE, r, scene, cam, key, rim, fill, haze, tex, S });
+back.needsUpdate = true; face.needsUpdate = true; r.render(scene, cam); window.READY = true;
 </script>
 </body></html>
