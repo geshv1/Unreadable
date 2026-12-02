@@ -1,0 +1,224 @@
+/* Language switcher for every page of the site.
+   English is written in the pages themselves. Each other language lives in i18n/<code>.js as
+   { id: "translation" }, where id is the position of the English text in EN below.
+   Text that has no translation simply stays in English (names, the book title, real quotes).
+   Text added later by the page's own scripts (quiz questions, results, messages) is translated
+   as it appears, so nothing needs to call this file directly. */
+(function(){
+  if (window.__i18n) { window.__i18n.boot(); return; }
+
+  var LANGS = [
+    ["en", "English", "EN"], ["bg", "Български", "BG"], ["de", "Deutsch", "DE"],
+    ["es", "Español", "ES"], ["fr", "Français", "FR"], ["it", "Italiano", "IT"],
+    ["pt", "Português", "PT"], ["pl", "Polski", "PL"], ["tr", "Türkçe", "TR"]
+  ];
+  var CODES = LANGS.map(function(l){ return l[0]; });
+
+  var EN = ["GESHV","About","Proof","Contact","Welcome","The calmest person in the room is the hardest to","read.","Fighter's psychology for a calm mind and quiet confidence.","Take the free quiz","See the book","Free","· 2 minutes","Who are you when","no one's watching?","The only person who can really break you is","you.","Start","10 questions · Answers stay on your phone","Round","← Back","Your result is ready","Where should I","send it?","Your type and how to fix it, straight to your inbox.","Your email","Send my result","No spam. Unsubscribe anytime.","No thanks, just show me","The idea","Learned in the ring.","Used everywhere else.","Read them","See it before it works on you.","Stay calm","Don't give the reaction they came for.","Back it up","A built body keeps the mind steady.","The book","12 weeks · Mind · Body","HOW TO BECOME","UN","READ","ABLE","Read them. Stay unreadable.","See it ↓","Your result is on its way. Check your inbox (and spam, just in case).","Your result","· 10 answers","You're a","Strength","Weakness","Used on you","Potential","Where you go from here","See your path","A 2-minute read, made for your type","See what's inside ↓","Retake the quiz","A 12-week mind & body program","Learn to see what people are doing, keep your calm when they push, and build a body that backs it up. Everything boxing taught me, in one plan.","Get the book","Instant PDF · Works on your phone · 14-day refund","Inside","· Three parts","Read them. Stay calm.","Back it up.","Mind","The Mind Game","The moves people use to steer you, and the calm words that stop them.","Pressure","The Fighter's Mind","Fear, ego and composure, from the ring. So you stop giving the reaction they want.","Body","The Blueprint","36 bodyweight workouts. A test on day one and in week twelve. No gym.","pages","moves","workouts","weeks","· 2022 to now","One messy pull‑up. Now clean","sets.","The same plan that's in the book. Drag across the picture.","Now","One messy rep","Strict, from a full hang","Watch 2022","Watch now","Look inside","Made to be used,","not just read.","Tap a box to tick it. Tap a line to write. Right inside the PDF.","The cover","The playbook","A rule with a daily drill","Your 12-week tracker","Who's behind it","I wasn't born disciplined.","I walked into a boxing gym because I wanted to believe in myself. Outside, everything felt loud. Inside the ring, my head went quiet.","This book is what I learned there, and on the bar, turned into a plan you can follow.","Discipline isn't for the good days. The good days don't need it.","Georgi","@geshv1","Your copy","Everything you get.","One book, mind and body, twelve weeks. Always in your pocket.","14-day refund.","If it doesn't help you, message me and you get your money back.","58-page interactive PDF","12 weeks","day","refund","· read people, say no, stay out of their game","· 10 rounds from the ring","· 36 workouts, no gym","Fillable on iPhone, Android and computer","Get instant access","One payment · Secure checkout · PDF in your email right after","Good to know","No surprises.","Is it a mindset book or a fitness book?","Both, as one program. Parts 1 and 2 train how you read people and handle pressure. Part 3 trains your body alongside them. It's self-improvement, not therapy.","How do I get it?","Right after checkout you get a download link by email. It's a PDF: open it on your phone straight away. On iPhone use Files or Books, elsewhere Adobe Acrobat Reader (free) to fill it in.","Is the dark psychology about manipulating people?","No. It teaches you to spot the moves used on you and answer them calmly. Defence, never for hurting someone.","Do I need a gym or experience?","No. A pull-up bar, something to dip on and a floor. Every exercise has an easier version, so you start where you are, even at zero pull-ups.","Why this page","exists.","I walked into a boxing gym to believe in myself. What I found there was quiet. Outside, everything felt loud. In the ring, my head went still.","This page is that lesson, shared: fighter's psychology for everyday life. Read people. Stay calm when they push. Build a body that backs you up.","No hype. No noise. Just what holds up under pressure.","Take the quiz","· Oct 2 – Nov 30","A huge","thank you.","9.7M","views","1.3M","likes","71.9K","shares","Two months. None of it happens without you.","TikTok analytics · @geshv1","The pull-up","Shoutout to the guys","All good bro I've even started a page because of u bro. Your a good man","A follower · via DM","Great story, bro. Good luck. You will succeed, it's only a matter of time","Love your acc bro, cleaning my fyp from crap","A follower · on TikTok","Peak 💯","To everyone who's been here from the start: respect.","Let's","talk.","Collabs, questions or offers. Leave your email and a short message.","Collab","Question","Offer","Message","Send","I read everything. Or DM","on TikTok.","© 2026 geshv1","TikTok @geshv1","Self-improvement, not medical advice. The quiz is for self-reflection.","Your message","2022: one messy rep","Now: strict, from a full hang","The Nice Guy","· Your path","Kindness with a","spine.","You don't have to become colder. Just stop handing your yes to whoever asks for it.","Your potential","The man people trust and follow, because his yes means something.","· What changes","A friend asks for a favour you really don't want to do.","You say yes, then resent him for asking.","12 weeks in","“I can't this time.” No excuse. Still friends.","“After everything I've done for you...”","You fold before the sentence is over.","You hear the guilt trip for what it is, and decide calmly.","Stay kind. Stop","shrinking.","12 weeks · mind & body · 14-day refund","Your start:","· reading people, saying no","Start my 12 weeks","One payment · Secure checkout · PDF in your email","← Your result","See the whole book","The Overthinker","From thinking to","moving.","Your mind catches what everyone else misses. It just never hands you the answer.","The guy who sees the move before it's made, and makes his own first.","Something someone said today is stuck in your head.","You replay it until 2am.","Four steps, one decision, then sleep.","Someone asks, “Are you sure?”","You stop, even when you were right.","You know doubt can be a move too, and you keep going.","Less replay. More","moves.","· from replaying to deciding","The Hothead","Fire, under","control.","You don't back down. But anyone who knows which button to press can steer you.","The calmest man in the room, and the one nobody wants to test.","Someone says, “What, you scared?”","You bite. Exactly what he wanted.","You see the bait and let it go past you.","Someone disrespects you in front of people.","You go back at him and end up looking like the problem.","You stay calm, and he's the one who looks small.","Keep the fire. Lose the","leash.","The Dreamer","From Monday to","every day.","You think big and you still believe. What's missing isn't motivation. It's a plan that survives Wednesday.","The guy who actually builds what everyone else only talks about.","It's Monday.","New plan, new you. Again.","Week 4 of the same plan.","You see someone your age doing big things.","You save the video. “That'll be me.”","You open your tracker and do today's part.","Make this the last","Monday.","The Code","· five rules for the days motivation is gone","Someone disrespects you in front of everyone. What do you do?","Laugh it off. You don't want to make it awkward.","Say nothing, then replay it for three days.","Go straight back at him. Nobody talks to you like that.","Tell yourself one day you'll be so successful it won't matter.","It's 1am. Phone in your hand. What's going through your head?","Whether someone's annoyed with you.","A conversation from today, replayed over and over.","An argument you're still winning in your head.","The new life you're starting tomorrow. Again.","You say yes. You always say yes.","You think about how to say no until it's too late to say it.","You tell him straight. Maybe a bit too straight.","You say “yeah, for sure” and hope he forgets.","Round 1. You take a clean shot to the face. What happens?","You ease off. You don't want it to turn into a war.","You cover up and try to work out what just happened.","Something snaps. You start swinging.","Fire for thirty seconds, then you're gassed.","What do people get wrong about you?","They think you're fine with everything. You're not.","They think you're calm. Your head is never quiet.","They think you're aggressive. You just hate being disrespected.","They think you're lazy. You've got big plans.","Someone your age is way more successful than you.","You're happy for him. Out loud, anyway.","You compare every detail and wonder where you went wrong.","It gets to you more than you'd ever admit.","You save the video and say “that'll be me.”","Someone important leaves you on read.","You send another message to check everything's okay.","You reread the whole chat looking for what you did wrong.","You act like you don't care. You care.","You've already moved on to your next big idea.","What are you most scared people think about you?","That you're weak.","That you're not good enough, and they can see it.","That you can be pushed around.","That you're all talk.","Monday. Something important is due Friday. What really happens?","You help everyone else with theirs first.","It's on your mind all week, but starting feels impossible.","You put it off, then do it angry on Thursday night.","You make a perfect plan on Monday. By Wednesday it's gone.","One year from now, nothing has changed. What hurts most?","You spent another year living for everyone else.","You thought about it all year and never moved.","You let the same things get to you, again and again.","You said “this is my year” again.","Nice Guy.","Liked by everyone. Respected by no one.","Loyal. You feel what people need.","You trade respect for approval.","Guilt. One sigh and you fold.","Empathy and loyalty. Add a spine, and you're the man people trust and follow.","You keep everyone happy. Nobody's asked what you want. Not even you.","Kindness with a spine.","You don't have to become colder to be respected. You just have to stop giving your yes away. Here's what changes for the Nice Guy, and where it starts.","See the Nice Guy's path","Yes to everyone","Yes when you mean it","Folding to guilt","Seeing the guilt trip","Approval","Respect","Overthinker.","Sees every move. Makes none.","You notice what everyone else misses.","You wait for a certainty that never comes.","Doubt. One “are you sure?” and you stop.","Insight and foresight. Add action, and you see the move before anyone makes it.","You've won every argument in your head. And missed every chance you didn't take.","From thinking to moving.","Your mind is your edge. It just needs a way out of the replay. Here's what changes for the Overthinker, and where it starts.","See the Overthinker's path","Replaying","Deciding","Waiting to be sure","Moving anyway","Doubt","A plan","Hothead.","Strong. And easy to control.","You don't back down. You protect your people.","Whoever makes you angry controls you.","Provocation. One comment and you bite.","Courage and drive. Add control, and nobody can rattle you.","Every time you lose it, someone else wins. And they planned it.","Fire, under control.","You don't need less fire. You need to be the one holding it. Here's what changes for the Hothead, and where it starts.","See the Hothead's path","Taking the bait","Seeing it coming","Reacting","Choosing","Anger","Strength you can measure","Dreamer.","Big plans. Every Monday.","You think big. You still believe.","Your motivation runs out by Wednesday.","Hype. Every shortcut gets your attention.","Vision and belief. Add discipline, and you build what others only talk about.","How many Mondays have you started over? Make this the last one.","From Monday to every day.","The vision isn't the problem. The restarts are. Here's what changes for the Dreamer, and where it starts.","See the Dreamer's path","Starting over","Picking up where you left off","Waiting for motivation","Rules for the bad days","“That'll be me”","Proof in numbers","Final round","You're an","Your path →","Sending","That email doesn't look right. Check it and try again.","Couldn't send. Check your connection and try again.","Sent. I'll get back to you.","That email doesn't look right.","Write a short message first.","The form isn't connected yet. DM","Couldn't send. Try again, or DM","Secure checkout","· Payhip","Not working? Tap","at the top right → Open in browser.","becomes"];
+
+  var INDEX = {};
+  EN.forEach(function(s, i){ INDEX[s] = i + 1; });
+  var PACKS = { en: {} };
+  var lang = "en";
+  var orig = new WeakMap();      // text node -> its English text
+  var mine = new WeakMap();      // text node -> the value this file last wrote (to ignore our own changes)
+  var phOrig = new WeakMap();    // input -> English placeholder
+  var observer = null;
+
+  function norm(s){ return s.replace(/\s+/g, " ").trim(); }
+  function tr(s){
+    if (lang === "en") return null;
+    var id = INDEX[norm(s)], p = PACKS[lang];
+    return (id && p && p[id]) || null;
+  }
+  window.T = function(s){ return tr(s) || s; };
+
+  function doText(n){
+    if (!orig.has(n)) orig.set(n, n.nodeValue);
+    var o = orig.get(n), key = norm(o);
+    if (!key || !/\p{L}/u.test(key)) return;
+    var t = tr(key);
+    var v = t ? o.match(/^\s*/)[0] + t + o.match(/\s*$/)[0] : o;
+    if (n.nodeValue !== v) { mine.set(n, v); n.nodeValue = v; }
+  }
+  function skip(el){ return !el || el.closest("script,style,noscript,.lang-sheet,.lang-bar"); }
+  function walk(root){
+    if (root.nodeType === 3) { if (!skip(root.parentElement)) doText(root); return; }
+    if (root.nodeType !== 1 || skip(root)) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (!skip(n.parentElement)) doText(n);
+    var els = root.querySelectorAll ? root.querySelectorAll("[placeholder]") : [];
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (!phOrig.has(e)) phOrig.set(e, e.getAttribute("placeholder"));
+      e.setAttribute("placeholder", tr(phOrig.get(e)) || phOrig.get(e));
+    }
+  }
+
+  function watch(){
+    if (observer) observer.disconnect();
+    observer = new MutationObserver(function(list){
+      list.forEach(function(m){
+        if (m.type === "characterData") {
+          var n = m.target;
+          if (mine.get(n) === n.nodeValue) return;           // our own change
+          orig.set(n, n.nodeValue);                           // the page wrote new (English) text
+          if (!skip(n.parentElement)) doText(n);
+        } else {
+          m.addedNodes.forEach(function(n){
+            if (n.nodeType === 3 && mine.get(n) !== n.nodeValue) orig.set(n, n.nodeValue);
+            walk(n);
+          });
+        }
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  /* fonts: Bulgarian needs Cyrillic letters, which the site's main fonts don't have */
+  function fonts(code){
+    if (code !== "bg" || document.getElementById("i18n-cyr")) return;
+    var l = document.createElement("link");
+    l.id = "i18n-cyr"; l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic";
+    document.head.appendChild(l);
+  }
+
+  function apply(){
+    document.documentElement.setAttribute("lang", lang);
+    var bs = document.querySelectorAll(".lang-btn b"); for (var i = 0; i < bs.length; i++) bs[i].textContent = LANGS[CODES.indexOf(lang)][2];
+    var cs = document.querySelectorAll(".lang-bar button"); for (var j = 0; j < cs.length; j++) cs[j].setAttribute("aria-pressed", cs[j].dataset.l === lang ? "true" : "false");
+    walk(document.body);
+    document.documentElement.classList.remove("i18n-wait");
+    if (window.onLangChange) try { window.onLangChange(lang); } catch (e) {}
+  }
+
+  /* When a visitor picks a language, everything on screen rises in again,
+     the same way the welcome screen does when the site opens. */
+  function swapAnim(){
+    if (!document.body.animate) return;
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var sel = "main h1, main h2, main h3, main p, main .btn, main .eyebrow, main .kick, main .text, main li, main .card, main .ticket, main .nums, main .clips, main .shot, main .chain, main .parts, main .slim, main .pot, main .nn, main details, main .links, main .after, main .more, main .sign, main .topics, main input, main textarea, .top .nav, footer .wrap";
+    var vh = window.innerHeight, list = [], all = document.querySelectorAll(sel);
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i], r = el.getBoundingClientRect();
+      if (!r.width || !r.height || r.bottom < 0 || r.top > vh) continue;          // hidden or off screen
+      var nested = false;
+      for (var j = 0; j < list.length; j++) if (list[j].contains(el)) { nested = true; break; }
+      if (!nested) list.push(el);
+    }
+    list.slice(0, 24).forEach(function(el, k){
+      el.animate(
+        [{ opacity: 0, transform: "translateY(14px)", filter: "blur(5px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
+        { duration: 1000, delay: Math.min(k * 70, 840), easing: "cubic-bezier(.2,.7,.1,1)", fill: "backwards" }
+      );
+    });
+  }
+
+  function load(code, done){
+    if (PACKS[code]) return done();
+    var s = document.createElement("script");
+    s.src = "i18n/" + code + ".js?v=1";
+    s.onload = function(){ if (window.I18N_PACK && window.I18N_PACK.lang === code) PACKS[code] = window.I18N_PACK.t; done(); };
+    s.onerror = function(){ done(); };
+    document.head.appendChild(s);
+  }
+
+  function setLang(code, save){
+    if (CODES.indexOf(code) < 0) code = "en";
+    if (save) { try { localStorage.setItem("gLang", code); } catch (e) {} if (window.track) track("language", { lang: code }); }
+    fonts(code);
+    load(code, function(){ lang = PACKS[code] ? code : "en"; apply(); if (save) swapAnim(); });
+  }
+
+  /* header button + the list of languages */
+  var CSS = ''
+    + '.i18n-wait body{visibility:hidden}'
+    + '.lang-btn{display:inline-flex;align-items:center;gap:5px;background:transparent;border:0;color:var(--soft,#a8a7a4);font:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;padding:8px 0 8px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + '.lang-btn:hover{color:var(--ink,#e4e2de)}'
+    + '.lang-btn svg{flex:none}'
+    + '.lang-sheet{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;animation:lsfade .2s ease}'
+    + '.lang-sheet .panel{width:100%;max-width:480px;background:#0b0b0d;border:1px solid #1c1c21;border-bottom:0;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:lsup .3s cubic-bezier(.2,.7,.1,1)}'
+    + '.lang-sheet .hd{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#6b6a6e}'
+    + '.lang-sheet .x{width:36px;height:36px;border-radius:50%;border:1px solid #2a2a30;background:transparent;color:#e4e2de;font-size:20px;line-height:1;cursor:pointer}'
+    + '.lang-sheet ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0}'
+    + '.lang-sheet button.l{width:100%;display:flex;justify-content:space-between;align-items:center;font:inherit;font-family:"Archivo","Inter","Helvetica Neue",Arial,sans-serif;font-size:16px;color:#e4e2de;background:rgba(255,255,255,.02);border:1px solid #1f1f24;border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left}'
+    + '.lang-sheet button.l small{font-size:11px;letter-spacing:.14em;color:#6b6a6e}'
+    + '.lang-sheet button.l[aria-current]{border-color:#c4323f;box-shadow:0 0 24px -12px rgba(140,19,34,.6)}'
+    + '@keyframes lsfade{from{opacity:0}to{opacity:1}}@keyframes lsup{from{transform:translateY(30px)}to{transform:none}}'
+    + 'html[lang=bg]{--serif:"Playfair Display","Instrument Serif",Georgia,serif;--body:"Inter","Archivo","Helvetica Neue",Arial,sans-serif}'
+    + '.lang-bar{position:absolute;top:18px;left:24px;right:24px;z-index:3;display:flex;flex-wrap:wrap;gap:2px 4px;animation:lsfade 1.2s ease both}'
+    + '.lang-bar button{background:transparent;border:0;font:inherit;font-family:"Archivo","Inter","Helvetica Neue",Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;color:#6b6a6e;padding:6px 5px 5px;cursor:pointer;border-bottom:1px solid transparent;-webkit-tap-highlight-color:transparent;transition:color .2s}'
+    + '.lang-bar button:hover{color:#e4e2de}'
+    + '.lang-bar button[aria-pressed=true]{color:#e4e2de;border-bottom-color:#c4323f}'
+    + 'footer .lang-btn{padding:0;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--muted,#6b6a6e)}'
+    + '.top .nav a{white-space:nowrap}'
+    + 'html:not([lang=en]) .top .nav{gap:14px;letter-spacing:.08em}'
+    + 'html:not([lang=en]) .btn{letter-spacing:.14em}'
+    + 'html:not([lang=en]) .top .logo{letter-spacing:.26em}'
+    + '@media (max-width:420px){html:not([lang=en]) .top .nav{gap:11px;font-size:11px;letter-spacing:.06em}html:not([lang=en]) .top .nav .pill,html:not([lang=en]) .top .nav .pill2{padding:7px 11px}html:not([lang=en]) .top .logo{letter-spacing:.22em}}'
+    + '@media (max-width:380px){.lang-bar{left:16px;right:16px}.lang-bar button{padding:6px 3px 5px;letter-spacing:.1em}}';
+
+  function button(){
+    var hello = document.querySelector("#home .hello");
+    if (hello && !hello.querySelector(".lang-bar")) {
+      var bar = document.createElement("div");
+      bar.className = "lang-bar"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Language");
+      bar.innerHTML = LANGS.map(function(l){
+        return '<button type="button" data-l="' + l[0] + '" aria-pressed="' + (l[0] === lang) + '" title="' + l[1] + '">' + l[2] + '</button>';
+      }).join("");
+      bar.addEventListener("click", function(e){ var t = e.target.closest("button"); if (t) setLang(t.dataset.l, true); });
+      hello.insertBefore(bar, hello.firstChild);
+    }
+    var foot = document.querySelector("footer .wrap");
+    if (foot && !foot.querySelector(".lang-btn")) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "lang-btn"; b.setAttribute("aria-label", "Language");
+      b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Language</span> · <b>' + LANGS[CODES.indexOf(lang)][2] + '</b>';
+      b.addEventListener("click", sheet);
+      foot.appendChild(b);
+    }
+  }
+
+  function sheet(){
+    if (document.querySelector(".lang-sheet")) return;
+    var s = document.createElement("div");
+    s.className = "lang-sheet"; s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-label", "Language");
+    var items = LANGS.map(function(l){
+      return '<li><button type="button" class="l" data-l="' + l[0] + '"' + (l[0] === lang ? ' aria-current="true"' : '') + '><span>' + l[1] + '</span><small>' + l[2] + '</small></button></li>';
+    }).join("");
+    s.innerHTML = '<div class="panel"><div class="hd"><span>Language</span><button type="button" class="x" aria-label="Close">×</button></div><ul>' + items + '</ul></div>';
+    var close = function(){ s.remove(); document.removeEventListener("keydown", esc); };
+    var esc = function(e){ if (e.key === "Escape") close(); };
+    s.addEventListener("click", function(e){
+      var t = e.target.closest("button");
+      if (e.target === s || (t && t.classList.contains("x"))) return close();
+      if (t && t.dataset.l) { close(); setLang(t.dataset.l, true); }
+    });
+    document.addEventListener("keydown", esc);
+    document.body.appendChild(s);
+    var cur = s.querySelector("[aria-current]") || s.querySelector("button.l"); cur.focus({ preventScroll: true });
+  }
+
+  function chosen(){
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (q && CODES.indexOf(q) >= 0) { try { localStorage.setItem("gLang", q); } catch (e) {} return q; }
+    try { return localStorage.getItem("gLang") || "en"; } catch (e) { return "en"; }
+  }
+
+  function boot(){
+    var code = chosen();
+    if (!document.getElementById("i18n-css")) {
+      var st = document.createElement("style"); st.id = "i18n-css"; st.textContent = CSS; document.head.appendChild(st);
+    }
+    if (code !== "en") { document.documentElement.classList.add("i18n-wait"); setTimeout(function(){ document.documentElement.classList.remove("i18n-wait"); }, 2500); }
+    fonts(code);
+    var ready = function(){ button(); watch(); setLang(code, false); };
+    if (document.body && document.readyState !== "loading") ready();
+    else document.addEventListener("DOMContentLoaded", ready);
+  }
+
+  window.__i18n = { boot: boot, set: setLang };
+  boot();
+})();
