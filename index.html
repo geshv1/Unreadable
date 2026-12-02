@@ -160,8 +160,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   #home .eyebrow{letter-spacing:.26em;gap:10px}
   .top .wrap{flex-wrap:wrap;height:auto;padding:12px 18px;row-gap:10px}
   .logo{width:100%;text-align:center}
-  .nav{width:100%;justify-content:space-between;gap:0;font-size:11.5px;letter-spacing:.1em}
-  .nav .pill{padding:7px 12px}
+  .nav{width:100%;justify-content:space-between;gap:0;font-size:11px;letter-spacing:.07em}
+  .nav .pill{padding:7px 11px}
   #home .card{grid-template-columns:96px 1fr;gap:18px;padding:20px}
   #home .card .wordmark{font-size:31px}
   #home .card .tl{font-size:18px}
@@ -259,6 +259,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 @keyframes sheetup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 #bv section.yt{padding:56px 0 64px;border-top:0;border-bottom:1px solid var(--line);background:radial-gradient(90% 60% at 50% 0%,rgba(140,19,34,.18),transparent 72%)}
 #bv .yt .wrap{max-width:720px}
+#bv.resonly > :not(.backbar):not(#you){display:none!important}
 #bv .yt .sent{margin:0 0 26px;padding:13px 18px;border:1px solid #1f3a26;background:#07120a;border-radius:14px;font-size:15px;color:#cfe8d4}
 #bv .yt .cap{margin:20px 0 0;line-height:.92;outline:none}
 #bv .yt .cap .pre{display:block;font-size:clamp(26px,7vw,40px);color:var(--soft);margin-bottom:6px}
@@ -461,6 +462,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <a href="./#top" data-view="home" data-umami-event="nav-home" aria-current="page">Home</a>
       <a href="./#about" data-view="about" data-umami-event="nav-about">About</a>
       <a href="./#results" data-view="results" data-umami-event="nav-results">Results</a>
+      <a href="./#book" data-view="book" data-umami-event="nav-book">The Book</a>
       <a class="pill" href="./#contact" data-view="contact" data-umami-event="nav-contact">Contact</a>
     </nav>
   </div>
@@ -584,7 +586,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <p class="fine">A 2-minute read, made for your type</p>
     </div>
     <div class="more">
-      <a href="#how">See what's inside ↓</a>
+      <a href="./#book">See the book →</a>
       <a href="./#quiz">Retake the quiz</a>
     </div>
   </div>
@@ -1216,14 +1218,17 @@ const RESULTS = {
    Links to these addresses never leave the page: they switch the view and update the address bar.
    (TikTok's in-app browser refuses to open other pages, so staying on one page also keeps it working there.) */
 const BOOK_IDS = ["book", "you", "how", "body", "pages", "story", "offer", "faq", "bv"];
-const VIEWS = { home: $("home"), book: $("bv"), about: $("about"), results: $("results"), contact: $("contact") };
+const bv = $("bv");
+const VIEWS = { home: $("home"), book: bv, about: $("about"), results: $("results"), contact: $("contact") };
 const PAGE_IDS = ["about", "results", "contact"];
 const basePath = p => p.replace(/index\.html$/, "");
 
-function setView(name){
-  // the menu shows where you are: the open section's link turns red (Home on arrival)
+function setView(name, navName){
+  // the menu shows where you are: the open section's link turns red (Home on arrival).
+  // navName null = no link lit (a quiz result isn't one of the menu's pages)
+  const lit = navName === undefined ? name : navName;
   document.querySelectorAll(".nav a[data-view]").forEach(a => {
-    if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (a.dataset.view === lit) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   if (!VIEWS[name].hidden) return;
   Object.entries(VIEWS).forEach(([k, el]) => el.hidden = k !== name);
@@ -1237,11 +1242,15 @@ function go(url, push){
   const book = BOOK_IDS.includes(id) || (!id && RESULTS[q.get("type")]);
   if (push && url.href !== location.href) history.pushState({ v: 1 }, "", url.href);
   const page = PAGE_IDS.includes(id) ? id : null;
-  setView(page || (book ? "book" : "home"));
-  if (book) showResult(q);
+  // a fresh quiz result (?type=..) is its own page that ends at "See the book / Retake the quiz";
+  // ./#book (menu: The Book) always opens the book itself at "How to Become Unreadable"
+  const resultOnly = book && id !== "book" && !!RESULTS[q.get("type")];
+  setView(page || (book ? "book" : "home"), resultOnly ? null : undefined);
+  bv.classList.toggle("resonly", resultOnly);
+  if (book) showResult(id === "book" ? new URLSearchParams() : q, id === "book");
   if (id === "quiz" && window.resetQuiz) window.resetQuiz();
   const el = id && document.getElementById(id);
-  const top = !el || page || id === "book" || id === "top" || (id === "you" && !$("you").hidden);
+  const top = !el || page || resultOnly || id === "book" || id === "top" || (id === "you" && !$("you").hidden);
   requestAnimationFrame(() => { if (top) window.scrollTo(0, 0); else el.scrollIntoView(); });
   if (book && window.track) track("book-view", { from: id || "result" });
 }
@@ -1257,6 +1266,7 @@ document.addEventListener("click", e => {
   e.preventDefault();
   // inside the book view, keep ?type=.. so his result stays at the top
   if (!url.search && BOOK_IDS.includes(url.hash.slice(1))) url.search = location.search;
+  if (url.hash === "#book") url.search = "";
   if (!BOOK_IDS.includes(url.hash.slice(1))) url.search = "";
   if (window.track && PAGE_IDS.includes(url.hash.slice(1))) track("page-view", { page: url.hash.slice(1) });
   go(url, true);
@@ -1267,8 +1277,9 @@ window.addEventListener("popstate", () => go(new URL(location.href), false));
 /* Quiz result at the top of the book view.
    Straight from the quiz (?type=..): his type, his fix and the way to his own page.
    Came back later with a type saved from an earlier quiz: a slim "You're a ..." banner instead. */
-function showResult(q){
+function showResult(q, plain){
   let t = q.get("type"), fresh = !!RESULTS[t];
+  if (plain) { $("you").hidden = true; $("qbar").hidden = true; return; }
   if (!fresh) { try { t = localStorage.getItem("gType"); } catch(e) { t = null; } }
   const R = RESULTS[t];
   $("you").hidden = true; $("qbar").hidden = true;
