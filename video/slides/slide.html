@@ -40,7 +40,8 @@ const r = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antia
 r.setSize(1080, 1150, false); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = THREE.SRGBColorSpace;
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); scene.background = new THREE.Color('#050505'); scene.fog = new THREE.Fog('#050505', 5.5, 11);
-const cam = new THREE.PerspectiveCamera(32, 1080 / 1150, 0.1, 50); cam.position.set(0.05, 2.85, 3.9); cam.lookAt(-0.05, 0.05, -0.15);
+const cam = new THREE.PerspectiveCamera(32, 1080 / 1150, 0.1, 50);
+if ((S.scene || 'poker') === 'mic') { cam.position.set(0.85, 1.42, 1.75); cam.lookAt(0, 1.38, 0); } else { cam.position.set(0.05, 2.85, 3.9); cam.lookAt(-0.05, 0.05, -0.15); }
 
 const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 const back = tex(630, 880, (g, w, h) => {
@@ -55,6 +56,8 @@ function card(faceUp) {
   const m = [edge, edge, new THREE.MeshStandardMaterial({ map: back, roughness: 0.45, metalness: 0.05 }), new THREE.MeshStandardMaterial({ map: face, roughness: 0.5 }), edge, edge];
   const c = new THREE.Mesh(new THREE.BoxGeometry(0.63, 0.006, 0.88), m); c.castShadow = c.receiveShadow = true; return c;
 }
+const SC = S.scene || 'poker';
+if (SC === 'poker') {
 // table
 const felt = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: '#101012', roughness: 0.55, metalness: 0.2 })); felt.rotation.x = -Math.PI / 2; felt.receiveShadow = true; scene.add(felt);
 // the hand: two cards face down; the top one rests on the first with its right edge lifted (you can tell it's a good hand — you can't see it)
@@ -70,6 +73,28 @@ for (const [x, z, n] of [[-0.95, -0.55, 7], [-1.2, -0.1, 4]]) for (let i = 0; i 
   const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 48), [new THREE.MeshStandardMaterial({ map: stripe, roughness: 0.4 }), chipMat('#141416'), chipMat('#141416')]);
   ch.position.set(x + (Math.sin(i * 3) * 0.008), 0.03 + i * 0.062, z); ch.rotation.y = i * 0.5; ch.castShadow = ch.receiveShadow = true; scene.add(ch);
 }
+}
+if (SC === 'mic') {
+// ── MIC: an empty stage, one vintage microphone under a hard spotlight; out-of-focus audience lights waiting in the dark (the early applause)
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: '#0e0e10', roughness: 0.32, metalness: 0.45 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const metal = new THREE.MeshStandardMaterial({ color: '#2a2b30', roughness: 0.28, metalness: 0.9 }), chrome = new THREE.MeshStandardMaterial({ color: '#cfd2d8', roughness: 0.18, metalness: 1 });
+const base = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.05, 64), metal); base.position.y = 0.025; base.castShadow = base.receiveShadow = true; scene.add(base);
+const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1.5, 24), chrome); pole.position.y = 0.8; pole.castShadow = true; scene.add(pole);
+const head = new THREE.Group(); head.position.set(0, 1.58, 0); head.rotation.x = 0.42; scene.add(head);
+const body = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.034, 0.36, 48), metal); body.position.y = -0.1; body.castShadow = true; head.add(body);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.012, 16, 48), chrome); ring.rotation.x = Math.PI / 2; ring.position.y = 0.08; head.add(ring);
+const mesh = tex(512, 512, (g, w, h) => { g.fillStyle = '#4b4e56'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9ccd3'; g.lineWidth = 3; for (let i = 0; i < w; i += 12) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } });
+mesh.wrapS = mesh.wrapT = THREE.RepeatWrapping; mesh.repeat.set(3, 2);
+const grille = new THREE.Mesh(new THREE.SphereGeometry(0.085, 64, 48), new THREE.MeshStandardMaterial({ map: mesh, roughness: 0.35, metalness: 0.85 })); grille.position.y = 0.15; grille.castShadow = true; head.add(grille);
+// the light: a visible cone from above (additive, fades downward) + the real spot
+const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.55, 3.2, 64, 1, true), new THREE.MeshBasicMaterial({ map: tex(8, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,235,220,0.10)'); gr.addColorStop(1, 'rgba(255,235,220,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+cone.position.set(0, 2.9, -0.35); scene.add(cone);
+// the audience that hasn't clapped yet: soft out-of-focus lights far back
+const bokeh = tex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+const rb = (() => { let a = 7; return () => ((a = (a * 16807) % 2147483647) / 2147483647); })();
+for (let i = 0; i < 26; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: bokeh, color: i % 3 ? '#ff2c3c' : '#ffe9d6', transparent: true, opacity: 0.18 + rb() * 0.25, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const sz = 0.25 + rb() * 0.35; sp.scale.set(sz, sz, 1); sp.position.set((rb() - 0.5) * 7, 0.4 + rb() * 1.6, -4 - rb() * 2.5); scene.add(sp); }
+}
 // lights: dim warm key, strong red rim from behind, a cool fill
 scene.add(new THREE.AmbientLight('#ffffff', 0.05));
 const key = new THREE.SpotLight('#fff3e6', 70, 14, 0.36, 0.8, 1.6); key.position.set(-1.8, 5.5, 2.2); key.target.position.set(0, 0, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; scene.add(key, key.target);
@@ -78,6 +103,7 @@ const fill = new THREE.PointLight('#8fa6ff', 0.6, 8); fill.position.set(2.5, 1.5
 // a soft red haze behind the table
 const haze = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), new THREE.MeshBasicMaterial({ map: tex(256, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h, 4, w / 2, h, w / 2); gr.addColorStop(0, 'rgba(200,20,35,0.38)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false }));
 haze.position.set(0, 0.9, -5.5); haze.scale.set(0.7, 0.7, 1); scene.add(haze);
+if (SC === 'mic') { key.position.set(0.6, 4.6, 0.8); key.target.position.set(0, 1.4, 0); key.angle = 0.2; key.penumbra = 0.6; key.intensity = 90; rim.position.set(-0.6, 1.9, -1.6); rim.target.position.set(0, 1.5, 0); rim.intensity = 30; rim.angle = 0.35; fill.intensity = 0.25; haze.position.set(0, 1.4, -6); }
 document.fonts.ready.then(() => { back.needsUpdate = true; face.needsUpdate = true; r.render(scene, cam); window.READY = true; });
 </script>
 </body></html>
