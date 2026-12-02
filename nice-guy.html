@@ -63,7 +63,8 @@ h2{font-size:clamp(36px,8.6vw,56px);margin:16px 0 14px}
 /* nav: the same three links as the main page */
 .nav{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .nav a{text-decoration:none;color:var(--soft)}
-.nav .pill2{color:var(--ink);border:1px solid #2c2d33;border-radius:999px;padding:8px 15px;font-size:13.5px}
+.nav{gap:32px}
+.nav .home{font-size:13.5px}
 .yourstart{margin-top:18px;font-size:15px;color:var(--ink)}
 .yourstart b{color:var(--red-soft);font-weight:600}
 .ticket .tp{padding-bottom:14px}
@@ -146,8 +147,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 @media (max-width:520px){
   .top .wrap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:12px;row-gap:10px}
   .logo{width:100%;text-align:center}
-  .nav{width:100%;justify-content:space-between;gap:0;font-size:11px;letter-spacing:.07em}
-  .nav .pill2{padding:7px 12px;font-size:12.5px}
+  .nav{width:100%;justify-content:space-between;gap:0;font-size:11px;letter-spacing:.06em;padding:6px 6px}
+  .nav .home{font-size:12.5px}
 }
 @media (max-width:420px){
   body{font-size:16px}
@@ -169,7 +170,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <a class="logo" href="./#top">GESHV<b>1</b></a>
     <nav class="nav" aria-label="Main">
-      <a class="pill2" href="./#top">Home</a>
+      <a class="home" href="./#top">Home</a>
       <a href="./#about">About</a>
       <a href="./#book">The Book</a>
       <a href="./#results">Results</a>
