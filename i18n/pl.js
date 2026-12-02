@@ -5,7 +5,7 @@ window.I18N_PACK={lang:"pl",t:{
 9:"Zrób darmowy quiz",10:"Zobacz książkę",11:"Za darmo",12:"· 2 minuty",
 13:"Kim jesteś, kiedy",14:"nikt nie patrzy?",
 15:"Jedyną osobą, która naprawdę może cię złamać, jesteś",16:"ty.",
-17:"Start",18:"10 pytań · Odpowiedzi zostają na twoim telefonie",19:"Runda",20:"← Wróć",
+17:"Zacznij quiz",18:"10 pytań · Odpowiedzi zostają na twoim telefonie",19:"Runda",20:"← Wróć",
 21:"Twój wynik jest gotowy",22:"Gdzie mam go",23:"wysłać?",
 24:"Twój typ i jak nad nim pracować, prosto na twoją skrzynkę.",25:"Twój e-mail",26:"Wyślij mój wynik",
 27:"Bez spamu. Wypisz się kiedy chcesz.",28:"Nie, dzięki, po prostu pokaż",

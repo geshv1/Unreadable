@@ -5,7 +5,7 @@ window.I18N_PACK={lang:"de",t:{
 9:"Mach das Gratis-Quiz",10:"Zum Buch",11:"Gratis",12:"· 2 Minuten",
 13:"Wer bist du, wenn",14:"niemand zusieht?",
 15:"Der Einzige, der dich wirklich brechen kann, bist",16:"du.",
-17:"Start",18:"10 Fragen · Deine Antworten bleiben auf deinem Handy",19:"Runde",20:"← Zurück",
+17:"Quiz starten",18:"10 Fragen · Deine Antworten bleiben auf deinem Handy",19:"Runde",20:"← Zurück",
 21:"Dein Ergebnis ist fertig",22:"Wohin soll ich es",23:"schicken?",
 24:"Dein Typ und wie du daran arbeitest, direkt in dein Postfach.",25:"Deine E-Mail",26:"Ergebnis senden",
 27:"Kein Spam. Jederzeit abmelden.",28:"Nein danke, zeig es mir einfach",

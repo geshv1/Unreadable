@@ -5,7 +5,7 @@ window.I18N_PACK={lang:"it",t:{
 9:"Fai il quiz gratis",10:"Vedi il libro",11:"Gratis",12:"· 2 minuti",
 13:"Chi sei quando",14:"nessuno ti guarda?",
 15:"L'unica persona che può davvero spezzarti sei",16:"tu.",
-17:"Inizia",18:"10 domande · Le risposte restano sul tuo telefono",19:"Round",20:"← Indietro",
+17:"Inizia il quiz",18:"10 domande · Le risposte restano sul tuo telefono",19:"Round",20:"← Indietro",
 21:"Il tuo risultato è pronto",22:"Dove te lo",23:"mando?",
 24:"Il tuo tipo e come lavorarci, dritto nella tua email.",25:"La tua email",26:"Invia il mio risultato",
 27:"Niente spam. Disiscriviti quando vuoi.",28:"No grazie, mostramelo e basta",

@@ -5,7 +5,7 @@ window.I18N_PACK={lang:"fr",t:{
 9:"Fais le quiz gratuit",10:"Voir le livre",11:"Gratuit",12:"· 2 minutes",
 13:"Qui es-tu quand",14:"personne ne regarde ?",
 15:"La seule personne qui peut vraiment te briser, c'est",16:"toi.",
-17:"Commencer",18:"10 questions · Tes réponses restent sur ton téléphone",19:"Round",20:"← Retour",
+17:"Commencer le quiz",18:"10 questions · Tes réponses restent sur ton téléphone",19:"Round",20:"← Retour",
 21:"Ton résultat est prêt",22:"Où est-ce que je",23:"l'envoie ?",
 24:"Ton profil et comment le travailler, directement dans ta boîte mail.",25:"Ton email",26:"Envoyer mon résultat",
 27:"Pas de spam. Désinscription à tout moment.",28:"Non merci, montre-le-moi",

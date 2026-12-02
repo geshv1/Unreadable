@@ -5,7 +5,7 @@ window.I18N_PACK={lang:"es",t:{
 9:"Haz el test gratis",10:"Ver el libro",11:"Gratis",12:"· 2 minutos",
 13:"¿Quién eres cuando",14:"nadie te mira?",
 15:"La única persona que de verdad puede romperte eres",16:"tú.",
-17:"Empezar",18:"10 preguntas · Tus respuestas se quedan en tu móvil",19:"Asalto",20:"← Atrás",
+17:"Empezar el test",18:"10 preguntas · Tus respuestas se quedan en tu móvil",19:"Asalto",20:"← Atrás",
 21:"Tu resultado está listo",22:"¿A dónde te lo",23:"envío?",
 24:"Tu tipo y cómo trabajarlo, directo a tu correo.",25:"Tu email",26:"Enviar mi resultado",
 27:"Sin spam. Date de baja cuando quieras.",28:"No, gracias, solo enséñamelo",

@@ -5,7 +5,7 @@ window.I18N_PACK={lang:"pt",t:{
 9:"Faça o quiz grátis",10:"Ver o livro",11:"Grátis",12:"· 2 minutos",
 13:"Quem é você quando",14:"ninguém está olhando?",
 15:"A única pessoa que pode realmente te quebrar é",16:"você.",
-17:"Começar",18:"10 perguntas · Suas respostas ficam no seu celular",19:"Round",20:"← Voltar",
+17:"Começar o quiz",18:"10 perguntas · Suas respostas ficam no seu celular",19:"Round",20:"← Voltar",
 21:"Seu resultado está pronto",22:"Para onde eu",23:"envio?",
 24:"Seu tipo e como trabalhar nele, direto no seu e-mail.",25:"Seu e-mail",26:"Enviar meu resultado",
 27:"Sem spam. Cancele quando quiser.",28:"Não, obrigado, só me mostra",

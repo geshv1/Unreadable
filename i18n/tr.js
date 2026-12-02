@@ -5,7 +5,7 @@ window.I18N_PACK={lang:"tr",t:{
 9:"Ücretsiz testi çöz",10:"Kitabı gör",11:"Ücretsiz",12:"· 2 dakika",
 13:"Kimse bakmadığında",14:"sen kimsin?",
 15:"Seni gerçekten kırabilecek tek kişi",16:"sensin.",
-17:"Başla",18:"10 soru · Cevapların telefonunda kalır",19:"Raunt",20:"← Geri",
+17:"Teste başla",18:"10 soru · Cevapların telefonunda kalır",19:"Raunt",20:"← Geri",
 21:"Sonucun hazır",22:"Nereye",23:"göndereyim?",
 24:"Tipin ve onu nasıl geliştireceğin, doğrudan e-postana.",25:"E-postan",26:"Sonucumu gönder",
 27:"Spam yok. İstediğin zaman çık.",28:"Hayır teşekkürler, sadece göster",
