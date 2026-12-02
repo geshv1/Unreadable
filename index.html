@@ -80,7 +80,7 @@ main{flex:1}
 #home .rule::after{content:"";position:absolute;left:50%;top:-1.5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--red-soft);box-shadow:0 0 8px var(--glow)}
 
 /* 1 · welcome */
-#home .hello{min-height:calc(78svh - 58px);display:flex;align-items:center;padding:56px 0 64px;overflow:hidden}
+#home .hello{display:flex;align-items:center;padding:64px 0 60px;overflow:hidden}
 #home .hello::before{content:"";position:absolute;left:50%;top:42%;width:760px;height:760px;transform:translate(-50%,-50%);pointer-events:none;
   background:radial-gradient(closest-side,rgba(140,19,34,.17),rgba(140,19,34,.04) 55%,transparent 75%)}
 #home .hello .wrap{position:relative}
@@ -90,14 +90,12 @@ main{flex:1}
 #home .hello .wrap > :nth-child(n+4){animation-delay:.7s}
 #home .hello h1{font-size:clamp(46px,11.6vw,88px);line-height:1;margin-top:24px}
 #home .hello .lede{margin-top:24px;font-size:17px;letter-spacing:.01em}
-#home .hello .cta{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:34px}
-#home .hello .cta .btn{min-width:260px}
 #home .text{font-size:14px;color:var(--soft);text-decoration:none;border-bottom:1px solid #2a2a30;padding-bottom:2px}
 #home .text:hover{color:var(--ink)}
 @keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
 
 /* 2 · the quiz, played right here */
-#home .quizsec{background:#000}
+#home .quizsec{background:#000;padding-top:64px}
 #home .art{max-width:400px;margin:24px auto 0}
 #home .art img{width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 9%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 9%,#000 78%,transparent);mask-composite:intersect}
 #home .quote{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.3;color:var(--soft);max-width:320px;margin:-6px auto 0;text-wrap:balance}
@@ -161,7 +159,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   #home .card{grid-template-columns:96px 1fr;gap:18px;padding:20px}
   #home .card .wordmark{font-size:31px}
   #home .card .tl{font-size:18px}
-  #home .hello .cta .btn,#home .quizsec .btn{width:100%}
+  #home .quizsec .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -413,10 +411,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     <div class="eyebrow">Welcome</div>
     <h1>The calmest person in the room is the hardest to <span class="r">read.</span></h1>
     <p class="lede">Fighter's psychology for a calm mind and quiet confidence.</p>
-    <div class="cta">
-      <a class="btn" href="./#quiz" data-umami-event="hello-quiz">Take the free quiz <span aria-hidden="true">↓</span></a>
-      <a class="text" href="./#book" data-umami-event="hello-book">See the book</a>
-    </div>
   </div>
 </section>
 
