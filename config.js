@@ -21,6 +21,10 @@ window.BUY_URL = "https://payhip.com/b/fPu7S";
 // Umami analytics (free): paste your Website ID from cloud.umami.is. Empty = analytics off.
 window.UMAMI_ID = "";
 
+// Contact form: the email address that receives collab offers and questions. Empty = the form says to DM on TikTok.
+// The first message sends a one-time "Activate form" email from FormSubmit to this address: open it and confirm once.
+window.CONTACT_EMAIL = "";
+
 // Kit email list (free): paste your form ID from kit.com. Empty = the email box on the quiz result stays hidden.
 window.KIT_FORM_ID = "";
 
