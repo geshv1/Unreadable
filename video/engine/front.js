@@ -158,7 +158,14 @@
     g.save(); g.translate(H[0], H[1]); g.rotate(f.headTilt || 0);
     circle(g, [0, 0], 14.5, pal.head);
     g.globalAlpha = 0.5; circle(g, [-5, -5], 5, '#fff', null); g.globalAlpha = 1;
-    if (pal.extra === 'hair') { // spiky hair, frontal
+    if (pal.extra === 'hair' && (f.hair || (f.kind === 'steady' && V.ep && V.ep.steadyHair)) === 'buzz') {   // buzz cut, frontal (matches the side rig)
+      g.save(); g.beginPath(); g.arc(0, 0, 14.5, 0, 6.283); g.clip();
+      g.beginPath(); g.moveTo(-16, 2); g.lineTo(-16, -17); g.lineTo(16, -17); g.lineTo(16, 2); g.lineTo(12.6, 2); g.lineTo(12.6, -4.5);
+      g.quadraticCurveTo(6, -6.8, 0, -6.9); g.quadraticCurveTo(-6, -6.8, -12.6, -4.5); g.lineTo(-12.6, 2); g.closePath();
+      g.fillStyle = '#17181d'; g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.ellipse(-4, -12, 6, 2, -0.15, 0, 6.283); g.fill(); g.restore();
+      g.beginPath(); g.arc(0, 0, 14.5, Math.PI * 1.05, Math.PI * 1.95); g.strokeStyle = OL; g.lineWidth = 1.6; g.stroke();
+    } else if (pal.extra === 'hair') { // spiky hair, frontal
       g.beginPath(); g.moveTo(-14.5, -1);
       g.quadraticCurveTo(-16, -12, -9, -15); g.lineTo(-7, -10); g.lineTo(-4, -17.5); g.lineTo(-1, -11); g.lineTo(3, -17.5); g.lineTo(5, -11); g.lineTo(10, -15.5);
       g.quadraticCurveTo(16, -11, 14.5, -1); g.quadraticCurveTo(10, -9, 3, -8.5); g.quadraticCurveTo(-6, -9, -14.5, -1); g.closePath();

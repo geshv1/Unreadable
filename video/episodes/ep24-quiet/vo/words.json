@@ -1,0 +1,419 @@
+{
+"words": [
+{
+"text": "Most",
+"type": "word",
+"start": 0.14,
+"end": 0.34
+},
+{
+"text": "progress",
+"type": "word",
+"start": 0.44,
+"end": 0.88
+},
+{
+"text": "happens",
+"type": "word",
+"start": 0.92,
+"end": 1.301
+},
+{
+"text": "where",
+"type": "word",
+"start": 1.401,
+"end": 1.561
+},
+{
+"text": "nobody",
+"type": "word",
+"start": 1.701,
+"end": 2.041
+},
+{
+"text": "can",
+"type": "word",
+"start": 2.101,
+"end": 2.201
+},
+{
+"text": "see",
+"type": "word",
+"start": 2.321,
+"end": 2.481
+},
+{
+"text": "it.",
+"type": "word",
+"start": 2.541,
+"end": 2.581
+},
+{
+"text": "Months",
+"type": "word",
+"start": 3.241,
+"end": 3.521
+},
+{
+"text": "of",
+"type": "word",
+"start": 3.581,
+"end": 3.621
+},
+{
+"text": "work.",
+"type": "word",
+"start": 3.721,
+"end": 3.902
+},
+{
+"text": "The",
+"type": "word",
+"start": 4.522,
+"end": 4.602
+},
+{
+"text": "mirror",
+"type": "word",
+"start": 4.662,
+"end": 4.942
+},
+{
+"text": "looks",
+"type": "word",
+"start": 4.982,
+"end": 5.162
+},
+{
+"text": "the",
+"type": "word",
+"start": 5.222,
+"end": 5.302
+},
+{
+"text": "same.",
+"type": "word",
+"start": 5.342,
+"end": 5.582
+},
+{
+"text": "Results",
+"type": "word",
+"start": 6.322,
+"end": 6.703
+},
+{
+"text": "don't",
+"type": "word",
+"start": 6.763,
+"end": 6.943
+},
+{
+"text": "arrive",
+"type": "word",
+"start": 7.003,
+"end": 7.263
+},
+{
+"text": "in",
+"type": "word",
+"start": 7.323,
+"end": 7.363
+},
+{
+"text": "a",
+"type": "word",
+"start": 7.423,
+"end": 7.443
+},
+{
+"text": "straight",
+"type": "word",
+"start": 7.503,
+"end": 7.743
+},
+{
+"text": "line.",
+"type": "word",
+"start": 7.803,
+"end": 8.063
+},
+{
+"text": "They",
+"type": "word",
+"start": 8.503,
+"end": 8.623
+},
+{
+"text": "arrive",
+"type": "word",
+"start": 8.703,
+"end": 8.983
+},
+{
+"text": "late,",
+"type": "word",
+"start": 9.104,
+"end": 9.344
+},
+{
+"text": "and",
+"type": "word",
+"start": 9.704,
+"end": 9.784
+},
+{
+"text": "all",
+"type": "word",
+"start": 9.984,
+"end": 10.104
+},
+{
+"text": "at",
+"type": "word",
+"start": 10.164,
+"end": 10.204
+},
+{
+"text": "once.",
+"type": "word",
+"start": 10.384,
+"end": 10.544
+},
+{
+"text": "That's",
+"type": "word",
+"start": 11.224,
+"end": 11.404
+},
+{
+"text": "why",
+"type": "word",
+"start": 11.424,
+"end": 11.544
+},
+{
+"text": "most",
+"type": "word",
+"start": 11.685,
+"end": 11.865
+},
+{
+"text": "people",
+"type": "word",
+"start": 11.945,
+"end": 12.165
+},
+{
+"text": "quit",
+"type": "word",
+"start": 12.305,
+"end": 12.485
+},
+{
+"text": "in",
+"type": "word",
+"start": 12.525,
+"end": 12.565
+},
+{
+"text": "the",
+"type": "word",
+"start": 12.585,
+"end": 12.645
+},
+{
+"text": "quiet",
+"type": "word",
+"start": 12.705,
+"end": 12.965
+},
+{
+"text": "part.",
+"type": "word",
+"start": 13.045,
+"end": 13.225
+},
+{
+"text": "Maybe",
+"type": "word",
+"start": 13.925,
+"end": 14.145
+},
+{
+"text": "nothing",
+"type": "word",
+"start": 14.226,
+"end": 14.466
+},
+{
+"text": "is",
+"type": "word",
+"start": 14.546,
+"end": 14.606
+},
+{
+"text": "wrong.",
+"type": "word",
+"start": 14.686,
+"end": 14.966
+},
+{
+"text": "Maybe",
+"type": "word",
+"start": 15.546,
+"end": 15.746
+},
+{
+"text": "it's",
+"type": "word",
+"start": 15.806,
+"end": 15.926
+},
+{
+"text": "just",
+"type": "word",
+"start": 15.966,
+"end": 16.126
+},
+{
+"text": "early.",
+"type": "word",
+"start": 16.226,
+"end": 16.446
+},
+{
+"text": "How",
+"type": "word",
+"start": 17.187,
+"end": 17.287
+},
+{
+"text": "you",
+"type": "word",
+"start": 17.387,
+"end": 17.467
+},
+{
+"text": "handle",
+"type": "word",
+"start": 17.587,
+"end": 17.847
+},
+{
+"text": "the",
+"type": "word",
+"start": 17.907,
+"end": 17.967
+},
+{
+"text": "quiet",
+"type": "word",
+"start": 18.027,
+"end": 18.327
+},
+{
+"text": "part",
+"type": "word",
+"start": 18.407,
+"end": 18.607
+},
+{
+"text": "says",
+"type": "word",
+"start": 18.807,
+"end": 18.967
+},
+{
+"text": "a",
+"type": "word",
+"start": 19.047,
+"end": 19.067
+},
+{
+"text": "lot",
+"type": "word",
+"start": 19.167,
+"end": 19.327
+},
+{
+"text": "about",
+"type": "word",
+"start": 19.388,
+"end": 19.608
+},
+{
+"text": "you.",
+"type": "word",
+"start": 19.668,
+"end": 19.748
+},
+{
+"text": "The",
+"type": "word",
+"start": 20.428,
+"end": 20.508
+},
+{
+"text": "free",
+"type": "word",
+"start": 20.608,
+"end": 20.788
+},
+{
+"text": "quiz",
+"type": "word",
+"start": 20.848,
+"end": 21.108
+},
+{
+"text": "and",
+"type": "word",
+"start": 21.208,
+"end": 21.288
+},
+{
+"text": "book",
+"type": "word",
+"start": 21.328,
+"end": 21.468
+},
+{
+"text": "in",
+"type": "word",
+"start": 21.528,
+"end": 21.568
+},
+{
+"text": "my",
+"type": "word",
+"start": 21.628,
+"end": 21.708
+},
+{
+"text": "bio",
+"type": "word",
+"start": 21.788,
+"end": 22.129
+},
+{
+"text": "shows",
+"type": "word",
+"start": 22.349,
+"end": 22.569
+},
+{
+"text": "you",
+"type": "word",
+"start": 22.589,
+"end": 22.689
+},
+{
+"text": "how.",
+"type": "word",
+"start": 22.749,
+"end": 22.869
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}
