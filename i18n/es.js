@@ -142,5 +142,6 @@ window.I18N_PACK={lang:"es",t:{
 359:"El formulario aún no está conectado. Escríbeme a",360:"No se pudo enviar. Inténtalo de nuevo o escríbeme a",
 361:"Pago seguro",363:"¿No funciona? Toca",364:"arriba a la derecha → Abrir en el navegador.",365:"pasa a ser",
 149:"Un seguidor · por DM",152:"Un seguidor · en TikTok",
-366:"Inicio",367:"El libro",368:"Resultados",369:"Ver el libro →",370:"Idioma"
+366:"Inicio",367:"El libro",368:"Resultados",369:"Ver el libro →",370:"Idioma",
+371:"Quien vence a otros es fuerte; quien se vence a sí mismo es",372:"poderoso."
 }};

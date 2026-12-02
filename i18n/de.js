@@ -142,5 +142,6 @@ window.I18N_PACK={lang:"de",t:{
 359:"Das Formular ist noch nicht verbunden. Schreib",360:"Senden fehlgeschlagen. Versuch es noch mal oder schreib",
 361:"Sicherer Checkout",363:"Klappt nicht? Tipp auf",364:"oben rechts → Im Browser öffnen.",365:"wird zu",
 149:"Ein Follower · per DM",152:"Ein Follower · auf TikTok",
-366:"Start",367:"Das Buch",368:"Ergebnisse",369:"Zum Buch →",370:"Sprache"
+366:"Start",367:"Das Buch",368:"Ergebnisse",369:"Zum Buch →",370:"Sprache",
+371:"Wer andere besiegt, ist stark; wer sich selbst besiegt, ist",372:"mächtig."
 }};

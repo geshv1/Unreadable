@@ -142,5 +142,6 @@ window.I18N_PACK={lang:"it",t:{
 359:"Il modulo non è ancora collegato. Scrivi a",360:"Invio non riuscito. Riprova, oppure scrivi a",
 361:"Pagamento sicuro",363:"Non funziona? Tocca",364:"in alto a destra → Apri nel browser.",365:"diventa",
 149:"Un follower · in DM",152:"Un follower · su TikTok",
-366:"Home",367:"Il libro",368:"Risultati",369:"Vedi il libro →",370:"Lingua"
+366:"Home",367:"Il libro",368:"Risultati",369:"Vedi il libro →",370:"Lingua",
+371:"Chi vince gli altri è forte; chi vince se stesso è",372:"potente."
 }};

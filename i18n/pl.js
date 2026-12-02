@@ -142,5 +142,6 @@ window.I18N_PACK={lang:"pl",t:{
 359:"Formularz nie jest jeszcze podłączony. Napisz do",360:"Nie udało się wysłać. Spróbuj ponownie albo napisz do",
 361:"Bezpieczna płatność",363:"Nie działa? Dotknij",364:"w prawym górnym rogu → Otwórz w przeglądarce.",365:"zmienia się w",
 149:"Obserwujący · w DM",152:"Obserwujący · na TikToku",
-366:"Start",367:"Książka",368:"Wyniki",369:"Zobacz książkę →",370:"Język"
+366:"Start",367:"Książka",368:"Wyniki",369:"Zobacz książkę →",370:"Język",
+371:"Kto zwycięża innych, jest silny; kto zwycięża siebie, jest",372:"potężny."
 }};
