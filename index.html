@@ -1371,7 +1371,13 @@ function showResult(q, plain){
   form.addEventListener("input", () => { if (!form.classList.contains("done")) note.innerHTML = noteHTML; }, { once: true });
 })();
 
-// First load: open whichever view the address asks for
+// First load: open whichever view the address asks for.
+// A refresh always starts over on Home (a shared link like ./#book still opens where it points).
+const nav0 = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+if (nav0 && nav0.type === "reload") {
+  try { history.scrollRestoration = "manual"; } catch(e) {}
+  history.replaceState(null, "", basePath(location.pathname));
+}
 go(new URL(location.href), false);
 })();
 </script>
