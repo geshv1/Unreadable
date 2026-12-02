@@ -1,4 +1,5 @@
-/* In-place page switching between the quiz (index.html) and the book (book.html).
+/* In-place page switching between the quiz (index.html), the book (book.html)
+   and the four type pages (nice-guy.html, overthinker.html, hothead.html, dreamer.html).
 
    TikTok's in-app browser opens the bio link, but refuses to move on to any other page of the
    site ("Open this link in your browser"). So instead of navigating, a link between the two
@@ -6,7 +7,8 @@
    history.pushState. Back/forward work the same way. If anything fails, it falls back to a
    normal link. Each page marks itself with <html data-page="...">. */
 (function(){
-  var PAGES = { "index.html": 1, "book.html": 1 };
+  var PAGES = { "index.html": 1, "book.html": 1,
+    "nice-guy.html": 1, "overthinker.html": 1, "hothead.html": 1, "dreamer.html": 1 };
   var base = location.pathname.replace(/[^\/]*$/, "");      // e.g. /Unreadable/
 
   function fileOf(url){

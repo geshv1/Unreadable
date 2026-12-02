@@ -38,6 +38,7 @@ img,video{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--red-soft);outline-offset:3px}
 [hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
 .r{color:var(--red-soft);text-shadow:0 0 28px var(--glow)}
 
@@ -134,14 +135,23 @@ section.yt{padding:56px 0 64px;border-top:0;border-bottom:1px solid var(--line);
 .yt .read b{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
 .yt .read li.hit b{color:var(--red-soft)}
 .yt .read li.hit{color:var(--ink)}
+/* 4th row: what he could become. Bright, not red: it's the turn from problem to possibility */
+.yt .read li.up{color:var(--ink);background:linear-gradient(90deg,rgba(228,226,222,.045),transparent 70%)}
+.yt .read li.up b{color:var(--ink)}
+.yt .read li.up span{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.35}
 .yt .sting{font-family:var(--serif);font-style:italic;font-size:clamp(25px,6.4vw,34px);line-height:1.28;color:var(--ink);margin:38px 0 0;text-wrap:balance}
-.yt .fix{margin-top:40px;padding:28px 22px 22px;border:1px solid #24151a;border-radius:18px;background:radial-gradient(120% 80% at 50% 0%,rgba(140,19,34,.14),transparent 70%),var(--surface)}
+/* "Where you go from here": a quiet bridge to his own page, not a sales box */
+.yt .fix{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
 .yt .fix .sub{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
-.yt .fix h3{font-size:clamp(32px,8.2vw,48px);line-height:1.05;margin:10px 0 18px}
-.yt .fix ul{list-style:none;display:grid;gap:10px}
-.yt .fix li{position:relative;padding-left:28px;font-size:16.5px;line-height:1.4;color:var(--ink)}
-.yt .fix li::before{content:"";position:absolute;left:2px;top:6px;width:13px;height:7px;border-left:2px solid var(--red-soft);border-bottom:2px solid var(--red-soft);transform:rotate(-45deg)}
-.yt .fix .btn{display:flex;width:100%;margin-top:26px;font-size:14px;padding:21px 18px;letter-spacing:.18em;text-align:center}
+.yt .fix h3{font-size:clamp(32px,8.2vw,48px);line-height:1.05;margin:10px 0 14px}
+.yt .fix .say{font-size:16.5px;line-height:1.5;color:var(--soft);max-width:560px}
+.yt .shifts{list-style:none;margin:24px 0 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0a0a0d,#070709);overflow:hidden}
+.yt .shifts li{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.35}
+.yt .shifts li:last-child{border-bottom:0}
+.yt .shifts .from{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(196,50,63,.55);text-decoration-thickness:1px}
+.yt .shifts .arr{color:var(--red-soft);text-align:center}
+.yt .shifts .to{color:var(--ink);font-weight:500}
+.yt .fix .btn{display:flex;width:100%;margin-top:24px;font-size:14px;padding:21px 18px;letter-spacing:.18em;text-align:center}
 .yt .fix .fine{margin:12px 0 0;font-size:13px;color:var(--muted);text-align:center}
 .yt .more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:22px;font-size:14px}
 .yt .more a{color:var(--soft);text-decoration:none;border-bottom:1px solid #2a2a30;padding-bottom:2px}
@@ -432,14 +442,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <li><b>Strength</b><span id="youStr"></span></li>
       <li><b>Weakness</b><span id="youWeak"></span></li>
       <li class="hit"><b>Used on you</b><span id="youUsed"></span></li>
+      <li class="up"><b>Potential</b><span id="youPot"></span></li>
     </ul>
     <p class="sting" id="youSting"></p>
     <div class="fix">
-      <div class="sub">Your fix</div>
+      <div class="sub">Where you go from here</div>
       <h3 id="youFixHead"></h3>
-      <ul id="youWins"></ul>
-      <a class="btn buy" id="youBuy" href="#offer" data-umami-event="buy-click" data-umami-event-spot="result"><span id="youCta">Get the book</span> <span aria-hidden="true">→</span></a>
-      <p class="fine">Instant PDF · 14-day refund</p>
+      <p class="say" id="youSay"></p>
+      <ul class="shifts" id="youShifts" aria-label="What changes"></ul>
+      <a class="btn" id="youPath" href="#how" data-umami-event="path-click" data-umami-event-spot="result"><span id="youCta">See your path</span> <span aria-hidden="true">→</span></a>
+      <p class="fine">A 2-minute read, made for your type</p>
     </div>
     <div class="more">
       <a href="#how">See what's inside ↓</a>
@@ -875,53 +887,61 @@ if (GUMROAD_URL) {
   }, { passive: true });
 })();
 
-/* ===== Quiz results: what each type sees at the top of the page. Edit the text here. ===== */
 /* ===== Quiz results: what each type sees at the top of the page. Edit the text here.
-   Flow: who he is (strength, weakness, what's used on him) → the line that hits → the fix → checkout. ===== */
+   Flow: who he is (strength, weakness, what's used on him, what he could become) → the line that hits
+   → where he goes from here (what changes) → his own page (page = nice-guy.html etc.), where the book is. ===== */
 const RESULTS = {
   ng: {
-    name: "Nice Guy", a: "a",
+    name: "Nice Guy", a: "a", page: "nice-guy.html",
     tag: "Liked by everyone. Respected by no one.",
     strength: "Loyal. You feel what people need.",
     weakness: "You trade respect for approval.",
     used: "Guilt. One sigh and you fold.",
+    potential: "Empathy and loyalty. Add a spine, and you're the man people trust and follow.",
     sting: "You keep everyone happy. Nobody's asked what you want. Not even you.",
-    fixHead: "Keep the kindness. Lose the yes.",
-    wins: ["Say no. No excuse needed.", "See the guilt trip coming.", "Earn respect, starting with your own."],
-    cta: "Fix my frame"
+    fixHead: "Kindness with a spine.",
+    say: "You don't have to become colder to be respected. You just have to stop giving your yes away. Here's what changes for the Nice Guy, and where it starts.",
+    shifts: [["Yes to everyone", "Yes when you mean it"], ["Folding to guilt", "Seeing the guilt trip"], ["Approval", "Respect"]],
+    cta: "See the Nice Guy's path"
   },
   ot: {
-    name: "Overthinker", a: "an",
+    name: "Overthinker", a: "an", page: "overthinker.html",
     tag: "Sees every move. Makes none.",
     strength: "You notice what everyone else misses.",
     weakness: "You wait for a certainty that never comes.",
     used: "Doubt. One “are you sure?” and you stop.",
+    potential: "Insight and foresight. Add action, and you see the move before anyone makes it.",
     sting: "You've won every argument in your head. And missed every chance you didn't take.",
-    fixHead: "Keep the mind. Lose the hesitation.",
-    wins: ["A 4-step way out of the replay.", "Move before you're 100% sure.", "A plan with zero decisions left."],
-    cta: "Get out of my head"
+    fixHead: "From thinking to moving.",
+    say: "Your mind is your edge. It just needs a way out of the replay. Here's what changes for the Overthinker, and where it starts.",
+    shifts: [["Replaying", "Deciding"], ["Waiting to be sure", "Moving anyway"], ["Doubt", "A plan"]],
+    cta: "See the Overthinker's path"
   },
   hh: {
-    name: "Hothead", a: "a",
+    name: "Hothead", a: "a", page: "hothead.html",
     tag: "Strong. And easy to control.",
     strength: "You don't back down. You protect your people.",
     weakness: "Whoever makes you angry controls you.",
     used: "Provocation. One comment and you bite.",
+    potential: "Courage and drive. Add control, and nobody can rattle you.",
     sting: "Every time you lose it, someone else wins. And they planned it.",
-    fixHead: "Keep the fire. Lose the leash.",
-    wins: ["Spot the bait before you bite.", "Stay calm when they push.", "Turn anger into strength you can measure."],
-    cta: "Take back control"
+    fixHead: "Fire, under control.",
+    say: "You don't need less fire. You need to be the one holding it. Here's what changes for the Hothead, and where it starts.",
+    shifts: [["Taking the bait", "Seeing it coming"], ["Reacting", "Choosing"], ["Anger", "Strength you can measure"]],
+    cta: "See the Hothead's path"
   },
   dr: {
-    name: "Dreamer", a: "a",
+    name: "Dreamer", a: "a", page: "dreamer.html",
     tag: "Big plans. Every Monday.",
     strength: "You think big. You still believe.",
     weakness: "Your motivation runs out by Wednesday.",
     used: "Hype. Every shortcut gets your attention.",
+    potential: "Vision and belief. Add discipline, and you build what others only talk about.",
     sting: "How many Mondays have you started over? Make this the last one.",
-    fixHead: "Keep the vision. Lose the restarts.",
-    wins: ["One plan. 12 weeks. No restarts.", "Rules for the days you don't feel it.", "Before and after numbers that prove it."],
-    cta: "Start my 12 weeks"
+    fixHead: "From Monday to every day.",
+    say: "The vision isn't the problem. The restarts are. Here's what changes for the Dreamer, and where it starts.",
+    shifts: [["Starting over", "Picking up where you left off"], ["Waiting for motivation", "Rules for the bad days"], ["“That'll be me”", "Proof in numbers"]],
+    cta: "See the Dreamer's path"
   }
 };
 
@@ -942,10 +962,14 @@ const RESULTS = {
   $("topquiz").textContent = "Retake quiz";
 
   if (!fresh) {
+    // Back again later: a slim banner that leads to his own page
     $("qbar").hidden = false;
+    const bar = document.querySelector("#qbar a");
+    bar.href = R.page;
+    document.querySelector("#qbar .go").textContent = "Your path →";
     const txt = document.querySelector("#qbar .txt");
     txt.textContent = "You're " + R.a + " ";
-    const b = document.createElement("b"); b.textContent = R.name + "."; txt.append(b, " The book has your fix.");
+    const b = document.createElement("b"); b.textContent = R.name + "."; txt.append(b);
     return;
   }
 
@@ -955,12 +979,23 @@ const RESULTS = {
   $("youStr").textContent = R.strength;
   $("youWeak").textContent = R.weakness;
   $("youUsed").textContent = R.used;
+  $("youPot").textContent = R.potential;
   $("youSting").textContent = R.sting;
   $("youFixHead").textContent = R.fixHead;
-  const wins = $("youWins"); wins.innerHTML = "";
-  R.wins.forEach(w => { const li = document.createElement("li"); li.textContent = w; wins.appendChild(li); });
+  $("youSay").textContent = R.say;
+  const shifts = $("youShifts"); shifts.innerHTML = "";
+  R.shifts.forEach(([from, to]) => {
+    const li = document.createElement("li");
+    const f = document.createElement("span"); f.className = "from"; f.textContent = from;
+    const ar = document.createElement("span"); ar.className = "arr"; ar.setAttribute("aria-hidden", "true"); ar.textContent = "→";
+    const t = document.createElement("span"); t.className = "to"; t.textContent = to;
+    const sr = document.createElement("span"); sr.className = "sr"; sr.textContent = " becomes ";
+    li.append(f, sr, ar, t);
+    shifts.appendChild(li);
+  });
   $("youCta").textContent = R.cta;
-  $("youBuy").setAttribute("data-umami-event-type", R.name);
+  $("youPath").href = R.page;   // his own page; router.js swaps it in, so it works inside TikTok too
+  $("youPath").setAttribute("data-umami-event-type", R.name);
   $("youSent").hidden = q.get("sent") !== "1";
   $("you").hidden = false;
   if (window.track) track("result-view", { type: R.name });

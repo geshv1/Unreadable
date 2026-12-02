@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-page="hothead.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hothead's Path · How to Become Unreadable</title>
+<meta name="description" content="Fire, under control. What changes for the Hothead, and where it starts. From How to Become Unreadable by geshv1.">
+<meta property="og:title" content="The Hothead's Path · Fire, under control">
+<meta property="og:description" content="What changes for the Hothead, and where it starts. From How to Become Unreadable by geshv1.">
+<meta property="og:image" content="https://geshv1.github.io/completefighter/cover.jpg">
+<meta name="theme-color" content="#030304">
+<script src="config.js"></script>
+<script src="router.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<!-- digits only: Instrument Serif's "1" reads like an "l" -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&text=0123456789&display=swap" rel="stylesheet">
+<style>
+/* One type, one page. Same stage as the book page: near-black, bone text, one crimson accent.
+   Made with the book page's own parts: eyebrows, the chain, the story pull-quote and the ticket. */
+:root{
+  --bg:#030304; --surface:#09090b; --surface-2:#0e0e11; --ink:#e4e2de; --soft:#a8a7a4; --muted:#6b6a6e;
+  --line:#17171b; --red:#8c1322; --red-soft:#c4323f; --glow:rgba(140,19,34,.4);
+  --serif:"Playfair Display","Instrument Serif",Georgia,serif;
+  --body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --brand:"Anton","Arial Narrow",Impact,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-soft);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+.r{color:var(--red-soft);text-shadow:0 0 28px var(--glow)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;line-height:1.02;text-wrap:balance;font-variant-numeric:lining-nums}
+h2{font-size:clamp(36px,8.6vw,56px);margin:16px 0 14px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-weight:500;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--red-soft);font-weight:600}
+.eyebrow::after{content:"";flex:0 0 28px;height:1px;background:#26272c}
+.lead{color:var(--soft);font-size:17.5px;max-width:600px}
+.wordmark{font-family:var(--brand);font-weight:400;letter-spacing:.004em;line-height:.95;white-space:nowrap}
+.wordmark .o{color:transparent;-webkit-text-stroke:1.5px var(--red-soft)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.26em;text-transform:uppercase;padding:19px 34px;border-radius:999px;box-shadow:0 16px 44px -16px var(--glow);transition:background .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:#70101c;box-shadow:0 18px 50px -14px var(--glow)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(3,3,4,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:700;font-size:13px;letter-spacing:.34em;text-decoration:none}
+.logo b{color:var(--red-soft)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--soft);text-decoration:none;border:1px solid #2a2a30;border-radius:999px;padding:8px 16px;min-height:38px;transition:color .2s,border-color .2s}
+.pill:hover{color:var(--ink);border-color:#46464e}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+
+/* 0 · intro: who he is, and who he could be */
+.intro{border-top:0;padding:52px 0 64px;background:radial-gradient(90% 60% at 50% 0%,rgba(140,19,34,.18),transparent 72%)}
+.intro h1{font-size:clamp(50px,13vw,96px);line-height:.98;margin:20px 0 22px;outline:none}
+.intro .lead{font-size:18px;color:#c9c7c3}
+.pot{margin-top:32px;padding:20px 22px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(90deg,rgba(228,226,222,.05),transparent 75%)}
+.pot b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.pot p{font-family:var(--serif);font-style:italic;font-size:clamp(22px,5.6vw,28px);line-height:1.3;color:var(--ink);margin-top:8px;text-wrap:balance}
+.intro .enter > *{animation:hin 1s cubic-bezier(.2,.7,.1,1) both}
+.intro .enter > :nth-child(2){animation-delay:.2s}.intro .enter > :nth-child(3){animation-delay:.45s}.intro .enter > :nth-child(4){animation-delay:.7s}
+@keyframes hin{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* 1 · now / 12 weeks in */
+.list{margin-top:30px;border-top:1px solid var(--line)}
+.nn{padding:24px 0;border-bottom:1px solid var(--line)}
+.nn .sit{font-family:var(--serif);font-style:italic;font-size:clamp(22px,5.4vw,28px);line-height:1.25;color:var(--ink);margin-bottom:14px;text-wrap:balance}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair > div{padding:14px 14px 15px;border-radius:14px;font-size:15px;line-height:1.42}
+.pair b{display:block;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin-bottom:6px;color:var(--muted)}
+.now{background:rgba(255,255,255,.015);border:1px solid var(--line);color:var(--soft)}
+.next{background:#12070a;border:1px solid #3a1820;color:var(--ink);box-shadow:0 10px 30px -18px var(--glow)}
+.next b{color:var(--red-soft)}
+
+/* 2 · from my corner (the story style from the book page) */
+.corner p{margin-top:18px;color:#c2beb6;font-size:18px}
+.corner .last{font-family:var(--serif);font-style:italic;font-size:clamp(24px,6vw,28px);line-height:1.35;color:var(--ink);border-left:2px solid var(--red-soft);padding-left:22px;margin:28px 0 0}
+.sign{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ink);margin-top:26px}
+.sign small{display:block;font-family:var(--body);font-style:normal;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red-soft);margin-top:4px}
+
+/* 3 · the path: the book page's chain, stacked */
+.chain{margin-top:30px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0a0a0d,#070709)}
+.step{position:relative;padding:28px 24px 26px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .k{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--red-soft)}
+.step h3{font-family:var(--brand);font-style:normal;text-transform:uppercase;font-size:clamp(28px,7vw,36px);letter-spacing:.01em;line-height:1;margin:10px 0 10px}
+.step p{font-size:15.5px;line-height:1.5;color:var(--soft)}
+.step:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid #24242a;display:grid;place-items:center;font-size:13px;color:var(--red-soft);z-index:2}
+.look{margin:44px auto 0;width:min(64vw,260px)}
+.look img{width:100%;height:auto;aspect-ratio:643/1040;border-radius:5px;box-shadow:0 24px 48px -20px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06),0 0 80px -30px var(--glow)}
+.look figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+
+/* 4 · the ticket from the book page */
+.ticket{position:relative;margin-top:32px;border-radius:22px;background:linear-gradient(180deg,#0c0c0f,#08080a);border:1px solid #1c1c21;overflow:hidden;box-shadow:0 40px 90px -50px var(--glow)}
+.ticket .tp{display:flex;gap:18px;padding:24px 22px 20px;align-items:center}
+.ticket .tp img{width:66px;height:auto;border-radius:3px;box-shadow:0 12px 26px -8px rgba(0,0,0,.9),0 0 34px -8px var(--glow)}
+.ticket .nm{font-size:31px}
+.ticket .nm small{display:block;font-size:.4em;letter-spacing:.14em;margin-bottom:4px}
+.ticket .nm .o{-webkit-text-stroke-width:1.1px}
+.ticket .sb{font-size:13px;color:var(--muted);margin-top:6px}
+.perf{position:relative;height:0;border-top:1.5px dashed #222228;margin:0 16px}
+.perf::before,.perf::after{content:"";position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid #1c1c21}
+.perf::before{left:-31px}.perf::after{right:-31px}
+.ticket .bt{padding:20px 22px 24px}
+.price{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.price strong{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(46px,11vw,60px);line-height:.85}
+.seal{width:80px;height:80px;flex:none;border-radius:50%;border:1px solid #4a1820;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--red-soft);font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.3;transform:rotate(-8deg)}
+.seal b{font-family:var(--serif);font-size:27px;letter-spacing:0;color:var(--ink);font-weight:400;line-height:1}
+.checks{list-style:none;margin:22px 0 24px;display:grid;gap:10px}
+.checks li{font-size:15px;color:#cbc8c1;display:flex;gap:12px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:10px;height:5px;border-left:1.5px solid var(--red-soft);border-bottom:1.5px solid var(--red-soft);transform:rotate(-45deg) translateY(-3px)}
+.checks li span{flex:1}
+.checks li.mine{color:var(--ink)}
+.checks li.mine em{display:inline-block;font-style:normal;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--red);padding:3px 7px;border-radius:3px;margin-left:4px;vertical-align:2px;white-space:nowrap}
+.ticket .btn{display:flex;width:100%;font-size:14px;padding:21px 18px;letter-spacing:.18em}
+.ticket .fine{text-align:center;margin:14px 0 0;font-size:13px;color:var(--muted)}
+.guarantee{font-size:15px;color:var(--soft);margin-top:22px}
+.guarantee b{color:var(--ink)}
+.after{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:40px;font-size:14px}
+.after a{color:var(--soft);text-decoration:none;border-bottom:1px solid #2a2a30;padding-bottom:2px}
+.after a:hover{color:var(--ink)}
+
+/* Payhip pop-up: inside TikTok/Instagram the buy button opens Payhip in a sheet on this page,
+   because their in-app browsers block leaving the site */
+.paysheet{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
+.paysheet .panel{width:100%;max-width:560px;height:calc(100% - 28px);height:calc(100dvh - 28px);background:#fff;border-radius:18px 18px 0 0;overflow:hidden;display:flex;flex-direction:column;animation:sheetup .32s cubic-bezier(.2,.7,.1,1)}
+.paysheet .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 18px;background:var(--surface);color:var(--soft);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.paysheet .bar b{color:var(--ink);font-weight:600}
+.paysheet .x{width:38px;height:38px;border-radius:50%;border:1px solid #2a2a30;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.paysheet iframe{flex:1;width:100%;border:0;background:#fff}
+.paysheet .help{padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--surface);text-align:center;line-height:1.35}
+.paysheet .help small{display:block;color:var(--muted);font-size:11px}
+.paysheet .help .paydots{color:var(--ink);font-weight:600;letter-spacing:.08em;text-decoration:none;padding:6px 4px;margin:-6px 0}
+@keyframes sheetup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+
+footer{border-top:1px solid var(--line);padding:30px 0 calc(32px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+
+@media (min-width:760px){
+  section{padding:96px 0}
+  .intro{padding:72px 0 84px}
+}
+@media (max-width:420px){
+  body{font-size:16px}
+  .eyebrow{letter-spacing:.26em;gap:10px;font-size:10.5px}
+  .eyebrow::after{flex-basis:18px}
+  .pair > div{padding:12px 12px 13px;font-size:14.5px}
+  .ticket .nm{font-size:28px}
+  .ticket .tp img{width:58px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="book.html">GESHV<b>1</b></a>
+    <a class="pill" href="book.html?type=hh">Your result</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 0 · WHO HE IS, AND WHO HE COULD BE -->
+<section class="intro">
+  <div class="wrap enter">
+    <div class="eyebrow"><b>The Hothead</b> · Your path</div>
+    <h1 id="top" tabindex="-1">Fire, under <span class="r">control.</span></h1>
+    <p class="lead">You don&#x27;t back down, and you protect your people. That&#x27;s rare. But anyone who knows which button to press can steer you, and the ones who push hardest usually know exactly what they&#x27;re doing. You don&#x27;t need less fire. You need to be the one holding it.</p>
+    <div class="pot"><b>Your potential</b><p>The calmest man in the room, and the one nobody wants to test.</p></div>
+  </div>
+</section>
+
+<!-- 1 · WHAT CHANGES: the same moments, now and 12 weeks in -->
+<section id="change">
+  <div class="wrap">
+    <div class="eyebrow"><b>01</b> · What changes</div>
+    <h2>Same moments. <span class="r">Different you.</span></h2>
+    <div class="list">
+      <div class="nn"><p class="sit">Someone says, “What, you scared?”</p><div class="pair"><div class="now"><b>Now</b>You bite. Exactly what he wanted.</div><div class="next"><b>12 weeks in</b>You see the bait and let it go past you.</div></div></div>
+      <div class="nn"><p class="sit">Someone disrespects you in front of people.</p><div class="pair"><div class="now"><b>Now</b>You go back at him and end up looking like the problem.</div><div class="next"><b>12 weeks in</b>You stay calm, and he&#x27;s the one who looks small.</div></div></div>
+      <div class="nn"><p class="sit">Something gets under your skin.</p><div class="pair"><div class="now"><b>Now</b>It ruins the rest of your day.</div><div class="next"><b>12 weeks in</b>It goes into your next set, not your next argument.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · FROM MY CORNER: Georgi, in his own words -->
+<section class="corner" id="corner">
+  <div class="wrap">
+    <div class="eyebrow"><b>02</b> · From my corner</div>
+      <p>Boxing is where I learned this. In the ring, everyone tries to get a reaction out of you. The guy who loses his temper starts swinging wild, gasses out and gets caught. The calm one picks his shots.</p>
+      <p class="last">Anger isn&#x27;t the enemy. Losing control of it is.</p>
+    <div class="sign">Georgi<small>@geshv1</small></div>
+  </div>
+</section>
+
+<!-- 3 · THE PATH: how the book walks this type through it -->
+<section id="path">
+  <div class="wrap">
+    <div class="eyebrow"><b>03</b> · Your path</div>
+    <h2>Where the Hothead <span class="r">starts.</span></h2>
+    <p class="lead">I put the whole way I train my mind and body into one 12-week book. Here's the part of it that's built for you.</p>
+    <div class="chain">
+      <div class="step"><div class="k">Weeks 1–5 · Mind</div><h3>Spot the bait</h3><p>The Mind Game shows the moves built to make you snap, and how to answer without handing them the reaction.</p></div>
+      <div class="step"><div class="k">Weeks 6–9 · Pressure</div><h3>Stay calm when they push</h3><p>The Fighter&#x27;s Mind: ten rounds on ego, fear and composure, straight from the ring. This part is written for you.</p></div>
+      <div class="step"><div class="k">All 12 weeks · Body</div><h3>Strength you can measure</h3><p>Three hard workouts a week. The anger gets somewhere to go, and you get numbers to show for it.</p></div>
+    </div>
+    <figure class="look">
+      <img src="page-playbook.jpg" alt="The playbook page: the moves people use to steer you, including the bait, and your counter" loading="lazy" width="643" height="1040">
+      <figcaption>The playbook · the bait, and your counter</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 · THE BOOK: the ticket, with his part marked -->
+<section id="offer">
+  <div class="wrap">
+    <div class="eyebrow"><b>04</b> · When you're ready</div>
+    <h2>Keep the fire. Lose the <span class="r">leash.</span></h2>
+    <p class="lead">Everything above is in one book: how to spot the bait, stay calm when they push, and put the fire into training. Your part starts in round one.</p>
+    <div class="ticket">
+      <div class="tp"><img src="cover.jpg" alt="" width="643" height="1040">
+        <div><div class="wordmark nm" aria-label="How to Become Unreadable"><small aria-hidden="true">HOW TO BECOME</small><span aria-hidden="true">UN<span class="o">READ</span>ABLE</span></div><div class="sb">The full book · 58-page interactive PDF</div></div></div>
+      <div class="perf" aria-hidden="true"></div>
+      <div class="bt">
+        <div class="price"><strong>12 weeks</strong><div class="seal" aria-label="14-day refund"><b>14</b>day<br>refund</div></div>
+        <ul class="checks">
+          <li><span><b>Start</b> · The Code: five rules, and your own to sign</span></li>
+          <li><span><b>Mind</b> · The Mind Game: dark psychology, reading people, saying no</span></li>
+          <li class="mine"><span><b>Pressure</b> · The Fighter&#x27;s Mind: 10 rounds from the ring <em>Your start</em></span></li>
+          <li><span><b>Body</b> · The Blueprint: 12 weeks, 36 workouts, no gym</span></li>
+          <li><span>Works on iPhone, Android and computer</span></li>
+        </ul>
+        <a class="btn buy" href="book.html#offer" data-umami-event="buy-click" data-umami-event-spot="path" data-umami-event-type="Hothead">Start my 12 weeks <span aria-hidden="true">→</span></a>
+        <p class="fine">One payment · Secure checkout · PDF in your email right after</p>
+      </div>
+    </div>
+    <p class="guarantee"><b>14-day refund.</b> If the book doesn't help you, message me within 14 days and I'll give you your money back.</p>
+    <div class="after">
+      <a href="book.html?type=hh">← Back to your result</a>
+      <a href="book.html#how">See the whole book</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 geshv1 · How to Become Unreadable</span>
+    <a href="https://www.tiktok.com/@geshv1">TikTok @geshv1</a>
+    <a href="./">Retake the quiz</a>
+  </div>
+</footer>
+
+<script>
+(function(){ // scoped, so the page can be swapped in again without clashing names
+/* Settings (checkout link, analytics) are in config.js */
+const GUMROAD_URL = window.GUMROAD_URL || "";
+// The buy button opens the Payhip product page (BUY_URL in config.js), so people see the offer before paying
+const BUY_URL = GUMROAD_URL
+  ? GUMROAD_URL + (GUMROAD_URL.includes("?") ? "&" : "?") + "wanted=true"
+  : (window.BUY_URL || "");
+document.querySelectorAll("a.buy").forEach(a => {
+  if (BUY_URL) { a.href = BUY_URL; a.rel = "noopener"; }
+});
+
+// Inside TikTok (and Instagram/Facebook) the in-app browser blocks going to payhip.com,
+// so there the buy button opens the Payhip page in a sheet on top of this page.
+const IN_APP = /musical_ly|BytedanceWebview|TikTok|trill_|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+if (BUY_URL && !GUMROAD_URL && IN_APP) {
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a.buy");
+    if (!a) return;
+    e.preventDefault();
+    openPaySheet(BUY_URL, a);
+  });
+}
+function openPaySheet(url, from){
+  if (document.querySelector(".paysheet")) return;
+  const sheet = document.createElement("div");
+  sheet.className = "paysheet";
+  sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", "Checkout");
+  sheet.innerHTML = '<div class="panel"><div class="bar"><span><b>Secure checkout</b> · Payhip</span><button class="x" type="button" aria-label="Close">×</button></div>' +
+    '<iframe title="Payhip checkout" allow="payment *"></iframe>' +
+    '<p class="help"><small>Not working? Tap <a class="paydots" href="#" aria-label="Open the Payhip product page">•••</a> at the top right → Open in browser.</small></p></div>';
+  sheet.querySelector("iframe").src = url;
+  // While the checkout is open the address carries ?buy=1, so "Open in browser" lands on Payhip (see config.js)
+  const before = location.href;
+  try { const u = new URL(before); u.searchParams.set("buy", "1"); history.replaceState(history.state, "", u.href); } catch (err) {}
+  const close = () => { try { history.replaceState(history.state, "", before); } catch (err) {} sheet.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", esc); if (from) from.focus({ preventScroll: true }); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  sheet.querySelector(".x").addEventListener("click", close);
+  sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
+  const dots = sheet.querySelector(".paydots");
+  dots.href = url; dots.target = "_top";
+  dots.addEventListener("click", () => { if (window.track) track("checkout-dots"); });
+  document.addEventListener("keydown", esc);
+  document.documentElement.style.overflow = "hidden";
+  document.body.appendChild(sheet);
+  sheet.querySelector(".x").focus({ preventScroll: true });
+  if (window.track) track("checkout-open", { spot: "path", type: "Hothead" });
+}
+if (GUMROAD_URL) {
+  const g = document.createElement("script");
+  g.src = "https://gumroad.com/js/gumroad.js";
+  document.body.appendChild(g);
+}
+
+if (window.track) track("path-view", { type: "Hothead" });
+document.getElementById("top").focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>
