@@ -3,18 +3,19 @@
 <style>
 @font-face{font-family:"Archivo";font-weight:100 900;src:url(../fonts/Archivo-VF.ttf) format("truetype")}
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;src:url(../fonts/InstrumentSerif-Italic.ttf) format("truetype")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;src:url(../fonts/CormorantGaramond-Italic-VF.ttf) format("truetype")}
 html,body{margin:0;width:1080px;height:1920px;background:#050505;overflow:hidden}
 #gl{position:absolute;left:0;top:0;width:1080px;height:1150px}
 .fade{position:absolute;left:0;right:0;top:760px;height:400px;background:linear-gradient(rgba(5,5,5,0),#050505 85%)}
 .txt{position:absolute;left:66px;right:66px;font-family:Archivo,sans-serif;color:#F1EFEA}
 .pill{display:inline-block;background:#E0343F;color:#fff;font-weight:800;font-size:30px;letter-spacing:6px;padding:14px 22px 13px;border-radius:6px}
-.h{font-weight:900;font-size:104px;line-height:0.92;letter-spacing:-4px;margin-top:34px;text-transform:uppercase}
+.h{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:128px;line-height:0.98;letter-spacing:-1.5px;margin-top:30px}   /* the brand's italic serif (same as the video captions) */
 .h .r{color:#E0343F}
-.sub{font-weight:400;font-size:38px;letter-spacing:0.2px;margin-top:40px;color:#E9E7E2}
-.sub i{font-family:"Instrument Serif";font-style:italic;font-size:44px}
+.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:52px;margin-top:36px;color:#E9E7E2}
+.sub i{color:#E0343F;font-style:italic}
 .next{font-weight:700;font-size:26px;letter-spacing:6px;color:#8b8b90;margin-top:34px}
 .count{position:absolute;right:56px;top:64px;font-family:Archivo;font-weight:700;font-size:24px;letter-spacing:3px;color:#cfcfd4;background:rgba(255,255,255,0.08);padding:10px 16px;border-radius:20px}
-.dots{position:absolute;left:66px;bottom:250px;display:flex;gap:12px}
+.dots{position:absolute;left:66px;bottom:170px;display:flex;gap:12px}
 .dots span{width:10px;height:10px;border-radius:5px;background:#4a4a50}
 .dots span.on{background:#E0343F;width:30px}
 </style></head>
