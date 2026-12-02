@@ -24,7 +24,9 @@
       .then(function(html){
         if (push) history.pushState({ page: file }, "", url.href);
         window.scrollTo(0, 0);
+        window.__swapIn = true;        // tells the new page it was swapped in, not reloaded
         document.open(); document.write(html); document.close();
+        window.__swapIn = false;
       })
       .catch(function(){ location.href = url.href; });
   }

@@ -9,9 +9,11 @@
 <meta property="og:description" content="What changes for the Nice Guy, and where it starts. From How to Become Unreadable by geshv1.">
 <meta property="og:image" content="https://geshv1.github.io/completefighter/cover.jpg">
 <meta name="theme-color" content="#030304">
-<script>/* a refresh starts over on Home */(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload")location.replace("./");})();</script>
+<script>/* a real refresh of THIS page starts over on Home. Not when router.js swapped the page in:
+   then the browser still reports how the site was first opened (often a reload), which sent people Home by mistake. */
+(function(){if(window.__swapIn)return;var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;try{if(new URL(n.name).pathname!==location.pathname)return;}catch(e){return;}location.replace("./");})();</script>
 <script src="config.js"></script>
-<script src="router.js"></script>
+<script src="router.js?v=2"></script>
 <script src="i18n.js?v=5"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
