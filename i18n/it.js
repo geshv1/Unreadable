@@ -141,5 +141,6 @@ window.I18N_PACK={lang:"it",t:{
 356:"Inviato. Ti rispondo presto.",357:"Quell'email non sembra corretta.",358:"Scrivi prima un breve messaggio.",
 359:"Il modulo non è ancora collegato. Scrivi a",360:"Invio non riuscito. Riprova, oppure scrivi a",
 361:"Pagamento sicuro",363:"Non funziona? Tocca",364:"in alto a destra → Apri nel browser.",365:"diventa",
-149:"Un follower · in DM",152:"Un follower · su TikTok"
+149:"Un follower · in DM",152:"Un follower · su TikTok",
+366:"Home",367:"Il libro",368:"Risultati",369:"Vedi il libro →",370:"Lingua"
 }};

@@ -141,5 +141,6 @@ window.I18N_PACK={lang:"de",t:{
 356:"Gesendet. Ich melde mich bei dir.",357:"Diese E-Mail sieht nicht richtig aus.",358:"Schreib zuerst eine kurze Nachricht.",
 359:"Das Formular ist noch nicht verbunden. Schreib",360:"Senden fehlgeschlagen. Versuch es noch mal oder schreib",
 361:"Sicherer Checkout",363:"Klappt nicht? Tipp auf",364:"oben rechts → Im Browser öffnen.",365:"wird zu",
-149:"Ein Follower · per DM",152:"Ein Follower · auf TikTok"
+149:"Ein Follower · per DM",152:"Ein Follower · auf TikTok",
+366:"Start",367:"Das Buch",368:"Ergebnisse",369:"Zum Buch →",370:"Sprache"
 }};

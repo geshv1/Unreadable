@@ -141,5 +141,6 @@ window.I18N_PACK={lang:"tr",t:{
 356:"Gönderildi. Sana dönüş yapacağım.",357:"Bu e-posta doğru görünmüyor.",358:"Önce kısa bir mesaj yaz.",
 359:"Form henüz bağlı değil. TikTok'ta",360:"Gönderilemedi. Tekrar dene ya da TikTok'ta",
 361:"Güvenli ödeme",363:"Çalışmıyor mu? Sağ üstteki",364:"simgesine dokun → Tarayıcıda aç.",365:"şuna dönüşür:",
-149:"Bir takipçi · DM'den",152:"Bir takipçi · TikTok'ta"
+149:"Bir takipçi · DM'den",152:"Bir takipçi · TikTok'ta",
+366:"Giriş",367:"Kitap",368:"Sonuçlar",369:"Kitabı gör →",370:"Dil"
 }};
