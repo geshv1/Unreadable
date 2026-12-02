@@ -56,11 +56,6 @@ section,[id]{scroll-margin-top:58px}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;max-width:var(--max);margin:0 auto;padding:0 24px}
 .logo{font-weight:700;font-size:13px;letter-spacing:.34em;text-decoration:none}
 .logo b{color:var(--red-soft)}
-.nav{display:flex;align-items:center;gap:20px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
-.nav a{text-decoration:none;color:var(--soft)}
-.nav a:hover,.nav a[aria-current]{color:var(--ink)}
-.nav .pill{color:var(--ink);border:1px solid #2c2d33;border-radius:999px;padding:8px 15px}
-.nav .pill:hover,.nav .pill[aria-current]{border-color:var(--red-soft)}
 
 main{flex:1}
 .view{animation:fade .5s ease both}
@@ -155,7 +150,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   #home section{padding:72px 0}
   #home .lede{font-size:17px}
   #home .eyebrow{letter-spacing:.26em;gap:10px}
-  .nav{gap:14px;letter-spacing:.12em}
   #home .card{grid-template-columns:96px 1fr;gap:18px;padding:20px}
   #home .card .wordmark{font-size:31px}
   #home .card .tl{font-size:18px}
@@ -393,10 +387,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <header class="top">
   <div class="wrap">
     <a class="logo" href="./#top">GESHV<b>1</b></a>
-    <nav class="nav" aria-label="Main">
-      <a href="./#quiz" id="navQuiz" data-umami-event="nav-quiz">Quiz</a>
-      <a class="pill" href="./#book" id="navBook" data-umami-event="nav-book">The book</a>
-    </nav>
   </div>
 </header>
 
@@ -1084,7 +1074,6 @@ function setView(name){
   const toBook = name === "book";
   if (home.hidden === toBook && bv.hidden === !toBook) return;
   home.hidden = toBook; bv.hidden = !toBook;
-  $("navBook").toggleAttribute("aria-current", toBook);
   // replay the fade each time a view opens
   const v = toBook ? bv : home; v.classList.remove("view"); void v.offsetWidth; v.classList.add("view");
 }
@@ -1129,7 +1118,6 @@ function showResult(q){
   const R = RESULTS[t];
   $("you").hidden = true; $("qbar").hidden = true;
   if (!R) return;
-  $("navQuiz").textContent = "Retake quiz";
 
   if (!fresh) {
     $("qbar").hidden = false;
