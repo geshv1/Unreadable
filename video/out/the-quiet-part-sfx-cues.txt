@@ -1,0 +1,5 @@
+the-quiet-part — sound-effect cues (3)
+
+  0.08s  frame   2  stage_light  -8.0 dB  
+  0.00s  voiceover  episodes/ep24-quiet/vo/N_all.mp3
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -17.00 LUFS, -0.98 dBTP)

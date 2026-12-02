@@ -1,0 +1,15 @@
+the-quiet-part — scene transitions (23.900000000000002s @ 30fps)
+
+00:00.00  frame   0  roots
+00:03.18  frame  95  mirror
+00:06.26  frame 188  curve
+00:11.16  frame 335  quit
+00:13.87  frame 416  early
+00:17.13  frame 514  cta
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:03.18  (3.18s, frame 95)  -> mirror
+  00:06.26  (6.26s, frame 188)  -> curve
+  00:11.16  (11.16s, frame 335)  -> quit
+  00:13.87  (13.87s, frame 416)  -> early
+  00:17.13  (17.13s, frame 514)  -> cta
