@@ -143,5 +143,6 @@ window.I18N_PACK={lang:"fr",t:{
 361:"Paiement sécurisé",363:"Ça ne marche pas ? Touche",364:"en haut à droite → Ouvrir dans le navigateur.",365:"devient",
 149:"Un abonné · en DM",152:"Un abonné · sur TikTok",
 366:"Accueil",367:"Le livre",368:"Résultats",369:"Voir le livre →",370:"Langue",
-371:"Celui qui triomphe des autres est fort ; celui qui triomphe de lui-même est",372:"puissant."
+371:"Celui qui triomphe des autres est fort ; celui qui triomphe de lui-même est",372:"puissant.",
+373:"Paie ce que tu veux",374:"N'importe quel montant. Le même livre."
 }};

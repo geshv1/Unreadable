@@ -143,5 +143,6 @@ window.I18N_PACK={lang:"pl",t:{
 361:"Bezpieczna płatność",363:"Nie działa? Dotknij",364:"w prawym górnym rogu → Otwórz w przeglądarce.",365:"zmienia się w",
 149:"Obserwujący · w DM",152:"Obserwujący · na TikToku",
 366:"Start",367:"Książka",368:"Wyniki",369:"Zobacz książkę →",370:"Język",
-371:"Kto zwycięża innych, jest silny; kto zwycięża siebie, jest",372:"potężny."
+371:"Kto zwycięża innych, jest silny; kto zwycięża siebie, jest",372:"potężny.",
+373:"Zapłać, ile chcesz",374:"Dowolna kwota. Ta sama książka."
 }};

@@ -143,5 +143,6 @@ window.I18N_PACK={lang:"tr",t:{
 361:"Güvenli ödeme",363:"Çalışmıyor mu? Sağ üstteki",364:"simgesine dokun → Tarayıcıda aç.",365:"şuna dönüşür:",
 149:"Bir takipçi · DM'den",152:"Bir takipçi · TikTok'ta",
 366:"Giriş",367:"Kitap",368:"Sonuçlar",369:"Kitabı gör →",370:"Dil",
-371:"Başkalarını yenen güçlüdür; kendini yenen",372:"kudretlidir."
+371:"Başkalarını yenen güçlüdür; kendini yenen",372:"kudretlidir.",
+373:"İstediğin kadar öde",374:"Her tutar. Aynı kitap."
 }};
