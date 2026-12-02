@@ -61,7 +61,7 @@ section,[id]{scroll-margin-top:58px}
 .nav a{transition:color .25s,border-color .25s}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current],.nav a[aria-current]:hover{color:var(--red-soft)}
-.nav .pill{color:var(--ink);border:1px solid #2c2d33;border-radius:999px;padding:8px 15px}
+.nav .pill{color:var(--ink);border:1px solid #2c2d33;border-radius:999px;padding:8px 15px;font-size:13.5px}
 .nav .pill:hover,.nav .pill[aria-current]{border-color:var(--red-soft)}
 .nav .pill[aria-current]{box-shadow:0 0 18px -8px var(--glow)}
 
@@ -161,7 +161,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   .top .wrap{flex-wrap:wrap;height:auto;padding:12px 18px;row-gap:10px}
   .logo{width:100%;text-align:center}
   .nav{width:100%;justify-content:space-between;gap:0;font-size:11px;letter-spacing:.07em}
-  .nav .pill{padding:7px 11px}
+  .nav .pill{padding:7px 12px;font-size:12.5px}
   #home .card{grid-template-columns:96px 1fr;gap:18px;padding:20px}
   #home .card .wordmark{font-size:31px}
   #home .card .tl{font-size:18px}
@@ -459,11 +459,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <a class="logo" href="./#top">GESHV<b>1</b></a>
     <nav class="nav" aria-label="Main">
-      <a href="./#top" data-view="home" data-umami-event="nav-home" aria-current="page">Home</a>
+      <a class="pill" href="./#top" data-view="home" data-umami-event="nav-home" aria-current="page">Home</a>
       <a href="./#about" data-view="about" data-umami-event="nav-about">About</a>
       <a href="./#book" data-view="book" data-umami-event="nav-book">The Book</a>
       <a href="./#results" data-view="results" data-umami-event="nav-results">Results</a>
-      <a class="pill" href="./#contact" data-view="contact" data-umami-event="nav-contact">Contact</a>
+      <a href="./#contact" data-view="contact" data-umami-event="nav-contact">Contact</a>
     </nav>
   </div>
 </header>
