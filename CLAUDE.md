@@ -1,6 +1,9 @@
 # Project notes for Claude
 
 - TikTok series for @GESHV1, rendered with the canvas engine in `video/` (see `video/README.md`).
+- **BRAND PHILOSOPHY — read `video/briefs/brand-philosophy.md` before writing any script or designing any scene** (quietly provocative,
+  editorial, no motivational clichés; observation → recognisable moment → principle → reflection → natural CTA; motion craft: weight,
+  anticipation, follow-through, secondary motion; recurring brand assets; captions centred italic, one highlighted word, no quote marks).
 - **Before starting ANY new video, ASK which workflow to use** (and wait for the answer):
   A. Narrator style · B. Story format, narrator first (Ep. 17) · C. Story format, COLD-OPEN ANNOUNCEMENT
   (the announcer opens the video → Reactive card + scenes → Unreadable card + scenes, each card in a different style →
