@@ -123,7 +123,7 @@
   function load(code, done){
     if (PACKS[code]) return done();
     var s = document.createElement("script");
-    s.src = "i18n/" + code + ".js?v=2";
+    s.src = "i18n/" + code + ".js?v=3";
     s.onload = function(){ if (window.I18N_PACK && window.I18N_PACK.lang === code) PACKS[code] = window.I18N_PACK.t; done(); };
     s.onerror = function(){ done(); };
     document.head.appendChild(s);
