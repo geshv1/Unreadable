@@ -155,7 +155,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   #home section{padding:72px 0}
   #home .lede{font-size:17px}
   #home .eyebrow{letter-spacing:.26em;gap:10px}
-  .nav{gap:14px;letter-spacing:.12em}
+  .top .wrap{flex-wrap:wrap;height:auto;padding:12px 18px;row-gap:10px}
+  .logo{width:100%;text-align:center}
+  .nav{width:100%;justify-content:space-between;gap:0;font-size:11.5px;letter-spacing:.1em}
+  .nav .pill{padding:7px 12px}
   #home .card{grid-template-columns:96px 1fr;gap:18px;padding:20px}
   #home .card .wordmark{font-size:31px}
   #home .card .tl{font-size:18px}
@@ -166,7 +169,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 }
 
 
-/* ===== About · Proof · Contact: short pages on the same page ===== */
+/* ===== About · Results · Contact: short pages on the same page ===== */
 .page .wrap{max-width:620px;margin:0 auto;padding:22px 24px 84px}
 .page .pback{display:inline-block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:44px}
 .page .pback:hover{color:var(--ink)}
@@ -189,7 +192,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 .nums div:last-child{border-right:0}
 .nums b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,8vw,44px);line-height:1;font-variant-numeric:lining-nums}
 .nums span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-#proof .say{font-family:var(--serif);font-style:italic;font-size:22px;color:#dcd8d0;margin-top:20px}
+#results .say{font-family:var(--serif);font-style:italic;font-size:22px;color:#dcd8d0;margin-top:20px}
 .shot{margin:26px auto 0;max-width:340px}
 .shot img{width:100%;height:auto;border-radius:18px;border:1px solid #1c1c21;box-shadow:0 30px 70px -30px rgba(0,0,0,.95),0 0 80px -40px var(--glow)}
 .shot figcaption,.clips figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
@@ -452,8 +455,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <a class="logo" href="./#top">GESHV<b>1</b></a>
     <nav class="nav" aria-label="Main">
-      <a href="./#about" data-view="about" data-umami-event="nav-about">About</a>
-      <a href="./#proof" data-view="proof" data-umami-event="nav-proof">Proof</a>
+      <a href="./#top" data-view="home" data-umami-event="nav-home">Home</a>
+      <a href="./#about" data-view="about" data-umami-event="nav-about">About geshv1</a>
+      <a href="./#results" data-view="results" data-umami-event="nav-results">Results</a>
       <a class="pill" href="./#contact" data-view="contact" data-umami-event="nav-contact">Contact</a>
     </nav>
   </div>
@@ -726,7 +730,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <div class="view page" id="about" hidden>
   <div class="wrap">
     <a class="pback" href="./#top">← Back</a>
-    <div class="eyebrow"><b>About</b></div>
+    <div class="eyebrow"><b>About geshv1</b></div>
     <h2>Why this page <span class="r">exists.</span></h2>
     <p>I walked into a boxing gym to believe in myself. What I found there was quiet. Outside, everything felt loud. In the ring, my head went still.</p>
     <p>This page is that lesson, shared: fighter's psychology for everyday life. Read people. Stay calm when they push. Build a body that backs you up.</p>
@@ -736,11 +740,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </div>
 
-<!-- ===== PROOF VIEW (./#proof): the numbers, the pull-ups, the guys ===== -->
-<div class="view page" id="proof" hidden>
+<!-- ===== RESULTS VIEW (./#results): the numbers, the pull-ups, the guys ===== -->
+<div class="view page" id="results" hidden>
   <div class="wrap">
     <a class="pback" href="./#top">← Back</a>
-    <div class="eyebrow"><b>Proof</b> · Oct 2 – Nov 30</div>
+    <div class="eyebrow"><b>Results</b> · Oct 2 – Nov 30</div>
     <h2>A huge <span class="r">thank you.</span></h2>
     <div class="nums">
       <div><b>9.7M</b><span>views</span></div>
@@ -1209,8 +1213,8 @@ const RESULTS = {
    Links to these addresses never leave the page: they switch the view and update the address bar.
    (TikTok's in-app browser refuses to open other pages, so staying on one page also keeps it working there.) */
 const BOOK_IDS = ["book", "you", "how", "body", "pages", "story", "offer", "faq", "bv"];
-const VIEWS = { home: $("home"), book: $("bv"), about: $("about"), proof: $("proof"), contact: $("contact") };
-const PAGE_IDS = ["about", "proof", "contact"];
+const VIEWS = { home: $("home"), book: $("bv"), about: $("about"), results: $("results"), contact: $("contact") };
+const PAGE_IDS = ["about", "results", "contact"];
 const basePath = p => p.replace(/index\.html$/, "");
 
 function setView(name){

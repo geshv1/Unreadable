@@ -142,6 +142,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   section{padding:96px 0}
   .intro{padding:72px 0 84px}
 }
+@media (max-width:520px){
+  .top .wrap{flex-wrap:wrap;height:auto;padding-top:12px;padding-bottom:12px;row-gap:10px}
+  .logo{width:100%;text-align:center}
+  .nav{width:100%;justify-content:space-between;gap:0;font-size:11.5px;letter-spacing:.1em}
+  .nav .pill2{padding:7px 12px}
+}
 @media (max-width:420px){
   body{font-size:16px}
   .eyebrow{letter-spacing:.26em;gap:10px;font-size:10.5px}
@@ -162,8 +168,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <a class="logo" href="./#top">GESHV<b>1</b></a>
     <nav class="nav" aria-label="Main">
-      <a href="./#about">About</a>
-      <a href="./#proof">Proof</a>
+      <a href="./#top">Home</a>
+      <a href="./#about">About geshv1</a>
+      <a href="./#results">Results</a>
       <a class="pill2" href="./#contact">Contact</a>
     </nav>
   </div>
