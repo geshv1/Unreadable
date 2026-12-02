@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Archivo";font-weight:100 900;src:url(../fonts/Archivo-VF.ttf) format("truetype")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;src:url(../fonts/InstrumentSerif-Italic.ttf) format("truetype")}
+html,body{margin:0;width:1080px;height:1920px;background:#050505;overflow:hidden}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1150px}
+.fade{position:absolute;left:0;right:0;top:760px;height:400px;background:linear-gradient(rgba(5,5,5,0),#050505 85%)}
+.txt{position:absolute;left:66px;right:66px;font-family:Archivo,sans-serif;color:#F1EFEA}
+.pill{display:inline-block;background:#E0343F;color:#fff;font-weight:800;font-size:30px;letter-spacing:6px;padding:14px 22px 13px;border-radius:6px}
+.h{font-weight:900;font-size:104px;line-height:0.92;letter-spacing:-4px;margin-top:34px;text-transform:uppercase}
+.h .r{color:#E0343F}
+.sub{font-weight:400;font-size:38px;letter-spacing:0.2px;margin-top:40px;color:#E9E7E2}
+.sub i{font-family:"Instrument Serif";font-style:italic;font-size:44px}
+.next{font-weight:700;font-size:26px;letter-spacing:6px;color:#8b8b90;margin-top:34px}
+.count{position:absolute;right:56px;top:64px;font-family:Archivo;font-weight:700;font-size:24px;letter-spacing:3px;color:#cfcfd4;background:rgba(255,255,255,0.08);padding:10px 16px;border-radius:20px}
+.dots{position:absolute;left:66px;bottom:250px;display:flex;gap:12px}
+.dots span{width:10px;height:10px;border-radius:5px;background:#4a4a50}
+.dots span.on{background:#E0343F;width:30px}
+</style></head>
+<body>
+<canvas id="gl" width="1080" height="1150"></canvas>
+<div class="fade"></div>
+<div class="count" id="count"></div>
+<div class="txt" id="txt" style="top:880px"></div>
+<div class="dots" id="dots"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const P = new URLSearchParams(location.search), S = JSON.parse(decodeURIComponent(P.get('s') || '{}'));
+// ── text
+document.getElementById('txt').style.top = (S.top || 880) + 'px';
+document.getElementById('txt').innerHTML = `<span class="pill">${S.pill}</span><div class="h">${S.h}</div><div class="sub">${S.sub}</div>${S.next ? `<div class="next">${S.next}</div>` : ''}`;
+if (S.n) { document.getElementById('count').textContent = `${S.n} / ${S.of}`; document.getElementById('dots').innerHTML = Array.from({ length: S.of }, (_, i) => `<span class="${i + 1 === S.n ? 'on' : ''}"></span>`).join(''); }
+else document.getElementById('count').style.display = 'none';
+
+// ── 3D: a poker hand kept face down on a black table; one corner lifted just enough to show it's an ace. Red rim light, soft key.
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+r.setSize(1080, 1150, false); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = THREE.SRGBColorSpace;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#050505'); scene.fog = new THREE.Fog('#050505', 5.5, 11);
+const cam = new THREE.PerspectiveCamera(32, 1080 / 1150, 0.1, 50); cam.position.set(0.05, 2.85, 3.9); cam.lookAt(-0.05, 0.05, -0.15);
+
+const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const back = tex(630, 880, (g, w, h) => {
+  g.fillStyle = '#121214'; g.fillRect(0, 0, w, h); g.strokeStyle = '#E0343F'; g.lineWidth = 10; g.strokeRect(34, 34, w - 68, h - 68);
+  g.strokeStyle = 'rgba(224,52,63,0.35)'; g.lineWidth = 2; for (let i = -h; i < w + h; i += 34) { g.beginPath(); g.moveTo(i, 52); g.lineTo(i + h, h - 52); g.stroke(); g.beginPath(); g.moveTo(i, h - 52); g.lineTo(i + h, 52); g.stroke(); }
+  g.fillStyle = '#121214'; g.beginPath(); g.arc(w / 2, h / 2, 90, 0, 7); g.fill(); g.strokeStyle = '#E0343F'; g.lineWidth = 6; g.stroke();
+  g.fillStyle = '#E0343F'; g.font = '900 90px Archivo'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('G', w / 2, h / 2 + 4);
+});
+const face = tex(630, 880, (g, w, h) => { g.fillStyle = '#f2efe8'; g.fillRect(0, 0, w, h); g.fillStyle = '#c81e2b'; g.font = '800 120px Archivo'; g.textAlign = 'center'; g.fillText('A', 80, 140); g.font = '110px serif'; g.fillText('♥', 80, 250); g.font = '330px serif'; g.fillText('♥', w / 2, h / 2 + 110); });
+const edge = new THREE.MeshStandardMaterial({ color: '#e9e6df', roughness: 0.6 });
+function card(faceUp) {
+  const m = [edge, edge, new THREE.MeshStandardMaterial({ map: back, roughness: 0.45, metalness: 0.05 }), new THREE.MeshStandardMaterial({ map: face, roughness: 0.5 }), edge, edge];
+  const c = new THREE.Mesh(new THREE.BoxGeometry(0.63, 0.006, 0.88), m); c.castShadow = c.receiveShadow = true; return c;
+}
+// table
+const felt = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: '#101012', roughness: 0.55, metalness: 0.2 })); felt.rotation.x = -Math.PI / 2; felt.receiveShadow = true; scene.add(felt);
+// the hand: two cards face down; the top one rests on the first with its right edge lifted (you can tell it's a good hand — you can't see it)
+const c1 = card(); c1.position.set(-0.12, 0.004, 0.05); c1.rotation.y = 0.2; scene.add(c1);
+const c2 = card(); c2.position.set(0.22, 0.075, 0.0); c2.rotation.set(0, -0.16, 0.2, 'YXZ'); scene.add(c2);
+const hinge = new THREE.Group(); scene.add(hinge);
+// a glimpse of red under the lifted corner
+const peek = new THREE.PointLight('#ff3a48', 0.5, 0.7, 2); peek.position.set(0.52, 0.02, 0.05); hinge.add(peek);
+// chips
+const chipMat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.35, metalness: 0.1 });
+const stripe = tex(512, 64, (g, w, h) => { g.fillStyle = '#18181a'; g.fillRect(0, 0, w, h); g.fillStyle = '#E0343F'; for (let i = 0; i < 8; i++) g.fillRect(i * 64 + 18, 0, 26, h); });
+for (const [x, z, n] of [[-0.95, -0.55, 7], [-1.2, -0.1, 4]]) for (let i = 0; i < n; i++) {
+  const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 48), [new THREE.MeshStandardMaterial({ map: stripe, roughness: 0.4 }), chipMat('#141416'), chipMat('#141416')]);
+  ch.position.set(x + (Math.sin(i * 3) * 0.008), 0.03 + i * 0.062, z); ch.rotation.y = i * 0.5; ch.castShadow = ch.receiveShadow = true; scene.add(ch);
+}
+// lights: dim warm key, strong red rim from behind, a cool fill
+scene.add(new THREE.AmbientLight('#ffffff', 0.05));
+const key = new THREE.SpotLight('#fff3e6', 70, 14, 0.36, 0.8, 1.6); key.position.set(-1.8, 5.5, 2.2); key.target.position.set(0, 0, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; scene.add(key, key.target);
+const rim = new THREE.SpotLight('#ff1f30', 14, 10, 0.32, 0.95, 1.6); rim.position.set(0.1, 1.3, -3.4); rim.target.position.set(0, 0, -1.1); scene.add(rim, rim.target);
+const fill = new THREE.PointLight('#8fa6ff', 0.6, 8); fill.position.set(2.5, 1.5, 2.5); scene.add(fill);
+// a soft red haze behind the table
+const haze = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), new THREE.MeshBasicMaterial({ map: tex(256, 128, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h, 4, w / 2, h, w / 2); gr.addColorStop(0, 'rgba(200,20,35,0.38)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false }));
+haze.position.set(0, 0.9, -5.5); haze.scale.set(0.7, 0.7, 1); scene.add(haze);
+document.fonts.ready.then(() => { back.needsUpdate = true; face.needsUpdate = true; r.render(scene, cam); window.READY = true; });
+</script>
+</body></html>
