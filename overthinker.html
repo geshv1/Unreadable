@@ -17,8 +17,7 @@
 <!-- digits only: Instrument Serif's "1" reads like an "l" -->
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&text=0123456789&display=swap" rel="stylesheet">
 <style>
-/* One type, one page. Same stage as the book page: near-black, bone text, one crimson accent.
-   Made with the book page's own parts: eyebrows, the chain, the story pull-quote and the ticket. */
+/* One type, one short page: who he is, what changes, where he starts. About two screens. */
 :root{
   --bg:#030304; --surface:#09090b; --surface-2:#0e0e11; --ink:#e4e2de; --soft:#a8a7a4; --muted:#6b6a6e;
   --line:#17171b; --red:#8c1322; --red-soft:#c4323f; --glow:rgba(140,19,34,.4);
@@ -60,6 +59,14 @@ h2{font-size:clamp(36px,8.6vw,56px);margin:16px 0 14px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--soft);text-decoration:none;border:1px solid #2a2a30;border-radius:999px;padding:8px 16px;min-height:38px;transition:color .2s,border-color .2s}
 .pill:hover{color:var(--ink);border-color:#46464e}
 
+/* nav: the same three links as the main page */
+.nav{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--soft)}
+.nav .pill2{color:var(--ink);border:1px solid #2c2d33;border-radius:999px;padding:8px 14px}
+.yourstart{margin-top:18px;font-size:15px;color:var(--ink)}
+.yourstart b{color:var(--red-soft);font-weight:600}
+.ticket .tp{padding-bottom:14px}
+
 /* sections */
 section{padding:72px 0;border-top:1px solid var(--line)}
 
@@ -84,24 +91,6 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .now{background:rgba(255,255,255,.015);border:1px solid var(--line);color:var(--soft)}
 .next{background:#12070a;border:1px solid #3a1820;color:var(--ink);box-shadow:0 10px 30px -18px var(--glow)}
 .next b{color:var(--red-soft)}
-
-/* 2 · from my corner (the story style from the book page) */
-.corner p{margin-top:18px;color:#c2beb6;font-size:18px}
-.corner .last{font-family:var(--serif);font-style:italic;font-size:clamp(24px,6vw,28px);line-height:1.35;color:var(--ink);border-left:2px solid var(--red-soft);padding-left:22px;margin:28px 0 0}
-.sign{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ink);margin-top:26px}
-.sign small{display:block;font-family:var(--body);font-style:normal;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red-soft);margin-top:4px}
-
-/* 3 · the path: the book page's chain, stacked */
-.chain{margin-top:30px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0a0a0d,#070709)}
-.step{position:relative;padding:28px 24px 26px;border-bottom:1px solid var(--line)}
-.step:last-child{border-bottom:0}
-.step .k{font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--red-soft)}
-.step h3{font-family:var(--brand);font-style:normal;text-transform:uppercase;font-size:clamp(28px,7vw,36px);letter-spacing:.01em;line-height:1;margin:10px 0 10px}
-.step p{font-size:15.5px;line-height:1.5;color:var(--soft)}
-.step:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid #24242a;display:grid;place-items:center;font-size:13px;color:var(--red-soft);z-index:2}
-.look{margin:44px auto 0;width:min(64vw,260px)}
-.look img{width:100%;height:auto;aspect-ratio:643/1040;border-radius:5px;box-shadow:0 24px 48px -20px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06),0 0 80px -30px var(--glow)}
-.look figcaption{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
 
 /* 4 · the ticket from the book page */
 .ticket{position:relative;margin-top:32px;border-radius:22px;background:linear-gradient(180deg,#0c0c0f,#08080a);border:1px solid #1c1c21;overflow:hidden;box-shadow:0 40px 90px -50px var(--glow)}
@@ -171,8 +160,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="./#book">GESHV<b>1</b></a>
-    <a class="pill" href="./?type=ot#you">Your result</a>
+    <a class="logo" href="./#top">GESHV<b>1</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#about">About</a>
+      <a href="./#proof">Proof</a>
+      <a class="pill2" href="./#contact">Contact</a>
+    </nav>
   </div>
 </header>
 
@@ -183,79 +176,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap enter">
     <div class="eyebrow"><b>The Overthinker</b> · Your path</div>
     <h1 id="top" tabindex="-1">From thinking to <span class="r">moving.</span></h1>
-    <p class="lead">Your mind isn&#x27;t the problem. It catches what everyone else misses. The problem is it never hands you the answer: you replay, compare, wait to be sure, and the moment passes. You don&#x27;t need to think less. You need a way to turn thinking into a decision.</p>
+    <p class="lead">Your mind catches what everyone else misses. It just never hands you the answer.</p>
     <div class="pot"><b>Your potential</b><p>The guy who sees the move before it&#x27;s made, and makes his own first.</p></div>
   </div>
 </section>
 
-<!-- 1 · WHAT CHANGES: the same moments, now and 12 weeks in -->
+<!-- 1 · WHAT CHANGES -->
 <section id="change">
   <div class="wrap">
-    <div class="eyebrow"><b>01</b> · What changes</div>
-    <h2>Same moments. <span class="r">Different you.</span></h2>
+    <div class="eyebrow"><b>12 weeks</b> · What changes</div>
     <div class="list">
-      <div class="nn"><p class="sit">Something someone said today is stuck in your head.</p><div class="pair"><div class="now"><b>Now</b>You replay it until 2am.</div><div class="next"><b>12 weeks in</b>Four steps, one decision, then sleep.</div></div></div>
-      <div class="nn"><p class="sit">Someone asks, “Are you sure?”</p><div class="pair"><div class="now"><b>Now</b>You stop, even when you were right.</div><div class="next"><b>12 weeks in</b>You know doubt can be a move too, and you keep going.</div></div></div>
-      <div class="nn"><p class="sit">There&#x27;s something you want to start.</p><div class="pair"><div class="now"><b>Now</b>You research it for months.</div><div class="next"><b>12 weeks in</b>The plan is already made. You just do today&#x27;s part.</div></div></div>
+      <div class="nn"><p class="sit">Something someone said today is stuck in your head.</p><div class="pair"><div class="now"><b>Now</b>You replay it until 2am.</div><div class="next"><b>12 weeks in</b>Four steps, one decision, then sleep.</div></div></div><div class="nn"><p class="sit">Someone asks, “Are you sure?”</p><div class="pair"><div class="now"><b>Now</b>You stop, even when you were right.</div><div class="next"><b>12 weeks in</b>You know doubt can be a move too, and you keep going.</div></div></div>
     </div>
   </div>
 </section>
 
-<!-- 2 · FROM MY CORNER: Georgi, in his own words -->
-<section class="corner" id="corner">
-  <div class="wrap">
-    <div class="eyebrow"><b>02</b> · From my corner</div>
-      <p>Outside the gym, everything felt loud to me. My head never stopped. Then somewhere in those first rounds of boxing, it went quiet.</p>
-      <p class="last">In the ring there&#x27;s no time to replay. You see it, you move. That calm came with me out of the gym, and it&#x27;s something you can train.</p>
-    <div class="sign">Georgi<small>@geshv1</small></div>
-  </div>
-</section>
-
-<!-- 3 · THE PATH: how the book walks this type through it -->
-<section id="path">
-  <div class="wrap">
-    <div class="eyebrow"><b>03</b> · Your path</div>
-    <h2>Where the Overthinker <span class="r">starts.</span></h2>
-    <p class="lead">I put the whole way I train my mind and body into one 12-week book. Here's the part of it that's built for you.</p>
-    <div class="chain">
-      <div class="step"><div class="k">Weeks 1–5 · Mind</div><h3>Name the move</h3><p>The Mind Game puts names on what you&#x27;ve been sensing, plus a 4-step way out of the replay. Once you can name a move, you stop guessing.</p></div>
-      <div class="step"><div class="k">Weeks 6–9 · Pressure</div><h3>Move before you&#x27;re sure</h3><p>Rounds from the ring on fear and composure. You&#x27;ll never be 100% sure. Fighters move anyway.</p></div>
-      <div class="step"><div class="k">All 12 weeks · Body</div><h3>A plan with no decisions</h3><p>36 workouts, already planned. Nothing to overthink. Show up and tick the box.</p></div>
-    </div>
-    <figure class="look">
-      <img src="page-playbook.jpg" alt="The playbook page: the moves people use to steer you, what they sound like and your counter" loading="lazy" width="643" height="1040">
-      <figcaption>The playbook · name the move, stop guessing</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- 4 · THE BOOK: the ticket, with his part marked -->
+<!-- 2 · THE BOOK -->
 <section id="offer">
   <div class="wrap">
-    <div class="eyebrow"><b>04</b> · When you're ready</div>
     <h2>Less replay. More <span class="r">moves.</span></h2>
-    <p class="lead">Everything above is in one book: how to read people, stay calm under pressure, and a training plan that leaves nothing to decide. Your part starts on page one.</p>
     <div class="ticket">
       <div class="tp"><img src="cover.jpg" alt="" width="643" height="1040">
-        <div><div class="wordmark nm" aria-label="How to Become Unreadable"><small aria-hidden="true">HOW TO BECOME</small><span aria-hidden="true">UN<span class="o">READ</span>ABLE</span></div><div class="sb">The full book · 58-page interactive PDF</div></div></div>
+        <div><div class="wordmark nm" aria-label="How to Become Unreadable"><small aria-hidden="true">HOW TO BECOME</small><span aria-hidden="true">UN<span class="o">READ</span>ABLE</span></div><div class="sb">12 weeks · mind &amp; body · 14-day refund</div></div></div>
       <div class="perf" aria-hidden="true"></div>
       <div class="bt">
-        <div class="price"><strong>12 weeks</strong><div class="seal" aria-label="14-day refund"><b>14</b>day<br>refund</div></div>
-        <ul class="checks">
-          <li><span><b>Start</b> · The Code: five rules, and your own to sign</span></li>
-          <li class="mine"><span><b>Mind</b> · The Mind Game: dark psychology, reading people, saying no <em>Your start</em></span></li>
-          <li><span><b>Pressure</b> · The Fighter&#x27;s Mind: 10 rounds from the ring</span></li>
-          <li><span><b>Body</b> · The Blueprint: 12 weeks, 36 workouts, no gym</span></li>
-          <li><span>Works on iPhone, Android and computer</span></li>
-        </ul>
-        <a class="btn buy" href="./#offer" data-umami-event="buy-click" data-umami-event-spot="path" data-umami-event-type="Overthinker">Start my 12 weeks <span aria-hidden="true">→</span></a>
-        <p class="fine">One payment · Secure checkout · PDF in your email right after</p>
+        <p class="yourstart">Your start: <b>The Mind Game</b> · from replaying to deciding</p>
+        <a class="btn buy" href="./#offer" data-umami-event="buy-click" data-umami-event-spot="path" data-umami-event-type="Overthinker" style="margin-top:20px">Start my 12 weeks <span aria-hidden="true">→</span></a>
+        <p class="fine">One payment · Secure checkout · PDF in your email</p>
       </div>
     </div>
-    <p class="guarantee"><b>14-day refund.</b> If the book doesn't help you, message me within 14 days and I'll give you your money back.</p>
     <div class="after">
-      <a href="./?type=ot#you">← Back to your result</a>
-      <a href="./#how">See the whole book</a>
+      <a href="./?type=ot#you">← Your result</a>
+      <a href="./#book">See the whole book</a>
     </div>
   </div>
 </section>
@@ -264,7 +216,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span>© 2026 geshv1 · How to Become Unreadable</span>
+    <span>© 2026 geshv1</span>
     <a href="https://www.tiktok.com/@geshv1">TikTok @geshv1</a>
     <a href="./#quiz">Retake the quiz</a>
   </div>

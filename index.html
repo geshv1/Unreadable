@@ -165,6 +165,64 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+
+/* ===== About · Proof · Contact: short pages on the same page ===== */
+.page .wrap{max-width:620px;margin:0 auto;padding:22px 24px 84px}
+.page .pback{display:inline-block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:44px}
+.page .pback:hover{color:var(--ink)}
+.page .eyebrow{display:flex;align-items:center;gap:12px;font-weight:500;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.page .eyebrow b{color:var(--red-soft);font-weight:600}
+.page .eyebrow::after{content:"";flex:0 0 24px;height:1px;background:#26272c}
+.page h2{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;line-height:1.02;font-size:clamp(44px,11vw,72px);margin:18px 0 26px;text-wrap:balance}
+.page p{color:#c2beb6;font-size:18px;margin-top:14px}
+.page .pull{font-family:var(--serif);font-style:italic;font-size:clamp(24px,6vw,30px);line-height:1.3;color:var(--ink);border-left:2px solid var(--red-soft);padding-left:20px;margin-top:30px}
+.page .sign{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ink);margin-top:28px}
+.page .sign small{display:block;font-family:var(--body);font-style:normal;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red-soft);margin-top:4px}
+.page .links{display:flex;gap:26px;margin-top:40px;font-size:14px}
+.page .links a{color:var(--soft);text-decoration:none;border-bottom:1px solid #2a2a30;padding-bottom:2px}
+.page .links a:hover{color:var(--ink)}
+.page .sub{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:56px 0 18px}
+
+/* proof */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.nums div{padding:18px 6px;text-align:center;border-right:1px solid var(--line)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,8vw,44px);line-height:1;font-variant-numeric:lining-nums}
+.nums span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+#proof .say{font-family:var(--serif);font-style:italic;font-size:22px;color:#dcd8d0;margin-top:20px}
+.shot{margin:26px auto 0;max-width:340px}
+.shot img{width:100%;height:auto;border-radius:18px;border:1px solid #1c1c21;box-shadow:0 30px 70px -30px rgba(0,0,0,.95),0 0 80px -40px var(--glow)}
+.shot figcaption,.clips figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clips img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.clips figcaption{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink);margin-top:8px}
+.clips figcaption.r{color:var(--red-soft)}
+.page .watch{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.page .watch button{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:transparent;border:1px solid #2c2d33;border-radius:999px;padding:11px 18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.page .watch button span{color:var(--red-soft);font-size:11px}
+.dms{display:grid;gap:18px}
+.dm{display:flex;gap:12px;align-items:flex-end}
+.av{width:30px;height:30px;border-radius:50%;flex:none;filter:blur(.5px)}
+.dm .b{background:#111114;border:1px solid #1c1c21;border-radius:20px 20px 20px 6px;padding:11px 15px;font-size:15.5px;line-height:1.4;color:#dddbd7}
+.src{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:7px 0 0 42px}
+
+/* contact */
+.cform{display:grid;gap:12px;margin-top:30px}
+.topics{display:flex;gap:8px;margin-bottom:4px}
+.topics label{flex:1;cursor:pointer}
+.topics input{position:absolute;opacity:0;pointer-events:none}
+.topics span{display:block;text-align:center;font-size:14px;color:var(--soft);border:1px solid #26262c;border-radius:999px;padding:11px 6px;transition:border-color .2s,color .2s}
+.topics input:checked + span{border-color:var(--red-soft);color:var(--ink);box-shadow:0 0 22px -10px var(--glow)}
+.topics input:focus-visible + span{outline:2px solid var(--red-soft);outline-offset:2px}
+.cform input[type=email],.cform textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--surface);border:1px solid #222228;border-radius:18px;padding:16px 18px;outline:none;resize:vertical}
+.cform input[type=email]{border-radius:999px;padding:17px 20px}
+.cform input:focus,.cform textarea:focus,.cform [aria-invalid="true"]{border-color:var(--red-soft)}
+.cform .btn{width:100%;margin-top:4px}
+.cform .cnote{font-size:13.5px;color:var(--muted);text-align:center;margin-top:6px}
+.cform .cnote a{color:var(--soft)}
+.cform.done .topics,.cform.done input,.cform.done textarea,.cform.done .btn{display:none}
+.cform.done .cnote{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink)}
+
 /* ===== #bv: the book view (scoped) ===== */
 #bv img,#bv video{max-width:100%;display:block}
 #bv .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
@@ -394,8 +452,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <a class="logo" href="./#top">GESHV<b>1</b></a>
     <nav class="nav" aria-label="Main">
-      <a href="./#quiz" id="navQuiz" data-umami-event="nav-quiz">Quiz</a>
-      <a class="pill" href="./#book" id="navBook" data-umami-event="nav-book">The book</a>
+      <a href="./#about" data-view="about" data-umami-event="nav-about">About</a>
+      <a href="./#proof" data-view="proof" data-umami-event="nav-proof">Proof</a>
+      <a class="pill" href="./#contact" data-view="contact" data-umami-event="nav-contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -661,6 +720,79 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </section>
 
+</div>
+
+<!-- ===== ABOUT VIEW (./#about) ===== -->
+<div class="view page" id="about" hidden>
+  <div class="wrap">
+    <a class="pback" href="./#top">← Back</a>
+    <div class="eyebrow"><b>About</b></div>
+    <h2>Why this page <span class="r">exists.</span></h2>
+    <p>I walked into a boxing gym to believe in myself. What I found there was quiet. Outside, everything felt loud. In the ring, my head went still.</p>
+    <p>This page is that lesson, shared: fighter's psychology for everyday life. Read people. Stay calm when they push. Build a body that backs you up.</p>
+    <p class="pull">No hype. No noise. Just what holds up under pressure.</p>
+    <div class="sign">Georgi<small>@geshv1</small></div>
+    <div class="links"><a href="./#quiz">Take the quiz</a><a href="./#book">See the book</a></div>
+  </div>
+</div>
+
+<!-- ===== PROOF VIEW (./#proof): the numbers, the pull-ups, the guys ===== -->
+<div class="view page" id="proof" hidden>
+  <div class="wrap">
+    <a class="pback" href="./#top">← Back</a>
+    <div class="eyebrow"><b>Proof</b> · Oct 2 – Nov 30</div>
+    <h2>A huge <span class="r">thank you.</span></h2>
+    <div class="nums">
+      <div><b>9.7M</b><span>views</span></div>
+      <div><b>1.3M</b><span>likes</span></div>
+      <div><b>71.9K</b><span>shares</span></div>
+    </div>
+    <p class="say">Two months. None of it happens without you.</p>
+    <figure class="shot"><img src="tiktok-stats.jpg" width="780" height="1205" alt="TikTok analytics for @geshv1, Oct 2 to Nov 30: 9.7M post views, 31.1K profile views, 1.3M likes, 2.7K comments, 71.9K shares" loading="lazy"><figcaption>TikTok analytics · @geshv1</figcaption></figure>
+
+    <div class="sub">The pull-up</div>
+    <div class="clips">
+      <figure><img src="before-poster.jpg" width="480" height="600" alt="2022: one messy pull-up on a bar between two trees" loading="lazy"><figcaption>2022</figcaption></figure>
+      <figure><img src="now-poster.jpg" width="480" height="600" alt="Now: strict pull-ups from a full hang" loading="lazy"><figcaption class="r">Now</figcaption></figure>
+    </div>
+    <div class="watch">
+      <button type="button" data-src="before.mp4" data-poster="before-poster.jpg" data-label="2022: one messy rep" data-umami-event="video-play" data-umami-event-clip="2022-proof"><span aria-hidden="true">▶</span> Watch 2022</button>
+      <button type="button" data-src="now.mp4" data-poster="now-poster.jpg" data-label="Now: strict, from a full hang" data-umami-event="video-play" data-umami-event-clip="now-proof"><span aria-hidden="true">▶</span> Watch now</button>
+    </div>
+
+    <div class="sub">Shoutout to the guys</div>
+    <div class="dms">
+      <div><div class="dm"><span class="av" style="background:radial-gradient(circle at 35% 30%,#55565f,#24242a)"></span><div class="b">All good bro I've even started a page because of u bro. Your a good man</div></div><div class="src">A follower · via DM</div></div>
+      <div><div class="dm"><span class="av" style="background:radial-gradient(circle at 35% 30%,#6b5a52,#2a2220)"></span><div class="b">Great story, bro. Good luck. You will succeed, it's only a matter of time</div></div><div class="src">A follower · via DM</div></div>
+      <div><div class="dm"><span class="av" style="background:radial-gradient(circle at 35% 30%,#4b5563,#1f2329)"></span><div class="b">Love your acc bro, cleaning my fyp from crap</div></div><div class="src">A follower · on TikTok</div></div>
+      <div><div class="dm"><span class="av" style="background:radial-gradient(circle at 35% 30%,#5a4b63,#221f29)"></span><div class="b">Peak 💯</div></div><div class="src">A follower · on TikTok</div></div>
+    </div>
+    <p class="pull">To everyone who's been here from the start: respect.</p>
+  </div>
+</div>
+
+<!-- ===== CONTACT VIEW (./#contact) ===== -->
+<div class="view page" id="contact" hidden>
+  <div class="wrap">
+    <a class="pback" href="./#top">← Back</a>
+    <div class="eyebrow"><b>Contact</b></div>
+    <h2>Let's <span class="r">talk.</span></h2>
+    <p>Collabs, questions or offers. Leave your email and a short message.</p>
+    <form class="cform" id="cform" novalidate>
+      <div class="topics" role="radiogroup" aria-label="What is it about?">
+        <label><input type="radio" name="topic" value="Collab" checked><span>Collab</span></label>
+        <label><input type="radio" name="topic" value="Question"><span>Question</span></label>
+        <label><input type="radio" name="topic" value="Offer"><span>Offer</span></label>
+      </div>
+      <label class="sr" for="cmail">Your email</label>
+      <input type="email" id="cmail" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
+      <label class="sr" for="cmsg">Message</label>
+      <textarea id="cmsg" name="message" rows="4" placeholder="Your message" required></textarea>
+      <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="csend" type="submit">Send <span aria-hidden="true">→</span></button>
+      <p class="cnote" id="cnote" role="status">I read everything. Or DM <a href="https://www.tiktok.com/@geshv1">@geshv1</a> on TikTok.</p>
+    </form>
+  </div>
 </div>
 
 </main>
@@ -1077,16 +1209,16 @@ const RESULTS = {
    Links to these addresses never leave the page: they switch the view and update the address bar.
    (TikTok's in-app browser refuses to open other pages, so staying on one page also keeps it working there.) */
 const BOOK_IDS = ["book", "you", "how", "body", "pages", "story", "offer", "faq", "bv"];
-const home = $("home"), bv = $("bv");
+const VIEWS = { home: $("home"), book: $("bv"), about: $("about"), proof: $("proof"), contact: $("contact") };
+const PAGE_IDS = ["about", "proof", "contact"];
 const basePath = p => p.replace(/index\.html$/, "");
 
 function setView(name){
-  const toBook = name === "book";
-  if (home.hidden === toBook && bv.hidden === !toBook) return;
-  home.hidden = toBook; bv.hidden = !toBook;
-  $("navBook").toggleAttribute("aria-current", toBook);
+  if (!VIEWS[name].hidden) return;
+  Object.entries(VIEWS).forEach(([k, el]) => el.hidden = k !== name);
+  document.querySelectorAll(".nav a[data-view]").forEach(a => a.toggleAttribute("aria-current", a.dataset.view === name));
   // replay the fade each time a view opens
-  const v = toBook ? bv : home; v.classList.remove("view"); void v.offsetWidth; v.classList.add("view");
+  const v = VIEWS[name]; v.classList.remove("view"); void v.offsetWidth; v.classList.add("view");
 }
 
 function go(url, push){
@@ -1094,11 +1226,12 @@ function go(url, push){
   const q = new URLSearchParams(url.search);
   const book = BOOK_IDS.includes(id) || (!id && RESULTS[q.get("type")]);
   if (push && url.href !== location.href) history.pushState({ v: 1 }, "", url.href);
-  setView(book ? "book" : "home");
+  const page = PAGE_IDS.includes(id) ? id : null;
+  setView(page || (book ? "book" : "home"));
   if (book) showResult(q);
   if (id === "quiz" && window.resetQuiz) window.resetQuiz();
   const el = id && document.getElementById(id);
-  const top = !el || id === "book" || id === "top" || (id === "you" && !$("you").hidden);
+  const top = !el || page || id === "book" || id === "top" || (id === "you" && !$("you").hidden);
   requestAnimationFrame(() => { if (top) window.scrollTo(0, 0); else el.scrollIntoView(); });
   if (book && window.track) track("book-view", { from: id || "result" });
 }
@@ -1115,6 +1248,7 @@ document.addEventListener("click", e => {
   // inside the book view, keep ?type=.. so his result stays at the top
   if (!url.search && BOOK_IDS.includes(url.hash.slice(1))) url.search = location.search;
   if (!BOOK_IDS.includes(url.hash.slice(1))) url.search = "";
+  if (window.track && PAGE_IDS.includes(url.hash.slice(1))) track("page-view", { page: url.hash.slice(1) });
   go(url, true);
 }, true);
 
@@ -1129,7 +1263,6 @@ function showResult(q){
   const R = RESULTS[t];
   $("you").hidden = true; $("qbar").hidden = true;
   if (!R) return;
-  $("navQuiz").textContent = "Retake quiz";
 
   if (!fresh) {
     $("qbar").hidden = false;
@@ -1179,6 +1312,43 @@ function showResult(q){
   requestAnimationFrame(fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 }
+
+/* Contact form: sends to the address in config.js (CONTACT_EMAIL) through FormSubmit (free, no account).
+   The very first message sends a one-time "activate" email to that address. */
+(function(){
+  const form = $("cform"); if (!form) return;
+  const mail = $("cmail"), msg = $("cmsg"), btn = $("csend"), note = $("cnote");
+  const OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const noteHTML = note.innerHTML;
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (form.elements._honey.value) return;
+    const email = mail.value.trim(), text = msg.value.trim();
+    mail.toggleAttribute("aria-invalid", !OK.test(email)); msg.toggleAttribute("aria-invalid", !text);
+    if (!OK.test(email)) { mail.setAttribute("aria-invalid", "true"); note.textContent = "That email doesn't look right."; mail.focus(); return; }
+    if (!text) { msg.setAttribute("aria-invalid", "true"); note.textContent = "Write a short message first."; msg.focus(); return; }
+    mail.removeAttribute("aria-invalid"); msg.removeAttribute("aria-invalid");
+    const to = window.CONTACT_EMAIL;
+    if (!to) { note.innerHTML = 'The form isn\'t connected yet. DM <a href="https://www.tiktok.com/@geshv1">@geshv1</a> on TikTok.'; return; }
+    const topic = (form.querySelector("input[name=topic]:checked") || {}).value || "Message";
+    btn.disabled = true; btn.firstChild.textContent = "Sending ";
+    try {
+      const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ _subject: "geshv1 · " + topic, _template: "table", _captcha: "false", topic, email, message: text })
+      });
+      if (!r.ok) throw new Error(r.status);
+      form.classList.add("done");
+      note.textContent = "Sent. I'll get back to you.";
+      if (window.track) track("contact-sent", { topic });
+    } catch (err) {
+      note.innerHTML = 'Couldn\'t send. Try again, or DM <a href="https://www.tiktok.com/@geshv1">@geshv1</a> on TikTok.';
+    }
+    btn.disabled = false; btn.firstChild.textContent = "Send ";
+  });
+  form.addEventListener("input", () => { if (!form.classList.contains("done")) note.innerHTML = noteHTML; }, { once: true });
+})();
 
 // First load: open whichever view the address asks for
 go(new URL(location.href), false);
