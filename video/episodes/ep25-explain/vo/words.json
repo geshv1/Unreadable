@@ -1,0 +1,425 @@
+{
+"words": [
+{
+"text": "Two",
+"type": "word",
+"start": 0.1,
+"end": 0.24
+},
+{
+"text": "men.",
+"type": "word",
+"start": 0.34,
+"end": 0.52
+},
+{
+"text": "Same",
+"type": "word",
+"start": 1.16,
+"end": 1.34
+},
+{
+"text": "question.",
+"type": "word",
+"start": 1.42,
+"end": 1.761
+},
+{
+"text": "The",
+"type": "word",
+"start": 2.501,
+"end": 2.581
+},
+{
+"text": "first",
+"type": "word",
+"start": 2.641,
+"end": 2.841
+},
+{
+"text": "one",
+"type": "word",
+"start": 2.941,
+"end": 3.041
+},
+{
+"text": "explains",
+"type": "word",
+"start": 3.081,
+"end": 3.461
+},
+{
+"text": "himself.",
+"type": "word",
+"start": 3.521,
+"end": 3.841
+},
+{
+"text": "Why",
+"type": "word",
+"start": 4.442,
+"end": 4.562
+},
+{
+"text": "he's",
+"type": "word",
+"start": 4.642,
+"end": 4.782
+},
+{
+"text": "late.",
+"type": "word",
+"start": 4.882,
+"end": 5.122
+},
+{
+"text": "Why",
+"type": "word",
+"start": 5.522,
+"end": 5.622
+},
+{
+"text": "he",
+"type": "word",
+"start": 5.702,
+"end": 5.782
+},
+{
+"text": "left.",
+"type": "word",
+"start": 5.882,
+"end": 6.142
+},
+{
+"text": "Why",
+"type": "word",
+"start": 6.662,
+"end": 6.782
+},
+{
+"text": "he",
+"type": "word",
+"start": 6.862,
+"end": 6.922
+},
+{
+"text": "said",
+"type": "word",
+"start": 7.002,
+"end": 7.163
+},
+{
+"text": "no.",
+"type": "word",
+"start": 7.223,
+"end": 7.383
+},
+{
+"text": "Every",
+"type": "word",
+"start": 8.303,
+"end": 8.503
+},
+{
+"text": "reason",
+"type": "word",
+"start": 8.623,
+"end": 8.903
+},
+{
+"text": "he",
+"type": "word",
+"start": 9.003,
+"end": 9.083
+},
+{
+"text": "gives",
+"type": "word",
+"start": 9.163,
+"end": 9.443
+},
+{
+"text": "becomes",
+"type": "word",
+"start": 9.523,
+"end": 9.843
+},
+{
+"text": "something",
+"type": "word",
+"start": 9.923,
+"end": 10.224
+},
+{
+"text": "to",
+"type": "word",
+"start": 10.264,
+"end": 10.324
+},
+{
+"text": "argue",
+"type": "word",
+"start": 10.464,
+"end": 10.684
+},
+{
+"text": "with.",
+"type": "word",
+"start": 10.704,
+"end": 10.844
+},
+{
+"text": "The",
+"type": "word",
+"start": 11.584,
+"end": 11.684
+},
+{
+"text": "second",
+"type": "word",
+"start": 11.764,
+"end": 12.044
+},
+{
+"text": "one",
+"type": "word",
+"start": 12.164,
+"end": 12.264
+},
+{
+"text": "answers",
+"type": "word",
+"start": 12.444,
+"end": 12.704
+},
+{
+"text": "in",
+"type": "word",
+"start": 12.784,
+"end": 12.824
+},
+{
+"text": "one",
+"type": "word",
+"start": 12.985,
+"end": 13.065
+},
+{
+"text": "sentence.",
+"type": "word",
+"start": 13.145,
+"end": 13.485
+},
+{
+"text": "Then",
+"type": "word",
+"start": 14.025,
+"end": 14.125
+},
+{
+"text": "he",
+"type": "word",
+"start": 14.165,
+"end": 14.225
+},
+{
+"text": "stops.",
+"type": "word",
+"start": 14.285,
+"end": 14.625
+},
+{
+"text": "Not",
+"type": "word",
+"start": 15.165,
+"end": 15.305
+},
+{
+"text": "rude.",
+"type": "word",
+"start": 15.385,
+"end": 15.625
+},
+{
+"text": "Just",
+"type": "word",
+"start": 16.026,
+"end": 16.186
+},
+{
+"text": "finished.",
+"type": "word",
+"start": 16.226,
+"end": 16.526
+},
+{
+"text": "The",
+"type": "word",
+"start": 17.306,
+"end": 17.386
+},
+{
+"text": "more",
+"type": "word",
+"start": 17.446,
+"end": 17.606
+},
+{
+"text": "you",
+"type": "word",
+"start": 17.666,
+"end": 17.746
+},
+{
+"text": "explain,",
+"type": "word",
+"start": 17.846,
+"end": 18.286
+},
+{
+"text": "the",
+"type": "word",
+"start": 18.667,
+"end": 18.747
+},
+{
+"text": "more",
+"type": "word",
+"start": 18.827,
+"end": 18.987
+},
+{
+"text": "you",
+"type": "word",
+"start": 19.027,
+"end": 19.127
+},
+{
+"text": "invite",
+"type": "word",
+"start": 19.207,
+"end": 19.487
+},
+{
+"text": "negotiation.",
+"type": "word",
+"start": 19.547,
+"end": 20.207
+},
+{
+"text": "Want",
+"type": "word",
+"start": 21.007,
+"end": 21.147
+},
+{
+"text": "to",
+"type": "word",
+"start": 21.187,
+"end": 21.247
+},
+{
+"text": "know",
+"type": "word",
+"start": 21.287,
+"end": 21.408
+},
+{
+"text": "what",
+"type": "word",
+"start": 21.448,
+"end": 21.568
+},
+{
+"text": "you",
+"type": "word",
+"start": 21.608,
+"end": 21.688
+},
+{
+"text": "give",
+"type": "word",
+"start": 21.748,
+"end": 21.868
+},
+{
+"text": "away",
+"type": "word",
+"start": 21.928,
+"end": 22.108
+},
+{
+"text": "when",
+"type": "word",
+"start": 22.148,
+"end": 22.248
+},
+{
+"text": "you",
+"type": "word",
+"start": 22.288,
+"end": 22.368
+},
+{
+"text": "talk?",
+"type": "word",
+"start": 22.428,
+"end": 22.648
+},
+{
+"text": "Take",
+"type": "word",
+"start": 23.328,
+"end": 23.508
+},
+{
+"text": "the",
+"type": "word",
+"start": 23.568,
+"end": 23.628
+},
+{
+"text": "free",
+"type": "word",
+"start": 23.708,
+"end": 23.888
+},
+{
+"text": "quiz",
+"type": "word",
+"start": 23.968,
+"end": 24.188
+},
+{
+"text": "in",
+"type": "word",
+"start": 24.248,
+"end": 24.289
+},
+{
+"text": "my",
+"type": "word",
+"start": 24.349,
+"end": 24.429
+},
+{
+"text": "bio.",
+"type": "word",
+"start": 24.509,
+"end": 24.789
+},
+{
+"text": "Become",
+"type": "word",
+"start": 25.289,
+"end": 25.689
+},
+{
+"text": "Unreadable.",
+"type": "word",
+"start": 25.929,
+"end": 26.469
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}
