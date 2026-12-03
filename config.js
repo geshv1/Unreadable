@@ -25,8 +25,11 @@ window.UMAMI_ID = "";
 // The first message sends a one-time "Activate form" email from FormSubmit to this address: open it and confirm once.
 window.CONTACT_EMAIL = "";
 
-// Kit email list (free): paste your form ID from kit.com. Empty = the email box on the quiz result stays hidden.
-window.KIT_FORM_ID = "";
+// Brevo email list (free): paste your Brevo form's share link (looks like https://xxxx.sibforms.com/serve/MUIF...).
+// Empty = the quiz result shows in full and the email box stays hidden.
+// Filled in = most of the result is blurred until he enters his email; Brevo then emails him the full result.
+// Setup steps: BREVO-SETUP.md
+window.BREVO_FORM_URL = "";
 
 /* ========================================================== */
 

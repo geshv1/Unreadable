@@ -349,6 +349,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 #bv .yt .buybox .dare{font-family:var(--serif);font-style:italic;font-size:clamp(23px,5.8vw,30px);line-height:1.28;color:var(--ink);margin:14px auto 0;max-width:420px;text-wrap:balance}
 #bv .yt .buybox .btn{display:flex;width:100%;margin-top:24px;font-size:14px;padding:21px 18px;letter-spacing:.18em;text-align:center}
 #bv .yt .buybox .fine{margin:12px 0 0;font-size:13px;color:var(--muted)}
+/* locked result: labels stay sharp, the text is blurred until he enters his email */
+#bv .yt.locked .read li:not(.str) span{filter:blur(7px);-webkit-user-select:none;user-select:none;pointer-events:none}
+#bv .yt.locked .gap{display:none}
+#bv .yt.locked .mailbox{margin-top:40px;padding:30px 22px 26px;border:1px solid var(--red-soft);border-radius:22px;background:linear-gradient(180deg,#120a0c,#09080a);box-shadow:0 40px 90px -50px var(--glow)}
+#bv .yt .mailbox .skip{display:block;margin:18px auto 0;background:none;border:0;border-bottom:1px solid #2a2a30;padding:0 0 2px;font:inherit;font-size:14px;color:var(--soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bv .yt:not(.locked) .mailbox .skip{display:none}
 #bv .yt .mailbox{margin-top:48px;padding-top:36px;border-top:1px solid var(--line);text-align:center}
 #bv .yt .mailbox .eyebrow{justify-content:center}
 #bv .yt .mailbox h3{font-size:clamp(30px,7.6vw,44px);line-height:1.08;margin:14px 0 12px}
@@ -638,7 +644,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     <h2 class="cap" id="youCap" tabindex="-1"><span class="pre" id="youPre">You're a</span><span class="name r" id="youName"></span></h2>
     <p class="tag" id="youTag"></p>
     <ul class="read" aria-label="Your analysis">
-      <li><b>Strength</b><span id="youStr"></span></li>
+      <li class="str"><b>Strength</b><span id="youStr"></span></li>
       <li><b>Weakness</b><span id="youWeak"></span></li>
       <li class="hit"><b>Used on you</b><span id="youUsed"></span></li>
       <li class="cost"><b>What it costs you</b><span id="youCost"></span></li>
@@ -646,10 +652,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     </ul>
     <p class="sting" id="youSting"></p>
     <!-- The gap: knowing your type isn't the fix. The button sits right under it. -->
-    <p class="gap">Now you know what you are. <span>Knowing doesn't change it.</span></p>
+    <p class="gap" id="youGap">Now you know what you are. <span>Knowing doesn't change it.</span></p>
 
     <!-- The fix, and checkout right here: no second page between the result and paying -->
-    <div class="buybox">
+    <div class="buybox" id="youBox">
       <div class="sub">Where you go from here</div>
       <h3 id="youFixHead"></h3>
       <p class="bridge"><b id="youBridgeName"></b><span id="youBridgeText"></span></p>
@@ -660,18 +666,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <p class="fine">Instant PDF · Works on your phone · 14-day refund</p>
     </div>
 
-    <!-- Free: the full result and his fixes by email. Shows once the Kit form ID is in config.js -->
+    <!-- Free: the full result by email (Brevo). Shows once BREVO_FORM_URL is in config.js.
+         Until he signs up, most of his result above is blurred and this box sits right under it. -->
     <div class="mailbox center" id="youMail" hidden>
       <div class="eyebrow"><b>Free</b></div>
-      <h3>Get your fixes, <span class="r">step by step.</span></h3>
-      <p class="lede">Your full result and what to do about it, free in your inbox.</p>
+      <h3>Your full result <span class="r">is ready.</span></h3>
+      <p class="lede">Every line above, plus what to do about it. Free, straight to your inbox.</p>
       <form class="send-form" id="youForm" novalidate>
         <label class="sr" for="youEmail">Your email</label>
-        <input type="email" id="youEmail" name="email_address" placeholder="Your email" autocomplete="email" inputmode="email" required>
-        <button class="btn" id="youSend" type="submit">Send my fixes <span aria-hidden="true">→</span></button>
-        <small id="youNote">No spam. Unsubscribe anytime.</small>
+        <input type="email" id="youEmail" name="EMAIL" placeholder="Your email" autocomplete="email" inputmode="email" required>
+        <button class="btn" id="youSend" type="submit">Send my full result <span aria-hidden="true">→</span></button>
+        <small id="youNote">You'll get your result and occasional emails from geshv1. Unsubscribe anytime.</small>
       </form>
       <p class="done" id="youDone" role="status" hidden>Your result is on its way. Check your inbox (and spam, just in case).</p>
+      <button class="skip" id="youSkip" type="button">Or see the book now ↓</button>
     </div>
 
     <button class="share" id="youShare" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share my result</span></button>
@@ -1432,41 +1440,53 @@ function showResult(q, plain){
 }
 
 
-/* ===== Free fixes by email (Kit) =====
-   Sends his email and his type to the Kit form in config.js; Kit then emails his full result and fixes
-   (see KIT-SETUP.md). Hidden until KIT_FORM_ID is filled in. After signing up, the box says it's on its way. */
+/* ===== Full result by email (Brevo) =====
+   Sends his email and his type to the Brevo form in config.js (BREVO-SETUP.md); Brevo then emails
+   his full result with the checkout link. Until he signs up, most of the result is blurred and the
+   email box sits right under it. Once he has signed up on this phone, the result stays open. */
 function mailDone(){ try { return localStorage.getItem("gMail") === "1"; } catch (e) { return false; } }
 function setMail(){
-  const box = $("youMail"); if (!box) return;
-  box.hidden = !window.KIT_FORM_ID;
-  const done = mailDone();
+  const box = $("youMail"), you = $("you"); if (!box) return;
+  const on = !!window.BREVO_FORM_URL, done = mailDone();
+  box.hidden = !on;
+  you.classList.toggle("locked", on && !done);
+  // with email on, the box goes straight under the result, above the book
+  const buy = $("youBox");
+  if (on && buy && box.nextElementSibling !== buy) buy.parentNode.insertBefore(box, buy);
   $("youForm").hidden = done; $("youDone").hidden = !done;
 }
 (function(){
   const form = $("youForm"); if (!form) return;
-  const input = $("youEmail"), btn = $("youSend"), note = $("youNote");
+  const input = $("youEmail"), btn = $("youSend"), note = $("youNote"), noteText = note.textContent;
   const OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  $("youSkip").addEventListener("click", () => {
+    if (window.track) track("email-skip", { type: RESULTS[shareKey] ? RESULTS[shareKey].name : "" });
+    $("youBox").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (!window.KIT_FORM_ID || btn.disabled) return;
+    if (!window.BREVO_FORM_URL || btn.disabled) return;
     const email = input.value.trim();
     if (!OK.test(email)) {
       input.setAttribute("aria-invalid", "true"); input.focus();
       note.textContent = "That email doesn't look right. Check it and try again.";
       return;
     }
-    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-invalid"); note.textContent = noteText;
     const label = btn.firstChild.textContent;
     btn.disabled = true; btn.firstChild.textContent = tt("Sending") + " ";
     const fd = new FormData();
-    fd.append("email_address", email);
-    if (RESULTS[shareKey]) fd.append("fields[guy_type]", RESULTS[shareKey].name);
+    fd.append("EMAIL", email);
+    if (RESULTS[shareKey]) fd.append("GUY_TYPE", RESULTS[shareKey].name);
+    fd.append("email_address_check", "");     // Brevo's anti-bot field: must stay empty
+    fd.append("locale", "en");
     try {
-      await fetch("https://app.kit.com/forms/" + encodeURIComponent(window.KIT_FORM_ID) + "/subscriptions", { method: "POST", mode: "no-cors", body: fd });
+      await fetch(window.BREVO_FORM_URL, { method: "POST", mode: "no-cors", body: fd });
       try { localStorage.setItem("gMail", "1"); } catch (err) {}
       if (window.track) track("email-signup", { type: RESULTS[shareKey] ? RESULTS[shareKey].name : "", spot: "result" });
       if (window.gcCount) gcCount("email-signup", "Email added on result");
       form.hidden = true; $("youDone").hidden = false;
+      $("you").classList.remove("locked");        // reward: the full result opens on the page too
     } catch (err) {
       note.textContent = "Couldn't send. Check your connection and try again.";
     }
