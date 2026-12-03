@@ -145,5 +145,6 @@ window.I18N_PACK={lang:"pt",t:{
 366:"Início",367:"O livro",368:"Resultados",369:"Ver o livro →",370:"Idioma",
 371:"Quem vence os outros é forte; quem vence a si mesmo é",372:"poderoso.",
 373:"Pague quanto quiser",374:"Qualquer valor. O mesmo livro.",
-375:"Sugerido: 4,99 €",376:"Carregando o pagamento seguro…",377:"Compartilhar meu resultado",378:"Eu sou um",379:"Eu sou um",380:"E você, o que é?",381:"Quiz grátis",382:"Pressione e segure a imagem para salvá-la e poste nos seus stories.",383:"Salvar imagem",384:"Seu cartão"
+375:"Sugerido: 4,99 €",376:"Carregando o pagamento seguro…",377:"Compartilhar meu resultado",378:"Eu sou um",379:"Eu sou um",380:"E você, o que é?",381:"Quiz grátis",382:"Pressione e segure a imagem para salvá-la e poste nos seus stories.",383:"Salvar imagem",384:"Seu cartão",
+385:"Quanto vale pra você resolver isso?",386:"Receba suas soluções,",387:"passo a passo.",388:"Seu resultado completo e o que fazer, grátis no seu e-mail.",389:"Enviar minhas soluções",390:"Seu resultado →"
 }};

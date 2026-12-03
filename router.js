@@ -7,8 +7,7 @@
    history.pushState. Back/forward work the same way. If anything fails, it falls back to a
    normal link. Each page marks itself with <html data-page="...">. */
 (function(){
-  var PAGES = { "index.html": 1, "book.html": 1,
-    "nice-guy.html": 1, "overthinker.html": 1, "hothead.html": 1, "dreamer.html": 1 };
+  var PAGES = { "index.html": 1, "book.html": 1 };   // the four type pages now live inside the quiz result
   var base = location.pathname.replace(/[^\/]*$/, "");      // e.g. /Unreadable/
 
   function fileOf(url){

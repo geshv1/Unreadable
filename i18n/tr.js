@@ -145,5 +145,6 @@ window.I18N_PACK={lang:"tr",t:{
 366:"Giriş",367:"Kitap",368:"Sonuçlar",369:"Kitabı gör →",370:"Dil",
 371:"Başkalarını yenen güçlüdür; kendini yenen",372:"kudretlidir.",
 373:"İstediğin kadar öde",374:"Her tutar. Aynı kitap.",
-375:"Önerilen: 4,99 €",376:"Güvenli ödeme yükleniyor…",377:"Sonucumu paylaş",378:"Benim tipim",379:"Benim tipim",380:"Ya sen nesin?",381:"Ücretsiz test",382:"Kaydetmek için resme basılı tut, sonra hikâyende paylaş.",383:"Resmi kaydet",384:"Kartın"
+375:"Önerilen: 4,99 €",376:"Güvenli ödeme yükleniyor…",377:"Sonucumu paylaş",378:"Benim tipim",379:"Benim tipim",380:"Ya sen nesin?",381:"Ücretsiz test",382:"Kaydetmek için resme basılı tut, sonra hikâyende paylaş.",383:"Resmi kaydet",384:"Kartın",
+385:"Bunu düzeltmek sana ne kadar değer?",386:"Çözümlerini al,",387:"adım adım.",388:"Tam sonucun ve ne yapman gerektiği, ücretsiz olarak e-postanda.",389:"Çözümlerimi gönder",390:"Sonucun →"
 }};
