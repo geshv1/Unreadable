@@ -666,7 +666,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <p class="fine">Instant PDF · Works on your phone · 14-day refund</p>
     </div>
 
-    <!-- Free: the full result by email (Brevo). Shows once BREVO_FORM_URL is in config.js.
+    <!-- Free: the full result by email (Brevo). Shows once his type's Brevo form link is in config.js (BREVO_FORMS).
          Until he signs up, most of his result above is blurred and this box sits right under it. -->
     <div class="mailbox center" id="youMail" hidden>
       <div class="eyebrow"><b>Free</b></div>
@@ -1422,10 +1422,11 @@ function showResult(q, plain){
   $("youFixHead").textContent = R.fixHead;
   $("youBuy").setAttribute("data-umami-event-type", R.name);
   if ($("rateBox")) { $("rateBox").hidden = true; $("rateOpen").setAttribute("aria-expanded", "false"); }
+  shareKey = t;
   setMail();
   $("youSent").hidden = q.get("sent") !== "1";
   $("you").hidden = false;
-  shareKey = t; prepareCard();
+  prepareCard();
   if (window.track) track("result-view", { type: R.name });
 
   // Long names like Overthinker: shrink the caption until it fits the screen
@@ -1444,10 +1445,11 @@ function showResult(q, plain){
    Sends his email and his type to the Brevo form in config.js (BREVO-SETUP.md); Brevo then emails
    his full result with the checkout link. Until he signs up, most of the result is blurred and the
    email box sits right under it. Once he has signed up on this phone, the result stays open. */
+function formUrl(){ return (window.BREVO_FORMS && window.BREVO_FORMS[shareKey]) || ""; }
 function mailDone(){ try { return localStorage.getItem("gMail") === "1"; } catch (e) { return false; } }
 function setMail(){
   const box = $("youMail"), you = $("you"); if (!box) return;
-  const on = !!window.BREVO_FORM_URL, done = mailDone();
+  const on = !!formUrl(), done = mailDone();
   box.hidden = !on;
   you.classList.toggle("locked", on && !done);
   // with email on, the box goes straight under the result, above the book
@@ -1465,7 +1467,7 @@ function setMail(){
   });
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (!window.BREVO_FORM_URL || btn.disabled) return;
+    if (!formUrl() || btn.disabled) return;
     const email = input.value.trim();
     if (!OK.test(email)) {
       input.setAttribute("aria-invalid", "true"); input.focus();
@@ -1481,7 +1483,7 @@ function setMail(){
     fd.append("email_address_check", "");     // Brevo's anti-bot field: must stay empty
     fd.append("locale", "en");
     try {
-      await fetch(window.BREVO_FORM_URL, { method: "POST", mode: "no-cors", body: fd });
+      await fetch(formUrl(), { method: "POST", mode: "no-cors", body: fd });
       try { localStorage.setItem("gMail", "1"); } catch (err) {}
       if (window.track) track("email-signup", { type: RESULTS[shareKey] ? RESULTS[shareKey].name : "", spot: "result" });
       if (window.gcCount) gcCount("email-signup", "Email added on result");

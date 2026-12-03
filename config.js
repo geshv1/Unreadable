@@ -25,11 +25,18 @@ window.UMAMI_ID = "";
 // The first message sends a one-time "Activate form" email from FormSubmit to this address: open it and confirm once.
 window.CONTACT_EMAIL = "";
 
-// Brevo email list (free): paste your Brevo form's share link (looks like https://xxxx.sibforms.com/serve/MUIF...).
-// Empty = the quiz result shows in full and the email box stays hidden.
-// Filled in = most of the result is blurred until he enters his email; Brevo then emails him the full result.
+// Brevo email list (free): one Brevo form per quiz type. Paste each form's share link
+// (looks like https://xxxx.sibforms.com/serve/MUIF...). Each form adds people to that type's list,
+// and a Brevo automation on that list emails them their full result.
+// All four empty = the quiz result shows in full and the email box stays hidden.
+// A type with its link filled in = most of that result is blurred until he enters his email.
 // Setup steps: BREVO-SETUP.md
-window.BREVO_FORM_URL = "";
+window.BREVO_FORMS = {
+  ng: "",   // Nice Guy
+  ot: "",   // Overthinker
+  hh: "",   // Hothead
+  dr: ""    // Dreamer
+};
 
 /* ========================================================== */
 

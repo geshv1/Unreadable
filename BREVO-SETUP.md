@@ -1,41 +1,40 @@
 # Quiz result email (Brevo, free plan)
 
-The quiz result page blurs most of the result until he enters his email. The email and his type
-(`GUY_TYPE`: Nice Guy / Overthinker / Hothead / Dreamer) go to a Brevo form. Brevo adds him to the
-list "Quiz", and an automation sends him the email below straight away.
-Until `BREVO_FORM_URL` is filled in in `config.js`, the result shows in full and the email box stays hidden.
+The quiz result page blurs most of the result until he enters his email. Brevo's phone layout can't
+add custom fields to a form, so each quiz type has its own list, form and automation:
+his email goes to the form for his type, Brevo adds him to that type's list, and an automation
+on that list sends him the email for his type straight away.
+A type whose form link is empty in `config.js` (BREVO_FORMS) shows its result in full, with no email box.
 
 Free plan: 300 emails a day, automations for up to 2,000 contacts, "Sent with Brevo" logo in the email.
 
-## Set-up in Brevo
+## Set-up in Brevo (repeat for each type: Nice Guy, Overthinker, Hothead, Dreamer)
 
-1. Sign up at brevo.com (Free plan) and finish the account check.
-2. Senders & domains: add geshv1.com as a domain and paste the records Brevo shows into Porkbun → DNS.
-   Then add a sender like georgi@geshv1.com (Porkbun's free email forwarding can send replies to your Gmail).
-   This keeps the email out of spam.
-3. Contacts → Settings → Contact attributes → add `GUY_TYPE`, type Text.
-4. Contacts → Lists → create a list called `Quiz`.
-5. Contacts → Forms → create a subscription form called `Quiz result`.
-   - Fields: keep Email, add the `GUY_TYPE` attribute (any label, it isn't shown on the site).
-   - Turn reCAPTCHA OFF.
-   - List: `Quiz`.
-   - Confirmation: simple confirmation (no double opt-in), so the result arrives straight away.
-   - Publish, then Share → copy the link (https://xxxx.sibforms.com/serve/...).
-6. Automations → create → trigger "Contact added to list" → `Quiz` → action "Send an email" with the
-   subject and body below → activate.
-7. Put the link in `config.js`: `window.BREVO_FORM_URL = "https://xxxx.sibforms.com/serve/...";`
-8. Test: take the quiz on your phone, enter your own email, check the inbox (and spam).
+1. Contacts → Lists → create a list named after the type (e.g. `Hothead`).
+2. Contacts → Forms → Create sign-up form → Full page/embedded. Name it after the type.
+   - Design: leave it as it is (email only). It isn't shown on the site.
+   - Lists: tick only that type's list.
+   - Settings: simple confirmation (no double opt-in), reCAPTCHA off.
+   - Share: copy the form's link (https://xxxx.sibforms.com/serve/...).
+3. Automations → create → trigger "Contact added to list" → that type's list → "Send an email"
+   with that type's subject and body below → activate.
+4. Put the link in `config.js` under that type (ng / ot / hh / dr).
+5. Test: take the quiz until you get that type, enter your own email, check the inbox (and spam).
 
-## Subject
+Before the first email goes out, Brevo asks you to verify your phone number, and the sender needs a
+verified address. Best: add geshv1.com under Senders & domains and paste the records into Porkbun → DNS,
+then send from an address like georgi@geshv1.com. This keeps the email out of spam.
 
+## Nice Guy  (config.js key: `ng`)
+
+Subject:
 ```
-Your full result: {{ contact.GUY_TYPE }}
+Your full result: Nice Guy
 ```
 
-## Body (paste into one text block)
-
+Body:
 ```
-{% if contact.GUY_TYPE == "Nice Guy" %}You're a Nice Guy.
+You're a Nice Guy.
 Liked by everyone. Respected by no one.
 
 YOUR STRENGTH
@@ -63,7 +62,27 @@ WHERE IT CHANGES
 The Mind Game (Part 2 of How to Become Unreadable) shows you the guilt trip before it works, and the calm words that stop it. The Code (Part 1) gives you rules for the moments you'd normally fold.
 
 Kindness with a spine → https://payhip.com/b/fPu7S
-{% endif %}{% if contact.GUY_TYPE == "Overthinker" %}You're an Overthinker.
+
+I wasn't born unreadable either. I walked into a boxing gym because I wanted to believe in myself. Outside, everything felt loud. In the ring, my head went quiet. The book is everything that worked, turned into a 12-week plan for your mind and body.
+
+It's pay what you want. Pay what you think fixing this is worth to you.
+Instant PDF on your phone · 14-day refund
+
+See your result again → https://geshv1.com/
+
+— Georgi (@geshv1)
+```
+
+## Overthinker  (config.js key: `ot`)
+
+Subject:
+```
+Your full result: Overthinker
+```
+
+Body:
+```
+You're an Overthinker.
 Sees every move. Makes none.
 
 YOUR STRENGTH
@@ -91,7 +110,27 @@ WHERE IT CHANGES
 The Mind Game (Part 2 of How to Become Unreadable) turns replaying into deciding: four steps, one decision, then sleep. The Blueprint (Part 4) gives your mind a scoreboard: workouts you tick off, no debate.
 
 From thinking to moving → https://payhip.com/b/fPu7S
-{% endif %}{% if contact.GUY_TYPE == "Hothead" %}You're a Hothead.
+
+I wasn't born unreadable either. I walked into a boxing gym because I wanted to believe in myself. Outside, everything felt loud. In the ring, my head went quiet. The book is everything that worked, turned into a 12-week plan for your mind and body.
+
+It's pay what you want. Pay what you think fixing this is worth to you.
+Instant PDF on your phone · 14-day refund
+
+See your result again → https://geshv1.com/
+
+— Georgi (@geshv1)
+```
+
+## Hothead  (config.js key: `hh`)
+
+Subject:
+```
+Your full result: Hothead
+```
+
+Body:
+```
+You're a Hothead.
 Strong. And easy to control.
 
 YOUR STRENGTH
@@ -119,7 +158,27 @@ WHERE IT CHANGES
 The Fighter's Mind (Part 3 of How to Become Unreadable) is ten rounds from the ring on ego, fear and pressure. You learn to stay calm when they push. The fire stays yours, and nobody can use it against you.
 
 Fire, under control → https://payhip.com/b/fPu7S
-{% endif %}{% if contact.GUY_TYPE == "Dreamer" %}You're a Dreamer.
+
+I wasn't born unreadable either. I walked into a boxing gym because I wanted to believe in myself. Outside, everything felt loud. In the ring, my head went quiet. The book is everything that worked, turned into a 12-week plan for your mind and body.
+
+It's pay what you want. Pay what you think fixing this is worth to you.
+Instant PDF on your phone · 14-day refund
+
+See your result again → https://geshv1.com/
+
+— Georgi (@geshv1)
+```
+
+## Dreamer  (config.js key: `dr`)
+
+Subject:
+```
+Your full result: Dreamer
+```
+
+Body:
+```
+You're a Dreamer.
 Big plans. Every Monday.
 
 YOUR STRENGTH
@@ -147,7 +206,7 @@ WHERE IT CHANGES
 The Code (Part 1 of How to Become Unreadable) gives you five rules for the days motivation is gone. The Blueprint (Part 4) is 12 weeks, 36 workouts and a test on day one and in week twelve, so you have the numbers to prove you showed up.
 
 From Monday to every day → https://payhip.com/b/fPu7S
-{% endif %}
+
 I wasn't born unreadable either. I walked into a boxing gym because I wanted to believe in myself. Outside, everything felt loud. In the ring, my head went quiet. The book is everything that worked, turned into a 12-week plan for your mind and body.
 
 It's pay what you want. Pay what you think fixing this is worth to you.
