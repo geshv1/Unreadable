@@ -148,5 +148,6 @@ window.I18N_PACK={lang:"pt",t:{
 375:"Sugerido: 4,99 €",376:"Carregando o pagamento seguro…",377:"Compartilhar meu resultado",378:"Eu sou um",379:"Eu sou um",380:"E você, o que é?",381:"Quiz grátis",382:"Pressione e segure a imagem para salvá-la e poste nos seus stories.",383:"Salvar imagem",384:"Seu cartão",
 385:"Quanto vale pra você resolver isso?",386:"Receba suas soluções,",387:"passo a passo.",388:"Seu resultado completo e o que fazer, grátis no seu e-mail.",389:"Enviar minhas soluções",390:"Seu resultado →",
 391:"Dar uma nota",392:"Quão certeiro foi seu resultado?",393:"Obrigado pela nota.",
-394:"· Quatro partes",395:"Regras",396:"Cinco regras que eu sigo, cada uma com a história real por trás. Leia uma por dia e depois assine as suas."
+394:"· Quatro partes",395:"Regras",396:"Cinco regras que eu sigo, cada uma com a história real por trás. Leia uma por dia e depois assine as suas.",
+397:"Os dois, num só programa. A parte 1 te dá as regras. As partes 2 e 3 treinam como você lê as pessoas e lida com a pressão. A parte 4 treina seu corpo junto. É autodesenvolvimento, não terapia."
 }};

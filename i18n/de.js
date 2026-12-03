@@ -148,5 +148,6 @@ window.I18N_PACK={lang:"de",t:{
 375:"Empfohlen: 4,99 €",376:"Sichere Kasse wird geladen…",377:"Ergebnis teilen",378:"Ich bin ein",379:"Ich bin ein",380:"Und was bist du?",381:"Gratis-Quiz",382:"Halte das Bild gedrückt, um es zu speichern, und poste es in deiner Story.",383:"Bild speichern",384:"Deine Karte",
 385:"Was ist es dir wert, das zu ändern?",386:"Hol dir deine Lösungen,",387:"Schritt für Schritt.",388:"Dein ganzes Ergebnis und was du dagegen tun kannst, gratis in dein Postfach.",389:"Lösungen senden",390:"Dein Ergebnis →",
 391:"Bewerten",392:"Wie genau war dein Ergebnis?",393:"Danke für deine Bewertung.",
-394:"· Vier Teile",395:"Regeln",396:"Fünf Regeln, nach denen ich lebe, jede mit der echten Geschichte dahinter. Lies eine pro Tag, dann unterschreib deine eigenen."
+394:"· Vier Teile",395:"Regeln",396:"Fünf Regeln, nach denen ich lebe, jede mit der echten Geschichte dahinter. Lies eine pro Tag, dann unterschreib deine eigenen.",
+397:"Beides, als ein Programm. Teil 1 gibt dir die Regeln. Teil 2 und 3 trainieren, wie du Menschen liest und mit Druck umgehst. Teil 4 trainiert deinen Körper parallel dazu. Es ist Selbstverbesserung, keine Therapie."
 }};

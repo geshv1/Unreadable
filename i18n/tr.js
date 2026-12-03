@@ -148,5 +148,6 @@ window.I18N_PACK={lang:"tr",t:{
 375:"Önerilen: 4,99 €",376:"Güvenli ödeme yükleniyor…",377:"Sonucumu paylaş",378:"Benim tipim",379:"Benim tipim",380:"Ya sen nesin?",381:"Ücretsiz test",382:"Kaydetmek için resme basılı tut, sonra hikâyende paylaş.",383:"Resmi kaydet",384:"Kartın",
 385:"Bunu düzeltmek sana ne kadar değer?",386:"Çözümlerini al,",387:"adım adım.",388:"Tam sonucun ve ne yapman gerektiği, ücretsiz olarak e-postanda.",389:"Çözümlerimi gönder",390:"Sonucun →",
 391:"Puan ver",392:"Sonucun ne kadar isabetliydi?",393:"Puanın için teşekkürler.",
-394:"· Dört bölüm",395:"Kurallar",396:"Yaşadığım beş kural, her birinin arkasında gerçek hikâyesiyle. Günde birini oku, sonra kendi kurallarını imzala."
+394:"· Dört bölüm",395:"Kurallar",396:"Yaşadığım beş kural, her birinin arkasında gerçek hikâyesiyle. Günde birini oku, sonra kendi kurallarını imzala.",
+397:"İkisi de, tek bir program olarak. 1. bölüm sana kuralları verir. 2. ve 3. bölümler insanları okumayı ve baskıyla başa çıkmayı çalıştırır. 4. bölüm bunlarla birlikte bedenini çalıştırır. Bu kişisel gelişimdir, terapi değil."
 }};

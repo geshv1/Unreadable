@@ -148,5 +148,6 @@ window.I18N_PACK={lang:"pl",t:{
 375:"Sugerowana kwota: 4,99 €",376:"Ładowanie bezpiecznej płatności…",377:"Udostępnij mój wynik",378:"Jestem",379:"Jestem",380:"A ty kim jesteś?",381:"Darmowy quiz",382:"Przytrzymaj obrazek, żeby go zapisać, i wrzuć go na relację.",383:"Zapisz obrazek",384:"Twoja karta",
 385:"Ile jest dla ciebie warte, żeby to naprawić?",386:"Odbierz swoje rozwiązania,",387:"krok po kroku.",388:"Twój pełny wynik i co z tym zrobić, za darmo na maila.",389:"Wyślij rozwiązania",390:"Twój wynik →",
 391:"Oceń",392:"Jak trafny był twój wynik?",393:"Dzięki za ocenę.",
-394:"· Cztery części",395:"Zasady",396:"Pięć zasad, którymi żyję, każda z prawdziwą historią. Czytaj jedną dziennie, potem podpisz własne."
+394:"· Cztery części",395:"Zasady",396:"Pięć zasad, którymi żyję, każda z prawdziwą historią. Czytaj jedną dziennie, potem podpisz własne.",
+397:"Jedno i drugie, jako jeden program. Część 1 daje ci zasady. Części 2 i 3 uczą czytać ludzi i radzić sobie z presją. Część 4 trenuje twoje ciało równolegle. To samorozwój, nie terapia."
 }};
