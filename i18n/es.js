@@ -146,5 +146,6 @@ window.I18N_PACK={lang:"es",t:{
 371:"Quien vence a otros es fuerte; quien se vence a sí mismo es",372:"poderoso.",
 373:"Paga lo que quieras",374:"Cualquier cantidad. El mismo libro.",
 375:"Sugerido: 4,99 €",376:"Cargando el pago seguro…",377:"Compartir mi resultado",378:"Soy un",379:"Soy un",380:"¿Y tú qué eres?",381:"Quiz gratis",382:"Mantén pulsada la imagen para guardarla y súbela a tu historia.",383:"Guardar imagen",384:"Tu tarjeta",
-385:"¿Cuánto vale para ti arreglar esto?",386:"Recibe tus soluciones,",387:"paso a paso.",388:"Tu resultado completo y qué hacer al respecto, gratis en tu correo.",389:"Enviar mis soluciones",390:"Tu resultado →"
+385:"¿Cuánto vale para ti arreglar esto?",386:"Recibe tus soluciones,",387:"paso a paso.",388:"Tu resultado completo y qué hacer al respecto, gratis en tu correo.",389:"Enviar mis soluciones",390:"Tu resultado →",
+391:"Dar una valoración",392:"¿Qué tan acertado fue tu resultado?",393:"Gracias por tu valoración."
 }};

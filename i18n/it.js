@@ -146,5 +146,6 @@ window.I18N_PACK={lang:"it",t:{
 371:"Chi vince gli altri è forte; chi vince se stesso è",372:"potente.",
 373:"Paga quanto vuoi",374:"Qualsiasi cifra. Lo stesso libro.",
 375:"Consigliato: 4,99 €",376:"Caricamento del pagamento sicuro…",377:"Condividi il mio risultato",378:"Sono",379:"Sono",380:"E tu cosa sei?",381:"Quiz gratuito",382:"Tieni premuta l'immagine per salvarla, poi pubblicala nella tua storia.",383:"Salva immagine",384:"La tua carta",
-385:"Quanto vale per te risolverlo?",386:"Ricevi le tue soluzioni,",387:"passo dopo passo.",388:"Il tuo risultato completo e cosa fare, gratis nella tua email.",389:"Inviami le soluzioni",390:"Il tuo risultato →"
+385:"Quanto vale per te risolverlo?",386:"Ricevi le tue soluzioni,",387:"passo dopo passo.",388:"Il tuo risultato completo e cosa fare, gratis nella tua email.",389:"Inviami le soluzioni",390:"Il tuo risultato →",
+391:"Dai un voto",392:"Quanto era preciso il tuo risultato?",393:"Grazie per il voto."
 }};

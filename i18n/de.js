@@ -146,5 +146,6 @@ window.I18N_PACK={lang:"de",t:{
 371:"Wer andere besiegt, ist stark; wer sich selbst besiegt, ist",372:"mächtig.",
 373:"Zahl, was du willst",374:"Jeder Betrag. Dasselbe Buch.",
 375:"Empfohlen: 4,99 €",376:"Sichere Kasse wird geladen…",377:"Ergebnis teilen",378:"Ich bin ein",379:"Ich bin ein",380:"Und was bist du?",381:"Gratis-Quiz",382:"Halte das Bild gedrückt, um es zu speichern, und poste es in deiner Story.",383:"Bild speichern",384:"Deine Karte",
-385:"Was ist es dir wert, das zu ändern?",386:"Hol dir deine Lösungen,",387:"Schritt für Schritt.",388:"Dein ganzes Ergebnis und was du dagegen tun kannst, gratis in dein Postfach.",389:"Lösungen senden",390:"Dein Ergebnis →"
+385:"Was ist es dir wert, das zu ändern?",386:"Hol dir deine Lösungen,",387:"Schritt für Schritt.",388:"Dein ganzes Ergebnis und was du dagegen tun kannst, gratis in dein Postfach.",389:"Lösungen senden",390:"Dein Ergebnis →",
+391:"Bewerten",392:"Wie genau war dein Ergebnis?",393:"Danke für deine Bewertung."
 }};
