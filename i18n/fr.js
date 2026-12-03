@@ -147,5 +147,6 @@ window.I18N_PACK={lang:"fr",t:{
 373:"Paie ce que tu veux",374:"N'importe quel montant. Le même livre.",
 375:"Suggéré : 4,99 €",376:"Chargement du paiement sécurisé…",377:"Partager mon résultat",378:"Je suis un",379:"Je suis un",380:"Et toi, tu es quoi ?",381:"Quiz gratuit",382:"Appuie longuement sur l'image pour l'enregistrer, puis publie-la en story.",383:"Enregistrer l'image",384:"Ta carte",
 385:"Ça vaut combien pour toi, de régler ça ?",386:"Reçois tes solutions,",387:"étape par étape.",388:"Ton résultat complet et quoi faire, gratuitement dans ta boîte mail.",389:"Envoyer mes solutions",390:"Ton résultat →",
-391:"Donner une note",392:"Ton résultat était-il juste ?",393:"Merci pour ta note."
+391:"Donner une note",392:"Ton résultat était-il juste ?",393:"Merci pour ta note.",
+394:"· Quatre parties",395:"Règles",396:"Cinq règles que je suis, chacune avec la vraie histoire derrière. Lis-en une par jour, puis signe les tiennes."
 }};
