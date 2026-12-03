@@ -331,6 +331,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 #bv .yt .buybox .sub{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
 #bv .yt .buybox h3{font-size:clamp(32px,8.2vw,48px);line-height:1.05;margin:10px 0 22px}
 #bv .yt .buybox .pw{justify-content:center}
+#bv .yt .buybox .cover{position:relative;width:min(46%,190px);margin:0 auto 26px}
+#bv .yt .buybox .cover::before{content:"";position:absolute;inset:12% -18% -6%;background:radial-gradient(closest-side,rgba(140,19,34,.45),transparent);filter:blur(18px);z-index:0}
+#bv .yt .buybox .cover img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:4px 8px 8px 4px;border:1px solid #1f1f24;box-shadow:0 30px 60px -24px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.03)}
 #bv .yt .buybox .dare{font-family:var(--serif);font-style:italic;font-size:clamp(23px,5.8vw,30px);line-height:1.28;color:var(--ink);margin:14px auto 0;max-width:420px;text-wrap:balance}
 #bv .yt .buybox .btn{display:flex;width:100%;margin-top:24px;font-size:14px;padding:21px 18px;letter-spacing:.18em;text-align:center}
 #bv .yt .buybox .fine{margin:12px 0 0;font-size:13px;color:var(--muted)}
@@ -634,8 +637,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     <div class="buybox">
       <div class="sub">Where you go from here</div>
       <h3 id="youFixHead"></h3>
+      <div class="cover"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async"></div>
       <p class="pw"><span class="pwyw">Pay what you want</span></p>
-      <p class="dare">What's fixing this worth to you?</p>
       <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Start my 12 weeks <span aria-hidden="true">→</span></a>
       <p class="fine">Instant PDF · Works on your phone · 14-day refund</p>
     </div>
