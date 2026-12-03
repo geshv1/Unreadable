@@ -332,7 +332,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 #bv .yt .rating .stars button:active{transform:scale(.9)}
 #bv .yt .rating .stars[data-done] button{cursor:default}
 #bv .yt .rating .thx{margin:10px 0 0;font-size:14px;color:var(--muted)}
-#bv .yt .buybox{margin-top:44px;padding:30px 22px 24px;border:1px solid #1c1c21;border-radius:22px;background:linear-gradient(180deg,#0c0c0f,#08080a);box-shadow:0 40px 90px -50px var(--glow);text-align:center}
+#bv .yt .gap{font-family:var(--serif);font-style:italic;font-size:clamp(20px,5vw,25px);line-height:1.35;color:var(--soft);margin:22px 0 0;text-wrap:balance}
+#bv .yt .gap span{display:block;color:var(--ink)}
+#bv .yt .buybox .me{font-size:15.5px;line-height:1.5;color:var(--soft);margin:0 auto 22px;max-width:360px;text-wrap:balance}
+#bv .yt .buybox .pw .pw-sub{flex-basis:100%;text-align:center}
+#bv .yt .buybox{margin-top:36px;padding:30px 22px 24px;border:1px solid #1c1c21;border-radius:22px;background:linear-gradient(180deg,#0c0c0f,#08080a);box-shadow:0 40px 90px -50px var(--glow);text-align:center}
 #bv .yt .buybox .sub{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
 #bv .yt .buybox h3{font-size:clamp(32px,8.2vw,48px);line-height:1.05;margin:10px 0 22px}
 #bv .yt .buybox .pw{justify-content:center}
@@ -641,6 +645,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <li class="up"><b>Potential</b><span id="youPot"></span></li>
     </ul>
     <p class="sting" id="youSting"></p>
+    <!-- The gap: knowing your type isn't the fix. The button sits right under it. -->
+    <p class="gap">Now you know what you are. <span>Knowing doesn't change it.</span></p>
 
     <!-- The fix, and checkout right here: no second page between the result and paying -->
     <div class="buybox">
@@ -648,8 +654,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <h3 id="youFixHead"></h3>
       <p class="bridge"><b id="youBridgeName"></b><span id="youBridgeText"></span></p>
       <div class="cover"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async"></div>
-      <p class="pw"><span class="pwyw">Pay what you want</span></p>
-      <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Start my 12 weeks <span aria-hidden="true">→</span></a>
+      <p class="me">I wasn't born unreadable either. Boxing taught me. This is everything that worked.</p>
+      <p class="pw"><span class="pwyw">Pay what you want</span><span class="pw-sub">What's fixing this worth to you?</span></p>
+      <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Show me how <span aria-hidden="true">→</span></a>
       <p class="fine">Instant PDF · Works on your phone · 14-day refund</p>
     </div>
 
