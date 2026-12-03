@@ -840,6 +840,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
 <script>
 (function(){ // scoped, so the page can be swapped in again without clashing names
+// GoatCounter events (the count.js tag is at the bottom of the page)
+window.gcCount = function(path, title){
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title, event: true }); } catch (e) {}
+};
 /* ===== The four types of guy. The result text (caption, solution, checkout) is in book.html. ===== */
 const TYPES = {
   ng: { name: "Nice Guy" },
@@ -982,6 +986,7 @@ function finish(){
   store("gType", winner);
   lastType = winner;
   track("quiz-finish", { type: TYPES[winner].name });
+  gcCount("quiz-finish", "Quiz finished");
   // Ask where to send the result first, unless no email list is connected or he already signed up
   if (window.KIT_FORM_ID && !subscribed()) { show("send"); return; }
   toBook();
@@ -995,7 +1000,7 @@ function toBook(sent){
   if (window.siteGo) window.siteGo(u, true); else location.href = u.href;
 }
 
-$("start").addEventListener("click", () => { cur = 0; done = false; show("round"); render(); track("quiz-start"); });
+$("start").addEventListener("click", () => { cur = 0; done = false; show("round"); render(); track("quiz-start"); gcCount("quiz-start", "Quiz started"); });
 // back to the start screen (used when someone comes back to #quiz later)
 window.resetQuiz = () => { if (!done && screens.intro.hidden && !screens.round.hidden) return; done = false; Object.entries(screens).forEach(([k, el]) => el.hidden = k !== "intro"); };
 $("back").addEventListener("click", () => {
@@ -1066,6 +1071,10 @@ if (BUY_URL && !GUMROAD_URL && IN_APP) {
     openPaySheet(BUY_URL, a);
   });
 }
+// GoatCounter: every tap on a Buy button
+document.addEventListener("click", e => {
+  if (e.target.closest && e.target.closest("a.buy") && window.gcCount) gcCount("buy-click", "Buy button tapped");
+});
 function openPaySheet(url, from){
   if (document.querySelector(".paysheet")) return;
   const sheet = document.createElement("div");
@@ -1092,6 +1101,7 @@ function openPaySheet(url, from){
   document.body.appendChild(sheet);
   sheet.querySelector(".x").focus({ preventScroll: true });
   if (window.track) track("checkout-open", { spot: (from && from.getAttribute("data-umami-event-spot")) || "" });
+  if (window.gcCount) gcCount("book-open", "Checkout pop-up opened");
 }
 
 // Gumroad's script turns those links into a checkout that opens on top of this page
@@ -1289,6 +1299,7 @@ function go(url, push){
   const top = !el || page || resultOnly || id === "book" || id === "top" || (id === "you" && !$("you").hidden);
   requestAnimationFrame(() => { if (top) window.scrollTo(0, 0); else el.scrollIntoView(); });
   if (book && window.track) track("book-view", { from: id || "result" });
+  if (book && window.gcCount) gcCount("book-open", "Book section opened");
 }
 window.siteGo = go;
 
