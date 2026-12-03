@@ -34,8 +34,7 @@ window.CONTACT_EMAIL = "";
 window.BREVO_FORMS = {
   ng: "",   // Nice Guy
   ot: "",   // Overthinker
-  hh: "",   // Hothead · form ready, switch on once its result template is set:
-            // "https://26358cff.sibforms.com/serve/MUIFAMvbEjFa1kSGVvfR5bxl2jY9ecWtaI2sX7NBcbx7wJbQ5bHLMpnSmWjyJVQJD7FSXx45p5btVC0RgVMrZOZi7GhNZtpFBlLh6_iCBLBWrfcxpiz50up1ejXxykeT8LjVEX9_0MIGMIFcYld0T-PWG4I9I7g4G_CuNRLcZAHhkl3JNv7DffIvvV_Jy0Iu-jSC05l5WZM49bexvw=="
+  hh: "https://26358cff.sibforms.com/serve/MUIFAMvbEjFa1kSGVvfR5bxl2jY9ecWtaI2sX7NBcbx7wJbQ5bHLMpnSmWjyJVQJD7FSXx45p5btVC0RgVMrZOZi7GhNZtpFBlLh6_iCBLBWrfcxpiz50up1ejXxykeT8LjVEX9_0MIGMIFcYld0T-PWG4I9I7g4G_CuNRLcZAHhkl3JNv7DffIvvV_Jy0Iu-jSC05l5WZM49bexvw==",   // Hothead
   dr: ""    // Dreamer
 };
 
