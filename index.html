@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=12"></script>
+<script src="i18n.js?v=13"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -301,6 +301,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 #bv .yt .read b{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
 #bv .yt .read li.hit b{color:var(--red-soft)}
 #bv .yt .read li.hit{color:var(--ink)}
+#bv .yt .read li.cost b{color:var(--red-soft)}
+#bv .yt .read li.cost{color:var(--ink);background:linear-gradient(90deg,rgba(196,50,63,.07),transparent 70%)}
 #bv .yt .read li.up{color:var(--ink);background:linear-gradient(90deg,rgba(228,226,222,.045),transparent 70%)}
 #bv .yt .read li.up b{color:var(--ink)}
 #bv .yt .read li.up span{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.35}
@@ -334,6 +336,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 #bv .yt .buybox .sub{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
 #bv .yt .buybox h3{font-size:clamp(32px,8.2vw,48px);line-height:1.05;margin:10px 0 22px}
 #bv .yt .buybox .pw{justify-content:center}
+#bv .yt .buybox .bridge{margin:-6px auto 26px;max-width:400px}
+#bv .yt .buybox .bridge b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--red-soft)}
+#bv .yt .buybox .bridge span{display:block;margin-top:8px;font-size:16px;line-height:1.5;color:var(--soft);text-wrap:balance}
 #bv .yt .buybox .cover{position:relative;width:min(46%,190px);margin:0 auto 26px}
 #bv .yt .buybox .cover::before{content:"";position:absolute;inset:12% -18% -6%;background:radial-gradient(closest-side,rgba(140,19,34,.45),transparent);filter:blur(18px);z-index:0}
 #bv .yt .buybox .cover img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:4px 8px 8px 4px;border:1px solid #1f1f24;box-shadow:0 30px 60px -24px rgba(0,0,0,.95),inset 0 0 0 1px rgba(255,255,255,.03)}
@@ -632,6 +637,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <li><b>Strength</b><span id="youStr"></span></li>
       <li><b>Weakness</b><span id="youWeak"></span></li>
       <li class="hit"><b>Used on you</b><span id="youUsed"></span></li>
+      <li class="cost"><b>What it costs you</b><span id="youCost"></span></li>
       <li class="up"><b>Potential</b><span id="youPot"></span></li>
     </ul>
     <p class="sting" id="youSting"></p>
@@ -640,6 +646,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     <div class="buybox">
       <div class="sub">Where you go from here</div>
       <h3 id="youFixHead"></h3>
+      <p class="bridge"><b id="youBridgeName"></b><span id="youBridgeText"></span></p>
       <div class="cover"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async"></div>
       <p class="pw"><span class="pwyw">Pay what you want</span></p>
       <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Start my 12 weeks <span aria-hidden="true">→</span></a>
@@ -1246,6 +1253,8 @@ const RESULTS = {
     used: "Guilt. One sigh and you fold.",
     potential: "Empathy and loyalty. Add a spine, and you're the man people trust and follow.",
     sting: "You keep everyone happy. Nobody's asked what you want. Not even you.",
+    cost: "Your time, your plans, your respect. Given away one yes at a time.",
+    bridge: ["The Mind Game", "The guilt moves people use on you, and the calm words that stop them."],
     fixHead: "Kindness with a spine.",
     say: "You don't have to become colder to be respected. You just have to stop giving your yes away. Here's what changes for the Nice Guy, and where it starts.",
     shifts: [["Yes to everyone", "Yes when you mean it"], ["Folding to guilt", "Seeing the guilt trip"], ["Approval", "Respect"]],
@@ -1259,6 +1268,8 @@ const RESULTS = {
     used: "Doubt. One “are you sure?” and you stop.",
     potential: "Insight and foresight. Add action, and you see the move before anyone makes it.",
     sting: "You've won every argument in your head. And missed every chance you didn't take.",
+    cost: "Every chance you replayed instead of took. They don't come back.",
+    bridge: ["The Mind Game", "A 4-step method that turns replaying into deciding."],
     fixHead: "From thinking to moving.",
     say: "Your mind is your edge. It just needs a way out of the replay. Here's what changes for the Overthinker, and where it starts.",
     shifts: [["Replaying", "Deciding"], ["Waiting to be sure", "Moving anyway"], ["Doubt", "A plan"]],
@@ -1272,6 +1283,8 @@ const RESULTS = {
     used: "Provocation. One comment and you bite.",
     potential: "Courage and drive. Add control, and nobody can rattle you.",
     sting: "Every time you lose it, someone else wins. And they planned it.",
+    cost: "The fights you didn't need. And people who now know exactly which button to press.",
+    bridge: ["The Fighter's Mind", "10 rounds from the ring on staying calm when they want you to snap."],
     fixHead: "Fire, under control.",
     say: "You don't need less fire. You need to be the one holding it. Here's what changes for the Hothead, and where it starts.",
     shifts: [["Taking the bait", "Seeing it coming"], ["Reacting", "Choosing"], ["Anger", "Strength you can measure"]],
@@ -1285,6 +1298,8 @@ const RESULTS = {
     used: "Hype. Every shortcut gets your attention.",
     potential: "Vision and belief. Add discipline, and you build what others only talk about.",
     sting: "How many Mondays have you started over? Make this the last one.",
+    cost: "Another year of Mondays. The guy you keep planning to become stays a plan.",
+    bridge: ["The Code", "Five rules for the days motivation is gone. Then 36 workouts to prove you showed up."],
     fixHead: "From Monday to every day.",
     say: "The vision isn't the problem. The restarts are. Here's what changes for the Dreamer, and where it starts.",
     shifts: [["Starting over", "Picking up where you left off"], ["Waiting for motivation", "Rules for the bad days"], ["“That'll be me”", "Proof in numbers"]],
@@ -1384,6 +1399,9 @@ function showResult(q, plain){
   $("youStr").textContent = R.strength;
   $("youWeak").textContent = R.weakness;
   $("youUsed").textContent = R.used;
+  $("youCost").textContent = R.cost;
+  $("youBridgeName").textContent = R.bridge[0];
+  $("youBridgeText").textContent = R.bridge[1];
   $("youPot").textContent = R.potential;
   $("youSting").textContent = R.sting;
   $("youFixHead").textContent = R.fixHead;

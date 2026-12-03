@@ -149,5 +149,6 @@ window.I18N_PACK={lang:"pt",t:{
 385:"Quanto vale pra você resolver isso?",386:"Receba suas soluções,",387:"passo a passo.",388:"Seu resultado completo e o que fazer, grátis no seu e-mail.",389:"Enviar minhas soluções",390:"Seu resultado →",
 391:"Dar uma nota",392:"Quão certeiro foi seu resultado?",393:"Obrigado pela nota.",
 394:"· Quatro partes",395:"Regras",396:"Cinco regras que eu sigo, cada uma com a história real por trás. Leia uma por dia e depois assine as suas.",
-397:"Os dois, num só programa. A parte 1 te dá as regras. As partes 2 e 3 treinam como você lê as pessoas e lida com a pressão. A parte 4 treina seu corpo junto. É autodesenvolvimento, não terapia."
+397:"Os dois, num só programa. A parte 1 te dá as regras. As partes 2 e 3 treinam como você lê as pessoas e lida com a pressão. A parte 4 treina seu corpo junto. É autodesenvolvimento, não terapia.",
+398:"O que isso te custa",399:"Seu tempo, seus planos, seu respeito. Entregues um sim de cada vez.",400:"Cada chance que você repassou na cabeça em vez de agarrar. Elas não voltam.",401:"Brigas de que você não precisava. E gente que agora sabe exatamente qual botão apertar.",402:"Mais um ano de segundas-feiras. O cara que você planeja ser continua sendo um plano.",403:"Os golpes de culpa que usam em você, e as palavras calmas que os param.",404:"Um método de 4 passos que transforma remoer em decidir.",405:"10 rounds do ringue sobre manter a calma quando querem que você exploda.",406:"Cinco regras para os dias sem motivação. Depois, 36 treinos para provar que você apareceu."
 }};

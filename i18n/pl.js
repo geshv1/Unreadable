@@ -149,5 +149,6 @@ window.I18N_PACK={lang:"pl",t:{
 385:"Ile jest dla ciebie warte, żeby to naprawić?",386:"Odbierz swoje rozwiązania,",387:"krok po kroku.",388:"Twój pełny wynik i co z tym zrobić, za darmo na maila.",389:"Wyślij rozwiązania",390:"Twój wynik →",
 391:"Oceń",392:"Jak trafny był twój wynik?",393:"Dzięki za ocenę.",
 394:"· Cztery części",395:"Zasady",396:"Pięć zasad, którymi żyję, każda z prawdziwą historią. Czytaj jedną dziennie, potem podpisz własne.",
-397:"Jedno i drugie, jako jeden program. Część 1 daje ci zasady. Części 2 i 3 uczą czytać ludzi i radzić sobie z presją. Część 4 trenuje twoje ciało równolegle. To samorozwój, nie terapia."
+397:"Jedno i drugie, jako jeden program. Część 1 daje ci zasady. Części 2 i 3 uczą czytać ludzi i radzić sobie z presją. Część 4 trenuje twoje ciało równolegle. To samorozwój, nie terapia.",
+398:"Ile cię to kosztuje",399:"Twój czas, twoje plany, twój szacunek. Oddawane po jednym „tak”.",400:"Każda szansa, którą odtwarzałeś w głowie, zamiast ją złapać. Nie wracają.",401:"Kłótnie, których nie potrzebowałeś. I ludzie, którzy już wiedzą, który guzik nacisnąć.",402:"Kolejny rok poniedziałków. Facet, którym planujesz zostać, zostaje planem.",403:"Zagrania na poczuciu winy, których używają wobec ciebie, i spokojne słowa, które je zatrzymują.",404:"Metoda w 4 krokach, która zamienia odtwarzanie w decydowanie.",405:"10 rund z ringu o tym, jak zachować spokój, gdy chcą, żebyś wybuchnął.",406:"Pięć zasad na dni bez motywacji. Potem 36 treningów jako dowód, że się pojawiłeś."
 }};
