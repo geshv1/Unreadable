@@ -1,0 +1,13 @@
+not-everything-deserves-a-reaction — scene transitions (17.5s @ 30fps)
+
+00:00.00  frame   0  hook
+00:03.00  frame  90  insult
+00:06.40  frame 192  message
+00:09.80  frame 294  control
+00:13.20  frame 396  end
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:03.00  (3.00s, frame 90)  -> insult
+  00:06.40  (6.40s, frame 192)  -> message
+  00:09.80  (9.80s, frame 294)  -> control
+  00:13.20  (13.20s, frame 396)  -> end

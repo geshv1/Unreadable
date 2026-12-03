@@ -23,5 +23,5 @@ V.EPISODE = {
     { id: 'end', dur: 4.3, set: 'stage', action: 'r_end', labels: false,
       top: '', headline: 'How readable are you?', red: 'readable' },
   ],
-  sfx: [{ scene: 'hook', at: 0.95, id: 'punch', gain: -8, args: { seed: 61, pan: 0.1 } }],   // the counter lands (physical, the only sound)
+  sfx: [],   // no sound effects in this series (owner's call on Ep. 21): add music in TikTok
 };

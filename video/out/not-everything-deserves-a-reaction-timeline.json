@@ -1,0 +1,68 @@
+{
+ "title": "not-everything-deserves-a-reaction",
+ "duration": 17.5,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 3,
+   "scene": "insult"
+  },
+  {
+   "t": 6.4,
+   "scene": "message"
+  },
+  {
+   "t": 9.8,
+   "scene": "control"
+  },
+  {
+   "t": 13.2,
+   "scene": "end"
+  }
+ ],
+ "sfx": [
+  {
+   "scene": "hook",
+   "at": 0.95,
+   "id": "punch",
+   "gain": -8,
+   "args": {
+    "seed": 61,
+    "pan": 0.1
+   },
+   "t": 0.95
+  }
+ ],
+ "voiceover": null,
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 3
+  },
+  {
+   "id": "insult",
+   "start": 3,
+   "end": 6.4
+  },
+  {
+   "id": "message",
+   "start": 6.4,
+   "end": 9.8
+  },
+  {
+   "id": "control",
+   "start": 9.8,
+   "end": 13.200000000000001
+  },
+  {
+   "id": "end",
+   "start": 13.200000000000001,
+   "end": 17.5
+  }
+ ]
+}
