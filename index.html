@@ -354,6 +354,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 #bv .yt .mailbox h3{font-size:clamp(30px,7.6vw,44px);line-height:1.08;margin:14px 0 12px}
 #bv .yt .mailbox .lede{font-size:16px;line-height:1.5;color:var(--soft);margin:0 auto 24px;max-width:400px}
 #bv .yt .mailbox .done{margin:0 auto;max-width:440px;padding:14px 18px;border:1px solid #1f3a26;background:#07120a;border-radius:14px;font-size:15px;color:#cfe8d4}
+/* locked result: the last three lines are blurred until he sends the quiz to a friend (or buys) */
+#bv .yt.locked .read li.lk span{filter:blur(7px);-webkit-user-select:none;user-select:none;pointer-events:none}
+#bv .yt.locked .gap{display:none}
+#bv .yt .unlock{display:none;margin-top:34px;padding:30px 22px 24px;border:1px solid var(--red-soft);border-radius:22px;background:linear-gradient(180deg,#120a0c,#09080a);box-shadow:0 40px 90px -50px var(--glow);text-align:center}
+#bv .yt.locked .unlock{display:block}
+#bv .yt .unlock .sub{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--red-soft)}
+#bv .yt .unlock h3{font-size:clamp(28px,7.4vw,40px);line-height:1.08;margin:10px 0 12px}
+#bv .yt .unlock p{margin:0 auto;max-width:360px;font-size:15.5px;line-height:1.5;color:var(--soft);text-wrap:balance}
+#bv .yt .unlock .btn{display:flex;width:100%;margin-top:22px;font-size:14px;padding:20px 18px;letter-spacing:.18em;justify-content:center;gap:10px}
+#bv .yt .unlock .note{display:block;margin-top:12px;font-size:13px;color:var(--muted);min-height:1em}
+#bv .yt .unlock .skip{display:block;margin:16px auto 0;background:none;border:0;border-bottom:1px solid #2a2a30;padding:0 0 2px;font:inherit;font-size:14px;color:var(--soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bv .yt .share{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:36px;padding:18px;background:transparent;border:1px solid #2a2a30;border-radius:999px;color:var(--ink);font:inherit;font-family:var(--body);font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s,opacity .2s}
 #bv .yt .share:hover{border-color:var(--red-soft);background:rgba(196,50,63,.06)}
 #bv .yt .share svg{flex:none;color:var(--red-soft)}
@@ -640,16 +651,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     <ul class="read" aria-label="Your analysis">
       <li><b>Strength</b><span id="youStr"></span></li>
       <li><b>Weakness</b><span id="youWeak"></span></li>
-      <li class="hit"><b>Used on you</b><span id="youUsed"></span></li>
-      <li class="cost"><b>What it costs you</b><span id="youCost"></span></li>
-      <li class="up"><b>Potential</b><span id="youPot"></span></li>
+      <li class="hit lk"><b>Used on you</b><span id="youUsed"></span></li>
+      <li class="cost lk"><b>What it costs you</b><span id="youCost"></span></li>
+      <li class="up lk"><b>Potential</b><span id="youPot"></span></li>
     </ul>
     <p class="sting" id="youSting"></p>
+    <!-- Locked: send the quiz to one friend to open the last three lines (or buy the book below) -->
+    <div class="unlock" id="youLock">
+      <div class="sub">Locked</div>
+      <h3>See your <span class="r">full result.</span></h3>
+      <p>Send this quiz to one friend. Your full result opens right after.</p>
+      <button class="btn" id="youUnlock" type="button">Send to a friend <span aria-hidden="true">→</span></button>
+      <small class="note" id="youLockNote" role="status"></small>
+      <button class="skip" id="youLockSkip" type="button">Or get the full result and the 12-week fix ↓</button>
+    </div>
+
     <!-- The gap: knowing your type isn't the fix. The button sits right under it. -->
-    <p class="gap">Now you know what you are. <span>Knowing doesn't change it.</span></p>
+    <p class="gap" id="youGap">Now you know what you are. <span>Knowing doesn't change it.</span></p>
 
     <!-- The fix, and checkout right here: no second page between the result and paying -->
-    <div class="buybox">
+    <div class="buybox" id="youBox">
       <div class="sub">Where you go from here</div>
       <h3 id="youFixHead"></h3>
       <p class="bridge"><b id="youBridgeName"></b><span id="youBridgeText"></span></p>
@@ -1415,6 +1436,8 @@ function showResult(q, plain){
   $("youBuy").setAttribute("data-umami-event-type", R.name);
   if ($("rateBox")) { $("rateBox").hidden = true; $("rateOpen").setAttribute("aria-expanded", "false"); }
   setMail();
+  $("you").classList.toggle("locked", !resultOpen());
+  $("youLockNote").textContent = "";
   $("youSent").hidden = q.get("sent") !== "1";
   $("you").hidden = false;
   shareKey = t; prepareCard();
@@ -1431,6 +1454,41 @@ function showResult(q, plain){
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 }
 
+
+/* ===== Share to unlock =====
+   The last three lines of the result (used on you, cost, potential) stay blurred until he sends
+   the quiz link to a friend. Free, as promised; every unlock brings a new person to the quiz.
+   Buying the book is the other way in. Once opened on this phone, results stay open. */
+function resultOpen(){ try { return localStorage.getItem("gOpen") === "1"; } catch (e) { return false; } }
+function openResult(how){
+  try { localStorage.setItem("gOpen", "1"); } catch (e) {}
+  const you = $("you"); if (!you.classList.contains("locked")) return;
+  you.classList.remove("locked");
+  if (window.track) track("unlock", { type: RESULTS[shareKey] ? RESULTS[shareKey].name : "", how: how });
+  if (window.gcCount) gcCount("unlock", "Result unlocked by sharing");
+  const first = you.querySelector(".read li.lk");
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+(function(){
+  const btn = $("youUnlock"); if (!btn) return;
+  const note = $("youLockNote");
+  const url = "https://geshv1.com/";
+  btn.addEventListener("click", async () => {
+    const text = tt("What are you?");
+    if (navigator.share) {
+      try { await navigator.share({ title: "geshv1", text: text, url: url }); openResult("share"); return; }
+      catch (err) { if (err && err.name === "AbortError") return; }   // he closed the share sheet: stays locked
+    }
+    // no share sheet (computer, some in-app browsers): copy the link instead
+    try { await navigator.clipboard.writeText(text + " " + url); note.textContent = tt("Link copied. Send it to a friend."); }
+    catch (e) { note.textContent = url; }
+    openResult("copy");
+  });
+  $("youLockSkip").addEventListener("click", () => {
+    if (window.track) track("unlock-skip", { type: RESULTS[shareKey] ? RESULTS[shareKey].name : "" });
+    $("youBox").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+})();
 
 /* ===== Free fixes by email (Kit) =====
    Sends his email and his type to the Kit form in config.js; Kit then emails his full result and fixes
@@ -1673,6 +1731,7 @@ function showCard(c){
       try {
         await navigator.share({ files: [file], text: tt("What are you?") + " geshv1.com" });
         if (window.track) track("share", { type, how: "native" });
+        openResult("picture");
         return;
       } catch (err) {
         if (err && err.name === "AbortError") return;       // he closed the share sheet himself
