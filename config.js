@@ -25,18 +25,8 @@ window.UMAMI_ID = "";
 // The first message sends a one-time "Activate form" email from FormSubmit to this address: open it and confirm once.
 window.CONTACT_EMAIL = "";
 
-// Brevo email list (free): one Brevo form per quiz type. Paste each form's share link
-// (looks like https://xxxx.sibforms.com/serve/MUIF...). Each form adds people to that type's list,
-// and a Brevo automation on that list emails them their full result.
-// All four empty = the quiz result shows in full and the email box stays hidden.
-// A type with its link filled in = most of that result is blurred until he enters his email.
-// Setup steps: BREVO-SETUP.md
-window.BREVO_FORMS = {
-  ng: "https://26358cff.sibforms.com/serve/MUIFAI_EyMma61kdRN2XZggW8aZXwVrs8EenO_C7N0x3KI8MBgAkLx5_pmCPVGjNOSyrwsCUDigtQNgkC-7jrHdmG6-JGCXS0QX6ghvO-vjPKzcOd226lE5Z8LYF4ffV0IYAYOWskSgQuyoBmEu-e9g13ObR-OO-gdcysfxqTP240bzZCOTROBxt4mcI7IqRQTE8DLP-cMfv5qkcKw==",   // Nice Guy
-  ot: "https://26358cff.sibforms.com/serve/MUIFABNq1rYWOl1xF-jL-vbUmew6_1pTga9OmC_lrYn4bhrAxLDtO16_LPp1TGu3HytCrwaPJE3z19wpHKUNnoWIrW8jme-3zm-0qsdiUN2BHu3D9T18jLrKIvB3zUD3Q7DjZstVAouYXkBCHKwvQMV-IXhhQ_i5miPDuzd2MWQ6xjWeZoGUSYgorxupFdYf07gSv4-CBP9VtRJqeQ==",   // Overthinker
-  hh: "https://26358cff.sibforms.com/serve/MUIFAMvbEjFa1kSGVvfR5bxl2jY9ecWtaI2sX7NBcbx7wJbQ5bHLMpnSmWjyJVQJD7FSXx45p5btVC0RgVMrZOZi7GhNZtpFBlLh6_iCBLBWrfcxpiz50up1ejXxykeT8LjVEX9_0MIGMIFcYld0T-PWG4I9I7g4G_CuNRLcZAHhkl3JNv7DffIvvV_Jy0Iu-jSC05l5WZM49bexvw==",   // Hothead
-  dr: "https://26358cff.sibforms.com/serve/MUIFANf0BAWsjUujU6II1SNf-xWy1kdKfjSglN6U7O89YXHcB0prdwVXB9krZxP4T-REuuag83vWXSID331VWtoO2qkfonOEbsGk4PlqlTEx3HtkX6LazQTxmJkYJm7QBBCXMAqrvpifrZibsvjfl5fwvTYWA4YTHq8Is6SwZ--XuDbrZfbCyZxah5Yt90bFlemw-DLwoG5yJDWBZQ=="    // Dreamer
-};
+// Kit email list (free): paste your form ID from kit.com. Empty = the email box on the quiz result stays hidden.
+window.KIT_FORM_ID = "";
 
 /* ========================================================== */
 
