@@ -1,0 +1,110 @@
+{
+ "title": "one-sentence",
+ "duration": 27.4,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 2.44,
+   "scene": "explains"
+  },
+  {
+   "t": 4.38,
+   "scene": "whys"
+  },
+  {
+   "t": 8.24,
+   "scene": "argue"
+  },
+  {
+   "t": 11.52,
+   "scene": "second"
+  },
+  {
+   "t": 15.1,
+   "scene": "rude"
+  },
+  {
+   "t": 17.25,
+   "scene": "negotiate"
+  },
+  {
+   "t": 20.95,
+   "scene": "quiz"
+  }
+ ],
+ "sfx": [
+  {
+   "scene": "hook",
+   "at": 0.08,
+   "id": "stage_light",
+   "gain": -7,
+   "args": {
+    "seed": 40,
+    "pan": -0.35
+   },
+   "t": 0.08
+  },
+  {
+   "scene": "hook",
+   "at": 0.32,
+   "id": "stage_light",
+   "gain": -6,
+   "args": {
+    "seed": 41,
+    "pan": 0.35
+   },
+   "t": 0.32
+  }
+ ],
+ "voiceover": {
+  "file": "episodes/ep25-explain/vo/N_all.mp3",
+  "at": 0,
+  "gain": 0
+ },
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 2.44
+  },
+  {
+   "id": "explains",
+   "start": 2.44,
+   "end": 4.38
+  },
+  {
+   "id": "whys",
+   "start": 4.38,
+   "end": 8.24
+  },
+  {
+   "id": "argue",
+   "start": 8.24,
+   "end": 11.52
+  },
+  {
+   "id": "second",
+   "start": 11.52,
+   "end": 15.1
+  },
+  {
+   "id": "rude",
+   "start": 15.1,
+   "end": 17.25
+  },
+  {
+   "id": "negotiate",
+   "start": 17.25,
+   "end": 20.95
+  },
+  {
+   "id": "quiz",
+   "start": 20.95,
+   "end": 27.4
+  }
+ ]
+}
