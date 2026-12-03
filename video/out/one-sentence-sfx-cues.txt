@@ -1,0 +1,6 @@
+one-sentence — sound-effect cues (4)
+
+  0.08s  frame   2  stage_light  -7.0 dB  
+  0.32s  frame  10  stage_light  -6.0 dB  
+  0.00s  voiceover  episodes/ep25-explain/vo/N_all.mp3
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -14.82 LUFS, -1.01 dBTP)

@@ -1,0 +1,19 @@
+one-sentence — scene transitions (27.4s @ 30fps)
+
+00:00.00  frame   0  hook
+00:02.44  frame  73  explains
+00:04.38  frame 131  whys
+00:08.24  frame 247  argue
+00:11.52  frame 346  second
+00:15.10  frame 453  rude
+00:17.25  frame 518  negotiate
+00:20.95  frame 629  quiz
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:02.44  (2.44s, frame 73)  -> explains
+  00:04.38  (4.38s, frame 131)  -> whys
+  00:08.24  (8.24s, frame 247)  -> argue
+  00:11.52  (11.52s, frame 346)  -> second
+  00:15.10  (15.10s, frame 453)  -> rude
+  00:17.25  (17.25s, frame 518)  -> negotiate
+  00:20.95  (20.95s, frame 629)  -> quiz
