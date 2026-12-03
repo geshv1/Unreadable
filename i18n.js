@@ -173,7 +173,7 @@
     + '';
 
   function button(){
-    var hello = document.querySelector("#home .hello");
+    var hello = document.querySelector("#home section");   // the first section (the quiz)
     if (hello && !hello.querySelector(".lang-dd")) {
       var dd = document.createElement("div");
       dd.className = "lang-dd";
