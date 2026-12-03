@@ -33,7 +33,7 @@ window.CONTACT_EMAIL = "";
 // Setup steps: BREVO-SETUP.md
 window.BREVO_FORMS = {
   ng: "https://26358cff.sibforms.com/serve/MUIFAI_EyMma61kdRN2XZggW8aZXwVrs8EenO_C7N0x3KI8MBgAkLx5_pmCPVGjNOSyrwsCUDigtQNgkC-7jrHdmG6-JGCXS0QX6ghvO-vjPKzcOd226lE5Z8LYF4ffV0IYAYOWskSgQuyoBmEu-e9g13ObR-OO-gdcysfxqTP240bzZCOTROBxt4mcI7IqRQTE8DLP-cMfv5qkcKw==",   // Nice Guy
-  ot: "",   // Overthinker
+  ot: "https://26358cff.sibforms.com/serve/MUIFABNq1rYWOl1xF-jL-vbUmew6_1pTga9OmC_lrYn4bhrAxLDtO16_LPp1TGu3HytCrwaPJE3z19wpHKUNnoWIrW8jme-3zm-0qsdiUN2BHu3D9T18jLrKIvB3zUD3Q7DjZstVAouYXkBCHKwvQMV-IXhhQ_i5miPDuzd2MWQ6xjWeZoGUSYgorxupFdYf07gSv4-CBP9VtRJqeQ==",   // Overthinker
   hh: "https://26358cff.sibforms.com/serve/MUIFAMvbEjFa1kSGVvfR5bxl2jY9ecWtaI2sX7NBcbx7wJbQ5bHLMpnSmWjyJVQJD7FSXx45p5btVC0RgVMrZOZi7GhNZtpFBlLh6_iCBLBWrfcxpiz50up1ejXxykeT8LjVEX9_0MIGMIFcYld0T-PWG4I9I7g4G_CuNRLcZAHhkl3JNv7DffIvvV_Jy0Iu-jSC05l5WZM49bexvw==",   // Hothead
   dr: ""    // Dreamer
 };
