@@ -158,6 +158,9 @@ main{flex:1}
 .backbar a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:.04em}
 .backbar a:hover{color:var(--ink)}
 
+/* quiz mode: once the quiz starts it's its own page, with nothing of the home page below it */
+html.quizzing #home > :not(#quiz):not(#top),html.quizzing footer{display:none!important}
+html.quizzing #quiz{min-height:calc(100vh - var(--hdr,100px));min-height:calc(100dvh - var(--hdr,100px))}
 footer{border-top:1px solid var(--line);padding:28px 0 calc(34px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;max-width:var(--max);margin:0 auto;padding:0 24px}
 
@@ -990,8 +993,16 @@ function shuffle(n){
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+// Quiz mode: while the questions are on screen, the rest of the home page and the footer are hidden
+function setQuizMode(on){
+  const h = document.querySelector("header.top");
+  if (h) document.documentElement.style.setProperty("--hdr", h.offsetHeight + "px");
+  document.documentElement.classList.toggle("quizzing", !!on);
+}
+window.setQuizMode = setQuizMode;
 function show(name){
   Object.entries(screens).forEach(([k, el]) => el.hidden = k !== name);
+  setQuizMode(name === "round");
   toQuiz();
 }
 function store(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
@@ -1038,6 +1049,7 @@ function finish(){
   lastType = winner;
   track("quiz-finish", { type: TYPES[winner].name });
   gcCount("quiz-finish", "Quiz finished");
+  setQuizMode(false);
   toBook();
 }
 
@@ -1051,7 +1063,7 @@ function toBook(sent){
 
 $("start").addEventListener("click", () => { cur = 0; done = false; show("round"); render(); track("quiz-start"); gcCount("quiz-start", "Quiz started"); });
 // back to the start screen (used when someone comes back to #quiz later)
-window.resetQuiz = () => { if (!done && screens.intro.hidden && !screens.round.hidden) return; done = false; Object.entries(screens).forEach(([k, el]) => el.hidden = k !== "intro"); };
+window.resetQuiz = () => { if (!done && screens.intro.hidden && !screens.round.hidden) return; done = false; Object.entries(screens).forEach(([k, el]) => el.hidden = k !== "intro"); setQuizMode(false); };
 $("back").addEventListener("click", () => {
   if (cur > 0) { cur--; render(); }
   else show("intro");
@@ -1297,6 +1309,7 @@ function setView(name, navName){
   document.querySelectorAll(".nav a[data-view]").forEach(a => {
     if (a.dataset.view === lit) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  if (name !== "home") document.documentElement.classList.remove("quizzing");   // leaving the quiz page
   if (!VIEWS[name].hidden) return;
   Object.entries(VIEWS).forEach(([k, el]) => el.hidden = k !== name);
   // replay the fade each time a view opens
