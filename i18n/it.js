@@ -144,5 +144,6 @@ window.I18N_PACK={lang:"it",t:{
 149:"Un follower · in DM",152:"Un follower · su TikTok",
 366:"Home",367:"Il libro",368:"Risultati",369:"Vedi il libro →",370:"Lingua",
 371:"Chi vince gli altri è forte; chi vince se stesso è",372:"potente.",
-373:"Paga quanto vuoi",374:"Qualsiasi cifra. Lo stesso libro."
+373:"Paga quanto vuoi",374:"Qualsiasi cifra. Lo stesso libro.",
+375:"Consigliato: 4,99 €",376:"Caricamento del pagamento sicuro…",377:"Condividi il mio risultato",378:"Sono",379:"Sono",380:"E tu cosa sei?",381:"Quiz gratuito",382:"Tieni premuta l'immagine per salvarla, poi pubblicala nella tua storia.",383:"Salva immagine",384:"La tua carta"
 }};

@@ -144,5 +144,6 @@ window.I18N_PACK={lang:"de",t:{
 149:"Ein Follower · per DM",152:"Ein Follower · auf TikTok",
 366:"Start",367:"Das Buch",368:"Ergebnisse",369:"Zum Buch →",370:"Sprache",
 371:"Wer andere besiegt, ist stark; wer sich selbst besiegt, ist",372:"mächtig.",
-373:"Zahl, was du willst",374:"Jeder Betrag. Dasselbe Buch."
+373:"Zahl, was du willst",374:"Jeder Betrag. Dasselbe Buch.",
+375:"Empfohlen: 4,99 €",376:"Sichere Kasse wird geladen…",377:"Ergebnis teilen",378:"Ich bin ein",379:"Ich bin ein",380:"Und was bist du?",381:"Gratis-Quiz",382:"Halte das Bild gedrückt, um es zu speichern, und poste es in deiner Story.",383:"Bild speichern",384:"Deine Karte"
 }};

@@ -144,5 +144,6 @@ window.I18N_PACK={lang:"fr",t:{
 149:"Un abonné · en DM",152:"Un abonné · sur TikTok",
 366:"Accueil",367:"Le livre",368:"Résultats",369:"Voir le livre →",370:"Langue",
 371:"Celui qui triomphe des autres est fort ; celui qui triomphe de lui-même est",372:"puissant.",
-373:"Paie ce que tu veux",374:"N'importe quel montant. Le même livre."
+373:"Paie ce que tu veux",374:"N'importe quel montant. Le même livre.",
+375:"Suggéré : 4,99 €",376:"Chargement du paiement sécurisé…",377:"Partager mon résultat",378:"Je suis un",379:"Je suis un",380:"Et toi, tu es quoi ?",381:"Quiz gratuit",382:"Appuie longuement sur l'image pour l'enregistrer, puis publie-la en story.",383:"Enregistrer l'image",384:"Ta carte"
 }};

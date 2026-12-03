@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js"></script>
 <script src="router.js?v=2"></script>
-<script src="i18n.js?v=7"></script>
+<script src="i18n.js?v=8"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -268,11 +268,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 #bv .textlink{color:var(--red-soft);font-weight:600;font-size:15px;text-decoration:none}
 #bv .textlink:hover{text-decoration:underline;text-underline-offset:4px}
 .paysheet{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
-.paysheet .panel{width:100%;max-width:560px;height:calc(100% - 28px);height:calc(100dvh - 28px);background:#fff;border-radius:18px 18px 0 0;overflow:hidden;display:flex;flex-direction:column;animation:sheetup .32s cubic-bezier(.2,.7,.1,1)}
+.paysheet .panel{width:100%;max-width:560px;height:calc(100% - 28px);height:calc(100dvh - 28px);background:var(--surface);border-radius:18px 18px 0 0;overflow:hidden;display:flex;flex-direction:column;animation:sheetup .32s cubic-bezier(.2,.7,.1,1)}
 .paysheet .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 18px;background:var(--surface);color:var(--soft);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
 .paysheet .bar b{color:var(--ink);font-weight:600}
 .paysheet .x{width:38px;height:38px;border-radius:50%;border:1px solid #2a2a30;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
-.paysheet iframe{flex:1;width:100%;border:0;background:#fff}
+.paysheet iframe{flex:1;width:100%;border:0;background:transparent;opacity:0;transition:opacity .35s ease}
+.paysheet .frame{position:relative;flex:1;display:flex;background:#0b0b0d}
+.paysheet.ready iframe{opacity:1}
+.paysheet .load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 24px;text-align:center;color:var(--soft);font-size:11.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;transition:opacity .3s ease;pointer-events:none}
+.paysheet.ready .load{opacity:0}
+.paysheet .spin{width:34px;height:34px;border-radius:50%;border:2px solid #24242a;border-top-color:var(--red-soft);animation:payspin .8s linear infinite}
+.paysheet.slow .help small{color:var(--ink)}
+@keyframes payspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.paysheet .spin{animation-duration:2.4s}}
 .paysheet .help{padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--surface);text-align:center;line-height:1.35}
 .paysheet .help small{display:block;color:var(--muted);font-size:11px}
 .paysheet .help .paydots{color:var(--ink);font-weight:600;letter-spacing:.08em;text-decoration:none;padding:6px 4px;margin:-6px 0}
@@ -309,6 +317,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 #bv .yt .more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:22px;font-size:14px}
 #bv .yt .more a{color:var(--soft);text-decoration:none;border-bottom:1px solid #2a2a30;padding-bottom:2px}
 #bv .yt .more a:hover{color:var(--ink)}
+#bv .yt .share{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:30px;padding:18px;background:transparent;border:1px solid #2a2a30;border-radius:999px;color:var(--ink);font:inherit;font-family:var(--body);font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s,opacity .2s}
+#bv .yt .share:hover{border-color:var(--red-soft);background:rgba(196,50,63,.06)}
+#bv .yt .share svg{flex:none;color:var(--red-soft)}
+#bv .yt .share[aria-busy="true"]{opacity:.55;cursor:progress}
+/* the shareable result card, shown where the phone can't share pictures directly (e.g. inside TikTok) */
+.cardsheet{position:fixed;inset:0;z-index:110;background:rgba(3,3,4,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:18px 20px calc(18px + env(safe-area-inset-bottom));animation:cardfade .22s ease}
+.cardsheet .panel{width:100%;max-width:400px;max-height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:16px;animation:sheetup .32s cubic-bezier(.2,.7,.1,1)}
+.cardsheet .bar{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.cardsheet .x{width:38px;height:38px;border-radius:50%;border:1px solid #2a2a30;background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.cardsheet img{display:block;width:auto;max-width:100%;max-height:62vh;max-height:62dvh;aspect-ratio:9/16;border-radius:16px;border:1px solid #1f1f24;box-shadow:0 30px 80px -30px var(--glow);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.cardsheet p{margin:0;font-size:14.5px;line-height:1.45;color:var(--soft);text-align:center;max-width:320px;text-wrap:balance}
+.cardsheet .btn{width:100%}
+@keyframes cardfade{from{opacity:0}to{opacity:1}}
 #bv .qbar{background:var(--surface);border-bottom:1px solid var(--line)}
 #bv .qbar a{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;padding:11px 22px;font-size:14px;line-height:1.4;text-decoration:none;color:var(--soft);text-align:center}
 #bv .qbar a b{color:var(--ink);font-weight:600}
@@ -600,6 +621,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <li class="up"><b>Potential</b><span id="youPot"></span></li>
     </ul>
     <p class="sting" id="youSting"></p>
+    <button class="share" id="youShare" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share my result</span></button>
     <div class="fix">
       <div class="sub">Where you go from here</div>
       <h3 id="youFixHead"></h3>
@@ -623,7 +645,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       <h1 aria-label="How to Become Unreadable"><span class="pre" aria-hidden="true">HOW TO BECOME</span><span class="wordmark" aria-hidden="true">UN<span class="o">READ</span>ABLE</span><span class="tagline">Read them. Stay unreadable.</span></h1>
       <p class="lede">Learn to see what people are doing, keep your calm when they push, and build a body that backs it up. Everything boxing taught me, in one plan.</p>
       <div class="cta">
-        <p class="pw"><span class="pwyw">Pay what you want</span><span class="pw-sub">Any amount. Same book.</span></p>
+        <p class="pw"><span class="pwyw">Pay what you want</span><span class="pw-sub">Suggested: €4.99</span></p>
         <a class="btn buy" href="#offer" data-umami-event="buy-click" data-umami-event-spot="hero">Get the book <span aria-hidden="true">→</span></a>
         <p class="fine">Instant PDF · Works on your phone · 14-day refund</p>
       </div>
@@ -723,7 +745,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         <div><div class="wordmark nm" aria-label="How to Become Unreadable"><small aria-hidden="true">HOW TO BECOME</small><span aria-hidden="true">UN<span class="o">READ</span>ABLE</span></div><div class="sb">58-page interactive PDF</div></div></div>
       <div class="perf" aria-hidden="true"></div>
       <div class="bt">
-        <div class="price"><div><strong class="wk pwt">Pay what you want</strong><span class="pw-sub">Any amount. Same book.</span></div><div class="seal" aria-label="14-day refund"><b>14</b>day<br>refund</div></div>
+        <div class="price"><div><strong class="wk pwt">Pay what you want</strong><span class="pw-sub">Suggested: €4.99</span></div><div class="seal" aria-label="14-day refund"><b>14</b>day<br>refund</div></div>
         <ul class="checks">
           <li><span><b>Mind</b> · read people, say no, stay out of their game</span></li>
           <li><span><b>Pressure</b> · 10 rounds from the ring</span></li>
@@ -1081,14 +1103,21 @@ function openPaySheet(url, from){
   sheet.className = "paysheet";
   sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", "Checkout");
   sheet.innerHTML = '<div class="panel"><div class="bar"><span><b>Secure checkout</b> · Payhip</span><button class="x" type="button" aria-label="Close">×</button></div>' +
-    '<iframe title="Payhip checkout" allow="payment *"></iframe>' +
+    '<div class="frame"><div class="load" role="status"><span class="spin" aria-hidden="true"></span><span>Loading secure checkout…</span></div>' +
+    '<iframe title="Payhip checkout" allow="payment *"></iframe></div>' +
     '<p class="help"><small>Not working? Tap <a class="paydots" href="#" aria-label="Open the Payhip product page">•••</a> at the top right → Open in browser.</small></p></div>';
-  sheet.querySelector("iframe").src = url;
+  // Dark loading screen until Payhip has loaded (no white flash). If it takes long, the help line lights up.
+  const frame = sheet.querySelector("iframe");
+  const ready = () => sheet.classList.add("ready");
+  frame.addEventListener("load", ready, { once: true });
+  const slowT = setTimeout(() => sheet.classList.add("slow"), 8000);
+  const failT = setTimeout(ready, 15000);
+  frame.src = url;
   // While the checkout is open the address carries ?buy=1: if the app's ••• → "Open in browser" is used,
   // the real browser opens that address and config.js sends it straight to the Payhip product page.
   const before = location.href;
   try { const u = new URL(before); u.searchParams.set("buy", "1"); history.replaceState(history.state, "", u.href); } catch (err) {}
-  const close = () => { try { history.replaceState(history.state, "", before); } catch (err) {} sheet.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", esc); if (from) from.focus({ preventScroll: true }); };
+  const close = () => { clearTimeout(slowT); clearTimeout(failT); try { history.replaceState(history.state, "", before); } catch (err) {} sheet.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", esc); if (from) from.focus({ preventScroll: true }); };
   const esc = e => { if (e.key === "Escape") close(); };
   sheet.querySelector(".x").addEventListener("click", close);
   sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
@@ -1368,6 +1397,7 @@ function showResult(q, plain){
   $("youPath").setAttribute("data-umami-event-type", R.name);
   $("youSent").hidden = q.get("sent") !== "1";
   $("you").hidden = false;
+  shareKey = t; prepareCard();
   if (window.track) track("result-view", { type: R.name });
 
   // Long names like Overthinker: shrink the caption until it fits the screen
@@ -1380,6 +1410,187 @@ function showResult(q, plain){
   requestAnimationFrame(fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 }
+
+
+/* ===== Share my result =====
+   A story-sized picture of his type (1080×1920), drawn right here on the phone.
+   The picture is made as soon as the result shows, so the tap opens the share sheet instantly
+   (iPhone Safari and Android Chrome share pictures). Where that isn't possible (inside TikTok,
+   most computers), the picture opens on top of the page: press and hold to save, or "Save picture". */
+var shareKey = null, card = null;          // card = { key, lang, blob, name }
+function tt(s){ return window.T ? window.T(s) : s; }
+function cardKey(){ return shareKey + "|" + (document.documentElement.lang || "en"); }
+
+function drawSpaced(ctx, parts, cx, y, gap){        // centered text with letter spacing; parts = [[text, colour], ...]
+  const chars = [];
+  parts.forEach(([txt, col]) => [...txt].forEach(ch => chars.push([ch, col])));
+  const w = chars.reduce((sum, [ch]) => sum + ctx.measureText(ch).width, 0) + gap * Math.max(0, chars.length - 1);
+  let x = cx - w / 2;
+  ctx.textAlign = "left";
+  chars.forEach(([ch, col]) => { ctx.fillStyle = col; ctx.fillText(ch, x, y); x += ctx.measureText(ch).width + gap; });
+  ctx.textAlign = "center";
+  return w;
+}
+function spacedWidth(ctx, text, gap){ return [...text].reduce((s, ch) => s + ctx.measureText(ch).width, 0) + gap * Math.max(0, [...text].length - 1); }
+function wrap(ctx, text, max){
+  const words = text.split(/\s+/), lines = [];
+  let line = "";
+  words.forEach(w => {
+    const test = line ? line + " " + w : w;
+    if (ctx.measureText(test).width > max && line) { lines.push(line); line = w; } else line = test;
+  });
+  if (line) lines.push(line);
+  return lines;
+}
+
+async function drawCard(R){
+  const W = 1080, H = 1920, C = W / 2;
+  const css = getComputedStyle(document.documentElement);
+  const SERIF = css.getPropertyValue("--serif").trim() || "Georgia,serif";
+  const SANS = css.getPropertyValue("--body").trim() || "Arial,sans-serif";
+  const RED = "#c4323f", INK = "#e4e2de", SOFT = "#a8a7a4", MUTED = "#6b6a6e";
+  const pre = tt(R.a === "an" ? "I'm an" : "I'm a");
+  const name = tt(R.name + ".");
+  const tag = tt(R.tag);
+  const eyebrow = (tt("Who are you when") + " " + tt("no one's watching?")).toUpperCase();
+  const ask = tt("What are you?");
+  const free = tt("Free quiz").toUpperCase();
+  const all = [pre, name, tag, eyebrow, ask, free, "GESHV1 geshv1.com"].join(" ");
+  // make sure the site's fonts are ready before drawing (gives up after 2.5s and uses what's there)
+  if (document.fonts && document.fonts.load) {
+    await Promise.race([
+      Promise.all([
+        document.fonts.load("italic 400 80px " + SERIF, all),
+        document.fonts.load("600 40px " + SANS, all)
+      ]).catch(() => {}),
+      new Promise(r => setTimeout(r, 2500))
+    ]);
+  }
+
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  ctx.textBaseline = "alphabetic"; ctx.textAlign = "center";
+
+  // background: near-black with a low red glow behind the name
+  ctx.fillStyle = "#030304"; ctx.fillRect(0, 0, W, H);
+  let g = ctx.createRadialGradient(C, 980, 40, C, 980, 820);
+  g.addColorStop(0, "rgba(140,19,34,.34)"); g.addColorStop(.55, "rgba(140,19,34,.10)"); g.addColorStop(1, "rgba(140,19,34,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "rgba(0,0,0,.35)"); g.addColorStop(.25, "rgba(0,0,0,0)"); g.addColorStop(.75, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.45)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // thin frame
+  ctx.strokeStyle = "rgba(228,226,222,.07)"; ctx.lineWidth = 2;
+  ctx.strokeRect(44, 44, W - 88, H - 88);
+
+  // logo
+  ctx.font = "600 40px " + SANS;
+  drawSpaced(ctx, [["GESHV", INK], ["1", RED]], C, 318, 20);
+
+  // "WHO ARE YOU WHEN NO ONE'S WATCHING?"
+  let fs = 26;
+  ctx.font = "600 " + fs + "px " + SANS;
+  while (spacedWidth(ctx, eyebrow, fs * .24) > 900 && fs > 16) { fs--; ctx.font = "600 " + fs + "px " + SANS; }
+  drawSpaced(ctx, [[eyebrow, MUTED]], C, 404, fs * .24);
+  // red rule with a dot
+  ctx.fillStyle = "rgba(196,50,63,.55)"; ctx.fillRect(C - 60, 452, 120, 2);
+  ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(C, 453, 4, 0, Math.PI * 2); ctx.fill();
+
+  // "I'm a"
+  ctx.font = "italic 400 84px " + SERIF; ctx.fillStyle = SOFT;
+  ctx.fillText(pre, C, 800);
+
+  // the type, big and red, shrunk to fit
+  fs = 250;
+  ctx.font = "italic 400 " + fs + "px " + SERIF;
+  while (ctx.measureText(name).width > 930 && fs > 90) { fs -= 6; ctx.font = "italic 400 " + fs + "px " + SERIF; }
+  ctx.save();
+  ctx.shadowColor = "rgba(196,50,63,.55)"; ctx.shadowBlur = 70;
+  ctx.fillStyle = RED; ctx.fillText(name, C, 800 + fs * .92);
+  ctx.restore();
+  ctx.fillStyle = RED; ctx.fillText(name, C, 800 + fs * .92);
+
+  // tagline
+  let y = 800 + fs * .92 + 150;
+  ctx.font = "italic 400 62px " + SERIF; ctx.fillStyle = "#dcd8d0";
+  wrap(ctx, tag, 860).slice(0, 3).forEach(line => { ctx.fillText(line, C, y); y += 78; });
+
+  // bottom: the question back to the viewer, and where to take the quiz
+  ctx.fillStyle = "rgba(228,226,222,.10)"; ctx.fillRect(C - 210, 1420, 420, 1);
+  ctx.font = "italic 400 76px " + SERIF; ctx.fillStyle = INK;
+  ctx.fillText(ask, C, 1530);
+  ctx.font = "600 24px " + SANS;
+  drawSpaced(ctx, [[free, MUTED]], C, 1600, 6);
+  ctx.font = "600 46px " + SANS;
+  drawSpaced(ctx, [["geshv1.com", RED]], C, 1672, 6);
+
+  const blob = await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error("no image")), "image/png"));
+  return { blob, name: "geshv1-" + R.name.toLowerCase().replace(/\s+/g, "-") + ".png" };
+}
+
+var preparing = null;
+function prepareCard(){
+  const key = cardKey(), R = RESULTS[shareKey];
+  if (!R) return Promise.resolve(null);
+  if (card && card.key === key) return Promise.resolve(card);
+  if (preparing && preparing.key === key) return preparing.p;
+  const p = drawCard(R).then(c => { card = Object.assign({ key }, c); return card; }).catch(() => null);
+  preparing = { key, p };
+  return p;
+}
+
+function showCard(c){
+  if (document.querySelector(".cardsheet")) return;
+  const url = URL.createObjectURL(c.blob);
+  const sheet = document.createElement("div");
+  sheet.className = "cardsheet";
+  sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true"); sheet.setAttribute("aria-label", "Your card");
+  sheet.innerHTML = '<div class="panel"><div class="bar"><span>Your card</span><button class="x" type="button" aria-label="Close">×</button></div>' +
+    '<img alt="">' +
+    '<p>Press and hold the picture to save it, then post it to your story.</p>' +
+    (IN_APP ? '' : '<a class="btn" download>Save picture <span aria-hidden="true">↓</span></a>') + '</div>';
+  const img = sheet.querySelector("img");
+  img.src = url; img.alt = tt(RESULTS[shareKey] ? "You're " + RESULTS[shareKey].a : "") + " " + tt(RESULTS[shareKey] ? RESULTS[shareKey].name + "." : "");
+  const save = sheet.querySelector("a[download]");
+  if (save) { save.href = url; save.download = c.name; save.addEventListener("click", () => { if (window.track) track("share", { type: RESULTS[shareKey].name, how: "download" }); }); }
+  const close = () => { sheet.remove(); document.documentElement.style.overflow = ""; document.removeEventListener("keydown", esc); setTimeout(() => URL.revokeObjectURL(url), 1000); const b = $("youShare"); if (b) b.focus({ preventScroll: true }); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  sheet.querySelector(".x").addEventListener("click", close);
+  sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
+  document.addEventListener("keydown", esc);
+  document.documentElement.style.overflow = "hidden";
+  document.body.appendChild(sheet);
+  sheet.querySelector(".x").focus({ preventScroll: true });
+}
+
+(function(){
+  const btn = $("youShare"); if (!btn) return;
+  btn.addEventListener("click", async () => {
+    if (btn.getAttribute("aria-busy") === "true" || !RESULTS[shareKey]) return;
+    const type = RESULTS[shareKey].name;
+    if (window.gcCount) gcCount("share-result", "Share my result tapped");
+    // ready already? share straight away, while the tap still counts as a tap (Safari needs that)
+    let c = card && card.key === cardKey() ? card : null;
+    if (!c) { btn.setAttribute("aria-busy", "true"); c = await prepareCard(); btn.removeAttribute("aria-busy"); }
+    if (!c) return;
+    let file = null;
+    try { file = new File([c.blob], c.name, { type: "image/png" }); } catch (e) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], text: tt("What are you?") + " geshv1.com" });
+        if (window.track) track("share", { type, how: "native" });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;       // he closed the share sheet himself
+      }
+    }
+    showCard(c);
+    if (window.track) track("share", { type, how: "picture" });
+  });
+  // a language change redraws the card in the new language
+  const prev = window.onLangChange;
+  window.onLangChange = function(l){ if (prev) try { prev(l); } catch (e) {} if (shareKey && !$("you").hidden) prepareCard(); };
+})();
 
 /* Contact form: sends to the address in config.js (CONTACT_EMAIL) through FormSubmit (free, no account).
    The very first message sends a one-time "activate" email to that address. */
