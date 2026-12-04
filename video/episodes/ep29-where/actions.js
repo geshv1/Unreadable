@@ -96,10 +96,8 @@
           g.beginPath(); g.arc(250 + i * 46, 1520, red ? 11 : 9, 0, 6.283); g.fill(); g.restore(); }
         edges(g, 0.3 + 0.1 * ease.inOut(seg(tl, 0, sc.dur)));
       },
-      overlay(g) {   // the hook line lands while the stage is still coming up; after the sit-down, the answer
-        if (tl0 > 0.3) { g.save(); g.letterSpacing = '0px'; V.drawText(g, { top: '', headline: 'Everyone who hurt you knew exactly where to hit.', red: 'where' }, tl0 - 0.3, true); g.restore(); }
-        if (tl > 1.75) text(g, 'Because you were predictable.', 540, 770, 56, '#E8EAEE', { font: V.FONT.serif, weight: 'italic 500', alpha: ease.out(seg(tl, 1.75, 2.1)) });
-      },
+      overlay(g) { if (tl0 > 0.3) { g.save(); g.letterSpacing = '0px'; V.drawText(g, { top: '', headline: "They didn't beat him. They read him.", red: 'read' }, tl0 - 0.3, true); g.restore(); } },
+
     };
   };
 
@@ -193,4 +191,23 @@
       },
     };
   };
+  // ─────────── THE SERIES LAYER — a fight-broadcast scoreboard over rounds 1–3: TIMES READ. The Reactive's count ticks up each time someone
+  // reads him (the tap, the countdown); the Unreadable's stays at 0 — on round 3 the attempt hits it and it holds.
+  const EV = { r1: 1.92, r2: 5.5, u3: 9.65 };   // absolute times (approx. scene starts + beats)
+  function board(g, t, id, a) {
+    const rN = (t > EV.r1 ? 1 : 0) + (t > EV.r2 ? 1 : 0), round = id === 'hook' ? 'ROUND 1 · THE FEINT' : id === 'him' ? 'ROUND 2 · THE TRIGGER' : 'ROUND 3 · THE SAME TRIGGER';
+    const bump = (te) => (t > te && t < te + 0.35 ? 1 + 0.35 * Math.sin((t - te) / 0.35 * Math.PI) : 1);
+    g.save(); g.globalAlpha = a; g.translate(540, 300); g.scale(1.12, 1.12);
+    g.fillStyle = 'rgba(10,10,14,0.88)'; V.roundRect(g, -360, -40, 720, 80, 14); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#C8363F'; V.roundRect(g, -360, -40, 250, 80, 14); g.fill(); g.fillStyle = '#E9E7E2'; V.roundRect(g, 110, -40, 250, 80, 14); g.fill();
+    text(g, 'REACTIVE', -235, -16, 20, '#fff', { ls: '4px' }); text(g, 'UNREADABLE', 235, -16, 20, '#121318', { ls: '4px' });
+    g.save(); g.translate(-235, 16); const k1 = Math.max(bump(EV.r1), bump(EV.r2)); g.scale(k1, k1); text(g, String(rN), 0, 0, 40, '#fff'); g.restore();
+    g.save(); g.translate(235, 16); const hold = t > EV.u3 && t < EV.u3 + 0.5 ? Math.sin((t - EV.u3) * 40) * 3 : 0; text(g, '0', hold, 0, 40, '#121318'); g.restore();
+    text(g, 'TIMES READ', 0, -10, 16, '#9a9da7', { ls: '5px' }); text(g, round.split(' · ')[0], 0, 16, 24, '#F1EFEA', { ls: '4px' });
+    g.restore();
+    g.save(); g.globalAlpha = a; text(g, round.split(' · ')[1], 540, 372, 22, '#C8363F', { ls: '6px' }); g.restore();
+  }
+  for (const k of ['p_hook', 'p_countR', 'p_countU']) { const f = V.actions[k]; V.actions[k] = function (tl, sc) {
+    const o = f(tl, sc), ov = o.overlay, a = sc.id === 'hook' ? ease.out(seg(tl, 0.45, 0.75)) : 1;
+    o.overlay = (g) => { if (ov) ov(g); board(g, tl + sc.start, sc.id, a); }; return o; }; }
 })();

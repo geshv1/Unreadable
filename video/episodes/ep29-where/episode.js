@@ -18,8 +18,8 @@ V.EPISODE = {
   assets: { cover: 'assets/cover-unreadable.jpg' },
   scenes: [
     { id: 'hook', dur: 3.8, set: 'stage', action: 'p_hook', labels: false, top: '', headline: '', fadeOut: 0.18 },
-    { id: 'him', dur: 4.2, set: 'stage', action: 'p_countR', top: '', headline: 'They see him coming.', red: 'coming.', sub: 'They know the trigger. They know the timing.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
-    { id: 'unread', dur: 4.6, set: 'stage', action: 'p_countU', top: '', headline: 'Nobody sees him coming.', red: 'Nobody', sub: 'No trigger to pull. No timing to guess.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
+    { id: 'him', dur: 4.2, set: 'stage', action: 'p_countR', top: '', headline: 'They see him coming.', red: 'coming.', sub: 'One line, a countdown, and he goes off on cue.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
+    { id: 'unread', dur: 4.6, set: 'stage', action: 'p_countU', top: '', headline: 'Nobody sees him coming.', red: 'Nobody', sub: 'Same line. Same countdown. Nothing to pull.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
     { id: 'cta', dur: 6.8, set: 'stage', action: 'p_cta', top: '', headline: 'Stop being an open book. Become unreadable.', red: 'unreadable.', labels: false, fadeIn: 0.18, blackHold: 0.12 },
   ],
   sfx: [],
