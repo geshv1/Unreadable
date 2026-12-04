@@ -89,7 +89,7 @@
         if (tl > T && tl < T + 0.35) { const c = V.figPoint(r, 'C'), u = (tl - T) / 0.35; g.save(); g.strokeStyle = `rgba(255,255,255,${1 - u})`; g.lineWidth = 4; g.beginPath(); g.arc(c[0] + 10, c[1], 14 + 50 * u, 0, 6.283); g.stroke(); g.restore(); }
         if (tl > T + 0.7) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, Math.min(1, (tl - T - 0.7) * 2)); }
       },
-      overlay(g) { if (tl0 > 0.45) { g.save(); g.letterSpacing = '0px'; V.drawText(g, { top: '', headline: 'Predictable is beatable.', red: 'beatable.' }, tl0 - 0.45, true); g.restore(); } },
+      overlay(g) { if (tl0 > 0.45) { g.save(); g.letterSpacing = '0px'; V.drawText(g, { top: 'SAME AGE. SAME CITY.', headline: 'Different rhythm.', red: 'rhythm.' }, tl0 - 0.45, true); g.restore(); } },
       fg(g) {   // the beat dots (screen space, under the Reactive's label): one, two… three turns red as the Unreadable moves
         if (amb < 0.05) return;
         edges(g, 0.3 + 0.1 * ease.inOut(seg(tl, 0, sc.dur)));
@@ -222,9 +222,8 @@
     g.save(); g.translate(235, 16); const hold = t > EV.u3 && t < EV.u3 + 0.5 ? Math.sin((t - EV.u3) * 40) * 3 : 0; text(g, '0', hold, 0, 40, '#121318'); g.restore();
     text(g, 'TIMES READ', 0, -10, 16, '#9a9da7', { ls: '5px' }); text(g, round.split(' · ')[0], 0, 16, 24, '#F1EFEA', { ls: '4px' });
     g.restore();
-    g.save(); g.globalAlpha = a; text(g, round.split(' · ')[1], 540, 400, 34, '#E0343F', { ls: '9px' });   // the round's name: clear, one line g.restore();
   }
-  for (const k of ['p_hook', 'p_countR', 'p_countU']) { const f = V.actions[k]; V.actions[k] = function (tl, sc) {
+  for (const k of ['p_countR', 'p_countU']) { const f = V.actions[k]; V.actions[k] = function (tl, sc) {
     const o = f(tl, sc), ov = o.overlay, a = sc.id === 'hook' ? ease.out(seg(tl, 0.45, 0.75)) : 1;
     o.overlay = (g) => { if (ov) ov(g); board(g, tl + sc.start, sc.id, a); }; return o; }; }
 })();
