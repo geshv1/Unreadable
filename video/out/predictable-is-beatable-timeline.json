@@ -1,0 +1,65 @@
+{
+ "title": "predictable-is-beatable",
+ "duration": 19.599999999999998,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 3,
+   "scene": "reply"
+  },
+  {
+   "t": 6,
+   "scene": "book"
+  },
+  {
+   "t": 9.2,
+   "scene": "answer"
+  },
+  {
+   "t": 12.2,
+   "scene": "xray"
+  },
+  {
+   "t": 16.2,
+   "scene": "end"
+  }
+ ],
+ "sfx": [],
+ "voiceover": null,
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 3
+  },
+  {
+   "id": "reply",
+   "start": 3,
+   "end": 6
+  },
+  {
+   "id": "book",
+   "start": 6,
+   "end": 9.2
+  },
+  {
+   "id": "answer",
+   "start": 9.2,
+   "end": 12.2
+  },
+  {
+   "id": "xray",
+   "start": 12.2,
+   "end": 16.2
+  },
+  {
+   "id": "end",
+   "start": 16.2,
+   "end": 19.599999999999998
+  }
+ ]
+}
