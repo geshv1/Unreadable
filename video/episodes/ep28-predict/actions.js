@@ -50,7 +50,11 @@
   // three beat dots under him light up one by one, his face says he thinks he's in control. The Unreadable doesn't move on one, or two.
   // Just before three, a dashed red line shows the path he has already read; on the beat he slips inside and touches the Reactive's chest
   // with two fingers. That's all. The Reactive sits down on the floor. "Predictable is beatable."
-  V.actions.p_hook = function (tl, sc) {
+  // OPENING (0.6 s, the brand's signature): pitch black, the frame frozen mid-feint; the red projector snaps on over the Reactive (0.12 s),
+  // the white one over the Unreadable (0.32 s), the stage comes up, and at 0.6 s the action starts moving.
+  V.actions.p_hook = function (tl0, sc) {
+    const PRE = 0.6, onR = V.clamp((tl0 - 0.12) / 0.05), onW = V.clamp((tl0 - 0.32) / 0.05), amb = 0.45 * onR + 0.55 * onW;
+    const tl = Math.max(0, tl0 - PRE);
     const B = [0.0, 0.58, 1.16], T = 1.22;
     const rG = Object.assign({}, PO.guard, { C: [4, -83], P: [-4, -51], fB: [-26, -5], fF: [18, -5], hF: [30, -88], hB: [12, -92], hd: [3, 1] });
     const rF = Object.assign({}, rG, { C: [13, -81], P: [3, -50], fB: [-24, -5], fF: [27, -5], hF: [54, -93], hB: [14, -90], hd: [9, 1] });
@@ -63,7 +67,7 @@
     if (tl < T) rp = V.shift(rp, Math.sin(tl * 17) * 1.2, hop(tl, 1.72, 5) * (1 - Math.min(1, fk)), true);
     const fallU = ease.in(seg(tl, T + 0.1, T + 0.5)), sitBounce = tl > T + 0.5 ? 6 * Math.sin((tl - T - 0.5) * 14) * Math.exp(-(tl - T - 0.5) * 6) : 0;
     const r = V.R({ x: RX + 30 + 26 * Math.min(1, fk) - 70 * ease.out(seg(tl, T, T + 0.45)), y: F - sitBounce, pose: rp, rot: -0.06 * fallU * (1 - seg(tl, T + 0.5, T + 0.9)),
-      expr: tl < T ? (fk > 0.4 ? 'shout' : 'sneer') : tl < T + 0.6 ? 'shock' : tl < 2.2 ? 'dizzy' : 'shame', mouth: 0.8 });
+      beam: onR, tint: 1 - onR, expr: tl < T ? (fk > 0.4 ? 'shout' : 'sneer') : tl < T + 0.6 ? 'shock' : tl < 2.2 ? 'dizzy' : 'shame', mouth: 0.8 });
     // the Unreadable: planted (only breath) → slips in on beat three → two-finger tap → steps back, tall, unbothered
     const sG = Object.assign({}, PO.guard, { C: [-2, -84], P: [-6, -52], fB: [-24, -5], fF: [15, -5], hF: [28, -88], hB: [12, -92] });
     const sSlip = Object.assign({}, sG, { C: [8, -80], P: [0, -51], fF: [24, -5], hd: [4, 6], hF: [22, -84] });
@@ -71,9 +75,11 @@
     const sTall = Object.assign({}, PO.stand, { hF: [10, -52], hB: [-4, -50] });
     const sp = poseAt(tl, [[0, sG], [1.02, sG], [1.14, sSlip], [T, sTap], [T + 0.16, sSlip], [T + 0.6, sG], [2.1, sTall], [9, sTall]]);
     const sx = SX - 30 - 70 * ease.inOut(seg(tl, 1.02, 1.16)) + 50 * ease.inOut(seg(tl, T + 0.3, T + 0.9));
-    const st = V.St({ x: sx, pose: tl < 1.0 && V.breathe ? V.breathe(sp, tl, 0.5, 1.6) : sp, expr: tl < 1.3 ? 'focus' : tl < 2.2 ? 'knowing' : 'assured' });
+    const st = V.St({ x: sx, beam: onW, tint: 1 - onW, pose: tl < 1.0 && V.breathe ? V.breathe(sp, tl, 0.5, 1.6) : sp, expr: tl < 1.3 ? 'focus' : tl < 2.2 ? 'knowing' : 'assured' });
     const z = V.lerp(1.16, 1.0, ease.inOut(seg(tl, 0, sc.dur)));
-    return { figs: [r, st], cam: { z, y: -40 * (1 - ease.inOut(seg(tl, 0, sc.dur))) },
+    return { figs: [onR > 0 ? r : null, onW > 0 ? st : null].filter(Boolean), cam: { z, y: -40 * (1 - ease.inOut(seg(tl, 0, sc.dur))) },
+      back(g) { g.save(); g.fillStyle = `rgba(0,0,0,${(1 - amb).toFixed(3)})`; g.fillRect(-2000, -2000, 5100, 5500); g.restore();
+        glow(g, RX, F - 420, 520, `rgba(229,33,43,${(0.07 * onR).toFixed(3)})`); glow(g, SX, F - 420, 520, `rgba(235,240,255,${(0.06 * onW).toFixed(3)})`); },
       front(g) {
         // the read: a dashed red arc along the path of the third feint, drawn just before it comes
         const rd = ease.out(seg(tl, 0.86, 1.04)) * (1 - ease.inOut(seg(tl, T, T + 0.3)));
@@ -84,6 +90,8 @@
         if (tl > T + 0.7) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, Math.min(1, (tl - T - 0.7) * 2)); }
       },
       fg(g) {   // the beat dots (screen space, under the Reactive's label): one, two… three turns red as the Unreadable moves
+        if (amb < 0.05) return;
+        { const la = ease.inOut(seg(tl0, 0.4, 0.7)); g.save(); g.globalAlpha = la; V.drawLabels(g, V.cam.z, V.cam.px, null, V.ep.labelY, V.ep.labelNames); g.restore(); }
         for (let i = 0; i < 3; i++) { const lit = tl > B[i] - 0.05, red = i === 2 && tl > 1.02; g.save(); g.fillStyle = red ? RED : lit ? '#F4F5F7' : '#3a3c46';
           g.beginPath(); g.arc(250 + i * 46, 1520, red ? 11 : 9, 0, 6.283); g.fill(); g.restore(); }
         edges(g, 0.3 + 0.1 * ease.inOut(seg(tl, 0, sc.dur)));

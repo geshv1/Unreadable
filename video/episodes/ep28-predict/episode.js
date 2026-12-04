@@ -8,7 +8,7 @@
    A short black fade after every scene. Minimal text, crisp, no sound. */
 V.EPISODE = {
   id: 'ep28-predict', series: 'Same age. Same city.', episode: 28, handle: '@GESHV1', title: 'predictable-is-beatable',
-  fps: 30, width: 1080, height: 1920, crop34: true,
+  fps: 30, width: 1080, height: 1920,   // delivered full-screen 9:16 (also a 3:4 crop)
   vignette: 0.92, zoom: 0.9, smooth: 0.03, steadyHair: 'buzz',
   labelNames: { reactive: 'REACTIVE', steady: 'UNREADABLE' }, labels: false,
   stars: true, dust: true, grid: true, gridBoost: 0.9,
@@ -17,7 +17,7 @@ V.EPISODE = {
   loudness: { lufs: -14, tp: -1.5 },
   assets: { cover: 'assets/cover-unreadable.jpg' },
   scenes: [
-    { id: 'hook', dur: 3.2, set: 'stage', action: 'p_hook', labels: true, top: '', headline: '', fadeOut: 0.18 },
+    { id: 'hook', dur: 3.8, set: 'stage', action: 'p_hook', labels: false, top: '', headline: '', fadeOut: 0.18 },
     { id: 'him', dur: 4.2, set: 'stage', action: 'p_countR', top: '', headline: 'They see him coming.', red: 'coming.', sub: 'They know the trigger. They know the timing.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
     { id: 'unread', dur: 4.6, set: 'stage', action: 'p_countU', top: '', headline: 'Nobody sees him coming.', red: 'Nobody', sub: 'No trigger to pull. No timing to guess.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
     { id: 'cta', dur: 5.0, set: 'stage', action: 'p_cta', top: '', headline: "People respect what they can't predict.", red: 'predict.', fadeIn: 0.18, blackHold: 0.12 },

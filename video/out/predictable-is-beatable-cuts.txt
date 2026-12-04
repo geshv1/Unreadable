@@ -1,11 +1,11 @@
-predictable-is-beatable — scene transitions (17s @ 30fps)
+predictable-is-beatable — scene transitions (17.6s @ 30fps)
 
 00:00.00  frame   0  hook
-00:03.20  frame  96  him
-00:07.40  frame 222  unread
-00:12.00  frame 360  cta
+00:03.80  frame 114  him
+00:08.00  frame 240  unread
+00:12.60  frame 378  cta
 
 Cuts (whoosh starts ~0.16s before, bass hit on the cut):
-  00:03.20  (3.20s, frame 96)  -> him
-  00:07.40  (7.40s, frame 222)  -> unread
-  00:12.00  (12.00s, frame 360)  -> cta
+  00:03.80  (3.80s, frame 114)  -> him
+  00:08.00  (8.00s, frame 240)  -> unread
+  00:12.60  (12.60s, frame 378)  -> cta
