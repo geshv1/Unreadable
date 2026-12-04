@@ -89,7 +89,6 @@
         if (tl > T && tl < T + 0.35) { const c = V.figPoint(r, 'C'), u = (tl - T) / 0.35; g.save(); g.strokeStyle = `rgba(255,255,255,${1 - u})`; g.lineWidth = 4; g.beginPath(); g.arc(c[0] + 10, c[1], 14 + 50 * u, 0, 6.283); g.stroke(); g.restore(); }
         if (tl > T + 0.7) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, Math.min(1, (tl - T - 0.7) * 2)); }
       },
-      overlay(g) { if (tl0 > 0.45) { g.save(); g.letterSpacing = '0px'; V.drawText(g, { top: 'SAME AGE. SAME CITY.', headline: 'Different rhythm.', red: 'rhythm.' }, tl0 - 0.45, true); g.restore(); } },
       fg(g) {   // the beat dots (screen space, under the Reactive's label): one, two… three turns red as the Unreadable moves
         if (amb < 0.05) return;
         edges(g, 0.3 + 0.1 * ease.inOut(seg(tl, 0, sc.dur)));
@@ -228,11 +227,17 @@
       } };
   };
 
+  // Rule I opens the video: skip its slow lead-in (+0.4 s) and snap the red light on at 0.06 s.
+  { const f = V.actions.p_countR; V.actions.p_countR = function (tl, sc) {
+    const o = f(tl + 0.4, sc), on = V.clamp((tl - 0.06) / 0.05), fg0 = o.fg;
+    o.fg = (g) => { if (fg0) fg0(g); if (on < 1) { g.save(); g.fillStyle = `rgba(0,0,0,${(1 - on).toFixed(3)})`; g.fillRect(0, 0, V.W, V.H); g.restore(); } };
+    return o; }; }
+
   // ─────────── THE SERIES LAYER — a fight-broadcast scoreboard over rounds 1–3: TIMES READ. The Reactive's count ticks up each time someone
   // reads him (the tap, the countdown); the Unreadable's stays at 0 — on round 3 the attempt hits it and it holds.
-  const EV = { r1: 1.92, r2: 4.9, u3: 8.25, r3: 11.7 };   // absolute times (approx. scene starts + beats)
+  const EV = { r1: 1.3, u3: 5.05, r2: 8.5, r3: 12.52 };   // absolute times (approx. scene starts + beats)
   function board(g, t, id, a) {
-    const rN = (t > EV.r1 ? 1 : 0) + (t > EV.r2 ? 1 : 0) + (t > EV.r3 ? 1 : 0), round = id === 'him' ? 'ROUND 2 · X' : id === 'unread' ? 'ROUND 3 · X' : 'ROUND 4 · X';
+    const rN = (t > EV.r1 ? 1 : 0) + (t > EV.r2 ? 1 : 0) + (t > EV.r3 ? 1 : 0), round = id === 'him' ? 'ROUND 1 · X' : id === 'unread' ? 'ROUND 2 · X' : id === 'bait' ? 'ROUND 3 · X' : 'ROUND 4 · X';
     const bump = (te) => (t > te && t < te + 0.35 ? 1 + 0.35 * Math.sin((t - te) / 0.35 * Math.PI) : 1);
     g.save(); g.globalAlpha = a; g.translate(540, 300); g.scale(0.96, 0.96);
     g.fillStyle = 'rgba(10,10,14,0.88)'; V.roundRect(g, -360, -40, 720, 80, 14); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 2; g.stroke();
@@ -243,7 +248,7 @@
     text(g, 'TIMES READ', 0, -10, 16, '#9a9da7', { ls: '5px' }); text(g, round.split(' · ')[0], 0, 16, 24, '#F1EFEA', { ls: '4px' });
     g.restore();
   }
-  for (const k of ['p_countR', 'p_countU', 'p_bait']) { const f = V.actions[k]; V.actions[k] = function (tl, sc) {
-    const o = f(tl, sc), ov = o.overlay, a = sc.id === 'hook' ? ease.out(seg(tl, 0.45, 0.75)) : 1;
+  for (const k of ['p_countR', 'p_countU', 'p_bait', 'p_hook']) { const f = V.actions[k]; V.actions[k] = function (tl, sc) {
+    const o = f(tl, sc), ov = o.overlay, a = sc.id === 'hook' ? ease.out(seg(tl, 0.4, 0.7)) : 1;
     o.overlay = (g) => { if (ov) ov(g); board(g, tl + sc.start, sc.id, a); }; return o; }; }
 })();

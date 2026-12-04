@@ -1,13 +1,13 @@
-where-to-hit — scene transitions (18.299999999999997s @ 30fps)
+where-to-hit — scene transitions (18.3s @ 30fps)
 
-00:00.00  frame   0  hook
-00:03.20  frame  96  him
-00:06.60  frame 198  unread
-00:10.40  frame 312  bait
+00:00.00  frame   0  him
+00:03.40  frame 102  unread
+00:07.20  frame 216  bait
+00:10.60  frame 318  hook
 00:13.80  frame 414  cta
 
 Cuts (whoosh starts ~0.16s before, bass hit on the cut):
-  00:03.20  (3.20s, frame 96)  -> him
-  00:06.60  (6.60s, frame 198)  -> unread
-  00:10.40  (10.40s, frame 312)  -> bait
+  00:03.40  (3.40s, frame 102)  -> unread
+  00:07.20  (7.20s, frame 216)  -> bait
+  00:10.60  (10.60s, frame 318)  -> hook
   00:13.80  (13.80s, frame 414)  -> cta
