@@ -1,27 +1,19 @@
 {
  "title": "predictable-is-beatable",
- "duration": 19.599999999999998,
+ "duration": 16,
  "fps": 30,
  "cuts": [
   {
-   "t": 3,
-   "scene": "reply"
+   "t": 3.2,
+   "scene": "him"
   },
   {
-   "t": 6,
-   "scene": "book"
+   "t": 7,
+   "scene": "unread"
   },
   {
-   "t": 9.2,
-   "scene": "answer"
-  },
-  {
-   "t": 12.2,
-   "scene": "xray"
-  },
-  {
-   "t": 16.2,
-   "scene": "end"
+   "t": 11,
+   "scene": "cta"
   }
  ],
  "sfx": [],
@@ -34,32 +26,22 @@
   {
    "id": "hook",
    "start": 0,
-   "end": 3
+   "end": 3.2
   },
   {
-   "id": "reply",
-   "start": 3,
-   "end": 6
+   "id": "him",
+   "start": 3.2,
+   "end": 7
   },
   {
-   "id": "book",
-   "start": 6,
-   "end": 9.2
+   "id": "unread",
+   "start": 7,
+   "end": 11
   },
   {
-   "id": "answer",
-   "start": 9.2,
-   "end": 12.2
-  },
-  {
-   "id": "xray",
-   "start": 12.2,
-   "end": 16.2
-  },
-  {
-   "id": "end",
-   "start": 16.2,
-   "end": 19.599999999999998
+   "id": "cta",
+   "start": 11,
+   "end": 16
   }
  ]
 }

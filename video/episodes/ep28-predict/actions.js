@@ -92,103 +92,50 @@
     };
   };
 
-  // ─────────── THE REPLY (3.0 s) — "free tonight?" lands on both phones. The Reactive answers in 2 seconds ("YES!! what time??") and again
-  // after "nvm" ("ok np" — 1 second). The Unreadable's phone lies face down; three hours pass on its clock; one word: "Tomorrow."
-  // And the other side adapts to him at once: "ok, tomorrow works."
-  function msg(g, x, y, w, txt, side, k, col, stamp) { if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k);
-    g.font = `600 24px ${V.FONT.sans}`; const tw = Math.min(w, g.measureText(txt).width + 36); g.fillStyle = col; V.roundRect(g, side > 0 ? -tw : 0, -24, tw, 48, 16); g.fill();
-    g.fillStyle = col === '#2a2c35' ? '#E8EAEE' : col === '#F4F5F7' ? '#121318' : '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(txt, side > 0 ? -tw + 18 : 18, 1);
-    if (stamp) { g.font = `700 16px ${V.FONT.sans}`; g.fillStyle = '#9a9da7'; g.fillText(stamp, side > 0 ? -tw : 0, 38); } g.restore(); }
-  V.actions.p_reply = function (tl) {
-    const r = V.R({ x: RX - 60, pose: alive(PO.type || PO.phone, tl), expr: tl < 1.3 ? 'grin' : tl < 1.6 ? 'nervous' : 'grin', mouth: 0.3 });
-    const s = V.St({ x: SX + 80, pose: alive(tl < 1.7 ? Object.assign({}, PO.stand, { hF: [12, -54] }) : PO.phone, tl, 1), expr: 'assured' });
-    return { figs: [r, s],
-      mid(g) { g.save(); g.fillStyle = '#1d1e24'; g.fillRect(SX - 160, F - 240, 160, 16); g.fillStyle = '#2a2c35'; g.fillRect(SX - 148, F - 224, 12, 224); g.fillRect(SX - 24, F - 224, 12, 224); g.restore(); },
-      front(g) {
-        const h = V.figPoint(r, 'hF'); V.phone(g, h[0] + 4, h[1] - 26, 0.1, 76, 'on');
-        // the Reactive's thread (left column)
-        msg(g, 70, 670, 360, 'free tonight?', -1, on(tl, 0.15), '#2a2c35'); msg(g, 450, 740, 360, 'YES!! what time??', 1, on(tl, 0.45), RED, 'replied in 0:02');
-        msg(g, 70, 820, 360, 'nvm', -1, on(tl, 1.2), '#2a2c35'); msg(g, 450, 890, 360, 'ok np', 1, on(tl, 1.4), RED, 'replied in 0:01');
-        // the Unreadable: face-down phone + a clock running three hours, then one word — and they adapt to him
-        if (tl < 1.7) { g.save(); g.fillStyle = '#16171d'; V.roundRect(g, SX - 120, F - 252, 84, 12, 4); g.fill(); g.restore();
-          const ck = on(tl, 0.4); if (ck > 0) { g.save(); g.translate(SX - 78, F - 360); g.scale(ck, ck); g.strokeStyle = '#E8EAEE'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 34, 0, 6.283); g.stroke();
-            const a = (tl - 0.4) * 9; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(a) * 24, -Math.cos(a) * 24); g.moveTo(0, 0); g.lineTo(Math.sin(a / 12) * 16, -Math.cos(a / 12) * 16); g.stroke(); g.restore();
-            text(g, '3h', SX - 78, F - 302, 22, '#9a9da7', { ls: '2px', alpha: ck }); } }
-        else { const hs = V.figPoint(s, 'hF'); V.phone(g, hs[0] + 4, hs[1] - 26, 0.1, 76, 'on'); }
-        msg(g, 640, 670, 360, 'free tonight?', -1, on(tl, 0.2), '#2a2c35'); msg(g, 1010, 750, 360, 'Tomorrow.', 1, on(tl, 1.95), '#F4F5F7', 'replied in 3h');
-        msg(g, 640, 850, 380, 'ok, tomorrow works', -1, on(tl, 2.3), '#2a2c35');
-      } };
+  // ─────────── THEY SEE HIM COMING (3.8 s) — the Reactive alone in his light. A pale ghost of him does each move a beat early:
+  // steps forward, raises a fist, throws his hands up, turns away. Half a second later he does exactly that, landing in the ghost's outline.
+  const gaitPose = (x, s) => gait(PO.stand, x * Math.PI / 2 / (9 * 4.3 * s));
+  function rMoves(t) {   // the Reactive's script (the ghost plays it 0.45 s earlier)
+    const x = 360 + 140 * ease.inOut(seg(t, 0.3, 1.0));
+    const pose = t < 0.3 ? PO.stand : t < 1.0 ? gaitPose(x, 1) : t < 1.7 ? poseAt(t, [[1.0, PO.stand], [1.25, PO.shout]]) : t < 2.5 ? poseAt(t, [[1.7, PO.shout], [1.95, PO.handsUp]]) : poseAt(t, [[2.5, PO.handsUp], [2.8, PO.stand]]);
+    const face = t > 2.65 ? -1 : 1;
+    return { x, pose, face, expr: t < 1.0 ? 'neutral' : t < 1.7 ? 'shout' : t < 2.5 ? 'angry' : 'shame' };
+  }
+  V.actions.p_ghostR = function (tl) {
+    const m = rMoves(tl - 0.6), gm = rMoves(tl);
+    const r = V.R({ x: m.x, face: m.face, pose: alive(m.pose, tl), expr: m.expr, mouth: 0.8, beamX: 520 });
+    const ghost = V.R({ x: gm.x, face: gm.face, pose: gm.pose, expr: gm.expr, alpha: 0.36, tint: 0.55, beam: 0 });
+    return { figs: [ghost, r] };
   };
 
-  // ─────────── AN OPEN BOOK (3.2 s) — beside the Reactive, a giant open book: his whole manual, readable from across the room
-  // (ANGRY WHEN — ignored · SAYS YES TO — everything · WANTS — approval); a grey hand turns the page. Beside the Unreadable a closed black
-  // book with a red wax G: the same hand tries the cover — it lifts an inch and drops shut.
-  V.actions.p_book = function (tl) {
-    const r = V.R({ x: 150, pose: alive(PO.shrug, tl), expr: 'nervous' });
-    const s = V.St({ x: 870, face: -1, pose: alive(PO.stand, tl, 1), expr: 'assured' });
-    return { figs: [r, s],
-      front(g) {
-        // the open book
-        const k = on(tl, 0.1, 0.24); if (k > 0) { g.save(); g.translate(420, 1000); g.scale(0.8 * k, 0.8 * k); g.rotate(-0.04);
-          g.fillStyle = '#ecebe6'; g.beginPath(); g.moveTo(-220, -150); g.quadraticCurveTo(-110, -175, 0, -150); g.lineTo(0, 150); g.quadraticCurveTo(-110, 125, -220, 150); g.closePath(); g.fill();
-          g.beginPath(); g.moveTo(220, -150); g.quadraticCurveTo(110, -175, 0, -150); g.lineTo(0, 150); g.quadraticCurveTo(110, 125, 220, 150); g.closePath(); g.fill();
-          g.strokeStyle = '#b9bbc2'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, -150); g.lineTo(0, 150); g.stroke();
-          const rows = [['ANGRY WHEN', 'ignored'], ['SAYS YES TO', 'everything'], ['WANTS', 'approval']];
-          rows.forEach(([a, b], i) => { const ri = on(tl, 0.45 + i * 0.32, 0.18); if (ri <= 0) return; g.save(); g.globalAlpha = Math.min(1, ri);
-            text(g, a, -110, -80 + i * 80, 20, RED, { ls: '3px' }); text(g, b, 110, -80 + i * 80, 30, '#121318', { font: V.FONT.serif, weight: 'italic 600' }); g.restore(); });
-          // the page being turned by a grey hand at 2.2 s
-          const pt = ease.inOut(seg(tl, 2.2, 2.7)); if (pt > 0 && pt < 1) { g.save(); g.scale(Math.cos(pt * Math.PI), 1); g.fillStyle = 'rgba(220,219,212,0.95)'; g.fillRect(0, -150, 220, 300); g.restore(); }
-          g.restore(); }
-        // the closed book with the seal; the hand tries the cover: it lifts a little and falls shut
-        const c = on(tl, 0.3, 0.24); if (c > 0) { const lift = Math.sin(seg(tl, 1.4, 1.9) * Math.PI) * 0.22; g.save(); g.translate(660, 1250); g.scale(0.85 * c, 0.85 * c);
-          g.fillStyle = '#d9d4c8'; g.fillRect(-120, -14, 240, 16); g.save(); g.translate(-120, -14); g.rotate(-lift); g.fillStyle = '#121318'; V.roundRect(g, 0, -20, 244, 22, 4); g.fill();
-          g.fillStyle = '#9a0c18'; g.beginPath(); g.arc(150, -9, 13, 0, 6.283); g.fill(); g.restore(); g.fillStyle = '#121318'; V.roundRect(g, -122, 2, 244, 14, 4); g.fill(); g.restore();
-          const hk = ease.inOut(seg(tl, 1.1, 1.4)) - ease.inOut(seg(tl, 2.0, 2.3)); if (hk > 0) { g.save(); g.globalAlpha = hk; g.fillStyle = '#5a5e6c'; V.roundRect(g, 660 - 140 + 40 * lift, 1160 + 40 * (1 - hk), 70, 50, 20); g.fill(); g.restore(); } }
-      } };
+  // ─────────── NOBODY SEES HIM COMING (4.0 s) — the Unreadable alone. The same ghost tries to guess him: it steps left — he doesn't.
+  // It raises a guard — he doesn't. It turns away — he doesn't. Each wrong guess fades a little more, until there's nothing left to guess with.
+  // Only then, his own move: one calm step forward, toward you.
+  V.actions.p_ghostU = function (tl) {
+    const G = [[0.3, 1.2, 'left'], [1.3, 2.1, 'guard'], [2.2, 3.0, 'turn']];
+    let gx = 540, gpose = PO.stand, gface = 1, ga = 0;
+    for (const [a, b, kind] of G) if (tl >= a && tl < b) { const u = ease.inOut(seg(tl, a, a + 0.4)), fade = 0.32 * (1 - (G.findIndex((q) => q[2] === kind)) * 0.3) * (1 - ease.in(seg(tl, b - 0.25, b)));
+      ga = fade; if (kind === 'left') { gx = 540 - 150 * u; gpose = gaitPose(gx, 1); } if (kind === 'guard') gpose = V.lerpPose(PO.stand, PO.guard, u); if (kind === 'turn') { gface = u > 0.5 ? -1 : 1; } }
+    const step = ease.inOut(seg(tl, 3.2, 3.8));
+    const s = V.St({ x: 540, s: 1 + 0.08 * step, pose: alive(step > 0 && step < 1 ? gaitPose(540 + 40 * step, 1) : PO.stand, tl, 1), expr: tl > 2.9 ? 'knowing' : 'assured' });
+    const ghost = V.St({ x: gx, face: gface, pose: gpose, expr: 'neutral', alpha: ga, tint: 0.6, beam: 0 });
+    return { figs: ga > 0.01 ? [ghost, s] : [s], cam: { z: 1 + 0.04 * step } };
   };
 
-  // ─────────── THE ANSWER (3.0 s) — a grey figure starts to ask ("Can you…"). The Reactive's YES card is up before the question is finished;
-  // the asker's smile says he knew. The Unreadable holds his card face down — the asker leans in, can't read it, and straightens up, unsure.
-  V.actions.p_answer = function (tl) {
-    const ask = V.X({ x: 540, y: F - 20, s: 0.85, face: tl < 1.5 ? -1 : 1, pose: alive(PO.explain || PO.stand, tl, 2), tint: 0.35, expr: tl < 1.3 ? 'grin' : tl < 1.5 ? 'knowing' : tl < 2.4 ? 'neutral' : 'nervous' });
-    const r = V.R({ x: RX - 110, pose: alive(tl > 0.45 ? PO.cardUp : PO.stand, tl), expr: tl > 0.45 ? 'grin' : 'neutral' });
-    const s = V.St({ x: SX + 120, face: -1, pose: alive(Object.assign({}, PO.stand, { hF: [24, -70] }), tl, 1), expr: tl > 2.3 ? 'knowing' : 'assured' });
-    return { figs: [r, ask, s],
-      front(g) {
-        if (tl > 0.15 && tl < 1.0) V.jagged(g, 540, 820, 120, 44, 'Can you…', { size: 30, scale: V.pop(tl - 0.15), seed: 5, shake: 0, rot: 0 });
-        const yk = on(tl, 0.45, 0.16); if (yk > 0) { const h = V.figPoint(r, 'hF'); g.save(); g.translate(h[0] + 6, h[1] - 60); g.scale(yk, yk); g.fillStyle = '#F4F5F7'; V.roundRect(g, -80, -50, 160, 100, 10); g.fill();
-          text(g, 'YES', 0, 2, 52, RED, { ls: '4px' }); g.restore(); }
-        const hs = V.figPoint(s, 'hF'), lean = Math.sin(seg(tl, 1.6, 2.4) * Math.PI);
-        g.save(); g.translate(hs[0] - 10, hs[1] - 30); g.fillStyle = '#121318'; g.strokeStyle = '#4a4d5a'; g.lineWidth = 3; V.roundRect(g, -70, -44, 140, 88, 10); g.fill(); g.stroke();
-        g.fillStyle = '#9a0c18'; g.beginPath(); g.arc(0, 0, 12, 0, 6.283); g.fill(); g.restore();
-        if (lean > 0.3) text(g, '?', 640, 860, 60, '#9a9da7', { font: V.FONT.serif, weight: 'italic 600', alpha: lean });
-        ask.x = 540 + 60 * lean;
-      } };
-  };
-
-  // ─────────── PEOPLE RESPECT WHAT THEY CAN'T PREDICT (4.0 s) — a scanner sweeps both. The Reactive lights up from inside: every trigger
-  // visible (anger, the need to be liked, the phone, the instant yes) — "100% READ". The Unreadable: "NO DATA", a quiet gold edge.
-  V.actions.p_xray = function (tl) {
-    const r = V.R({ x: RX - 20, pose: alive(PO.stand, tl), expr: 'nervous' });
-    const s = V.St({ x: SX + 20, pose: alive(PO.stand, tl, 1), expr: 'assured' });
-    return { figs: [r, s],
-      front(g) {
-        const a = ease.out(seg(tl, 0.2, 0.5));
-        scan(g, r, seg(tl, 0.25, 2.3), tl > 1.5 ? '100% READ' : 'SCANNING…', '#ff6b74', a);
-        scan(g, s, seg(tl, 0.25, 2.3), tl > 1.5 ? 'NO DATA' : 'SCANNING…', '#9fd3ff', a);
-        const C = V.figPoint(r, 'C'), icons = [['!', RED], ['♥', '#ff8a94'], ['YES', '#F4F5F7'], ['0:02', '#9fd3ff']];
-        icons.forEach(([t, col], i) => { const k = on(tl, 0.8 + i * 0.22, 0.18); if (k <= 0) return; g.save(); g.translate(C[0] + (i % 2 ? 34 : -34), C[1] - 40 + Math.floor(i / 2) * 70); g.scale(k, k);
-          g.fillStyle = 'rgba(8,10,16,0.85)'; g.beginPath(); g.arc(0, 0, 30, 0, 6.283); g.fill(); g.strokeStyle = col; g.lineWidth = 3; g.stroke(); text(g, t, 0, 1, t.length > 2 ? 15 : 28, col); g.restore(); });
-        const gk = ease.out(seg(tl, 1.6, 2.2)); if (gk > 0) { g.save(); g.globalAlpha = gk * (0.6 + 0.15 * Math.sin(tl * 3)); g.strokeStyle = GOLD; g.lineWidth = 4; V.roundRect(g, SX + 20 - 120, F - 600, 240, 600, 120); g.stroke(); g.restore(); }
-      } };
-  };
-
-  // ─────────── END (3.4 s) — the Unreadable alone in a widening light, a slow nod; GESHV1, and the quiz in one quiet line.
-  V.actions.p_end = function (tl) {
-    const s = V.St({ x: 540, s: 1.12, face: 1, pose: alive(PO.stand, tl, 1), expr: 'assured', beamW: 1.1 + 0.2 * ease.out(seg(tl, 0, 1.2)) });
-    if (tl > 0.6 && tl < 1.1) s.pose.hd = [s.pose.hd[0], s.pose.hd[1] + 2.5 * Math.sin(seg(tl, 0.6, 1.1) * Math.PI)];
-    return { figs: [s], cam: { z: 1 + 0.05 * ease.inOut(seg(tl, 0, 3.4)) },
-      overlay(g) { text(g, 'HOW READABLE ARE YOU?  FREE QUIZ IN BIO', 540, 1560, 22, '#C9CBD3', { ls: '5px', alpha: ease.out(seg(tl, 0.9, 1.3)) });
-        text(g, 'GESHV1', 540, 1620, 24, '#8b8b90', { ls: '9px', alpha: ease.out(seg(tl, 1.2, 1.6)) }); } };
+  // ─────────── CTA (5.0 s) — the Unreadable walks into his light, stops, and presents the book as it appears beside him (the Ep. 23 ending).
+  V.actions.p_cta = function (tl) {
+    const x0 = -170, x1 = 230, w0 = 0.15, w1 = 1.35, RAISE = 1.9;
+    const u = V.clamp((tl - w0) / (w1 - w0)), dist = (x1 - x0) * (1 - Math.pow(1 - u, 2.2)), x = x0 + dist, moving = u < 1;
+    const hold = Object.assign({}, PO.stand, { hF: [6, -50], hB: [-3, -50], eF: [0.3, 1], eB: [0.3, 1] });
+    const show = Object.assign({}, PO.stand, { C: [3, -89], P: [-1, -56], hF: [55, -101], hB: [-3, -50], eF: [0.15, 1], eB: [0.3, 1], hd: [2, -0.5] });
+    const r = V.clamp((tl - RAISE) / 0.6), rr = r * r * (3 - 2 * r);
+    let pose = moving ? gait(hold, dist * Math.PI / 2 / (9 * 4.3 * 1.2), 9 * Math.min(1, (1 - u) * 3 + 0.25)) : alive(hold, tl, 1);
+    pose = V.lerpPose(pose, alive(show, tl, 1), rr);
+    const s = V.St({ x, s: 1.2, face: 1, pose, expr: 'assured', beamX: x + 40, beamW: 1.1 });
+    const bk = ease.out(V.clamp((tl - RAISE - 0.1) / 0.45));
+    return { figs: [s], cam: { z: 1 + 0.04 * ease.inOut(seg(tl, 1.4, 5)) },
+      fg(g) { if (bk > 0 && V.img.cover) { g.save(); g.imageSmoothingQuality = 'high'; g.globalAlpha = bk; V.bookCover(g, V.img.cover, 690, 1060 + 24 * (1 - bk) + Math.sin(tl * 1.6) * 4, 500, 0.96 + 0.04 * bk, 0); g.restore(); } },
+      overlay(g) { text(g, 'LINK IN BIO', 690, 1400, 30, '#E8EAEE', { ls: '9px', alpha: ease.out(seg(tl, RAISE + 0.4, RAISE + 0.8)) }); },
+    };
   };
 })();
