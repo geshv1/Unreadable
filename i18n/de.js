@@ -151,7 +151,8 @@ window.I18N_PACK={lang:"de",t:{
 394:"· Vier Teile",395:"Regeln",396:"Fünf Regeln, nach denen ich lebe, jede mit der echten Geschichte dahinter. Lies eine pro Tag, dann unterschreib deine eigenen.",
 397:"Beides, als ein Programm. Teil 1 gibt dir die Regeln. Teil 2 und 3 trainieren, wie du Menschen liest und mit Druck umgehst. Teil 4 trainiert deinen Körper parallel dazu. Es ist Selbstverbesserung, keine Therapie.",
 398:"Was es dich kostet",399:"Deine Zeit, deine Pläne, dein Respekt. Verschenkt, ein Ja nach dem anderen.",400:"Jede Chance, die du im Kopf durchgespielt statt genutzt hast. Sie kommt nicht zurück.",401:"Kämpfe, die du nicht gebraucht hast. Und Leute, die jetzt genau wissen, welchen Knopf sie drücken müssen.",402:"Noch ein Jahr voller Montage. Der Typ, der du werden willst, bleibt ein Plan.",403:"Du erkennst den Schuld-Trick sofort und sagst Nein, ohne dich zu rechtfertigen. Dein Ja bekommt wieder Gewicht.",404:"Du hörst auf zu grübeln und fängst an zu entscheiden. Klarer Kopf, schnellere Schritte und Schlaf in der Nacht.",405:"Du bleibst ruhig, wenn sie drücken. Das Feuer bleibt deins, und niemand kann es gegen dich benutzen.",406:"Du ziehst durch, auch wenn die Motivation fehlt. Und in Woche 12 hast du die Zahlen als Beweis.",
-407:"Jetzt weißt du, was du bist.",408:"Wissen allein ändert nichts.",409:"Ich wurde auch nicht unlesbar geboren. Boxen hat es mir beigebracht. Das hier ist alles, was funktioniert hat.",410:"Da ist noch mehr",
-411:"Du hast dein Ergebnis. Da ist noch mehr.",412:"Tiefer gehen",
-413:"· Ego, Angst und die Gelassenheit eines Kämpfers"
+407:"Jetzt weißt du, was du bist.",408:"Wissen allein ändert nichts.",409:"Ich wurde auch nicht unlesbar geboren. Boxen hat es mir beigebracht. Das hier ist alles, was funktioniert hat.",410:"Zeig mir, wie",
+411:"Da ist noch mehr",412:"Tiefer gehen",
+413:"· Ego, Angst und die Gelassenheit eines Kämpfers",
+414:"Wie du es richtig nutzt"
 }};

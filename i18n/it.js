@@ -151,7 +151,8 @@ window.I18N_PACK={lang:"it",t:{
 394:"· Quattro parti",395:"Regole",396:"Cinque regole con cui vivo, ognuna con la storia vera dietro. Leggine una al giorno, poi firma le tue.",
 397:"Entrambi, in un unico programma. La parte 1 ti dà le regole. Le parti 2 e 3 allenano come leggi le persone e gestisci la pressione. La parte 4 allena il tuo corpo insieme a loro. È crescita personale, non terapia.",
 398:"Cosa ti costa",399:"Il tuo tempo, i tuoi piani, il tuo rispetto. Regalati un sì alla volta.",400:"Ogni occasione che hai rivissuto in testa invece di coglierla. Non tornano.",401:"Litigi di cui non avevi bisogno. E gente che ora sa esattamente quale tasto premere.",402:"Un altro anno di lunedì. Il tipo che hai in programma di diventare resta un programma.",403:"Vedi arrivare il ricatto del senso di colpa e dici di no senza giustificarti. Il tuo sì torna a valere qualcosa.",404:"Smetti di rimuginare e inizi a decidere. Testa lucida, mosse più rapide e il sonno la notte.",405:"Resti calmo quando ti provocano. Il fuoco resta tuo, e nessuno può usarlo contro di te.",406:"Ti presenti anche quando la motivazione no. E alla settimana 12 hai i numeri che lo dimostrano.",
-407:"Ora sai cosa sei.",408:"Saperlo non lo cambia.",409:"Nemmeno io sono nato illeggibile. Me l'ha insegnato la boxe. Qui c'è tutto quello che ha funzionato.",410:"C'è di più",
-411:"Hai il tuo risultato. C'è di più.",412:"Vai più a fondo",
-413:"· ego, paura e il sangue freddo di un lottatore"
+407:"Ora sai cosa sei.",408:"Saperlo non lo cambia.",409:"Nemmeno io sono nato illeggibile. Me l'ha insegnato la boxe. Qui c'è tutto quello che ha funzionato.",410:"Fammi vedere come",
+411:"C'è di più",412:"Vai più a fondo",
+413:"· ego, paura e il sangue freddo di un lottatore",
+414:"Come usarlo nel modo giusto"
 }};

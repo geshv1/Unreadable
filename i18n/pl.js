@@ -151,7 +151,8 @@ window.I18N_PACK={lang:"pl",t:{
 394:"· Cztery części",395:"Zasady",396:"Pięć zasad, którymi żyję, każda z prawdziwą historią. Czytaj jedną dziennie, potem podpisz własne.",
 397:"Jedno i drugie, jako jeden program. Część 1 daje ci zasady. Części 2 i 3 uczą czytać ludzi i radzić sobie z presją. Część 4 trenuje twoje ciało równolegle. To samorozwój, nie terapia.",
 398:"Ile cię to kosztuje",399:"Twój czas, twoje plany, twój szacunek. Oddawane po jednym „tak”.",400:"Każda szansa, którą odtwarzałeś w głowie, zamiast ją złapać. Nie wracają.",401:"Kłótnie, których nie potrzebowałeś. I ludzie, którzy już wiedzą, który guzik nacisnąć.",402:"Kolejny rok poniedziałków. Facet, którym planujesz zostać, zostaje planem.",403:"Widzisz grę na poczuciu winy z daleka i mówisz „nie” bez tłumaczenia się. Twoje „tak” zaczyna coś znaczyć.",404:"Przestajesz odtwarzać i zaczynasz decydować. Czysta głowa, szybsze ruchy i sen w nocy.",405:"Zachowujesz spokój, gdy naciskają. Ogień zostaje twój i nikt nie może go użyć przeciwko tobie.",406:"Pojawiasz się, nawet gdy motywacja nie. A w 12. tygodniu masz liczby, które to udowadniają.",
-407:"Teraz wiesz, kim jesteś.",408:"Sama wiedza tego nie zmieni.",409:"Ja też nie urodziłem się nieczytelny. Nauczył mnie boks. To wszystko, co zadziałało.",410:"To nie wszystko",
-411:"Masz swój wynik. Jest coś więcej.",412:"Idź głębiej",
-413:"· ego, strach i opanowanie wojownika"
+407:"Teraz wiesz, kim jesteś.",408:"Sama wiedza tego nie zmieni.",409:"Ja też nie urodziłem się nieczytelny. Nauczył mnie boks. To wszystko, co zadziałało.",410:"Pokaż mi jak",
+411:"To nie wszystko",412:"Idź głębiej",
+413:"· ego, strach i opanowanie wojownika",
+414:"Jak dobrze to wykorzystać"
 }};
