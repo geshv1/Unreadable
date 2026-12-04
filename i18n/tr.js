@@ -154,5 +154,6 @@ window.I18N_PACK={lang:"tr",t:{
 407:"Artık ne olduğunu biliyorsun.",408:"Bilmek bunu değiştirmez.",409:"Ben de okunmaz doğmadım. Boks öğretti. İşe yarayan her şey burada.",410:"Bana yolu göster",
 411:"Dahası var",412:"Daha derine in",
 413:"· ego, korku ve bir dövüşçünün soğukkanlılığı",
-414:"Doğru nasıl kullanılır"
+414:"Doğru nasıl kullanılır",
+415:"En güzel yanı?"
 }};

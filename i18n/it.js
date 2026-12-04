@@ -154,5 +154,6 @@ window.I18N_PACK={lang:"it",t:{
 407:"Ora sai cosa sei.",408:"Saperlo non lo cambia.",409:"Nemmeno io sono nato illeggibile. Me l'ha insegnato la boxe. Qui c'è tutto quello che ha funzionato.",410:"Fammi vedere come",
 411:"C'è di più",412:"Vai più a fondo",
 413:"· ego, paura e il sangue freddo di un lottatore",
-414:"Come usarlo nel modo giusto"
+414:"Come usarlo nel modo giusto",
+415:"La parte migliore?"
 }};

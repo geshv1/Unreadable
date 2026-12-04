@@ -154,5 +154,6 @@ window.I18N_PACK={lang:"pl",t:{
 407:"Teraz wiesz, kim jesteś.",408:"Sama wiedza tego nie zmieni.",409:"Ja też nie urodziłem się nieczytelny. Nauczył mnie boks. To wszystko, co zadziałało.",410:"Pokaż mi jak",
 411:"To nie wszystko",412:"Idź głębiej",
 413:"· ego, strach i opanowanie wojownika",
-414:"Jak dobrze to wykorzystać"
+414:"Jak dobrze to wykorzystać",
+415:"Najlepsze?"
 }};

@@ -154,5 +154,6 @@ window.I18N_PACK={lang:"es",t:{
 407:"Ahora sabes lo que eres.",408:"Saberlo no lo cambia.",409:"Yo tampoco nací ilegible. Me lo enseñó el boxeo. Esto es todo lo que funcionó.",410:"Muéstrame cómo",
 411:"Hay más",412:"Ir más a fondo",
 413:"· el ego, el miedo y la compostura de un luchador",
-414:"Cómo usarlo bien"
+414:"Cómo usarlo bien",
+415:"¿Lo mejor?"
 }};

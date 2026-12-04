@@ -154,5 +154,6 @@ window.I18N_PACK={lang:"pt",t:{
 407:"Agora você sabe o que é.",408:"Saber não muda nada.",409:"Eu também não nasci ilegível. O boxe me ensinou. Isto é tudo o que funcionou.",410:"Me mostra como",
 411:"Tem mais",412:"Ir mais fundo",
 413:"· ego, medo e a calma de um lutador",
-414:"Como usar do jeito certo"
+414:"Como usar do jeito certo",
+415:"A melhor parte?"
 }};

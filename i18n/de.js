@@ -154,5 +154,6 @@ window.I18N_PACK={lang:"de",t:{
 407:"Jetzt weißt du, was du bist.",408:"Wissen allein ändert nichts.",409:"Ich wurde auch nicht unlesbar geboren. Boxen hat es mir beigebracht. Das hier ist alles, was funktioniert hat.",410:"Zeig mir, wie",
 411:"Da ist noch mehr",412:"Tiefer gehen",
 413:"· Ego, Angst und die Gelassenheit eines Kämpfers",
-414:"Wie du es richtig nutzt"
+414:"Wie du es richtig nutzt",
+415:"Das Beste?"
 }};
