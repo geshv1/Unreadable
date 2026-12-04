@@ -92,8 +92,6 @@
       fg(g) {   // the beat dots (screen space, under the Reactive's label): one, two… three turns red as the Unreadable moves
         if (amb < 0.05) return;
         { const la = ease.inOut(seg(tl0, 0.4, 0.7)); g.save(); g.globalAlpha = la; V.drawLabels(g, V.cam.z, V.cam.px, null, V.ep.labelY, V.ep.labelNames); g.restore(); }
-        for (let i = 0; i < 3; i++) { const lit = tl > B[i] - 0.05, red = i === 2 && tl > 1.02; g.save(); g.fillStyle = red ? RED : lit ? '#F4F5F7' : '#3a3c46';
-          g.beginPath(); g.arc(250 + i * 46, 1520, red ? 11 : 9, 0, 6.283); g.fill(); g.restore(); }
         edges(g, 0.3 + 0.1 * ease.inOut(seg(tl, 0, sc.dur)));
       },
       overlay(g) { if (tl0 > 0.3) { g.save(); g.letterSpacing = '0px'; V.drawText(g, { top: '', headline: "They didn't beat him. They read him.", red: 'read' }, tl0 - 0.3, true); g.restore(); } },
@@ -120,12 +118,20 @@
   V.actions.p_countR = function (tl) {
     const boom = tl > ONE + 0.05, lunge = ease.out(seg(tl, ONE + 0.05, ONE + 0.35));
     const r = V.R({ x: 300 + 80 * lunge, pose: alive(boom ? PO.shout : tl > 0.4 ? PO.stand : PO.stand, tl), expr: boom ? 'shout' : tl > 0.5 ? 'angry' : 'neutral', mouth: 1 });
-    const A = V.X({ x: 700 - 30 * lunge, face: -1, s: 1.0, pose: alive(tl < 1.2 ? PO.point : PO.stand, tl, 1), tint: 0.22, expr: tl < ONE ? 'grin' : tl < 2.6 ? 'knowing' : 'smile' });
+    const A = V.X({ x: 700 - 30 * lunge, y: F - 22, face: -1, s: 0.9, pose: alive(tl < 1.2 ? PO.point : PO.stand, tl, 1), tint: 0.22, expr: tl < ONE ? 'grin' : tl < 2.6 ? 'knowing' : 'smile' });
     const down = ease.inOut(seg(tl, 2.5, 2.8));
-    const B = V.X({ x: 900, face: -1, s: 0.92, pose: alive(V.lerpPose(PO.cardUp, PO.stand, down), tl, 2), tint: 0.3, expr: tl > 2.8 ? 'knowing' : 'neutral', headTilt: tl > 2.8 ? 0.08 : 0 });
+    const B = V.X({ x: 880, y: F - 46, face: -1, s: 0.8, pose: alive(V.lerpPose(PO.cardUp, PO.stand, down), tl, 2), tint: 0.3, expr: tl > 2.8 ? 'knowing' : 'neutral', headTilt: tl > 2.8 ? 0.08 : 0 });
     if (tl > 2.8) { A.face = 1; }   // A turns to B: "told you"
     return { figs: [r, A, B],
+      back(g) {   // the bar: a long counter with a lit edge, a row of bottles and glasses catching the neon, two stools
+        g.save(); g.fillStyle = '#121218'; g.fillRect(-300, F - 300, 1700, 170); g.fillStyle = 'rgba(224,52,74,0.45)'; g.fillRect(-300, F - 302, 1700, 3);
+        const rb = V.rng(5); for (let i = 0; i < 16; i++) { const bx = 60 + i * 62 + rb() * 10, bh = 70 + rb() * 50; g.fillStyle = i % 3 ? 'rgba(40,44,56,0.95)' : 'rgba(70,24,32,0.95)';
+          V.roundRect(g, bx, F - 470 - bh * 0.4, 26, bh, 6); g.fill(); g.fillRect(bx + 9, F - 488 - bh * 0.4, 8, 22); g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(bx + 4, F - 464 - bh * 0.4, 3, bh - 16); }
+        g.fillStyle = '#1b1c22'; g.fillRect(-300, F - 380, 1700, 10);
+        for (const sx of [150, 980]) { g.fillStyle = '#26272e'; V.roundRect(g, sx - 50, F - 180, 100, 16, 8); g.fill(); g.fillRect(sx - 4, F - 164, 8, 164); g.fillRect(sx - 34, F - 6, 68, 6); }
+        g.restore(); },
       front(g) {
+        { const h = V.figPoint(B, 'hB'); V.glass && V.glass(g, h); }
         trigger(g, A, on(tl, 0.2, 0.2) * (1 - ease.inOut(seg(tl, ONE - 0.1, ONE + 0.1))));
         if (down < 1 && tl > COUNT - 0.25) countCard(g, B, tl, COUNT, (1 - down) * on(tl, COUNT - 0.25, 0.2));
         if (boom) V.jagged(g, 360 + 60 * lunge, 720, 220, 66, 'SAY IT TO MY FACE!', { size: 34, scale: V.pop(tl - ONE - 0.05), seed: 8, shake: 6, rot: -0.03 });
@@ -137,10 +143,17 @@
   V.actions.p_countU = function (tl) {
     const step = ease.inOut(seg(tl, 2.9, 3.5)), back = ease.out(seg(tl, 3.0, 3.5));
     const s = V.St({ x: 300 + 70 * step, pose: alive(step > 0 && step < 1 ? gaitPose(300 + 70 * step, 1) : PO.stand, tl, 1), expr: tl < ONE ? 'focus' : tl < 3.4 ? 'assured' : 'knowing' });
-    const A = V.X({ x: 700 + 50 * back, face: -1, s: 1.0, pose: alive(tl < 1.2 ? PO.point : PO.stand, tl, 1), tint: 0.22, expr: tl < ONE + 0.3 ? 'grin' : tl < 2.9 ? 'neutral' : 'nervous' });
+    const A = V.X({ x: 700 + 50 * back, y: F - 22, face: -1, s: 0.9, pose: alive(tl < 1.2 ? PO.point : PO.stand, tl, 1), tint: 0.22, expr: tl < ONE + 0.3 ? 'grin' : tl < 2.9 ? 'neutral' : 'nervous' });
     const shake = tl > ONE + 0.35 && tl < ONE + 1.1 ? Math.sin(tl * 40) * 0.12 : 0, down = ease.inOut(seg(tl, 2.6, 2.9));
-    const B = V.X({ x: 900 + 40 * back, face: -1, s: 0.92, pose: alive(V.lerpPose(PO.cardUp, PO.stand, down), tl, 2), tint: 0.3, expr: tl < ONE + 0.3 ? 'neutral' : 'nervous', cardShake: shake });
+    const B = V.X({ x: 880 + 40 * back, y: F - 46, face: -1, s: 0.8, pose: alive(V.lerpPose(PO.cardUp, PO.stand, down), tl, 2), tint: 0.3, expr: tl < ONE + 0.3 ? 'neutral' : 'nervous', cardShake: shake });
     return { figs: [s, A, B],
+      back(g) {   // rain: thin slanted streaks in two depths, catching the lamp
+        g.save(); const rr = V.rng(31);
+        for (let i = 0; i < 140; i++) { const x0 = -200 + rr() * 1500, sp = 1400 + rr() * 500, len = 30 + rr() * 30, far = i % 3 === 0, y = ((rr() * 2400 + tl * sp) % 2000) - 300;
+          g.strokeStyle = far ? 'rgba(180,190,210,0.18)' : 'rgba(210,220,240,0.38)'; g.lineWidth = far ? 1.2 : 2; g.beginPath(); g.moveTo(x0 - y * 0.12, y); g.lineTo(x0 - y * 0.12 - len * 0.12, y + len); g.stroke(); }
+        for (let i = 0; i < 10; i++) { const u = ((tl * 1.3 + i * 0.37) % 1), x = 80 + (i * 97) % 920; g.strokeStyle = `rgba(200,210,230,${0.25 * (1 - u)})`; g.lineWidth = 1.5;
+          g.beginPath(); g.ellipse(x, F + 20 + (i % 3) * 18, 6 + 40 * u, 2 + 7 * u, 0, 0, 6.283); g.stroke(); }
+        g.restore(); },
       front(g) {
         trigger(g, A, on(tl, 0.2, 0.2) * (1 - ease.inOut(seg(tl, ONE - 0.1, ONE + 0.1))));
         if (down < 1 && tl > COUNT - 0.25) countCard(g, B, tl, COUNT, (1 - down) * on(tl, COUNT - 0.25, 0.2));
@@ -167,7 +180,7 @@
     g.restore();
   }
   V.actions.p_cta = function (tl) {
-    const x0 = -170, x1 = 175, w0 = 0.1, w1 = 1.2, RAISE = 1.35;
+    const x0 = -170, x1 = 215, w0 = 0.1, w1 = 1.2, RAISE = 1.35;
     const u = V.clamp((tl - w0) / (w1 - w0)), dist = (x1 - x0) * (1 - Math.pow(1 - u, 2.2)), x = x0 + dist, moving = u < 1;
     const hold = Object.assign({}, PO.stand, { hF: [6, -50], hB: [-3, -50], eF: [0.3, 1], eB: [0.3, 1] });
     const show = Object.assign({}, PO.stand, { C: [3, -89], P: [-1, -56], hF: [55, -101], hB: [-3, -50], eF: [0.15, 1], eB: [0.3, 1], hd: [2, -0.5] });
@@ -178,16 +191,16 @@
     const ck = V.pop(tl - RAISE - 0.15, 0.24), bk = V.pop(tl - RAISE - 0.6, 0.24), pk = V.pop(tl - RAISE - 0.85, 0.2);
     return { figs: [s], cam: { z: 1 + 0.03 * ease.inOut(seg(tl, 1.4, 6.8)) },
       fg(g) {
-        resultCard(g, 545, 1010 + Math.sin(tl * 1.5) * 4, 0.82 * ck);
-        if (bk > 0 && V.img.cover) { g.save(); g.imageSmoothingQuality = 'high'; V.bookCover(g, V.img.cover, 880, 1010 + Math.sin(tl * 1.5 + 1) * 4, 400, bk, 0); g.restore(); }
-        if (pk > 0) { g.save(); g.translate(880, 770); g.scale(pk, pk); g.fillStyle = '#C8363F'; V.roundRect(g, -150, -24, 300, 48, 24); g.fill(); text(g, '12 WEEKS · PAY WHAT YOU WANT', 0, 1, 16, '#fff', { ls: '3px' }); g.restore(); }
+        resultCard(g, 585, 1000 + Math.sin(tl * 1.5) * 4, 0.7 * ck);
+        if (bk > 0 && V.img.cover) { g.save(); g.imageSmoothingQuality = 'high'; V.bookCover(g, V.img.cover, 855, 1000 + Math.sin(tl * 1.5 + 1) * 4, 340, bk, 0); g.restore(); }
+        if (pk > 0) { g.save(); g.translate(855, 795); g.scale(0.85 * pk, 0.85 * pk); g.fillStyle = '#C8363F'; V.roundRect(g, -150, -24, 300, 48, 24); g.fill(); text(g, '12 WEEKS · PAY WHAT YOU WANT', 0, 1, 16, '#fff', { ls: '3px' }); g.restore(); }
       },
       overlay(g) {
         const a1 = ease.out(seg(tl, 2.4, 2.8)), a2 = ease.out(seg(tl, 2.8, 3.2)), a3 = ease.out(seg(tl, 3.4, 3.8));
-        const row = (lab, val, y, a) => { g.save(); g.globalAlpha = a; g.font = `700 28px ${V.FONT.sans}`; g.letterSpacing = '7px'; g.fillStyle = '#C8363F'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, 150, y);
-          g.letterSpacing = '0px'; g.font = `500 46px ${V.FONT.sans}`; g.fillStyle = '#F1EFEA'; g.fillText(val, 410, y); g.restore(); };
-        row('FREE QUIZ', 'Find your type.', 1470, a1); row('THE BOOK', 'Transform it in 12 weeks.', 1545, a2);
-        g.save(); g.globalAlpha = a3; g.fillStyle = '#C8363F'; g.fillRect(150, 1626, 42, 4); g.font = `700 30px ${V.FONT.sans}`; g.letterSpacing = '9px'; g.fillStyle = '#F1EFEA'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('BOTH IN MY BIO', 215, 1628); g.restore();
+        const row = (lab, val, y, a) => { g.save(); g.globalAlpha = a; g.font = `700 24px ${V.FONT.sans}`; g.letterSpacing = '7px'; g.fillStyle = '#C8363F'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, 190, y);
+          g.letterSpacing = '0px'; g.font = `500 40px ${V.FONT.sans}`; g.fillStyle = '#F1EFEA'; g.fillText(val, 430, y); g.restore(); };
+        row('FREE QUIZ', 'Find your type.', 1500, a1); row('THE BOOK', 'Transform it in 12 weeks.', 1566, a2);
+        g.save(); g.globalAlpha = a3; g.fillStyle = '#C8363F'; g.fillRect(190, 1642, 42, 4); g.font = `700 30px ${V.FONT.sans}`; g.letterSpacing = '9px'; g.fillStyle = '#F1EFEA'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('BOTH IN MY BIO', 255, 1644); g.restore();
       },
     };
   };
@@ -197,7 +210,7 @@
   function board(g, t, id, a) {
     const rN = (t > EV.r1 ? 1 : 0) + (t > EV.r2 ? 1 : 0), round = id === 'hook' ? 'ROUND 1 · THE FEINT' : id === 'him' ? 'ROUND 2 · THE TRIGGER' : 'ROUND 3 · THE SAME TRIGGER';
     const bump = (te) => (t > te && t < te + 0.35 ? 1 + 0.35 * Math.sin((t - te) / 0.35 * Math.PI) : 1);
-    g.save(); g.globalAlpha = a; g.translate(540, 300); g.scale(1.12, 1.12);
+    g.save(); g.globalAlpha = a; g.translate(540, 300); g.scale(0.96, 0.96);
     g.fillStyle = 'rgba(10,10,14,0.88)'; V.roundRect(g, -360, -40, 720, 80, 14); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 2; g.stroke();
     g.fillStyle = '#C8363F'; V.roundRect(g, -360, -40, 250, 80, 14); g.fill(); g.fillStyle = '#E9E7E2'; V.roundRect(g, 110, -40, 250, 80, 14); g.fill();
     text(g, 'REACTIVE', -235, -16, 20, '#fff', { ls: '4px' }); text(g, 'UNREADABLE', 235, -16, 20, '#121318', { ls: '4px' });

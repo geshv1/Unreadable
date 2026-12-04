@@ -16,12 +16,133 @@
    "scene": "cta"
   }
  ],
- "sfx": [],
+ "sfx": [
+  {
+   "scene": "hook",
+   "at": 0.12,
+   "id": "stage_light",
+   "gain": -9,
+   "args": {
+    "seed": 40,
+    "pan": -0.3
+   },
+   "t": 0.12
+  },
+  {
+   "scene": "hook",
+   "at": 0.32,
+   "id": "stage_light",
+   "gain": -8,
+   "args": {
+    "seed": 41,
+    "pan": 0.3
+   },
+   "t": 0.32
+  },
+  {
+   "scene": "hook",
+   "at": 1.84,
+   "id": "bump",
+   "gain": -16,
+   "args": {
+    "seed": 42,
+    "heavy": 0.4
+   },
+   "t": 1.84
+  },
+  {
+   "scene": "hook",
+   "at": 2.3,
+   "id": "bump",
+   "gain": -6,
+   "args": {
+    "seed": 43,
+    "heavy": 1.8
+   },
+   "t": 2.3
+  },
+  {
+   "scene": "him",
+   "at": 0,
+   "id": "sub_hit",
+   "gain": -12,
+   "args": {
+    "seed": 50
+   },
+   "t": 3.8
+  },
+  {
+   "scene": "him",
+   "at": 1.7,
+   "id": "sub_hit",
+   "gain": -7,
+   "args": {
+    "seed": 51,
+    "f0": 70,
+    "f1": 40,
+    "body": 0.6
+   },
+   "t": 5.5
+  },
+  {
+   "scene": "unread",
+   "at": 0,
+   "id": "sub_hit",
+   "gain": -12,
+   "args": {
+    "seed": 52
+   },
+   "t": 8
+  },
+  {
+   "scene": "unread",
+   "at": 1.66,
+   "id": "sub_hit",
+   "gain": -15,
+   "args": {
+    "seed": 53,
+    "f0": 48,
+    "f1": 34,
+    "body": 0.1
+   },
+   "t": 9.66
+  },
+  {
+   "scene": "cta",
+   "at": 0,
+   "id": "sub_hit",
+   "gain": -10,
+   "args": {
+    "seed": 54,
+    "d": 3
+   },
+   "t": 12.6
+  },
+  {
+   "scene": "cta",
+   "at": 1.52,
+   "id": "bump",
+   "gain": -15,
+   "args": {
+    "seed": 55,
+    "heavy": 0.6
+   },
+   "t": 14.12
+  },
+  {
+   "scene": "cta",
+   "at": 1.97,
+   "id": "bump",
+   "gain": -14,
+   "args": {
+    "seed": 56,
+    "heavy": 0.8
+   },
+   "t": 14.57
+  }
+ ],
  "voiceover": null,
- "loudness": {
-  "lufs": -14,
-  "tp": -1.5
- },
+ "loudness": null,
  "scenes": [
   {
    "id": "hook",

@@ -9,18 +9,30 @@
 V.EPISODE = {
   id: 'ep29-where', series: 'Same age. Same city.', episode: 29, handle: '@GESHV1', title: 'where-to-hit',
   fps: 30, width: 1080, height: 1920, fadeIn: 0.35,   // delivered full-screen 9:16 (also a 3:4 crop)
-  vignette: 0.92, zoom: 0.9, smooth: 0.03, steadyHair: 'buzz',
+  vignette: 0.92, zoom: 0.8, smooth: 0.03, steadyHair: 'buzz',
   labelNames: { reactive: 'REACTIVE', steady: 'UNREADABLE' }, labels: false,
   stars: true, dust: true, grid: true, gridBoost: 0.9,
   hq: { motionBlur: 1, shutter: 0, bloom: 0.15 },
   transition: { type: 'cut' },
-  loudness: { lufs: -14, tp: -1.5 },
   assets: { cover: 'assets/cover-unreadable.jpg' },
   scenes: [
-    { id: 'hook', dur: 3.8, set: 'stage', action: 'p_hook', labels: false, top: '', headline: '', fadeOut: 0.18 },
-    { id: 'him', dur: 4.2, set: 'stage', action: 'p_countR', top: '', headline: 'They see him coming.', red: 'coming.', sub: 'One line, a countdown, and he goes off on cue.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
-    { id: 'unread', dur: 4.6, set: 'stage', action: 'p_countU', top: '', headline: 'Nobody sees him coming.', red: 'Nobody', sub: 'Same line. Same countdown. Nothing to pull.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
+    { id: 'hook', dur: 3.8, set: 'ring', action: 'p_hook', labels: false, top: '', headline: '', fadeOut: 0.18 },
+    { id: 'him', dur: 4.2, set: 'club', action: 'p_countR', top: '', headline: 'They see him coming.', red: 'coming.', sub: 'One line, a countdown, and he goes off on cue.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
+    { id: 'unread', dur: 4.6, set: 'rainstreet', action: 'p_countU', top: '', headline: 'Nobody sees him coming.', red: 'Nobody', sub: 'Same line. Same countdown. Nothing to pull.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
     { id: 'cta', dur: 6.8, set: 'stage', action: 'p_cta', top: '', headline: 'Stop being an open book. Become unreadable.', red: 'unreadable.', labels: false, fadeIn: 0.18, blackHold: 0.12 },
   ],
-  sfx: [],
+  // sound: physical and cinematic only — the projectors, a light tap, the sit-down, a low hit on each cut, the blow-up, the card and book landing
+  sfx: [
+    { scene: 'hook', at: 0.12, id: 'stage_light', gain: -9, args: { seed: 40, pan: -0.3 } },
+    { scene: 'hook', at: 0.32, id: 'stage_light', gain: -8, args: { seed: 41, pan: 0.3 } },
+    { scene: 'hook', at: 1.84, id: 'bump', gain: -16, args: { seed: 42, heavy: 0.4 } },
+    { scene: 'hook', at: 2.3, id: 'bump', gain: -6, args: { seed: 43, heavy: 1.8 } },
+    { scene: 'him', at: 0.0, id: 'sub_hit', gain: -12, args: { seed: 50 } },
+    { scene: 'him', at: 1.7, id: 'sub_hit', gain: -7, args: { seed: 51, f0: 70, f1: 40, body: 0.6 } },
+    { scene: 'unread', at: 0.0, id: 'sub_hit', gain: -12, args: { seed: 52 } },
+    { scene: 'unread', at: 1.66, id: 'sub_hit', gain: -15, args: { seed: 53, f0: 48, f1: 34, body: 0.1 } },
+    { scene: 'cta', at: 0.0, id: 'sub_hit', gain: -10, args: { seed: 54, d: 3.0 } },
+    { scene: 'cta', at: 1.52, id: 'bump', gain: -15, args: { seed: 55, heavy: 0.6 } },
+    { scene: 'cta', at: 1.97, id: 'bump', gain: -14, args: { seed: 56, heavy: 0.8 } },
+  ],
 };

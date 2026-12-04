@@ -461,9 +461,19 @@ def stage_light(seed=40, pan=0.0, heavy=1.0):
     return fade(room(stereo(m, pan), 0.55, 0.2, tone=4200), 0.0005, 0.12)
 
 
+def sub_hit(seed=50, pan=0.0, d=2.4, f0=62.0, f1=36.0, body=0.35):
+    """Cinematic low impact: a sub sine that drops in pitch with a long, smooth decay, a soft felt body on top and a dark room tail.
+    Tonal and round: no noise sweep, no click."""
+    t = T(d)
+    sub = sine_glide(d, f0, f1, 3.5) * np.exp(-t / 0.9) * np.clip(t / 0.004, 0, 1)
+    felt = lp(white(d, seed), 420) * env(d, 0.004, 0.12) * body
+    m = norm(sub + felt) * 0.9
+    return fade(room(stereo(m, pan), 1.1, 0.22, tone=1800), 0.002, 0.6)
+
+
 LIB = {
     'whoosh': whoosh, 'swing': swing, 'punch': punch, 'bump': bump, 'leash_on': leash_on, 'yank': yank,
     'notify': notify, 'typing': typing, 'send': send, 'phone_down': phone_down, 'scan': scan, 'confirm': confirm,
     'glitch': glitch, 'tick': tick, 'plop': plop, 'hop': hop, 'squeak': squeak, 'scuff': scuff, 'bell': bell, 'city': city,
-    'ember': ember, 'air': air, 'page_flip': page_flip, 'stage_light': stage_light,
+    'ember': ember, 'air': air, 'page_flip': page_flip, 'stage_light': stage_light, 'sub_hit': sub_hit,
 }

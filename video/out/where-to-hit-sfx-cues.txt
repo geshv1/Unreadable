@@ -1,0 +1,13 @@
+where-to-hit — sound-effect cues (11)
+
+  0.12s  frame   4  stage_light  -9.0 dB  
+  0.32s  frame  10  stage_light  -8.0 dB  
+  1.84s  frame  55  bump        -16.0 dB  
+  2.30s  frame  69  bump         -6.0 dB  
+  3.80s  frame 114  sub_hit     -12.0 dB  
+  5.50s  frame 165  sub_hit      -7.0 dB  
+  8.00s  frame 240  sub_hit     -12.0 dB  
+  9.66s  frame 290  sub_hit     -15.0 dB  
+ 12.60s  frame 378  sub_hit     -10.0 dB  
+ 14.12s  frame 424  bump        -15.0 dB  
+ 14.57s  frame 437  bump        -14.0 dB  
