@@ -194,4 +194,6 @@
       back(g) { sky(g, '#07080c', '#12141b'); },
       overlay(g) { text(g, 'Find out now — free quiz in bio.', 540, 1560, 46, '#E8EAEE', { font: V.FONT.serif, weight: 'italic 500', alpha: ease.out(seg(tl, YO + 0.6, YO + 1.0)) }); } };
   };
+  for (const k of ['c_posts', 'c_fifteen', 'c_behind', 'c_race']) { const f = V.actions[k]; V.actions[k] = function (tl, sc) {
+    const o = f(tl, sc), u = ease.inOut(V.clamp(tl / sc.dur)); o.cam = Object.assign({ z: 1, y: 0 }, o.cam || {}); o.cam.z = (o.cam.z || 1) * (1 + 0.07 * u); o.cam.y = (o.cam.y || 0) - 30 * u; return o; }; }
 })();
