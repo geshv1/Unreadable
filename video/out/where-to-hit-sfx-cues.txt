@@ -1,13 +1,36 @@
-where-to-hit — sound-effect cues (11)
+where-to-hit — sound-effect cues (34)
 
   0.12s  frame   4  stage_light  -9.0 dB  
   0.32s  frame  10  stage_light  -8.0 dB  
-  1.84s  frame  55  bump        -16.0 dB  
+  0.60s  frame  18  swing       -16.0 dB  
+  0.62s  frame  19  hop         -18.0 dB  
+  1.17s  frame  35  swing       -16.0 dB  
+  1.19s  frame  36  hop         -18.0 dB  
+  1.62s  frame  49  hop         -16.0 dB  
+  1.76s  frame  53  swing       -17.0 dB  
+  1.84s  frame  55  punch       -15.0 dB  
+  1.94s  frame  58  bump        -16.0 dB  
   2.30s  frame  69  bump         -6.0 dB  
   3.80s  frame 114  sub_hit     -12.0 dB  
+  4.00s  frame 120  plop        -14.0 dB  
+  4.30s  frame 129  bump        -18.0 dB  
+  4.55s  frame 136  bump        -15.0 dB  
+  5.00s  frame 150  bump        -14.0 dB  
+  5.45s  frame 164  bump        -13.0 dB  
   5.50s  frame 165  sub_hit      -7.0 dB  
+  5.52s  frame 166  hop         -12.0 dB  
+  5.55s  frame 166  bump        -12.0 dB  
+  6.30s  frame 189  bump        -18.0 dB  
   8.00s  frame 240  sub_hit     -12.0 dB  
+  8.20s  frame 246  plop        -14.0 dB  
+  8.50s  frame 255  bump        -18.0 dB  
+  8.75s  frame 262  bump        -15.0 dB  
+  9.20s  frame 276  bump        -14.0 dB  
+  9.65s  frame 290  bump        -13.0 dB  
   9.66s  frame 290  sub_hit     -15.0 dB  
- 12.60s  frame 378  sub_hit     -10.0 dB  
- 14.12s  frame 424  bump        -15.0 dB  
- 14.57s  frame 437  bump        -14.0 dB  
+ 10.00s  frame 300  bump        -20.0 dB  
+ 10.15s  frame 304  bump        -20.0 dB  
+ 10.90s  frame 327  hop         -14.0 dB  
+ 11.05s  frame 332  hop         -18.0 dB  
+ 11.15s  frame 334  hop         -19.0 dB  
+ 11.20s  frame 336  hop         -16.0 dB  

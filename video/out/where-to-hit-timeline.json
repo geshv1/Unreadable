@@ -41,14 +41,91 @@
   },
   {
    "scene": "hook",
+   "at": 0.6,
+   "id": "swing",
+   "gain": -16,
+   "args": {
+    "seed": 60,
+    "pan": -0.2
+   },
+   "t": 0.6
+  },
+  {
+   "scene": "hook",
+   "at": 0.62,
+   "id": "hop",
+   "gain": -18,
+   "args": {
+    "seed": 61,
+    "pan": -0.2
+   },
+   "t": 0.62
+  },
+  {
+   "scene": "hook",
+   "at": 1.17,
+   "id": "swing",
+   "gain": -16,
+   "args": {
+    "seed": 62,
+    "pan": -0.2
+   },
+   "t": 1.17
+  },
+  {
+   "scene": "hook",
+   "at": 1.19,
+   "id": "hop",
+   "gain": -18,
+   "args": {
+    "seed": 63,
+    "pan": -0.2
+   },
+   "t": 1.19
+  },
+  {
+   "scene": "hook",
+   "at": 1.62,
+   "id": "hop",
+   "gain": -16,
+   "args": {
+    "seed": 64,
+    "pan": 0.2
+   },
+   "t": 1.62
+  },
+  {
+   "scene": "hook",
+   "at": 1.76,
+   "id": "swing",
+   "gain": -17,
+   "args": {
+    "seed": 65,
+    "pan": -0.1
+   },
+   "t": 1.76
+  },
+  {
+   "scene": "hook",
    "at": 1.84,
+   "id": "punch",
+   "gain": -15,
+   "args": {
+    "seed": 42,
+    "pan": 0
+   },
+   "t": 1.84
+  },
+  {
+   "scene": "hook",
+   "at": 1.94,
    "id": "bump",
    "gain": -16,
    "args": {
-    "seed": 42,
-    "heavy": 0.4
+    "seed": 66,
+    "heavy": 0.5
    },
-   "t": 1.84
+   "t": 1.94
   },
   {
    "scene": "hook",
@@ -73,6 +150,61 @@
   },
   {
    "scene": "him",
+   "at": 0.2,
+   "id": "plop",
+   "gain": -14,
+   "args": {
+    "seed": 70,
+    "pan": 0.2
+   },
+   "t": 4
+  },
+  {
+   "scene": "him",
+   "at": 0.5,
+   "id": "bump",
+   "gain": -18,
+   "args": {
+    "seed": 71,
+    "heavy": 0.3
+   },
+   "t": 4.3
+  },
+  {
+   "scene": "him",
+   "at": 0.75,
+   "id": "bump",
+   "gain": -15,
+   "args": {
+    "seed": 72,
+    "heavy": 0.5
+   },
+   "t": 4.55
+  },
+  {
+   "scene": "him",
+   "at": 1.2,
+   "id": "bump",
+   "gain": -14,
+   "args": {
+    "seed": 73,
+    "heavy": 0.6
+   },
+   "t": 5
+  },
+  {
+   "scene": "him",
+   "at": 1.65,
+   "id": "bump",
+   "gain": -13,
+   "args": {
+    "seed": 74,
+    "heavy": 0.7
+   },
+   "t": 5.45
+  },
+  {
+   "scene": "him",
    "at": 1.7,
    "id": "sub_hit",
    "gain": -7,
@@ -85,6 +217,39 @@
    "t": 5.5
   },
   {
+   "scene": "him",
+   "at": 1.72,
+   "id": "hop",
+   "gain": -12,
+   "args": {
+    "seed": 75,
+    "pan": -0.2
+   },
+   "t": 5.52
+  },
+  {
+   "scene": "him",
+   "at": 1.75,
+   "id": "bump",
+   "gain": -12,
+   "args": {
+    "seed": 76,
+    "heavy": 0.6
+   },
+   "t": 5.55
+  },
+  {
+   "scene": "him",
+   "at": 2.5,
+   "id": "bump",
+   "gain": -18,
+   "args": {
+    "seed": 77,
+    "heavy": 0.3
+   },
+   "t": 6.3
+  },
+  {
    "scene": "unread",
    "at": 0,
    "id": "sub_hit",
@@ -93,6 +258,61 @@
     "seed": 52
    },
    "t": 8
+  },
+  {
+   "scene": "unread",
+   "at": 0.2,
+   "id": "plop",
+   "gain": -14,
+   "args": {
+    "seed": 80,
+    "pan": 0.2
+   },
+   "t": 8.2
+  },
+  {
+   "scene": "unread",
+   "at": 0.5,
+   "id": "bump",
+   "gain": -18,
+   "args": {
+    "seed": 81,
+    "heavy": 0.3
+   },
+   "t": 8.5
+  },
+  {
+   "scene": "unread",
+   "at": 0.75,
+   "id": "bump",
+   "gain": -15,
+   "args": {
+    "seed": 82,
+    "heavy": 0.5
+   },
+   "t": 8.75
+  },
+  {
+   "scene": "unread",
+   "at": 1.2,
+   "id": "bump",
+   "gain": -14,
+   "args": {
+    "seed": 83,
+    "heavy": 0.6
+   },
+   "t": 9.2
+  },
+  {
+   "scene": "unread",
+   "at": 1.65,
+   "id": "bump",
+   "gain": -13,
+   "args": {
+    "seed": 84,
+    "heavy": 0.7
+   },
+   "t": 9.65
   },
   {
    "scene": "unread",
@@ -108,37 +328,70 @@
    "t": 9.66
   },
   {
-   "scene": "cta",
-   "at": 0,
-   "id": "sub_hit",
-   "gain": -10,
+   "scene": "unread",
+   "at": 2,
+   "id": "bump",
+   "gain": -20,
    "args": {
-    "seed": 54,
-    "d": 3
+    "seed": 85,
+    "heavy": 0.2
    },
-   "t": 12.6
+   "t": 10
   },
   {
-   "scene": "cta",
-   "at": 1.52,
+   "scene": "unread",
+   "at": 2.15,
    "id": "bump",
-   "gain": -15,
+   "gain": -20,
    "args": {
-    "seed": 55,
-    "heavy": 0.6
+    "seed": 86,
+    "heavy": 0.2
    },
-   "t": 14.12
+   "t": 10.15
   },
   {
-   "scene": "cta",
-   "at": 1.97,
-   "id": "bump",
+   "scene": "unread",
+   "at": 2.9,
+   "id": "hop",
    "gain": -14,
    "args": {
-    "seed": 56,
-    "heavy": 0.8
+    "seed": 87,
+    "pan": -0.1
    },
-   "t": 14.57
+   "t": 10.9
+  },
+  {
+   "scene": "unread",
+   "at": 3.05,
+   "id": "hop",
+   "gain": -18,
+   "args": {
+    "seed": 89,
+    "pan": 0.3
+   },
+   "t": 11.05
+  },
+  {
+   "scene": "unread",
+   "at": 3.15,
+   "id": "hop",
+   "gain": -19,
+   "args": {
+    "seed": 90,
+    "pan": 0.4
+   },
+   "t": 11.15
+  },
+  {
+   "scene": "unread",
+   "at": 3.2,
+   "id": "hop",
+   "gain": -16,
+   "args": {
+    "seed": 88,
+    "pan": -0.1
+   },
+   "t": 11.2
   }
  ],
  "voiceover": null,
