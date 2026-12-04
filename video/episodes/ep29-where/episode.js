@@ -9,7 +9,7 @@
 V.EPISODE = {
   id: 'ep29-where', series: 'Same age. Same city.', episode: 29, handle: '@GESHV1', title: 'where-to-hit',
   fps: 30, width: 1080, height: 1920, fadeIn: 0.35,   // delivered full-screen 9:16 (also a 3:4 crop)
-  vignette: 0.92, zoom: 0.8, smooth: 0.03, steadyHair: 'buzz',
+  vignette: 0.92, zoom: 0.92, smooth: 0.03, steadyHair: 'buzz',
   labelNames: { reactive: 'REACTIVE', steady: 'UNREADABLE' }, labels: false,
   stars: true, dust: true, grid: true, gridBoost: 0.9,
   hq: { motionBlur: 1, shutter: 0, bloom: 0.15 },

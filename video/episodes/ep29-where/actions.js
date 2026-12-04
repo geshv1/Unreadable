@@ -89,6 +89,7 @@
         if (tl > T && tl < T + 0.35) { const c = V.figPoint(r, 'C'), u = (tl - T) / 0.35; g.save(); g.strokeStyle = `rgba(255,255,255,${1 - u})`; g.lineWidth = 4; g.beginPath(); g.arc(c[0] + 10, c[1], 14 + 50 * u, 0, 6.283); g.stroke(); g.restore(); }
         if (tl > T + 0.7) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, Math.min(1, (tl - T - 0.7) * 2)); }
       },
+      overlay(g) { if (tl0 > 0.45) { g.save(); g.letterSpacing = '0px'; V.drawText(g, { top: '', headline: 'Predictable is beatable.', red: 'beatable.' }, tl0 - 0.45, true); g.restore(); } },
       fg(g) {   // the beat dots (screen space, under the Reactive's label): one, two… three turns red as the Unreadable moves
         if (amb < 0.05) return;
         edges(g, 0.3 + 0.1 * ease.inOut(seg(tl, 0, sc.dur)));
@@ -132,7 +133,7 @@
         { const h = V.figPoint(B, 'hB'); V.glass && V.glass(g, h); }
         trigger(g, A, on(tl, 0.2, 0.2) * (1 - ease.inOut(seg(tl, ONE - 0.1, ONE + 0.1))));
         if (down < 1 && tl > COUNT - 0.25) countCard(g, B, tl, COUNT, (1 - down) * on(tl, COUNT - 0.25, 0.2));
-        if (boom) V.jagged(g, 360 + 60 * lunge, 720, 220, 66, 'SAY IT TO MY FACE!', { size: 34, scale: V.pop(tl - ONE - 0.05), seed: 8, shake: 6, rot: -0.03 });
+        if (boom) V.jagged(g, 360 + 60 * lunge, 830, 220, 66, 'SAY IT TO MY FACE!', { size: 34, scale: V.pop(tl - ONE - 0.05), seed: 8, shake: 6, rot: -0.03 });
       } };
   };
 
