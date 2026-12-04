@@ -137,7 +137,7 @@
       }
       g.restore();
     }
-    if (ep.narration) V.drawNarration(g, t); else V.drawText(g, sc, tl, sc.start > 0);
+    if (ep.narration) V.drawNarration(g, t); else if (sc.headline || sc.top) V.drawText(g, sc, tl, sc.start > 0);   // a scene with no text draws none
     if (ep.captions && !sc.noCaption) V.drawCaptions(g, t);   // scene-authored caption cards (instant line pop + spoken-word highlights)
     if (st.overlay) st.overlay(g);
     drawTransition(g, t);
