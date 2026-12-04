@@ -152,5 +152,6 @@ window.I18N_PACK={lang:"es",t:{
 397:"Ambos, como un solo programa. La parte 1 te da las reglas. Las partes 2 y 3 entrenan cómo lees a la gente y manejas la presión. La parte 4 entrena tu cuerpo a la vez. Es superación personal, no terapia.",
 398:"Lo que te cuesta",399:"Tu tiempo, tus planes, tu respeto. Regalados, un sí tras otro.",400:"Cada oportunidad que repasaste en tu cabeza en vez de aprovecharla. No vuelven.",401:"Peleas que no necesitabas. Y gente que ya sabe exactamente qué botón apretar.",402:"Otro año de lunes. El tipo que planeas ser sigue siendo un plan.",403:"Ves venir el chantaje de culpa y dices que no sin dar explicaciones. Tu sí empieza a valer algo.",404:"Dejas de darle vueltas y empiezas a decidir. Cabeza clara, movimientos rápidos y dormir por la noche.",405:"Mantienes la calma cuando te presionan. El fuego sigue siendo tuyo, y nadie puede usarlo en tu contra.",406:"Apareces aunque la motivación no lo haga. Y en la semana 12 tienes los números que lo demuestran.",
 407:"Ahora sabes lo que eres.",408:"Saberlo no lo cambia.",409:"Yo tampoco nací ilegible. Me lo enseñó el boxeo. Esto es todo lo que funcionó.",410:"Muéstrame cómo",
-411:"Ya tienes tu resultado. Hay más.",412:"Ir más a fondo"
+411:"Ya tienes tu resultado. Hay más.",412:"Ir más a fondo",
+413:"· el ego, el miedo y la compostura de un luchador"
 }};
