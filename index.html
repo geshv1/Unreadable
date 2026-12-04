@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=14"></script>
+<script src="i18n.js?v=15"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -339,7 +339,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 #bv .yt .buybox .pwi{display:inline-block;margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(26px,6.6vw,32px);line-height:1.1;color:var(--ink);padding:0 4px;background:linear-gradient(transparent 58%,rgba(196,50,63,.42) 58%,rgba(196,50,63,.42) 92%,transparent 92%)}
 #bv .yt .buybox .pwi + .btn{margin-top:18px}
 #bv .yt .buybox{margin-top:28px;padding:30px 22px 24px;border:1px solid #1c1c21;border-radius:22px;background:linear-gradient(180deg,#0c0c0f,#08080a);box-shadow:0 40px 90px -50px var(--glow);text-align:center}
-#bv .yt .buybox .sub{font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+#bv .yt .morecue{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0;padding:6px 0;background:none;border:0;font:inherit;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bv .yt .morecue i{font-style:normal;font-size:15px;letter-spacing:0;animation:cue 1.6s ease-in-out infinite}
+#bv .yt #youMore{scroll-margin-top:150px}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){#bv .yt .morecue i{animation:none}}
 #bv .yt .buybox h3{font-size:clamp(32px,8.2vw,48px);line-height:1.05;margin:10px 0 22px}
 #bv .yt .buybox .pw{justify-content:center}
 #bv .yt .buybox .bridge{margin:-6px auto 26px;max-width:400px}
@@ -640,6 +644,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     <div class="eyebrow"><b>Your result</b> · 10 answers</div>
     <h2 class="cap" id="youCap" tabindex="-1"><span class="pre" id="youPre">You're a</span><span class="name r" id="youName"></span></h2>
     <p class="tag" id="youTag"></p>
+    <button class="morecue" id="youMoreCue" type="button"><span>There's more</span> <i aria-hidden="true">↓</i></button>
     <ul class="read" aria-label="Your analysis">
       <li><b>Strength</b><span id="youStr"></span></li>
       <li><b>Weakness</b><span id="youWeak"></span></li>
@@ -649,8 +654,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     </ul>
     <p class="sting" id="youSting"></p>
     <!-- Right under the result: what else is in the book, then the checkout. No second page. -->
-    <div class="buybox">
-      <div class="sub">You got your result. There's more.</div>
+    <div class="buybox" id="youMore">
       <h3 id="youFixHead"></h3>
       <ul class="checks">
         <li><span><b>The Code</b> · five rules for the days motivation is gone</span></li>
@@ -1363,6 +1367,8 @@ function go(url, push){
   if (book && window.gcCount) gcCount("book-open", "Book section opened");
 }
 window.siteGo = go;
+// "There's more ↓" under the result: scroll down to the book box
+$("youMoreCue").addEventListener("click", () => $("youMore").scrollIntoView({ behavior: "smooth", block: "start" }));
 
 // Catch clicks on links to this page before router.js does
 document.addEventListener("click", e => {

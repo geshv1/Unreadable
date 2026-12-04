@@ -151,7 +151,7 @@ window.I18N_PACK={lang:"fr",t:{
 394:"· Quatre parties",395:"Règles",396:"Cinq règles que je suis, chacune avec la vraie histoire derrière. Lis-en une par jour, puis signe les tiennes.",
 397:"Les deux, en un seul programme. La partie 1 te donne les règles. Les parties 2 et 3 t'apprennent à lire les gens et à gérer la pression. La partie 4 entraîne ton corps en parallèle. C'est du développement personnel, pas une thérapie.",
 398:"Ce que ça te coûte",399:"Ton temps, tes projets, ton respect. Donnés un oui après l'autre.",400:"Chaque chance que tu as rejouée dans ta tête au lieu de la saisir. Elles ne reviennent pas.",401:"Des combats dont tu n'avais pas besoin. Et des gens qui savent maintenant exactement sur quel bouton appuyer.",402:"Encore une année de lundis. Le gars que tu prévois de devenir reste un projet.",403:"Tu vois venir le chantage à la culpabilité et tu dis non sans te justifier. Ton oui recommence à compter.",404:"Tu arrêtes de ruminer et tu commences à décider. Tête claire, gestes plus rapides, et des nuits de sommeil.",405:"Tu restes calme quand ils poussent. Le feu reste à toi, et personne ne peut s'en servir contre toi.",406:"Tu es là même quand la motivation ne l'est pas. Et en semaine 12, tu as les chiffres pour le prouver.",
-407:"Maintenant, tu sais ce que tu es.",408:"Le savoir ne change rien.",409:"Je ne suis pas né illisible non plus. La boxe me l'a appris. Voici tout ce qui a marché.",410:"Montre-moi comment",
+407:"Maintenant, tu sais ce que tu es.",408:"Le savoir ne change rien.",409:"Je ne suis pas né illisible non plus. La boxe me l'a appris. Voici tout ce qui a marché.",410:"Il y a plus",
 411:"Tu as ton résultat. Il y a plus.",412:"Aller plus loin",
 413:"· l'ego, la peur et le sang-froid d'un combattant"
 }};
