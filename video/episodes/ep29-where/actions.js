@@ -91,7 +91,6 @@
       },
       fg(g) {   // the beat dots (screen space, under the Reactive's label): one, two… three turns red as the Unreadable moves
         if (amb < 0.05) return;
-        { const la = ease.inOut(seg(tl0, 0.4, 0.7)); g.save(); g.globalAlpha = la; V.drawLabels(g, V.cam.z, V.cam.px, null, V.ep.labelY, V.ep.labelNames); g.restore(); }
         edges(g, 0.3 + 0.1 * ease.inOut(seg(tl, 0, sc.dur)));
       },
       overlay(g) { if (tl0 > 0.3) { g.save(); g.letterSpacing = '0px'; V.drawText(g, { top: '', headline: "They didn't beat him. They read him.", red: 'read' }, tl0 - 0.3, true); g.restore(); } },
