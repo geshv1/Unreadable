@@ -199,22 +199,51 @@
       fg: (g) => edges(g, 0.35 + 0.15 * push) };
   };
 
+  // ─────────── RULE III (3.4 s) — a quiet café. From above, two fishing lines drop a red heart-shaped bait in front of each man (approval,
+  // a like, a "you up?"). The Reactive reaches for his at once — the line snaps taut and drags him off balance, up on his toes, out of frame
+  // side. The Unreadable glances at his, once, and goes back to his coffee; it hangs, sways, and is reeled up empty.
+  const land = (u) => { u = V.clamp(u); return u < 0.62 ? ease.in(u / 0.62) : 1 - 0.07 * Math.sin((u - 0.62) / 0.38 * Math.PI) * (1 - u) / 0.38; };
+  function bait(g, x, top, y, sway, k, taut) {
+    g.save(); g.strokeStyle = taut ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.45)'; g.lineWidth = taut ? 2.5 : 1.6; g.beginPath(); g.moveTo(x, top);
+    g.quadraticCurveTo(x + sway * 0.5, (top + y) / 2, x + sway, y - 30); g.stroke();
+    g.translate(x + sway, y); g.scale(k, k); g.strokeStyle = '#c9ccd4'; g.lineWidth = 4; g.beginPath(); g.arc(0, -16, 12, Math.PI * 0.1, Math.PI * 1.05); g.stroke();
+    g.fillStyle = RED; g.beginPath(); g.moveTo(0, 26); g.bezierCurveTo(-34, 2, -20, -26, 0, -8); g.bezierCurveTo(20, -26, 34, 2, 0, 26); g.fill(); g.restore();
+  }
+  V.actions.p_bait = function (tl) {
+    const DROP = 0.25, GRAB = 1.15, YANK = 1.3, LIFT = 2.0;
+    const drop = land(seg(tl, DROP, DROP + 0.5)), yank = ease.in(seg(tl, YANK, YANK + 0.6)), lift = ease.in(seg(tl, LIFT, LIFT + 0.8));
+    const reach = ease.out(seg(tl, 0.75, GRAB));
+    const rPose = tl < YANK ? V.lerpPose(PO.stand, Object.assign({}, PO.stand, { hF: [30, -128], C: [4, -90], hd: [3, -3] }), reach) : Object.assign({}, PO.stand, { hF: [26, -134], hB: [-12, -110], C: [-6, -92], fF: [4, -16], fB: [-14, -5], hd: [-4, -3] });
+    const r = V.R({ x: RX - 30 - 180 * yank, y: F - 30 * yank, pose: alive(rPose, tl), expr: tl < GRAB ? 'grin' : tl < YANK + 0.1 ? 'shock' : 'fear', rot: -0.12 * yank });
+    const glance = Math.sin(seg(tl, 0.8, 1.5) * Math.PI);
+    const sp = Object.assign({}, PO.stand); if (glance > 0) sp.hd = [(sp.hd || [0, 0])[0] + 2 * glance, (sp.hd || [0, 0])[1] - 3 * glance];
+    const s = V.St({ x: SX + 40, face: -1, pose: alive(sp, tl, 1), expr: tl > 1.6 ? 'assured' : 'focus' });
+    return { figs: [r, s],
+      back(g) { g.save(); g.fillStyle = '#17181e'; g.fillRect(SX - 120, F - 250, 220, 14); g.fillStyle = '#2a2c35'; g.fillRect(SX - 20, F - 236, 12, 236); g.fillRect(SX - 70, F - 6, 112, 6); g.restore(); },
+      front(g) {
+        const sw = Math.sin(tl * 2.2) * 14;
+        if (tl < YANK) { const h = V.figPoint(r, 'hF'); bait(g, RX - 20, -200, V.lerp(-120, 1010, drop), sw * (1 - reach), 1, false); }
+        else { const h = V.figPoint(r, 'hF'); g.save(); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(RX - 260, -200); g.lineTo(h[0], h[1]); g.stroke(); g.restore(); bait(g, h[0], h[1] - 1, h[1] + 20, 0, 1, true); }
+        bait(g, SX + 140, -200, V.lerp(-120, 1010, drop) - 900 * lift, sw, 1, false);
+      } };
+  };
+
   // ─────────── THE SERIES LAYER — a fight-broadcast scoreboard over rounds 1–3: TIMES READ. The Reactive's count ticks up each time someone
   // reads him (the tap, the countdown); the Unreadable's stays at 0 — on round 3 the attempt hits it and it holds.
-  const EV = { r1: 1.92, r2: 5.5, u3: 9.65 };   // absolute times (approx. scene starts + beats)
+  const EV = { r1: 1.92, r2: 4.9, u3: 8.25, r3: 11.7 };   // absolute times (approx. scene starts + beats)
   function board(g, t, id, a) {
-    const rN = (t > EV.r1 ? 1 : 0) + (t > EV.r2 ? 1 : 0), round = id === 'hook' ? 'ROUND 1 · THE FEINT' : id === 'him' ? 'ROUND 2 · THE TRIGGER' : 'ROUND 3 · THE SAME TRIGGER';
+    const rN = (t > EV.r1 ? 1 : 0) + (t > EV.r2 ? 1 : 0) + (t > EV.r3 ? 1 : 0), round = id === 'him' ? 'ROUND 2 · X' : id === 'unread' ? 'ROUND 3 · X' : 'ROUND 4 · X';
     const bump = (te) => (t > te && t < te + 0.35 ? 1 + 0.35 * Math.sin((t - te) / 0.35 * Math.PI) : 1);
     g.save(); g.globalAlpha = a; g.translate(540, 300); g.scale(0.96, 0.96);
     g.fillStyle = 'rgba(10,10,14,0.88)'; V.roundRect(g, -360, -40, 720, 80, 14); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 2; g.stroke();
     g.fillStyle = '#C8363F'; V.roundRect(g, -360, -40, 250, 80, 14); g.fill(); g.fillStyle = '#E9E7E2'; V.roundRect(g, 110, -40, 250, 80, 14); g.fill();
     text(g, 'REACTIVE', -235, -16, 20, '#fff', { ls: '4px' }); text(g, 'UNREADABLE', 235, -16, 20, '#121318', { ls: '4px' });
-    g.save(); g.translate(-235, 16); const k1 = Math.max(bump(EV.r1), bump(EV.r2)); g.scale(k1, k1); text(g, String(rN), 0, 0, 40, '#fff'); g.restore();
+    g.save(); g.translate(-235, 16); const k1 = Math.max(bump(EV.r1), bump(EV.r2), bump(EV.r3)); g.scale(k1, k1); text(g, String(rN), 0, 0, 40, '#fff'); g.restore();
     g.save(); g.translate(235, 16); const hold = t > EV.u3 && t < EV.u3 + 0.5 ? Math.sin((t - EV.u3) * 40) * 3 : 0; text(g, '0', hold, 0, 40, '#121318'); g.restore();
     text(g, 'TIMES READ', 0, -10, 16, '#9a9da7', { ls: '5px' }); text(g, round.split(' · ')[0], 0, 16, 24, '#F1EFEA', { ls: '4px' });
     g.restore();
   }
-  for (const k of ['p_countR', 'p_countU']) { const f = V.actions[k]; V.actions[k] = function (tl, sc) {
+  for (const k of ['p_countR', 'p_countU', 'p_bait']) { const f = V.actions[k]; V.actions[k] = function (tl, sc) {
     const o = f(tl, sc), ov = o.overlay, a = sc.id === 'hook' ? ease.out(seg(tl, 0.45, 0.75)) : 1;
     o.overlay = (g) => { if (ov) ov(g); board(g, tl + sc.start, sc.id, a); }; return o; }; }
 })();

@@ -1,14 +1,16 @@
-where-to-hit — sound-effect cues (12)
+where-to-hit — sound-effect cues (14)
 
   0.12s  frame   4  stage_light  -9.0 dB  red projector
   0.32s  frame  10  stage_light  -9.0 dB  white projector
   0.50s  frame  15  bell        -17.0 dB  the ring bell, one strike
   1.84s  frame  55  punch       -16.0 dB  two-finger tap
   2.30s  frame  69  bump         -7.0 dB  he sits down hard
-  3.80s  frame 114  sub_hit     -12.0 dB  cut
-  5.50s  frame 165  sub_hit      -7.0 dB  he explodes
-  5.54s  frame 166  bump        -13.0 dB  the lunge
-  8.00s  frame 240  ember       -20.0 dB  rain on the street
-  8.00s  frame 240  sub_hit     -12.0 dB  cut
-  9.68s  frame 290  tick        -16.0 dB  "1" — nothing. One clock tick in the silence
- 10.90s  frame 327  bump        -17.0 dB  he steps in
+  3.20s  frame  96  sub_hit     -12.0 dB  cut
+  4.90s  frame 147  sub_hit      -7.0 dB  he explodes
+  4.94s  frame 148  bump        -13.0 dB  the lunge
+  6.60s  frame 198  ember       -20.0 dB  rain on the street
+  6.60s  frame 198  sub_hit     -12.0 dB  cut
+  8.28s  frame 248  tick        -16.0 dB  "1" — nothing. One clock tick in the silence
+  9.50s  frame 285  bump        -17.0 dB  he steps in
+ 10.40s  frame 312  sub_hit     -12.0 dB  cut
+ 11.65s  frame 350  yank        -12.0 dB  the line snaps taut, he is pulled

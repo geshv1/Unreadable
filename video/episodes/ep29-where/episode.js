@@ -16,10 +16,11 @@ V.EPISODE = {
   transition: { type: 'cut' },
   assets: { cover: 'assets/cover-unreadable.jpg' },
   scenes: [
-    { id: 'hook', dur: 3.8, set: 'ring', action: 'p_hook', labels: false, top: '', headline: '', fadeOut: 0.18 },
-    { id: 'him', dur: 4.2, set: 'club', action: 'p_countR', top: 'RULE I', headline: 'A trigger is a clock.', red: 'clock.', sub: 'Pull it, and they know when you go off.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
-    { id: 'unread', dur: 4.6, set: 'rainstreet', action: 'p_countU', top: 'RULE II', headline: 'Calm has no clock.', red: 'clock.', sub: 'No trigger to pull. No timing to read.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
-    { id: 'cta', dur: 6.0, set: 'stage', action: 'p_cta', top: 'SAME AGE. SAME CITY.', headline: 'Which one are you?', red: 'you?', sub: 'Find out now — free quiz in bio.', labels: true, fadeIn: 0.18, blackHold: 0.12 },
+    { id: 'hook', dur: 3.2, set: 'ring', action: 'p_hook', labels: false, top: '', headline: '', fadeOut: 0.18 },
+    { id: 'him', dur: 3.4, set: 'club', action: 'p_countR', top: 'RULE I', headline: 'A trigger is a clock.', red: 'clock.', sub: 'Pull it, and they know when you go off.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
+    { id: 'unread', dur: 3.8, set: 'rainstreet', action: 'p_countU', top: 'RULE II', headline: 'Calm has no clock.', red: 'clock.', sub: 'No trigger to pull. No timing to read.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
+    { id: 'bait', dur: 3.4, set: 'cafe', action: 'p_bait', top: 'RULE III', headline: 'Need is the hook.', red: 'hook.', sub: 'Want less, and they hold less over you.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
+    { id: 'cta', dur: 4.5, set: 'stage', action: 'p_cta', top: 'SAME AGE. SAME CITY.', headline: 'Which one are you?', red: 'you?', sub: 'Find out now — free quiz in bio.', labels: true, fadeIn: 0.18, blackHold: 0.12 },
   ],
   // sound: one distinct sound per object / animation (variety, nothing repeated for its own sake); the CTA stays silent
   sfx: [
@@ -31,9 +32,11 @@ V.EPISODE = {
     { scene: 'him', at: 0.0, id: 'sub_hit', gain: -12, args: { seed: 50 }, note: 'cut' },
     { scene: 'him', at: 1.7, id: 'sub_hit', gain: -7, args: { seed: 51, f0: 70, f1: 40, body: 0.6 }, note: 'he explodes' },
     { scene: 'him', at: 1.74, id: 'bump', gain: -13, args: { seed: 76, heavy: 0.8 }, note: 'the lunge' },
-    { scene: 'unread', at: 0.0, id: 'ember', gain: -20, args: { seed: 31, d: 4.6, density: 60, hiss: 0.35 }, note: 'rain on the street' },
+    { scene: 'unread', at: 0.0, id: 'ember', gain: -20, args: { seed: 31, d: 3.8, density: 60, hiss: 0.35 }, note: 'rain on the street' },
     { scene: 'unread', at: 0.0, id: 'sub_hit', gain: -12, args: { seed: 52 }, note: 'cut' },
     { scene: 'unread', at: 1.68, id: 'tick', gain: -16, args: { seed: 15 }, note: '"1" — nothing. One clock tick in the silence' },
     { scene: 'unread', at: 2.9, id: 'bump', gain: -17, args: { seed: 87, heavy: 0.5 }, note: 'he steps in' },
+    { scene: 'bait', at: 0.0, id: 'sub_hit', gain: -12, args: { seed: 57 }, note: 'cut' },
+    { scene: 'bait', at: 1.25, id: 'yank', gain: -12, args: { seed: 6, pan: -0.3 }, note: 'the line snaps taut, he is pulled' },
   ],
 };
