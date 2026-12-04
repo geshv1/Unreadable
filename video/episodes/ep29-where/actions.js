@@ -168,13 +168,18 @@
     g.strokeStyle = 'rgba(255,255,255,0.28)'; g.lineWidth = 3; g.stroke();
     const ttl = (s2, x2, y2, sz, col, o = {}) => { g.save(); g.font = `${o.w || 700} ${sz}px ${o.f || V.FONT.sans}`; g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; if (o.ls) g.letterSpacing = o.ls; g.fillText(s2, x2, y2); g.restore(); };
     g.fillStyle = '#C8363F'; V.roundRect(g, -W / 2 + 26, -H / 2 - 26, 112, 50, 25); g.fill(); ttl('FREE', -W / 2 + 46, -H / 2 - 1, 24, '#fff', { ls: '4px' });
-    ttl('YOUR RESULT · 10 ANSWERS', -W / 2 + 30, -H / 2 + 52, 14, '#C8363F', { ls: '3px' });
+    g.save(); g.filter = 'blur(3px)'; ttl('YOUR RESULT · 10 ANSWERS', -W / 2 + 30, -H / 2 + 52, 14, '#C8363F', { ls: '3px' });
+    g.restore();
     ttl("You're a", -W / 2 + 30, -H / 2 + 100, 30, '#E8EAEE', { f: V.FONT.serif, w: 'italic 500' });
     ttl('Hothead.', -W / 2 + 28, -H / 2 + 160, 70, '#D9424B', { f: V.FONT.serif, w: 'italic 600' });
+    g.save(); g.filter = 'blur(3px)';
     ttl('Strong. And easy to control.', -W / 2 + 30, -H / 2 + 222, 25, '#E8EAEE', { f: V.FONT.serif, w: 'italic 500' });
+    g.restore();
+    g.save(); g.filter = 'blur(5px)';   // the details stay a teaser: only the type reads
     const rows = [['WEAKNESS', 'Whoever makes you angry', 'controls you.'], ['USED ON YOU', 'Provocation. One comment', 'and you bite.'], ['POTENTIAL', 'Add control, and nobody', 'can rattle you.']];
     rows.forEach(([a, b, c], i) => { const ry = -H / 2 + 280 + i * 88; g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(-W / 2 + 24, ry - 18, W - 48, 1.5);
       ttl(a, -W / 2 + 30, ry + 22, 13, i === 1 ? '#C8363F' : '#9a9da7', { ls: '3px' }); ttl(b, -W / 2 + 150, ry + 10, 19, '#E8EAEE', { w: 500 }); ttl(c, -W / 2 + 150, ry + 36, 19, '#E8EAEE', { w: 500 }); });
+    g.restore();
     g.restore();
   }
   V.actions.p_cta = function (tl) {
