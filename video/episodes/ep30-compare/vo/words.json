@@ -1,0 +1,323 @@
+{
+"words": [
+{
+"text": "You're",
+"type": "word",
+"start": 0.08,
+"end": 0.26
+},
+{
+"text": "not",
+"type": "word",
+"start": 0.3,
+"end": 0.4
+},
+{
+"text": "behind.",
+"type": "word",
+"start": 0.481,
+"end": 0.921
+},
+{
+"text": "You're",
+"type": "word",
+"start": 1.462,
+"end": 1.622
+},
+{
+"text": "comparing.",
+"type": "word",
+"start": 1.642,
+"end": 2.182
+},
+{
+"text": "His",
+"type": "word",
+"start": 2.863,
+"end": 3.023
+},
+{
+"text": "car.",
+"type": "word",
+"start": 3.103,
+"end": 3.404
+},
+{
+"text": "His",
+"type": "word",
+"start": 3.884,
+"end": 4.024
+},
+{
+"text": "body.",
+"type": "word",
+"start": 4.144,
+"end": 4.445
+},
+{
+"text": "His",
+"type": "word",
+"start": 4.985,
+"end": 5.126
+},
+{
+"text": "girl.",
+"type": "word",
+"start": 5.226,
+"end": 5.526
+},
+{
+"text": "His",
+"type": "word",
+"start": 6.107,
+"end": 6.227
+},
+{
+"text": "whole",
+"type": "word",
+"start": 6.327,
+"end": 6.567
+},
+{
+"text": "life.",
+"type": "word",
+"start": 6.647,
+"end": 6.907
+},
+{
+"text": "You're",
+"type": "word",
+"start": 7.648,
+"end": 7.828
+},
+{
+"text": "measuring",
+"type": "word",
+"start": 7.889,
+"end": 8.249
+},
+{
+"text": "your",
+"type": "word",
+"start": 8.309,
+"end": 8.449
+},
+{
+"text": "entire",
+"type": "word",
+"start": 8.509,
+"end": 8.97
+},
+{
+"text": "life",
+"type": "word",
+"start": 9.07,
+"end": 9.29
+},
+{
+"text": "against",
+"type": "word",
+"start": 9.39,
+"end": 9.65
+},
+{
+"text": "his",
+"type": "word",
+"start": 9.731,
+"end": 9.851
+},
+{
+"text": "best",
+"type": "word",
+"start": 9.991,
+"end": 10.191
+},
+{
+"text": "fifteen",
+"type": "word",
+"start": 10.271,
+"end": 10.632
+},
+{
+"text": "seconds.",
+"type": "word",
+"start": 10.732,
+"end": 11.112
+},
+{
+"text": "Nobody",
+"type": "word",
+"start": 11.913,
+"end": 12.213
+},
+{
+"text": "posts",
+"type": "word",
+"start": 12.313,
+"end": 12.574
+},
+{
+"text": "the",
+"type": "word",
+"start": 12.654,
+"end": 12.734
+},
+{
+"text": "debt.",
+"type": "word",
+"start": 12.794,
+"end": 13.014
+},
+{
+"text": "The",
+"type": "word",
+"start": 13.495,
+"end": 13.575
+},
+{
+"text": "doubt.",
+"type": "word",
+"start": 13.655,
+"end": 13.935
+},
+{
+"text": "The",
+"type": "word",
+"start": 14.456,
+"end": 14.536
+},
+{
+"text": "three",
+"type": "word",
+"start": 14.616,
+"end": 14.856
+},
+{
+"text": "a.m.",
+"type": "word",
+"start": 14.916,
+"end": 15.196
+},
+{
+"text": "Run",
+"type": "word",
+"start": 15.957,
+"end": 16.097
+},
+{
+"text": "your",
+"type": "word",
+"start": 16.178,
+"end": 16.318
+},
+{
+"text": "own",
+"type": "word",
+"start": 16.398,
+"end": 16.498
+},
+{
+"text": "race.",
+"type": "word",
+"start": 16.598,
+"end": 16.838
+},
+{
+"text": "Nobody",
+"type": "word",
+"start": 17.419,
+"end": 17.699
+},
+{
+"text": "else",
+"type": "word",
+"start": 17.799,
+"end": 17.939
+},
+{
+"text": "knows",
+"type": "word",
+"start": 18.04,
+"end": 18.2
+},
+{
+"text": "your",
+"type": "word",
+"start": 18.24,
+"end": 18.34
+},
+{
+"text": "distance.",
+"type": "word",
+"start": 18.38,
+"end": 18.74
+},
+{
+"text": "Which",
+"type": "word",
+"start": 19.341,
+"end": 19.501
+},
+{
+"text": "one",
+"type": "word",
+"start": 19.581,
+"end": 19.661
+},
+{
+"text": "are",
+"type": "word",
+"start": 19.681,
+"end": 19.761
+},
+{
+"text": "you?",
+"type": "word",
+"start": 19.801,
+"end": 19.902
+},
+{
+"text": "Take",
+"type": "word",
+"start": 20.542,
+"end": 20.702
+},
+{
+"text": "the",
+"type": "word",
+"start": 20.742,
+"end": 20.823
+},
+{
+"text": "free",
+"type": "word",
+"start": 20.883,
+"end": 21.043
+},
+{
+"text": "quiz",
+"type": "word",
+"start": 21.103,
+"end": 21.323
+},
+{
+"text": "in",
+"type": "word",
+"start": 21.383,
+"end": 21.423
+},
+{
+"text": "my",
+"type": "word",
+"start": 21.503,
+"end": 21.563
+},
+{
+"text": "bio.",
+"type": "word",
+"start": 21.643,
+"end": 21.884
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}
