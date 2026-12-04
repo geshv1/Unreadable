@@ -17,7 +17,12 @@
   }
 
   const on = (tl, t, d = 0.22) => V.pop(tl - t, d);
-  const host = (tl, sc, o) => Object.assign({ kind: 'steady', front: true, jacked: true, x: 540, s: 1.0, beamW: 1.1, beam: 0.55 }, V.narratorLife(tl + sc.start), o);
+  const host = (tl, sc, o) => { const t = tl + sc.start, life = V.narratorLife(t);
+    life.look = [0.18 * Math.sin(t * 0.6), 0.08 * Math.sin(t * 0.45 + 1)];            // eyes drift, never jump
+    life.nod = 0.5 * Math.sin(t * 1.7) + 0.35 * Math.sin(t * 0.9 + 0.5);               // a calm head motion, not driven by every syllable
+    life.headTilt = 0.03 * Math.sin(t * 0.8);
+    life.sway = 1.2 * Math.sin(t * 0.7); life.breath = 0.6 + 0.6 * Math.sin(t * 1.9);
+    return Object.assign({ kind: 'steady', front: true, jacked: true, x: 540, s: 1.0, beamW: 1.1, beam: 0.55 }, life, o); };
   const land = (u) => { u = V.clamp(u); return u < 0.7 ? ease.in(u / 0.7) : 1 + 0.06 * Math.sin((u - 0.7) / 0.3 * Math.PI) * (1 - u) / 0.3; };   // falls with weight, tiny settle
   function sky(g, top, bot) { const gr = g.createLinearGradient(0, -400, 0, F); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(-600, -600, 2300, F + 600); }
   function gait(base, ph, A = 9) {   // planted-feet walk cycle (Ep. 17)
@@ -57,7 +62,7 @@
   V.actions.c_hook = function (tl, sc) {
     const CO = wordAt(sc, 'comparing'), lit = V.clamp((tl - 0.06) / 0.05);
     const z = tl < 0.06 ? 0.72 : V.lerp(0.72, 1.12, ease.out(seg(tl, 0.06, 0.34))) + 0.03 * ease.inOut(seg(tl, 0.34, sc.dur));
-    const n = host(tl, sc, { s: 1.0, beam: 0.55 * lit, gesture: V.frontGesture(tl, [[0, 'hold'], [CO - 0.3, 'explain']]), smile: false, firm: true });
+    const n = host(tl, sc, { s: 1.0, beam: 0.55 * lit, gesture: V.frontGesture(tl, [[0, 'idle'], [CO - 0.45, 'lowPalm']]), smile: false, firm: true });
     return { figs: lit > 0 ? [n] : [], cam: { z, y: -30 },
       back(g) { sky(g, '#07080c', '#13151c'); },
       front(g) {
@@ -66,7 +71,7 @@
           text(g, lab, -360, y, 22, '#C9CBD3', { ls: '4px' }); };
         bar(0, 'HIM', 0.86, '#E8EAEE'); bar(64, 'YOU', 0.3 + 0.02 * Math.sin(tl * 3), RED);
         if (tl > CO) { const u = ease.out(seg(tl, CO, CO + 0.3)); g.strokeStyle = `rgba(242,193,78,${u})`; g.lineWidth = 3; g.setLineDash([10, 8]); V.roundRect(g, -310, -26, 620, 52, 20); g.stroke(); g.setLineDash([]);
-          text(g, 'HIS HIGHLIGHTS', 0, 118, 22, GOLD, { ls: '6px', alpha: u }); }
+          text(g, 'his highlights', 0, 120, 40, GOLD, { font: V.FONT.serif, weight: 'italic 500', alpha: u }); }
         g.restore();
       } };
   };
@@ -75,7 +80,7 @@
   // of him (car, physique, couple, party), likes racing up; on "life" all four fan out like a hand of cards.
   V.actions.c_posts = function (tl, sc) {
     const T = [wordAt(sc, 'car'), wordAt(sc, 'body'), wordAt(sc, 'girl'), wordAt(sc, 'life')], fan = ease.out(seg(tl, T[3], T[3] + 0.4));
-    const n = host(tl, sc, { s: 0.95, gesture: V.frontGesture(tl, [[0, 'hold']]), smile: false, look: [0.2, 0.4] });
+    const n = host(tl, sc, { s: 0.95, gesture: V.frontGesture(tl, [[0, 'hold']]), smile: false });
     const pics = ['car', 'body', 'girl', 'life'], L = [48200, 31700, 92400, 128000];
     return { figs: [n],
       back(g) { sky(g, '#0b0a10', '#17131c'); },
@@ -89,7 +94,7 @@
   // film strip of his whole year piles onto the left pan; on "fifteen seconds" one bright 0:15 clip lands on the right — and outweighs it.
   V.actions.c_fifteen = function (tl, sc) {
     const EN = wordAt(sc, 'entire'), FI = wordAt(sc, 'fifteen'), tip = ease.out(seg(tl, FI + 0.1, FI + 0.55)), wob = tl > FI + 0.55 ? 0.03 * Math.sin((tl - FI - 0.55) * 12) * Math.exp(-(tl - FI - 0.55) * 4) : 0;
-    const n = host(tl, sc, { x: 230, s: 0.85, gesture: V.frontGesture(tl, [[0, 'idle'], [FI - 0.3, 'palms']]), smile: false, firm: true });
+    const n = host(tl, sc, { x: 230, s: 0.85, gesture: V.frontGesture(tl, [[0, 'idle'], [FI - 0.5, 'lowPalm']]), smile: false, firm: true });
     const ang = -0.06 * (1 - tip) + 0.26 * tip + wob;   // + = right pan goes down
     return { figs: [n],
       back(g) { sky(g, '#08090e', '#12141b'); },
@@ -142,19 +147,19 @@
         g.save(); for (const [x0, a] of [[60, dim], [380, 1], [700, 1], [1020, dim]]) { g.strokeStyle = `rgba(230,232,240,${0.6 * a})`; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, F + 300); g.lineTo(V.lerp(x0, vp[0], 0.94), vp[1]); g.stroke(); }
         g.fillStyle = `rgba(229,33,43,${0.12 * dim})`; g.beginPath(); g.moveTo(60, F + 300); g.lineTo(380, F + 300); g.lineTo(vp[0] - 10, vp[1]); g.lineTo(vp[0] - 30, vp[1]); g.closePath(); g.fill();
         g.beginPath(); g.moveTo(700, F + 300); g.lineTo(1020, F + 300); g.lineTo(vp[0] + 30, vp[1]); g.lineTo(vp[0] + 10, vp[1]); g.closePath(); g.fill();
-        if (far > 0) { g.strokeStyle = `rgba(242,193,78,${far})`; g.lineWidth = 4; g.beginPath(); g.moveTo(vp[0] - 18, vp[1] + 18); g.lineTo(vp[0] + 18, vp[1] + 18); g.stroke(); text(g, 'YOURS', vp[0], vp[1] - 6, 16, GOLD, { ls: '5px', alpha: far }); }
+        if (far > 0) { g.strokeStyle = `rgba(242,193,78,${far})`; g.lineWidth = 4; g.beginPath(); g.moveTo(vp[0] - 18, vp[1] + 18); g.lineTo(vp[0] + 18, vp[1] + 18); g.stroke(); text(g, 'yours', vp[0], vp[1] - 10, 30, GOLD, { font: V.FONT.serif, weight: 'italic 600', alpha: far }); }
         g.restore();
-        const k = on(tl, RA - 0.1, 0.2); if (k > 0) text(g, 'LANE 1 OF 1', 540, F + 70, 20, '#9a9da7', { ls: '6px', alpha: Math.min(1, k) * (0.4 + 0.6 * (1 - dim)) }); },
+        const k = on(tl, RA - 0.1, 0.2); if (k > 0) text(g, 'Lane 1 of 1', 540, F + 70, 40, '#C9CBD3', { font: V.FONT.serif, weight: 'italic 500', alpha: Math.min(1, k) * (0.4 + 0.6 * (1 - dim)) }); },
     };
   };
 
   // ─────────── 6 · CTA "Which one are you? Take the free quiz in my bio." — the narrator in his light, the caption carries it; on "you" he
   // points at the lens, then settles, arms folded. A small line: Find out now — free quiz in bio.
   V.actions.c_cta = function (tl, sc) {
-    const YO = wordAt(sc, 'you'), point = V.clamp((tl - YO + 0.2) / 0.2) * (1 - V.clamp((tl - YO - 0.9) / 0.25));
-    const n = host(tl, sc, { s: 1.0, gesture: V.frontGesture(tl, [[0, 'idle'], [YO - 0.25, 'point'], [YO + 0.9, 'fold']]), point, smile: false, firm: true });
+    const YO = wordAt(sc, 'you');
+    const n = host(tl, sc, { s: 1.0, gesture: V.frontGesture(tl, [[0, 'idle'], [YO - 0.1, 'fold']]), smile: false, firm: true });
     return { figs: [n], cam: { z: 1 + 0.05 * ease.inOut(seg(tl, 0, sc.dur)) },
       back(g) { sky(g, '#07080c', '#12141b'); },
-      overlay(g) { text(g, 'FIND OUT NOW — FREE QUIZ IN BIO', 540, 1560, 24, '#C9CBD3', { ls: '6px', alpha: ease.out(seg(tl, YO + 0.6, YO + 1.0)) }); } };
+      overlay(g) { text(g, 'Find out now — free quiz in bio.', 540, 1560, 46, '#E8EAEE', { font: V.FONT.serif, weight: 'italic 500', alpha: ease.out(seg(tl, YO + 0.6, YO + 1.0)) }); } };
   };
 })();

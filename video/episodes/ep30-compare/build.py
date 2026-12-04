@@ -15,7 +15,7 @@ SCENES = [('hook', 0.0, 'c_hook'), ('posts', 2.8, 'c_posts'), ('fifteen', 7.59, 
           ('race', 15.9, 'c_race'), ('cta', 19.28, 'c_cta')]
 # captions: one phrase per sentence, ONE highlighted word each; centred italic serif; no quote marks
 GOLD, RED = '#F5B942', '#E5212B'
-PHRASES = [(5, 'serif', ['comparing.'], 104, RED), (9, 'serif', ['life.'], 96, RED), (10, 'serif', ['fifteen'], 90, RED),
+PHRASES = [(5, 'underline', ['comparing.'], 104, RED), (9, 'serif', ['life.'], 96, RED), (10, 'underline', ['fifteen'], 90, RED),
            (9, 'serif', ['three'], 96, RED), (9, 'underline', ['distance.'], 92, GOLD), (4, 'serif', ['you?'], 120, RED),
            (7, 'underline', ['quiz'], 92, RED)]
 assert sum(p[0] for p in PHRASES) == len(W), (sum(p[0] for p in PHRASES), len(W))

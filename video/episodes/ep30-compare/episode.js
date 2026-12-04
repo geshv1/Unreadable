@@ -101,7 +101,7 @@ V.EPISODE = {
    "red": [
     "comparing."
    ],
-   "style": "serif",
+   "style": "underline",
    "accent": "#E5212B",
    "end": 2.78,
    "size": 104
@@ -146,7 +146,7 @@ V.EPISODE = {
    "red": [
     "fifteen"
    ],
-   "style": "serif",
+   "style": "underline",
    "accent": "#E5212B",
    "end": 11.83,
    "size": 90
