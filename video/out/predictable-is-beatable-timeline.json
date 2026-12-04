@@ -1,6 +1,6 @@
 {
  "title": "predictable-is-beatable",
- "duration": 16,
+ "duration": 17,
  "fps": 30,
  "cuts": [
   {
@@ -8,11 +8,11 @@
    "scene": "him"
   },
   {
-   "t": 7,
+   "t": 7.4,
    "scene": "unread"
   },
   {
-   "t": 11,
+   "t": 12,
    "scene": "cta"
   }
  ],
@@ -31,17 +31,17 @@
   {
    "id": "him",
    "start": 3.2,
-   "end": 7
+   "end": 7.4
   },
   {
    "id": "unread",
-   "start": 7,
-   "end": 11
+   "start": 7.4,
+   "end": 12
   },
   {
    "id": "cta",
-   "start": 11,
-   "end": 16
+   "start": 12,
+   "end": 17
   }
  ]
 }

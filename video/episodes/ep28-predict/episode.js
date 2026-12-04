@@ -3,8 +3,8 @@
    ONE idea: people respect what they can't predict.
    Hook (surprise): the Reactive feints on a rhythm — one, two — the Unreadable doesn't move; on "three" he steps in exactly on the beat,
    taps the Reactive's chest with two fingers, and the Reactive sits down on the floor. "Predictable is beatable."
-   Then one idea, two scenes: a ghost of the Reactive does every move a beat before him (they see him coming); the same ghost guesses
-   the Unreadable and is wrong every time, until it fades (nobody sees him coming). CTA: the Unreadable presents the book.
+   Then two people run the same trick on both men: one says the trigger, the other counts it down on a card, 3-2-1. The Reactive
+   explodes exactly on 1. The Unreadable doesn't — the count runs out, they look at each other, and step back. CTA: the Unreadable presents the book.
    A short black fade after every scene. Minimal text, crisp, no sound. */
 V.EPISODE = {
   id: 'ep28-predict', series: 'Same age. Same city.', episode: 28, handle: '@GESHV1', title: 'predictable-is-beatable',
@@ -18,8 +18,8 @@ V.EPISODE = {
   assets: { cover: 'assets/cover-unreadable.jpg' },
   scenes: [
     { id: 'hook', dur: 3.2, set: 'stage', action: 'p_hook', labels: true, top: '', headline: '', fadeOut: 0.18 },
-    { id: 'him', dur: 3.8, set: 'stage', action: 'p_ghostR', top: '', headline: 'They see him coming.', red: 'coming.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
-    { id: 'unread', dur: 4.0, set: 'stage', action: 'p_ghostU', top: '', headline: 'Nobody sees him coming.', red: 'Nobody', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
+    { id: 'him', dur: 4.2, set: 'stage', action: 'p_countR', top: '', headline: 'They see him coming.', red: 'coming.', sub: 'They know the trigger. They know the timing.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
+    { id: 'unread', dur: 4.6, set: 'stage', action: 'p_countU', top: '', headline: 'Nobody sees him coming.', red: 'Nobody', sub: 'No trigger to pull. No timing to guess.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
     { id: 'cta', dur: 5.0, set: 'stage', action: 'p_cta', top: '', headline: "People respect what they can't predict.", red: 'predict.', fadeIn: 0.18, blackHold: 0.12 },
   ],
   sfx: [],

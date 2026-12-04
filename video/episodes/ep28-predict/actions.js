@@ -92,34 +92,51 @@
     };
   };
 
-  // ─────────── THEY SEE HIM COMING (3.8 s) — the Reactive alone in his light. A pale ghost of him does each move a beat early:
-  // steps forward, raises a fist, throws his hands up, turns away. Half a second later he does exactly that, landing in the ghost's outline.
-  const gaitPose = (x, s) => gait(PO.stand, x * Math.PI / 2 / (9 * 4.3 * s));
-  function rMoves(t) {   // the Reactive's script (the ghost plays it 0.45 s earlier)
-    const x = 360 + 140 * ease.inOut(seg(t, 0.3, 1.0));
-    const pose = t < 0.3 ? PO.stand : t < 1.0 ? gaitPose(x, 1) : t < 1.7 ? poseAt(t, [[1.0, PO.stand], [1.25, PO.shout]]) : t < 2.5 ? poseAt(t, [[1.7, PO.shout], [1.95, PO.handsUp]]) : poseAt(t, [[2.5, PO.handsUp], [2.8, PO.stand]]);
-    const face = t > 2.65 ? -1 : 1;
-    return { x, pose, face, expr: t < 1.0 ? 'neutral' : t < 1.7 ? 'shout' : t < 2.5 ? 'angry' : 'shame' };
+  const gaitPose = (x, sc) => gait(PO.stand, x * Math.PI / 2 / (9 * 4.3 * sc));
+  // two recurring side characters (grey, no spotlight): A — the instigator, B — the one with the countdown card
+  function countCard(g, f, tl, t0, k) {   // B holds a white card over his head; 3 → 2 → 1, each flip a quick squash
+    const h = V.figPoint(f, 'hF'), i = Math.min(2, Math.floor((tl - t0) / 0.45)), n = 3 - i, flip = 1 - Math.min(1, ((tl - t0) % 0.45) / 0.08) * 0;
+    const sq = ((tl - t0) % 0.45) < 0.08 ? 0.6 + 5 * ((tl - t0) % 0.45) : 1;
+    g.save(); g.translate(h[0], h[1] - 70); g.scale(k, k * Math.min(1, sq)); g.rotate(f.cardShake || 0);
+    g.fillStyle = '#F4F5F7'; V.roundRect(g, -56, -66, 112, 132, 10); g.fill(); g.strokeStyle = '#121318'; g.lineWidth = 3; g.stroke();
+    text(g, tl < t0 ? '3' : String(n), 0, 4, 92, RED, { font: V.FONT.serif, weight: 'italic 700' }); g.restore();
   }
-  V.actions.p_ghostR = function (tl) {
-    const m = rMoves(tl - 0.6), gm = rMoves(tl);
-    const r = V.R({ x: m.x, face: m.face, pose: alive(m.pose, tl), expr: m.expr, mouth: 0.8, beamX: 520 });
-    const ghost = V.R({ x: gm.x, face: gm.face, pose: gm.pose, expr: gm.expr, alpha: 0.36, tint: 0.55, beam: 0 });
-    return { figs: [ghost, r] };
+  function trigger(g, f, k) { if (k <= 0) return; const H = V.figPoint(f, 'H'); g.save(); g.translate(H[0] - 60, H[1] - 150); g.scale(1.45 * k, 1.45 * k);
+    g.fillStyle = '#2a2c35'; V.roundRect(g, -190, -34, 300, 68, 18); g.fill(); g.beginPath(); g.moveTo(60, 30); g.lineTo(90, 60); g.lineTo(40, 30); g.fill();
+    text(g, "He says you're scared.", -40, 1, 26, '#E8EAEE', { font: V.FONT.serif, weight: 'italic 600' }); g.restore(); }
+  const COUNT = 0.75, ONE = COUNT + 0.9;   // 3 at 0.75, 2 at 1.2, 1 at 1.65
+
+  // ─────────── THEY SEE HIM COMING (4.2 s) — A leans in with the trigger; B lifts his card: 3, 2, 1. On "1" — exactly on it — the Reactive
+  // explodes and lunges. B lowers the card; A and B share a look. They didn't guess. They knew.
+  V.actions.p_countR = function (tl) {
+    const boom = tl > ONE + 0.05, lunge = ease.out(seg(tl, ONE + 0.05, ONE + 0.35));
+    const r = V.R({ x: 300 + 80 * lunge, pose: alive(boom ? PO.shout : tl > 0.4 ? PO.stand : PO.stand, tl), expr: boom ? 'shout' : tl > 0.5 ? 'angry' : 'neutral', mouth: 1 });
+    const A = V.X({ x: 700 - 30 * lunge, face: -1, s: 1.0, pose: alive(tl < 1.2 ? PO.point : PO.stand, tl, 1), tint: 0.22, expr: tl < ONE ? 'grin' : tl < 2.6 ? 'knowing' : 'smile' });
+    const down = ease.inOut(seg(tl, 2.5, 2.8));
+    const B = V.X({ x: 900, face: -1, s: 0.92, pose: alive(V.lerpPose(PO.cardUp, PO.stand, down), tl, 2), tint: 0.3, expr: tl > 2.8 ? 'knowing' : 'neutral', headTilt: tl > 2.8 ? 0.08 : 0 });
+    if (tl > 2.8) { A.face = 1; }   // A turns to B: "told you"
+    return { figs: [r, A, B],
+      front(g) {
+        trigger(g, A, on(tl, 0.2, 0.2) * (1 - ease.inOut(seg(tl, ONE - 0.1, ONE + 0.1))));
+        if (down < 1 && tl > COUNT - 0.25) countCard(g, B, tl, COUNT, (1 - down) * on(tl, COUNT - 0.25, 0.2));
+        if (boom) V.jagged(g, 360 + 60 * lunge, 720, 220, 66, 'SAY IT TO MY FACE!', { size: 34, scale: V.pop(tl - ONE - 0.05), seed: 8, shake: 6, rot: -0.03 });
+      } };
   };
 
-  // ─────────── NOBODY SEES HIM COMING (4.0 s) — the Unreadable alone. The same ghost tries to guess him: it steps left — he doesn't.
-  // It raises a guard — he doesn't. It turns away — he doesn't. Each wrong guess fades a little more, until there's nothing left to guess with.
-  // Only then, his own move: one calm step forward, toward you.
-  V.actions.p_ghostU = function (tl) {
-    const G = [[0.3, 1.2, 'left'], [1.3, 2.1, 'guard'], [2.2, 3.0, 'turn']];
-    let gx = 540, gpose = PO.stand, gface = 1, ga = 0;
-    for (const [a, b, kind] of G) if (tl >= a && tl < b) { const u = ease.inOut(seg(tl, a, a + 0.4)), fade = 0.32 * (1 - (G.findIndex((q) => q[2] === kind)) * 0.3) * (1 - ease.in(seg(tl, b - 0.25, b)));
-      ga = fade; if (kind === 'left') { gx = 540 - 150 * u; gpose = gaitPose(gx, 1); } if (kind === 'guard') gpose = V.lerpPose(PO.stand, PO.guard, u); if (kind === 'turn') { gface = u > 0.5 ? -1 : 1; } }
-    const step = ease.inOut(seg(tl, 3.2, 3.8));
-    const s = V.St({ x: 540, s: 1 + 0.08 * step, pose: alive(step > 0 && step < 1 ? gaitPose(540 + 40 * step, 1) : PO.stand, tl, 1), expr: tl > 2.9 ? 'knowing' : 'assured' });
-    const ghost = V.St({ x: gx, face: gface, pose: gpose, expr: 'neutral', alpha: ga, tint: 0.6, beam: 0 });
-    return { figs: ga > 0.01 ? [ghost, s] : [s], cam: { z: 1 + 0.04 * step } };
+  // ─────────── NOBODY SEES HIM COMING (4.6 s) — the same two, the same trick on the Unreadable. 3, 2, 1 … nothing. He just looks at them.
+  // B looks at his own card and shakes it; A loses the grin. Then the Unreadable takes one calm step in — and they both step back.
+  V.actions.p_countU = function (tl) {
+    const step = ease.inOut(seg(tl, 2.9, 3.5)), back = ease.out(seg(tl, 3.0, 3.5));
+    const s = V.St({ x: 300 + 70 * step, pose: alive(step > 0 && step < 1 ? gaitPose(300 + 70 * step, 1) : PO.stand, tl, 1), expr: tl < ONE ? 'focus' : tl < 3.4 ? 'assured' : 'knowing' });
+    const A = V.X({ x: 700 + 50 * back, face: -1, s: 1.0, pose: alive(tl < 1.2 ? PO.point : PO.stand, tl, 1), tint: 0.22, expr: tl < ONE + 0.3 ? 'grin' : tl < 2.9 ? 'neutral' : 'nervous' });
+    const shake = tl > ONE + 0.35 && tl < ONE + 1.1 ? Math.sin(tl * 40) * 0.12 : 0, down = ease.inOut(seg(tl, 2.6, 2.9));
+    const B = V.X({ x: 900 + 40 * back, face: -1, s: 0.92, pose: alive(V.lerpPose(PO.cardUp, PO.stand, down), tl, 2), tint: 0.3, expr: tl < ONE + 0.3 ? 'neutral' : 'nervous', cardShake: shake });
+    return { figs: [s, A, B],
+      front(g) {
+        trigger(g, A, on(tl, 0.2, 0.2) * (1 - ease.inOut(seg(tl, ONE - 0.1, ONE + 0.1))));
+        if (down < 1 && tl > COUNT - 0.25) countCard(g, B, tl, COUNT, (1 - down) * on(tl, COUNT - 0.25, 0.2));
+        if (tl > ONE + 0.2 && tl < 2.7) text(g, '…', 300, 760, 110, '#9a9da7', { font: V.FONT.serif, weight: 'italic 600', alpha: ease.out(seg(tl, ONE + 0.2, ONE + 0.5)) });
+      } };
   };
 
   // ─────────── CTA (5.0 s) — the Unreadable walks into his light, stops, and presents the book as it appears beside him (the Ep. 23 ending).
