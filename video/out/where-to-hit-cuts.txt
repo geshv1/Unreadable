@@ -1,4 +1,4 @@
-where-to-hit — scene transitions (19.4s @ 30fps)
+where-to-hit — scene transitions (18.6s @ 30fps)
 
 00:00.00  frame   0  hook
 00:03.80  frame 114  him

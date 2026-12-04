@@ -183,31 +183,22 @@
     g.restore();
     g.restore();
   }
-  V.actions.p_cta = function (tl) {
-    const x0 = -170, x1 = 215, w0 = 0.1, w1 = 1.2, RAISE = 1.35;
-    const u = V.clamp((tl - w0) / (w1 - w0)), dist = (x1 - x0) * (1 - Math.pow(1 - u, 2.2)), x = x0 + dist, moving = u < 1;
-    const hold = Object.assign({}, PO.stand, { hF: [6, -50], hB: [-3, -50], eF: [0.3, 1], eB: [0.3, 1] });
-    const show = Object.assign({}, PO.stand, { C: [3, -89], P: [-1, -56], hF: [55, -101], hB: [-3, -50], eF: [0.15, 1], eB: [0.3, 1], hd: [2, -0.5] });
-    const r = V.clamp((tl - RAISE) / 0.6), rr = r * r * (3 - 2 * r);
-    let pose = moving ? gait(hold, dist * Math.PI / 2 / (9 * 4.3 * 1.05), 9 * Math.min(1, (1 - u) * 3 + 0.25)) : alive(hold, tl, 1);
-    pose = V.lerpPose(pose, alive(show, tl, 1), rr);
-    const s = V.St({ x, s: 1.05, face: 1, pose, expr: 'assured', beamX: x + 40, beamW: 1.0 });
-    const ck = V.pop(tl - RAISE - 0.15, 0.24), bk = V.pop(tl - RAISE - 0.6, 0.24), pk = V.pop(tl - RAISE - 0.85, 0.2);
-    return { figs: [s], cam: { z: 1 + 0.03 * ease.inOut(seg(tl, 1.4, 6.8)) },
-      fg(g) {
-        resultCard(g, 585, 1000 + Math.sin(tl * 1.5) * 4, 0.7 * ck);
-        if (bk > 0 && V.img.cover) { g.save(); g.imageSmoothingQuality = 'high'; V.bookCover(g, V.img.cover, 855, 1000 + Math.sin(tl * 1.5 + 1) * 4, 340, bk, 0); g.restore(); }
-        if (pk > 0) { g.save(); g.translate(855, 795); g.scale(0.85 * pk, 0.85 * pk); g.fillStyle = '#C8363F'; V.roundRect(g, -150, -24, 300, 48, 24); g.fill(); text(g, '12 WEEKS · PAY WHAT YOU WANT', 0, 1, 16, '#fff', { ls: '3px' }); g.restore(); }
-      },
-      overlay(g) {
-        const a1 = ease.out(seg(tl, 2.4, 2.8)), a2 = ease.out(seg(tl, 2.8, 3.2)), a3 = ease.out(seg(tl, 3.4, 3.8));
-        const row = (lab, val, y, a) => { g.save(); g.globalAlpha = a; g.font = `700 24px ${V.FONT.sans}`; g.letterSpacing = '7px'; g.fillStyle = '#C8363F'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, 190, y);
-          g.letterSpacing = '0px'; g.font = `500 40px ${V.FONT.sans}`; g.fillStyle = '#F1EFEA'; g.fillText(val, 430, y); g.restore(); };
-        row('FREE QUIZ', 'Find your type.', 1500, a1); row('THE BOOK', 'Transform it in 12 weeks.', 1566, a2);
-        g.save(); g.globalAlpha = a3; g.fillStyle = '#C8363F'; g.fillRect(190, 1642, 42, 4); g.font = `700 30px ${V.FONT.sans}`; g.letterSpacing = '9px'; g.fillStyle = '#F1EFEA'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('BOTH IN MY BIO', 255, 1644); g.restore();
-      },
-    };
+  // CTA — no props: the two of them squared up again, close, all tension. The Reactive twitchy, jaw tight, bouncing, a shoulder flick;
+  // the Unreadable planted, eyes locked, the faintest knowing look. A slow push-in, their lights breathing. "Which one are you?"
+  V.actions.p_cta = function (tl, sc) {
+    const hop = (t, hz, h) => -Math.abs(Math.sin(t * Math.PI * hz)) * h;
+    const rG = Object.assign({}, PO.guard, { C: [5, -82], P: [-4, -51], fB: [-26, -5], fF: [19, -5], hF: [30, -88], hB: [12, -92], hd: [4, 2] });
+    const tw = Math.sin(seg(tl, 2.4, 2.6) * Math.PI) + Math.sin(seg(tl, 4.6, 4.8) * Math.PI);
+    const rp = V.shift(rG, Math.sin(tl * 19) * 1.3 + 4 * tw, hop(tl, 3.0, 6), true); rp.hB = [rp.hB[0] + Math.sin(tl * 23) * 1.4, rp.hB[1] + Math.cos(tl * 17) * 1.4];
+    const sG = Object.assign({}, PO.guard, { C: [-2, -84], P: [-6, -52], fB: [-24, -5], fF: [15, -5], hF: [28, -88], hB: [12, -92] });
+    const sp = V.breathe ? V.breathe(sG, tl, 0.5, 1.6) : sG;
+    const r = V.R({ x: RX + 40 + 8 * Math.sin(tl * 4.3), pose: rp, expr: tw > 0.3 ? 'shout' : 'angry', mouth: 0.25 });
+    const st = V.St({ x: SX - 40, pose: sp, expr: tl > 3.0 ? 'knowing' : 'focus' });
+    const push = ease.inOut(seg(tl, 0, sc.dur));
+    return { figs: [r, st], cam: { z: 1.0 + 0.1 * push, y: -30 * push }, labels: true,
+      fg: (g) => edges(g, 0.35 + 0.15 * push) };
   };
+
   // ─────────── THE SERIES LAYER — a fight-broadcast scoreboard over rounds 1–3: TIMES READ. The Reactive's count ticks up each time someone
   // reads him (the tap, the countdown); the Unreadable's stays at 0 — on round 3 the attempt hits it and it holds.
   const EV = { r1: 1.92, r2: 5.5, u3: 9.65 };   // absolute times (approx. scene starts + beats)
