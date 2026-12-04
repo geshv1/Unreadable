@@ -1,0 +1,196 @@
+/* Ep. 28 "Predictable is beatable" — people respect what they can't predict. Visual only, 3:4 delivery (content kept in y 240–1680). */
+(function () {
+  const V = window.V;
+  const { kf, poseAt, POSES: PO, seg, ease } = V;
+  const F = V.FLOOR, RED = '#E5212B', GOLD = '#F2C14E', WHITE = '#F4F5F7';
+  const RX = V.POS.reactive, SX = V.POS.steady;
+  // ── the newer movement kit (from Ep. 17)
+  function bounce(p, tl, ph = 0, amp = 2.2, hz = 1.9) {
+    const s = Math.sin((tl * hz + ph) * Math.PI * 2), o = V.shift(p, 0, -amp * (0.5 + 0.5 * s)), h = Math.sin((tl * hz + ph + 0.2) * Math.PI * 2);
+    o.hF = [o.hF[0] + h * 1.4, o.hF[1] - 0.8 * h]; o.hB = [o.hB[0] - h * 0.9, o.hB[1] + 0.6 * h];
+    o.fF = [o.fF[0], o.fF[1] - Math.max(0, s) * 1.6]; o.fB = [o.fB[0], o.fB[1] - Math.max(0, -s) * 1.6]; return o;
+  }
+  const alive = (p, tl, ph = 0) => { const o = V.shift(p, Math.sin(tl * 0.9 + ph) * 0.8, -1.1 * (0.5 + 0.5 * Math.sin(tl * 2.6 + ph))); o.hd = [(o.hd || [0, 0])[0] + Math.sin(tl * 0.7 + ph) * 0.5, (o.hd || [0, 0])[1]]; return o; };
+  function gait(base, ph, A = 9) {
+    const sn = Math.sin(ph), cs = Math.cos(ph), p = V.shift(base, 1.6, -1.6 * (1 - Math.abs(sn)) + 0.5);
+    p.fF = [base.fF[0] + A * sn, -5 - 5 * Math.max(0, cs)]; p.fB = [base.fB[0] - A * sn, -5 - 5 * Math.max(0, -cs)];
+    p.hF = [base.hF[0] + 1.6 - 8 * sn, base.hF[1] - 1.5 * Math.abs(sn)]; p.hB = [base.hB[0] + 1.6 + 8 * sn, base.hB[1] - 1.5 * Math.abs(sn)];
+    p.hd = [(base.hd || [0, 0])[0] + 0.6, (base.hd || [0, 0])[1] + 0.6 * Math.abs(sn)]; return p;
+  }
+  const text = (g, s, x, y, size, color, o = {}) => { g.save(); g.font = `${o.weight || 800} ${size}px ${o.font || V.FONT.sans}`; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; if (o.ls) g.letterSpacing = o.ls; if (o.alpha != null) g.globalAlpha = o.alpha; g.fillText(s, x, y); g.restore(); };
+  const glow = (g, x, y, r, c) => { const p = g.createRadialGradient(x, y, 0, x, y, r); p.addColorStop(0, c); p.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = p; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
+
+  const on = (tl, t, d = 0.2) => V.pop(tl - t, d);
+  function edges(g, a) {
+    g.save(); const r = g.createRadialGradient(540, 980, 240, 540, 980, 1050);
+    r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(0.45, `rgba(0,0,0,${0.5 * a})`); r.addColorStop(1, `rgba(0,0,0,${a})`);
+    g.translate(540, 980); g.scale(0.72, 1.05); g.translate(-540, -980); g.fillStyle = r; g.fillRect(-600, -600, 2400, 3200); g.restore();
+  }
+  function hits(g, H, k) {   // crisp impact lines (no flash)
+    if (k <= 0.05) return; const u = 1 - k; g.save(); g.strokeStyle = `rgba(255,255,255,${0.95 * k})`; g.lineWidth = 5; g.lineCap = 'round';
+    for (let i = 0; i < 7; i++) { const a = -1.2 + i * 0.4, r0 = 36 + 60 * u, r1 = r0 + 34; g.beginPath(); g.moveTo(H[0] + 24 + Math.cos(a) * r0, H[1] + Math.sin(a) * r0); g.lineTo(H[0] + 24 + Math.cos(a) * r1, H[1] + Math.sin(a) * r1); g.stroke(); }
+    g.restore();
+  }
+
+  function scan(g, f, u, readout, col = '#9fd3ff', alpha = 1) {
+    const top = F - 640, bot = F, y = top + (bot - top) * (0.5 - 0.5 * Math.cos(u * Math.PI * 2));
+    g.save(); g.globalAlpha = alpha;
+    const x0 = f.x - 190, x1 = f.x + 190;
+    g.strokeStyle = col; g.lineWidth = 2; g.globalAlpha = 0.5 * alpha;
+    for (const [cx, cy, sx, sy] of [[x0, top, 1, 1], [x1, top, -1, 1], [x0, bot, 1, -1], [x1, bot, -1, -1]]) { g.beginPath(); g.moveTo(cx, cy + 34 * sy); g.lineTo(cx, cy); g.lineTo(cx + 34 * sx, cy); g.stroke(); }
+    g.globalAlpha = alpha; const lg = g.createLinearGradient(0, y - 40, 0, y + 4); lg.addColorStop(0, 'rgba(159,211,255,0)'); lg.addColorStop(1, 'rgba(159,211,255,0.35)');
+    g.fillStyle = lg; g.fillRect(x0, y - 40, x1 - x0, 44); g.fillStyle = col; g.fillRect(x0, y, x1 - x0, 3);
+    if (readout) { g.fillStyle = 'rgba(8,10,16,0.85)'; V.roundRect(g, f.x - 170, top - 96, 340, 66, 12); g.fill(); g.strokeStyle = col; g.lineWidth = 3; g.stroke();
+      text(g, readout, f.x, top - 63, 30, col, { ls: '5px' }); }
+    g.restore();
+  }
+  // ── a geometric hand (index finger) for the press
+
+  // ─────────── HOOK (3.0 s) — frame 0 is mid-feint. The Reactive feints on a rhythm (beats at 0.0 / 0.58 / 1.16): out, back, out, back —
+  // three beat dots under him light up one by one, his face says he thinks he's in control. The Unreadable doesn't move on one, or two.
+  // Just before three, a dashed red line shows the path he has already read; on the beat he slips inside and touches the Reactive's chest
+  // with two fingers. That's all. The Reactive sits down on the floor. "Predictable is beatable."
+  // OPENING (0.6 s, the brand's signature): pitch black, the frame frozen mid-feint; the red projector snaps on over the Reactive (0.12 s),
+  // the white one over the Unreadable (0.32 s), the stage comes up, and at 0.6 s the action starts moving.
+  V.actions.p_hook = function (tl0, sc) {
+    const PRE = 0.6, onR = V.clamp((tl0 - 0.12) / 0.05), onW = V.clamp((tl0 - 0.32) / 0.05), amb = 0.45 * onR + 0.55 * onW;
+    const tl = Math.max(0, tl0 - PRE);
+    const B = [0.0, 0.58, 1.16], T = 1.22;
+    const rG = Object.assign({}, PO.guard, { C: [4, -83], P: [-4, -51], fB: [-26, -5], fF: [18, -5], hF: [30, -88], hB: [12, -92], hd: [3, 1] });
+    const rF = Object.assign({}, rG, { C: [13, -81], P: [3, -50], fB: [-24, -5], fF: [27, -5], hF: [54, -93], hB: [14, -90], hd: [9, 1] });
+    const rHit = Object.assign({}, rG, { C: [-10, -84], P: [-6, -52], hF: [16, -78], hB: [6, -80], hd: [-8, -3] });
+    const rSit = Object.assign({}, PO.sit, { hB: [-18, -26], hF: [24, -40], hd: [-2, 1] });
+    const feint = (t0) => ease.out(seg(tl, t0 - 0.02, t0 + 0.1)) - ease.inOut(seg(tl, t0 + 0.2, t0 + 0.38));
+    const fk = tl < T ? Math.max(0, feint(B[0] - 0.12) + feint(B[1]) + 0.6 * feint(B[2])) : 0;
+    let rp = tl < T ? V.lerpPose(rG, rF, Math.min(1, fk)) : poseAt(tl, [[T, rHit], [T + 0.12, rHit], [T + 0.5, rSit], [9, rSit]]);
+    const hop = (t, hz, h) => -Math.abs(Math.sin(t * Math.PI * hz)) * h;
+    if (tl < T) rp = V.shift(rp, Math.sin(tl * 17) * 1.2, hop(tl, 1.72, 5) * (1 - Math.min(1, fk)), true);
+    const fallU = ease.in(seg(tl, T + 0.1, T + 0.5)), sitBounce = tl > T + 0.5 ? 6 * Math.sin((tl - T - 0.5) * 14) * Math.exp(-(tl - T - 0.5) * 6) : 0;
+    const r = V.R({ x: RX + 30 + 26 * Math.min(1, fk) - 70 * ease.out(seg(tl, T, T + 0.45)), y: F - sitBounce, pose: rp, rot: -0.06 * fallU * (1 - seg(tl, T + 0.5, T + 0.9)),
+      beam: onR, tint: 1 - onR, expr: tl < T ? (fk > 0.4 ? 'shout' : 'sneer') : tl < T + 0.6 ? 'shock' : tl < 2.2 ? 'dizzy' : 'shame', mouth: 0.8 });
+    // the Unreadable: planted (only breath) → slips in on beat three → two-finger tap → steps back, tall, unbothered
+    const sG = Object.assign({}, PO.guard, { C: [-2, -84], P: [-6, -52], fB: [-24, -5], fF: [15, -5], hF: [28, -88], hB: [12, -92] });
+    const sSlip = Object.assign({}, sG, { C: [8, -80], P: [0, -51], fF: [24, -5], hd: [4, 6], hF: [22, -84] });
+    const sTap = Object.assign({}, sSlip, { hF: [50, -80], hd: [5, 5] });
+    const sTall = Object.assign({}, PO.stand, { hF: [10, -52], hB: [-4, -50] });
+    const sp = poseAt(tl, [[0, sG], [1.02, sG], [1.14, sSlip], [T, sTap], [T + 0.16, sSlip], [T + 0.6, sG], [2.1, sTall], [9, sTall]]);
+    const sx = SX - 30 - 70 * ease.inOut(seg(tl, 1.02, 1.16)) + 50 * ease.inOut(seg(tl, T + 0.3, T + 0.9));
+    const st = V.St({ x: sx, beam: onW, tint: 1 - onW, pose: tl < 1.0 && V.breathe ? V.breathe(sp, tl, 0.5, 1.6) : sp, expr: tl < 1.3 ? 'focus' : tl < 2.2 ? 'knowing' : 'assured' });
+    const z = V.lerp(1.16, 1.0, ease.inOut(seg(tl, 0, sc.dur)));
+    return { figs: [onR > 0 ? r : null, onW > 0 ? st : null].filter(Boolean), cam: { z, y: -40 * (1 - ease.inOut(seg(tl, 0, sc.dur))) },
+      back(g) { g.save(); g.fillStyle = `rgba(0,0,0,${(1 - amb).toFixed(3)})`; g.fillRect(-2000, -2000, 5100, 5500); g.restore();
+        glow(g, RX, F - 420, 520, `rgba(229,33,43,${(0.07 * onR).toFixed(3)})`); glow(g, SX, F - 420, 520, `rgba(235,240,255,${(0.06 * onW).toFixed(3)})`); },
+      front(g) {
+        // the read: a dashed red arc along the path of the third feint, drawn just before it comes
+        const rd = ease.out(seg(tl, 0.86, 1.04)) * (1 - ease.inOut(seg(tl, T, T + 0.3)));
+        if (rd > 0) { const h = V.figPoint(r, 'hF'); g.save(); g.globalAlpha = rd; g.strokeStyle = RED; g.lineWidth = 4; g.setLineDash([12, 10]); g.beginPath(); g.moveTo(h[0], h[1]);
+          g.quadraticCurveTo(h[0] + 70, h[1] - 30, h[0] + 130, h[1] - 6); g.stroke(); g.setLineDash([]); g.fillStyle = RED; g.beginPath(); g.arc(h[0] + 130, h[1] - 6, 7, 0, 6.283); g.fill(); g.restore(); }
+        // the touch: a small clean ring at the chest
+        if (tl > T && tl < T + 0.35) { const c = V.figPoint(r, 'C'), u = (tl - T) / 0.35; g.save(); g.strokeStyle = `rgba(255,255,255,${1 - u})`; g.lineWidth = 4; g.beginPath(); g.arc(c[0] + 10, c[1], 14 + 50 * u, 0, 6.283); g.stroke(); g.restore(); }
+        if (tl > T + 0.7) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, Math.min(1, (tl - T - 0.7) * 2)); }
+      },
+      fg(g) {   // the beat dots (screen space, under the Reactive's label): one, two… three turns red as the Unreadable moves
+        if (amb < 0.05) return;
+        { const la = ease.inOut(seg(tl0, 0.4, 0.7)); g.save(); g.globalAlpha = la; V.drawLabels(g, V.cam.z, V.cam.px, null, V.ep.labelY, V.ep.labelNames); g.restore(); }
+        for (let i = 0; i < 3; i++) { const lit = tl > B[i] - 0.05, red = i === 2 && tl > 1.02; g.save(); g.fillStyle = red ? RED : lit ? '#F4F5F7' : '#3a3c46';
+          g.beginPath(); g.arc(250 + i * 46, 1520, red ? 11 : 9, 0, 6.283); g.fill(); g.restore(); }
+        edges(g, 0.3 + 0.1 * ease.inOut(seg(tl, 0, sc.dur)));
+      },
+      overlay(g) {   // the hook line lands while the stage is still coming up; after the sit-down, the answer
+        if (tl0 > 0.3) { g.save(); g.letterSpacing = '0px'; V.drawText(g, { top: '', headline: 'Everyone who hurt you knew exactly where to hit.', red: 'where' }, tl0 - 0.3, true); g.restore(); }
+        if (tl > 1.75) text(g, 'Because you were predictable.', 540, 770, 56, '#E8EAEE', { font: V.FONT.serif, weight: 'italic 500', alpha: ease.out(seg(tl, 1.75, 2.1)) });
+      },
+    };
+  };
+
+  const gaitPose = (x, sc) => gait(PO.stand, x * Math.PI / 2 / (9 * 4.3 * sc));
+  // two recurring side characters (grey, no spotlight): A — the instigator, B — the one with the countdown card
+  function countCard(g, f, tl, t0, k) {   // B holds a white card over his head; 3 → 2 → 1, each flip a quick squash
+    const h = V.figPoint(f, 'hF'), i = Math.min(2, Math.floor((tl - t0) / 0.45)), n = 3 - i, flip = 1 - Math.min(1, ((tl - t0) % 0.45) / 0.08) * 0;
+    const sq = ((tl - t0) % 0.45) < 0.08 ? 0.6 + 5 * ((tl - t0) % 0.45) : 1;
+    g.save(); g.translate(h[0], h[1] - 70); g.scale(k, k * Math.min(1, sq)); g.rotate(f.cardShake || 0);
+    g.fillStyle = '#F4F5F7'; V.roundRect(g, -56, -66, 112, 132, 10); g.fill(); g.strokeStyle = '#121318'; g.lineWidth = 3; g.stroke();
+    text(g, tl < t0 ? '3' : String(n), 0, 4, 92, RED, { font: V.FONT.serif, weight: 'italic 700' }); g.restore();
+  }
+  function trigger(g, f, k) { if (k <= 0) return; const H = V.figPoint(f, 'H'); g.save(); g.translate(H[0] - 60, H[1] - 150); g.scale(1.45 * k, 1.45 * k);
+    g.fillStyle = '#2a2c35'; V.roundRect(g, -190, -34, 300, 68, 18); g.fill(); g.beginPath(); g.moveTo(60, 30); g.lineTo(90, 60); g.lineTo(40, 30); g.fill();
+    text(g, "He says you're scared.", -40, 1, 26, '#E8EAEE', { font: V.FONT.serif, weight: 'italic 600' }); g.restore(); }
+  const COUNT = 0.75, ONE = COUNT + 0.9;   // 3 at 0.75, 2 at 1.2, 1 at 1.65
+
+  // ─────────── THEY SEE HIM COMING (4.2 s) — A leans in with the trigger; B lifts his card: 3, 2, 1. On "1" — exactly on it — the Reactive
+  // explodes and lunges. B lowers the card; A and B share a look. They didn't guess. They knew.
+  V.actions.p_countR = function (tl) {
+    const boom = tl > ONE + 0.05, lunge = ease.out(seg(tl, ONE + 0.05, ONE + 0.35));
+    const r = V.R({ x: 300 + 80 * lunge, pose: alive(boom ? PO.shout : tl > 0.4 ? PO.stand : PO.stand, tl), expr: boom ? 'shout' : tl > 0.5 ? 'angry' : 'neutral', mouth: 1 });
+    const A = V.X({ x: 700 - 30 * lunge, face: -1, s: 1.0, pose: alive(tl < 1.2 ? PO.point : PO.stand, tl, 1), tint: 0.22, expr: tl < ONE ? 'grin' : tl < 2.6 ? 'knowing' : 'smile' });
+    const down = ease.inOut(seg(tl, 2.5, 2.8));
+    const B = V.X({ x: 900, face: -1, s: 0.92, pose: alive(V.lerpPose(PO.cardUp, PO.stand, down), tl, 2), tint: 0.3, expr: tl > 2.8 ? 'knowing' : 'neutral', headTilt: tl > 2.8 ? 0.08 : 0 });
+    if (tl > 2.8) { A.face = 1; }   // A turns to B: "told you"
+    return { figs: [r, A, B],
+      front(g) {
+        trigger(g, A, on(tl, 0.2, 0.2) * (1 - ease.inOut(seg(tl, ONE - 0.1, ONE + 0.1))));
+        if (down < 1 && tl > COUNT - 0.25) countCard(g, B, tl, COUNT, (1 - down) * on(tl, COUNT - 0.25, 0.2));
+        if (boom) V.jagged(g, 360 + 60 * lunge, 720, 220, 66, 'SAY IT TO MY FACE!', { size: 34, scale: V.pop(tl - ONE - 0.05), seed: 8, shake: 6, rot: -0.03 });
+      } };
+  };
+
+  // ─────────── NOBODY SEES HIM COMING (4.6 s) — the same two, the same trick on the Unreadable. 3, 2, 1 … nothing. He just looks at them.
+  // B looks at his own card and shakes it; A loses the grin. Then the Unreadable takes one calm step in — and they both step back.
+  V.actions.p_countU = function (tl) {
+    const step = ease.inOut(seg(tl, 2.9, 3.5)), back = ease.out(seg(tl, 3.0, 3.5));
+    const s = V.St({ x: 300 + 70 * step, pose: alive(step > 0 && step < 1 ? gaitPose(300 + 70 * step, 1) : PO.stand, tl, 1), expr: tl < ONE ? 'focus' : tl < 3.4 ? 'assured' : 'knowing' });
+    const A = V.X({ x: 700 + 50 * back, face: -1, s: 1.0, pose: alive(tl < 1.2 ? PO.point : PO.stand, tl, 1), tint: 0.22, expr: tl < ONE + 0.3 ? 'grin' : tl < 2.9 ? 'neutral' : 'nervous' });
+    const shake = tl > ONE + 0.35 && tl < ONE + 1.1 ? Math.sin(tl * 40) * 0.12 : 0, down = ease.inOut(seg(tl, 2.6, 2.9));
+    const B = V.X({ x: 900 + 40 * back, face: -1, s: 0.92, pose: alive(V.lerpPose(PO.cardUp, PO.stand, down), tl, 2), tint: 0.3, expr: tl < ONE + 0.3 ? 'neutral' : 'nervous', cardShake: shake });
+    return { figs: [s, A, B],
+      front(g) {
+        trigger(g, A, on(tl, 0.2, 0.2) * (1 - ease.inOut(seg(tl, ONE - 0.1, ONE + 0.1))));
+        if (down < 1 && tl > COUNT - 0.25) countCard(g, B, tl, COUNT, (1 - down) * on(tl, COUNT - 0.25, 0.2));
+        if (tl > ONE + 0.2 && tl < 2.7) text(g, '…', 300, 760, 110, '#9a9da7', { font: V.FONT.serif, weight: 'italic 600', alpha: ease.out(seg(tl, ONE + 0.2, ONE + 0.5)) });
+      } };
+  };
+
+  // ─────────── CTA (6.8 s) — the Unreadable walks into his light and presents both: the quiz result card (your type, your weakness,
+  // how it's used on you) lands first, then the book with its 12-week pill. Under them: FREE QUIZ — Find your type. THE BOOK — Transform
+  // it in 12 weeks. — BOTH IN MY BIO.
+  function resultCard(g, x, y, k) {
+    if (k <= 0) return; const W = 380, H = 560; g.save(); g.translate(x, y); g.scale(k, k);
+    g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 40; g.fillStyle = '#121216'; V.roundRect(g, -W / 2, -H / 2, W, H, 40); g.fill(); g.shadowBlur = 0;
+    g.strokeStyle = 'rgba(255,255,255,0.28)'; g.lineWidth = 3; g.stroke();
+    const ttl = (s2, x2, y2, sz, col, o = {}) => { g.save(); g.font = `${o.w || 700} ${sz}px ${o.f || V.FONT.sans}`; g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; if (o.ls) g.letterSpacing = o.ls; g.fillText(s2, x2, y2); g.restore(); };
+    g.fillStyle = '#C8363F'; V.roundRect(g, -W / 2 + 26, -H / 2 - 26, 112, 50, 25); g.fill(); ttl('FREE', -W / 2 + 46, -H / 2 - 1, 24, '#fff', { ls: '4px' });
+    ttl('YOUR RESULT · 10 ANSWERS', -W / 2 + 30, -H / 2 + 52, 14, '#C8363F', { ls: '3px' });
+    ttl("You're a", -W / 2 + 30, -H / 2 + 100, 30, '#E8EAEE', { f: V.FONT.serif, w: 'italic 500' });
+    ttl('Hothead.', -W / 2 + 28, -H / 2 + 160, 70, '#D9424B', { f: V.FONT.serif, w: 'italic 600' });
+    ttl('Strong. And easy to control.', -W / 2 + 30, -H / 2 + 222, 25, '#E8EAEE', { f: V.FONT.serif, w: 'italic 500' });
+    const rows = [['WEAKNESS', 'Whoever makes you angry', 'controls you.'], ['USED ON YOU', 'Provocation. One comment', 'and you bite.'], ['POTENTIAL', 'Add control, and nobody', 'can rattle you.']];
+    rows.forEach(([a, b, c], i) => { const ry = -H / 2 + 280 + i * 88; g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(-W / 2 + 24, ry - 18, W - 48, 1.5);
+      ttl(a, -W / 2 + 30, ry + 22, 13, i === 1 ? '#C8363F' : '#9a9da7', { ls: '3px' }); ttl(b, -W / 2 + 150, ry + 10, 19, '#E8EAEE', { w: 500 }); ttl(c, -W / 2 + 150, ry + 36, 19, '#E8EAEE', { w: 500 }); });
+    g.restore();
+  }
+  V.actions.p_cta = function (tl) {
+    const x0 = -170, x1 = 175, w0 = 0.1, w1 = 1.2, RAISE = 1.35;
+    const u = V.clamp((tl - w0) / (w1 - w0)), dist = (x1 - x0) * (1 - Math.pow(1 - u, 2.2)), x = x0 + dist, moving = u < 1;
+    const hold = Object.assign({}, PO.stand, { hF: [6, -50], hB: [-3, -50], eF: [0.3, 1], eB: [0.3, 1] });
+    const show = Object.assign({}, PO.stand, { C: [3, -89], P: [-1, -56], hF: [55, -101], hB: [-3, -50], eF: [0.15, 1], eB: [0.3, 1], hd: [2, -0.5] });
+    const r = V.clamp((tl - RAISE) / 0.6), rr = r * r * (3 - 2 * r);
+    let pose = moving ? gait(hold, dist * Math.PI / 2 / (9 * 4.3 * 1.05), 9 * Math.min(1, (1 - u) * 3 + 0.25)) : alive(hold, tl, 1);
+    pose = V.lerpPose(pose, alive(show, tl, 1), rr);
+    const s = V.St({ x, s: 1.05, face: 1, pose, expr: 'assured', beamX: x + 40, beamW: 1.0 });
+    const ck = V.pop(tl - RAISE - 0.15, 0.24), bk = V.pop(tl - RAISE - 0.6, 0.24), pk = V.pop(tl - RAISE - 0.85, 0.2);
+    return { figs: [s], cam: { z: 1 + 0.03 * ease.inOut(seg(tl, 1.4, 6.8)) },
+      fg(g) {
+        resultCard(g, 545, 1010 + Math.sin(tl * 1.5) * 4, 0.82 * ck);
+        if (bk > 0 && V.img.cover) { g.save(); g.imageSmoothingQuality = 'high'; V.bookCover(g, V.img.cover, 880, 1010 + Math.sin(tl * 1.5 + 1) * 4, 400, bk, 0); g.restore(); }
+        if (pk > 0) { g.save(); g.translate(880, 770); g.scale(pk, pk); g.fillStyle = '#C8363F'; V.roundRect(g, -150, -24, 300, 48, 24); g.fill(); text(g, '12 WEEKS · PAY WHAT YOU WANT', 0, 1, 16, '#fff', { ls: '3px' }); g.restore(); }
+      },
+      overlay(g) {
+        const a1 = ease.out(seg(tl, 2.4, 2.8)), a2 = ease.out(seg(tl, 2.8, 3.2)), a3 = ease.out(seg(tl, 3.4, 3.8));
+        const row = (lab, val, y, a) => { g.save(); g.globalAlpha = a; g.font = `700 28px ${V.FONT.sans}`; g.letterSpacing = '7px'; g.fillStyle = '#C8363F'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(lab, 150, y);
+          g.letterSpacing = '0px'; g.font = `500 46px ${V.FONT.sans}`; g.fillStyle = '#F1EFEA'; g.fillText(val, 410, y); g.restore(); };
+        row('FREE QUIZ', 'Find your type.', 1470, a1); row('THE BOOK', 'Transform it in 12 weeks.', 1545, a2);
+        g.save(); g.globalAlpha = a3; g.fillStyle = '#C8363F'; g.fillRect(150, 1626, 42, 4); g.font = `700 30px ${V.FONT.sans}`; g.letterSpacing = '9px'; g.fillStyle = '#F1EFEA'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('BOTH IN MY BIO', 215, 1628); g.restore();
+      },
+    };
+  };
+})();

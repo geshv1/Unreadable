@@ -1,0 +1,47 @@
+{
+ "title": "where-to-hit",
+ "duration": 19.4,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 3.8,
+   "scene": "him"
+  },
+  {
+   "t": 8,
+   "scene": "unread"
+  },
+  {
+   "t": 12.6,
+   "scene": "cta"
+  }
+ ],
+ "sfx": [],
+ "voiceover": null,
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 3.8
+  },
+  {
+   "id": "him",
+   "start": 3.8,
+   "end": 8
+  },
+  {
+   "id": "unread",
+   "start": 8,
+   "end": 12.6
+  },
+  {
+   "id": "cta",
+   "start": 12.6,
+   "end": 19.4
+  }
+ ]
+}
