@@ -58,30 +58,6 @@
   },
   {
    "scene": "hook",
-   "at": 0.6,
-   "id": "swing",
-   "gain": -15,
-   "args": {
-    "seed": 60,
-    "pan": -0.2
-   },
-   "note": "the feint cuts air",
-   "t": 0.6
-  },
-  {
-   "scene": "hook",
-   "at": 1.62,
-   "id": "squeak",
-   "gain": -17,
-   "args": {
-    "seed": 18,
-    "pan": 0.2
-   },
-   "note": "the Unreadable pivots in",
-   "t": 1.62
-  },
-  {
-   "scene": "hook",
    "at": 1.84,
    "id": "punch",
    "gain": -16,
@@ -91,29 +67,6 @@
    },
    "note": "two-finger tap",
    "t": 1.84
-  },
-  {
-   "scene": "hook",
-   "at": 1.95,
-   "id": "confirm",
-   "gain": -22,
-   "args": {
-    "seed": 13
-   },
-   "note": "scoreboard: 1",
-   "t": 1.95
-  },
-  {
-   "scene": "hook",
-   "at": 2.1,
-   "id": "scuff",
-   "gain": -15,
-   "args": {
-    "seed": 19,
-    "pan": -0.2
-   },
-   "note": "feet drag as he goes down",
-   "t": 2.1
   },
   {
    "scene": "hook",
@@ -137,30 +90,6 @@
    },
    "note": "cut",
    "t": 3.8
-  },
-  {
-   "scene": "him",
-   "at": 0.2,
-   "id": "plop",
-   "gain": -14,
-   "args": {
-    "seed": 70,
-    "pan": 0.2
-   },
-   "note": "speech bubble",
-   "t": 4
-  },
-  {
-   "scene": "him",
-   "at": 0.55,
-   "id": "page_flip",
-   "gain": -18,
-   "args": {
-    "seed": 32,
-    "pan": 0.4
-   },
-   "note": "the countdown card",
-   "t": 4.35
   },
   {
    "scene": "him",
@@ -189,17 +118,6 @@
    "t": 5.54
   },
   {
-   "scene": "him",
-   "at": 1.8,
-   "id": "confirm",
-   "gain": -22,
-   "args": {
-    "seed": 14
-   },
-   "note": "scoreboard: 2",
-   "t": 5.6
-  },
-  {
    "scene": "unread",
    "at": 0,
    "id": "ember",
@@ -223,30 +141,6 @@
    },
    "note": "cut",
    "t": 8
-  },
-  {
-   "scene": "unread",
-   "at": 0.2,
-   "id": "plop",
-   "gain": -14,
-   "args": {
-    "seed": 80,
-    "pan": 0.2
-   },
-   "note": "speech bubble",
-   "t": 8.2
-  },
-  {
-   "scene": "unread",
-   "at": 0.55,
-   "id": "page_flip",
-   "gain": -18,
-   "args": {
-    "seed": 33,
-    "pan": 0.4
-   },
-   "note": "the countdown card",
-   "t": 8.55
   },
   {
    "scene": "unread",
