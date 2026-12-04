@@ -1,0 +1,13 @@
+whoever-flinches-first — scene transitions (10s @ 30fps)
+
+00:00.00  frame   0  hook
+00:02.60  frame  78  comment
+00:04.30  frame 129  shoulder
+00:06.00  frame 180  handles
+00:08.00  frame 240  end
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:02.60  (2.60s, frame 78)  -> comment
+  00:04.30  (4.30s, frame 129)  -> shoulder
+  00:06.00  (6.00s, frame 180)  -> handles
+  00:08.00  (8.00s, frame 240)  -> end
