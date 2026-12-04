@@ -93,7 +93,6 @@
         if (amb < 0.05) return;
         edges(g, 0.3 + 0.1 * ease.inOut(seg(tl, 0, sc.dur)));
       },
-      overlay(g) { if (tl0 > 0.3) { g.save(); g.letterSpacing = '0px'; V.drawText(g, { top: '', headline: "They didn't beat him. They read him.", red: 'read' }, tl0 - 0.3, true); g.restore(); } },
 
     };
   };
@@ -217,7 +216,7 @@
     g.save(); g.translate(235, 16); const hold = t > EV.u3 && t < EV.u3 + 0.5 ? Math.sin((t - EV.u3) * 40) * 3 : 0; text(g, '0', hold, 0, 40, '#121318'); g.restore();
     text(g, 'TIMES READ', 0, -10, 16, '#9a9da7', { ls: '5px' }); text(g, round.split(' · ')[0], 0, 16, 24, '#F1EFEA', { ls: '4px' });
     g.restore();
-    g.save(); g.globalAlpha = a; text(g, round.split(' · ')[1], 540, 372, 22, '#C8363F', { ls: '6px' }); g.restore();
+    g.save(); g.globalAlpha = a; text(g, round.split(' · ')[1], 540, 400, 34, '#E0343F', { ls: '9px' });   // the round's name: clear, one line g.restore();
   }
   for (const k of ['p_hook', 'p_countR', 'p_countU']) { const f = V.actions[k]; V.actions[k] = function (tl, sc) {
     const o = f(tl, sc), ov = o.overlay, a = sc.id === 'hook' ? ease.out(seg(tl, 0.45, 0.75)) : 1;
