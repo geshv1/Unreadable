@@ -18,7 +18,7 @@ V.EPISODE = {
   scenes: [
     { id: 'hook', dur: 3.2, set: 'ring', action: 'p_hook', labels: false, top: '', headline: '', fadeOut: 0.18 },
     { id: 'him', dur: 3.4, set: 'club', action: 'p_countR', top: 'RULE I', headline: 'A trigger is a clock.', red: 'clock.', sub: 'Pull it, and they know when you go off.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
-    { id: 'unread', dur: 3.8, set: 'rainstreet', action: 'p_countU', top: 'RULE II', headline: 'Calm has no clock.', red: 'clock.', sub: 'No trigger to pull. No timing to read.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
+    { id: 'unread', dur: 3.8, set: 'rainstreet', action: 'p_countU', top: 'RULE II', headline: 'Calm has no cue.', red: 'cue.', sub: 'No trigger to pull. Nothing to read.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
     { id: 'bait', dur: 3.4, set: 'cafe', action: 'p_bait', top: 'RULE III', headline: 'Need is the hook.', red: 'hook.', sub: 'Want less, and they hold less over you.', fadeIn: 0.18, blackHold: 0.12, fadeOut: 0.18 },
     { id: 'cta', dur: 4.5, set: 'stage', action: 'p_cta', top: 'SAME AGE. SAME CITY.', headline: 'Which one are you?', red: 'you?', sub: 'Find out now — free quiz in bio.', labels: true, fadeIn: 0.18, blackHold: 0.12 },
   ],
