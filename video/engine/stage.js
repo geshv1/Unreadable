@@ -12,7 +12,7 @@
   })();
 
   V.drawBackground = function (g, t) {
-    g.fillStyle = V.COL.bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = V.COL.bg; g.fillRect(-1200, -1200, W + 2400, H + 2400);
     // faint central haze so the frame never reads as pure black
     const hz = g.createRadialGradient(W / 2, V.FLOOR - 300, 50, W / 2, V.FLOOR - 300, 900);
     hz.addColorStop(0, 'rgba(60,62,78,0.22)'); hz.addColorStop(1, 'rgba(11,11,15,0)');

@@ -85,8 +85,9 @@
     const main = figs.filter((f) => f.depth !== 'back');
 
     g.save();
-    g.setTransform(1, 0, 0, 1, 0, 0);
+    { const c = ep.canvas; if (c) { const k = c.s || 1; g.setTransform(k, 0, 0, k, c.w / 2 - (c.cx || 540) * k, c.h / 2 - (c.cy || 960) * k); } else g.setTransform(1, 0, 0, 1, 0, 0); }
     g.globalAlpha = 1; g.filter = 'none';
+    if (ep.canvas) { g.fillStyle = V.COL.bg; g.fillRect(-1200, -1200, V.W + 2400, V.H + 2400); }
     V.drawBackground(g, t);
 
     // world layer gets a slow camera push-in per scene (like the original)
@@ -155,8 +156,8 @@
       }
     }
     // opening fade from black (episode.fadeIn seconds) and closing fade to black (episode.fadeOut)
-    if (ep.fadeIn && t < ep.fadeIn) { g.fillStyle = `rgba(0,0,0,${(1 - V.ease.inOut(t / ep.fadeIn)).toFixed(3)})`; g.fillRect(0, 0, V.W, V.H); }
-    if (ep.fadeOut && t > ep.duration - ep.fadeOut) { g.fillStyle = `rgba(0,0,0,${V.ease.inOut(V.clamp((t - (ep.duration - ep.fadeOut)) / ep.fadeOut)).toFixed(3)})`; g.fillRect(0, 0, V.W, V.H); }
+    if (ep.fadeIn && t < ep.fadeIn) { g.fillStyle = `rgba(0,0,0,${(1 - V.ease.inOut(t / ep.fadeIn)).toFixed(3)})`; g.fillRect(-1200, -1200, V.W + 2400, V.H + 2400); }
+    if (ep.fadeOut && t > ep.duration - ep.fadeOut) { g.fillStyle = `rgba(0,0,0,${V.ease.inOut(V.clamp((t - (ep.duration - ep.fadeOut)) / ep.fadeOut)).toFixed(3)})`; g.fillRect(-1200, -1200, V.W + 2400, V.H + 2400); }
     if (V.debug) drawSafe(g);
     g.restore();
     return { t, scene: sc.id };
@@ -174,7 +175,7 @@
         const d = t - c.t;
         // scene.blackHold: a beat of pure black between the dip out and the dip in
         const a = d < 0 ? 1 + d / pre : d < hold ? 1 : 1 - (d - hold) / post;
-        if (a > 0 && d > -pre && d < hold + post) { g.fillStyle = `rgba(0,0,0,${V.ease.inOut(V.clamp(a)).toFixed(3)})`; g.fillRect(0, 0, V.W, V.H); }
+        if (a > 0 && d > -pre && d < hold + post) { g.fillStyle = `rgba(0,0,0,${V.ease.inOut(V.clamp(a)).toFixed(3)})`; g.fillRect(-1200, -1200, V.W + 2400, V.H + 2400); }
       }
       return;
     }
@@ -188,7 +189,7 @@
         g.restore();
       }
       const f = t - c.t;
-      if (f >= 0 && f < 0.1) { g.fillStyle = `rgba(255,255,255,${0.22 * (1 - f / 0.1)})`; g.fillRect(0, 0, V.W, V.H); }
+      if (f >= 0 && f < 0.1) { g.fillStyle = `rgba(255,255,255,${0.22 * (1 - f / 0.1)})`; g.fillRect(-1200, -1200, V.W + 2400, V.H + 2400); }
     }
   }
 
@@ -199,7 +200,7 @@
     const ep = V.ep, hq = ep.hq, g = V.ctx;
     if (!hq) return V.renderFrame(i);
     const N = Math.max(1, hq.motionBlur || 1), sh = hq.shutter == null ? 0.5 : hq.shutter;
-    if (!sub) { sub = V.makeCanvas(V.W, V.H); bl1 = V.makeCanvas(270, 480); bl2 = V.makeCanvas(135, 240); }
+    if (!sub) { sub = V.makeCanvas(g.canvas.width, g.canvas.height); bl1 = V.makeCanvas(270, 480); bl2 = V.makeCanvas(135, 240); }
     let info;
     if (N === 1) info = V.renderFrame(i, g, { noGrain: true });
     else for (let k = 0; k < N; k++) {
@@ -209,7 +210,7 @@
     if (hq.bloom) {
       for (const [c, f, a] of [[bl1, 'brightness(0.7) contrast(3.2) blur(4px)', hq.bloom], [bl2, 'brightness(0.75) contrast(2.8) blur(5px)', hq.bloom * 0.8]]) {
         const x = c.getContext('2d'); x.filter = 'none'; x.clearRect(0, 0, c.width, c.height); x.filter = f; x.drawImage(g.canvas, 0, 0, c.width, c.height); x.filter = 'none';
-        g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; g.globalAlpha = a; g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, V.W, V.H); g.restore();
+        g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; g.globalAlpha = a; g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, g.canvas.width, g.canvas.height); g.restore();
       }
     }
     if (ep.grain) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); drawGrain(g, ep.grain, Math.floor(i)); g.restore(); }
@@ -219,6 +220,8 @@
   // Black edges: radial falloff from the centre of the action + darker top/bottom bands. Text is drawn after it.
   let vigCache = null, vigAmt = -1;
   function drawVignette(g, amt) {
+    if (V.ep.canvas) { const c = g.canvas; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const r = g.createRadialGradient(c.width / 2, c.height * 0.52, c.height * 0.25, c.width / 2, c.height * 0.52, c.width * 0.75);
+      r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(0.6, `rgba(0,0,0,${0.35 * amt})`); r.addColorStop(1, `rgba(0,0,0,${0.9 * amt})`); g.fillStyle = r; g.fillRect(0, 0, c.width, c.height); g.restore(); return; }
     if (!vigCache || vigAmt !== amt) {
       vigCache = V.makeCanvas(V.W, V.H); vigAmt = amt;
       const x = vigCache.getContext('2d');
@@ -239,8 +242,8 @@
     g.save();
     g.globalCompositeOperation = 'soft-light';
     g.globalAlpha = gr.to ? V.lerp(gr.amount, gr.toAmount == null ? gr.amount : gr.toAmount, u) : gr.amount;
-    g.fillStyle = gr.color; g.fillRect(0, 0, V.W, V.H);
-    if (gr.to) { g.globalAlpha = (gr.toAmount == null ? gr.amount : gr.toAmount) * V.ease.inOut(u); g.fillStyle = gr.to; g.fillRect(0, 0, V.W, V.H); }
+    g.fillStyle = gr.color; g.fillRect(-1200, -1200, V.W + 2400, V.H + 2400);
+    if (gr.to) { g.globalAlpha = (gr.toAmount == null ? gr.amount : gr.toAmount) * V.ease.inOut(u); g.fillStyle = gr.to; g.fillRect(-1200, -1200, V.W + 2400, V.H + 2400); }
     g.restore();
   }
   // Film grain: a few pre-baked noise plates cycled per frame

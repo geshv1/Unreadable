@@ -1,0 +1,81 @@
+{
+ "title": "best-fifteen-seconds-landscape",
+ "duration": 22.9,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 2.8,
+   "scene": "posts"
+  },
+  {
+   "t": 7.59,
+   "scene": "fifteen"
+  },
+  {
+   "t": 11.85,
+   "scene": "behind"
+  },
+  {
+   "t": 15.9,
+   "scene": "race"
+  },
+  {
+   "t": 19.28,
+   "scene": "cta"
+  }
+ ],
+ "sfx": [
+  {
+   "scene": "hook",
+   "at": 0.06,
+   "id": "stage_light",
+   "gain": -8,
+   "args": {
+    "seed": 40,
+    "pan": 0
+   },
+   "t": 0.06
+  }
+ ],
+ "voiceover": {
+  "file": "episodes/ep30-compare/vo/N_all.mp3",
+  "at": 0,
+  "gain": 0
+ },
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 2.8
+  },
+  {
+   "id": "posts",
+   "start": 2.8,
+   "end": 7.59
+  },
+  {
+   "id": "fifteen",
+   "start": 7.59,
+   "end": 11.85
+  },
+  {
+   "id": "behind",
+   "start": 11.85,
+   "end": 15.899999999999999
+  },
+  {
+   "id": "race",
+   "start": 15.899999999999999,
+   "end": 19.279999999999998
+  },
+  {
+   "id": "cta",
+   "start": 19.279999999999998,
+   "end": 22.9
+  }
+ ]
+}

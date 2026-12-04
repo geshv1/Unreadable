@@ -1,0 +1,5 @@
+best-fifteen-seconds-landscape — sound-effect cues (3)
+
+  0.06s  frame   2  stage_light  -8.0 dB  
+  0.00s  voiceover  episodes/ep30-compare/vo/N_all.mp3
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -15.02 LUFS, -1.01 dBTP)
