@@ -11,7 +11,7 @@ V.EPISODE = {
   transition: { type: 'cut' },
   loudness: { lufs: -14, tp: -1.5 },
   scenes: [
-    { id: 'open', dur: 1.5, set: 'ring', action: 'h_open', top: 'REACTIVE VS UNREADABLE', headline: 'Think with your head.', red: 'head.' },
+    { id: 'open', dur: 1.5, set: 'ring', action: 'h_open', top: 'WHEN SOMEONE TESTS YOU', headline: 'He wanted you to swing.', red: 'swing.' },
     { id: 'ring', dur: 5.0, set: 'ring', action: 'h_ring', top: 'THE RING', headline: 'Not your hands.', red: 'hands.' },
     { id: 'group', dur: 4.5, set: 'night', action: 'h_group', top: 'THE GROUP', headline: 'Words are hands too.', red: 'hands' },
     { id: 'plans', dur: 4.5, set: 'stage', action: 'h_plans', top: 'THE PLAN', headline: 'Telegraph nothing.', red: 'nothing.' },

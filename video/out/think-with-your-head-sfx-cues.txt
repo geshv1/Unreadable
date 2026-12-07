@@ -1,0 +1,16 @@
+think-with-your-head — sound-effect cues (14)
+
+  0.00s  frame   0  bell        -12.0 dB  
+  0.00s  frame   0  whoosh      -16.0 dB  
+  0.55s  frame  16  swing       -12.0 dB  
+  2.05s  frame  61  swing       -12.0 dB  
+  2.75s  frame  82  swing       -12.0 dB  
+  3.45s  frame 104  swing       -12.0 dB  
+  3.80s  frame 114  squeak      -16.0 dB  
+  4.05s  frame 122  punch        -8.0 dB  
+  4.70s  frame 141  punch        -9.0 dB  
+  6.70s  frame 201  bump        -18.0 dB  
+ 11.90s  frame 357  notify      -14.0 dB  
+ 13.60s  frame 408  page_flip   -12.0 dB  
+ 15.50s  frame 465  whoosh      -12.0 dB  
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -15.48 LUFS, -2.76 dBTP)

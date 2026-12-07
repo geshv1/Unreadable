@@ -139,9 +139,12 @@
         const w = seg(tl, 0, 0.4); if (w < 1) { const x = V.lerp(V.W + 500, -500, ease.inOut(w)); g.save(); g.translate(x, 960); g.rotate(-0.22); g.fillStyle = 'rgba(224,52,74,0.95)'; g.fillRect(-170, -1400, 340, 2800); g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(170, -1400, 14, 2800); g.restore(); }
         g.save(); g.letterSpacing = '0px';
         if (tl > 0.35 && tl < 2.2) V.drawText(g, { top: '', headline: 'We all breathe and bleed the same.', red: 'bleed' }, tl - 0.35, true);
-        if (tl > 2.2) V.drawText(g, { top: '', headline: 'So what makes you different?', red: 'different?' }, tl - 2.2, true);
+        if (tl > 1.9) V.drawText(g, { top: '', headline: 'So what makes you different?', red: 'different?' }, tl - 1.9, true);
         g.restore();
-        if (tl > 2.6) text(g, '@GESHV1', 540, 1580, 30, '#C9CBD3', { ls: '9px', alpha: ease.out(seg(tl, 2.6, 3.0)) });
+        // the CTA answers the question: find out what makes YOU different
+        text(g, 'Find out in 2 minutes. Free quiz in bio.', 540, 1520, 46, '#F1EFEA', { font: V.FONT.serif, weight: 'italic 600', alpha: ease.out(seg(tl, 2.5, 2.85)) });
+        text(g, 'The full method: How to Become Unreadable.', 540, 1590, 34, '#B9BBC4', { font: V.FONT.serif, weight: 'italic 500', alpha: ease.out(seg(tl, 3.0, 3.35)) });
+        text(g, '@GESHV1', 540, 1660, 24, '#8b8b90', { ls: '9px', alpha: ease.out(seg(tl, 3.3, 3.6)) });
       } };
   };
 })();
