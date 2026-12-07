@@ -23,6 +23,7 @@
   clear OBJECT/geometric metaphor (chest buttons, remote, scanner, data leak, seal…), the Ep. 2 floor + star dust, Ep. 2 brightness
   (vignette 0.92, no dark grade), captions word-by-word WITH the voice (`captionGhost: 0, captionPop, captionRise 26`), italic serif styles,
   hard cuts, no other sfx; ends on the quiz card, then the book ("Become Unreadable.").
+  **Workflow E steps (owner's order):** 1) agree the idea + opening line → 2) ASK the owner a few questions (his real moments, objects, CTA wording, length) BEFORE writing the script or rendering anything → 3) script + Brian settings → 4) he records, I align and build → 5) stills → 6) render. Current episode: "Different weekends", opening line "Two men. Same age. But different weekends."
 - **The "Same age. Same city." REACTIVE vs STEADY series** (Ep. 2 format: dark stage, red/white spotlights, REACTIVE / STEADY labels,
   top line + big italic headline (red key word) + subline per scene, red swipe between scenes, physical sound): the owner wants it
   continued with **ONE rule / life principle per video**, the same comparison and style, fresh scenes, the characters' newer mechanics
