@@ -8,15 +8,11 @@
    "scene": "ring"
   },
   {
-   "t": 6.5,
+   "t": 8,
    "scene": "group"
   },
   {
-   "t": 11,
-   "scene": "plans"
-  },
-  {
-   "t": 15.5,
+   "t": 14.5,
    "scene": "end"
   }
  ],
@@ -32,16 +28,6 @@
      0
     ],
     "d": 1.8
-   },
-   "t": 0
-  },
-  {
-   "scene": "open",
-   "at": 0,
-   "id": "whoosh",
-   "gain": -16,
-   "args": {
-    "seed": 1
    },
    "t": 0
   },
@@ -91,79 +77,46 @@
   },
   {
    "scene": "ring",
-   "at": 2.3,
-   "id": "squeak",
-   "gain": -16,
-   "args": {
-    "seed": 18,
-    "pan": 0.3
-   },
-   "t": 3.8
-  },
-  {
-   "scene": "ring",
-   "at": 2.55,
-   "id": "punch",
-   "gain": -8,
-   "args": {
-    "seed": 3,
-    "pan": 0.3
-   },
-   "t": 4.05
-  },
-  {
-   "scene": "ring",
-   "at": 3.2,
+   "at": 2.4,
    "id": "punch",
    "gain": -9,
    "args": {
     "seed": 4,
     "pan": -0.3
    },
-   "t": 4.7
+   "t": 3.9
   },
   {
-   "scene": "group",
-   "at": 0.2,
-   "id": "bump",
-   "gain": -18,
+   "scene": "ring",
+   "at": 4.42,
+   "id": "squeak",
+   "gain": -16,
    "args": {
-    "seed": 70,
-    "heavy": 0.3
-   },
-   "t": 6.7
-  },
-  {
-   "scene": "plans",
-   "at": 0.9,
-   "id": "notify",
-   "gain": -14,
-   "args": {
-    "seed": 32,
-    "chime": false
-   },
-   "t": 11.9
-  },
-  {
-   "scene": "plans",
-   "at": 2.6,
-   "id": "page_flip",
-   "gain": -12,
-   "args": {
-    "seed": 32,
+    "seed": 18,
     "pan": 0.3
    },
-   "t": 13.6
+   "t": 5.92
+  },
+  {
+   "scene": "ring",
+   "at": 4.6,
+   "id": "punch",
+   "gain": -7,
+   "args": {
+    "seed": 3,
+    "pan": 0.3
+   },
+   "t": 6.1
   },
   {
    "scene": "end",
-   "at": 0,
-   "id": "whoosh",
-   "gain": -12,
+   "at": 0.05,
+   "id": "sub_hit",
+   "gain": -14,
    "args": {
     "seed": 5
    },
-   "t": 15.5
+   "t": 14.55
   }
  ],
  "voiceover": null,
@@ -180,21 +133,16 @@
   {
    "id": "ring",
    "start": 1.5,
-   "end": 6.5
+   "end": 8
   },
   {
    "id": "group",
-   "start": 6.5,
-   "end": 11
-  },
-  {
-   "id": "plans",
-   "start": 11,
-   "end": 15.5
+   "start": 8,
+   "end": 14.5
   },
   {
    "id": "end",
-   "start": 15.5,
+   "start": 14.5,
    "end": 20
   }
  ]

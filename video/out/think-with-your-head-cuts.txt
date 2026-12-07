@@ -2,12 +2,10 @@ think-with-your-head — scene transitions (20s @ 30fps)
 
 00:00.00  frame   0  open
 00:01.50  frame  45  ring
-00:06.50  frame 195  group
-00:11.00  frame 330  plans
-00:15.50  frame 465  end
+00:08.00  frame 240  group
+00:14.50  frame 435  end
 
 Cuts (whoosh starts ~0.16s before, bass hit on the cut):
   00:01.50  (1.50s, frame 45)  -> ring
-  00:06.50  (6.50s, frame 195)  -> group
-  00:11.00  (11.00s, frame 330)  -> plans
-  00:15.50  (15.50s, frame 465)  -> end
+  00:08.00  (8.00s, frame 240)  -> group
+  00:14.50  (14.50s, frame 435)  -> end
