@@ -1,0 +1,119 @@
+{
+ "title": "different-weekends",
+ "duration": 28.749999999999996,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 3.622,
+   "scene": "night"
+  },
+  {
+   "t": 6.183,
+   "scene": "loan"
+  },
+  {
+   "t": 9.705,
+   "scene": "eleven"
+  },
+  {
+   "t": 11.726,
+   "scene": "garage"
+  },
+  {
+   "t": 13.867,
+   "scene": "bag"
+  },
+  {
+   "t": 16.309,
+   "scene": "receipts"
+  },
+  {
+   "t": 20.311,
+   "scene": "door"
+  },
+  {
+   "t": 24.25,
+   "scene": "cta"
+  }
+ ],
+ "sfx": [
+  {
+   "scene": "hook",
+   "at": 0.06,
+   "id": "stage_light",
+   "gain": -7,
+   "args": {
+    "seed": 40,
+    "pan": -0.35
+   },
+   "t": 0.06
+  },
+  {
+   "scene": "hook",
+   "at": 0.3,
+   "id": "stage_light",
+   "gain": -6,
+   "args": {
+    "seed": 41,
+    "pan": 0.35
+   },
+   "t": 0.3
+  }
+ ],
+ "voiceover": {
+  "file": "episodes/ep32-weekends/vo/N_all.mp3",
+  "at": 0,
+  "gain": 0
+ },
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 3.622
+  },
+  {
+   "id": "night",
+   "start": 3.622,
+   "end": 6.183
+  },
+  {
+   "id": "loan",
+   "start": 6.183,
+   "end": 9.705
+  },
+  {
+   "id": "eleven",
+   "start": 9.705,
+   "end": 11.725999999999999
+  },
+  {
+   "id": "garage",
+   "start": 11.725999999999999,
+   "end": 13.866999999999999
+  },
+  {
+   "id": "bag",
+   "start": 13.866999999999999,
+   "end": 16.308999999999997
+  },
+  {
+   "id": "receipts",
+   "start": 16.308999999999997,
+   "end": 20.310999999999996
+  },
+  {
+   "id": "door",
+   "start": 20.310999999999996,
+   "end": 24.249999999999996
+  },
+  {
+   "id": "cta",
+   "start": 24.249999999999996,
+   "end": 28.749999999999996
+  }
+ ]
+}
