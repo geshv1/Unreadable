@@ -140,30 +140,53 @@
   // ─────────── ENDING (15.5–20 s) — the red diagonal wipe, then the ring again in the opening composition: the Reactive bent over, gassed;
   // the Unreadable calm, guard up. Two beats of text, then @GESHV1. The last frame matches frame 1 so the video loops.
   V.actions.h_end = function (tl) {
-    // they keep sparring under the CTA. The Reactive forces it: impatient bounce, wild shots, more tired every exchange.
-    // The Unreadable stays loose and composed: slips, touches him with one short counter, resets. He gets the light.
-    const EX = [0.55, 1.85, 3.15, 4.45], k = EX.reduce((a, t, i) => (tl >= t - 0.3 ? i : a), -1), t0 = k >= 0 ? EX[k] : -9, u = tl - t0;
-    const tired = V.clamp(tl / 5.5);
-    const rBase = V.lerpPose(bounce(rG, tl, 0, 3.2 - 1.6 * tired, 2.3), Object.assign({}, rG, { C: [6, -80], hd: [5, 4], hF: [26, -82] }), tired * 0.7);
-    const wildP = k % 2 ? PO.wild : Object.assign({}, jabP, { hB: [30, -96] });
-    let rp = rBase, rx = RX - 20, rex = tired > 0.5 ? 'pant' : 'angry';
-    if (k >= 0 && u < 1.0) {
-      rp = poseAt(u, [[-0.3, rBase], [-0.12, Object.assign({}, rG, { C: [-2, -82], hd: [-2, 2] })], [0, wildP], [0.2, snapP], [0.45, Object.assign({}, snapP, { hd: [-6, 2] })], [1.0, rBase]]);
-      rx += 75 * ease.out(seg(u, -0.12, 0)) - 75 * ease.inOut(seg(u, 0.18, 0.6));
-      rex = u < 0 ? 'angry' : u < 0.18 ? 'shout' : u < 0.55 ? 'shock' : (tired > 0.5 ? 'pant' : 'angry');
+    // Beat 1 · "We all breathe and bleed the same." (0.3–2.85): an even trade. Same rhythm, same bounce, one clean shot each way,
+    // both get tagged and cut, both breathe hard in sync (the breath shows). On screen they are the same.
+    // Beat 2 · "So what makes you different?" (from 2.85): the difference. The Reactive forces it, wild and tired; the Unreadable
+    // slips and counters, composed, and the light comes onto him.
+    const D = 2.85, beat2 = tl >= D;
+    let rp, sp, rx = RX - 20, sx = SX + 40, rex = 'angry', sex = 'focus', shakeOn = false, hits = [];
+    const cutR = ease.out(seg(tl, 1.62, 1.8)), cutS = ease.out(seg(tl, 0.92, 1.1));
+    if (!beat2) {
+      // the even trade: the Reactive tags him at 0.9, the Unreadable tags back at 1.6
+      const syncR = bounce(rG, tl, 0, 2.4, 1.8), syncS = bounce(sG, tl, 0, 2.4, 1.8);
+      rp = poseAt(tl, [[0, syncR], [0.75, syncR], [0.9, jabP], [1.1, rG], [1.6, Object.assign({}, rG, { hd: [-10, -3], C: [-8, -83] })], [1.9, rG], [9, rG]]);
+      sp = poseAt(tl, [[0, syncS], [0.9, Object.assign({}, sG, { hd: [9, -3], C: [-12, -83] })], [1.2, sG], [1.45, sG], [1.6, ctrP], [1.85, sG], [9, sG]]);
+      if (tl > 1.9) { rp = bounce(rG, tl, 0, 1.6, 1.8); sp = bounce(sG, tl, 0, 1.6, 1.8); }
+      rx += 55 * (ease.out(seg(tl, 0.75, 0.9)) - ease.inOut(seg(tl, 1.0, 1.3))) - 30 * (ease.out(seg(tl, 1.6, 1.75)) - ease.inOut(seg(tl, 1.8, 2.1)));
+      sx += 30 * (ease.out(seg(tl, 0.9, 1.05)) - ease.inOut(seg(tl, 1.1, 1.4))) - 40 * (ease.out(seg(tl, 1.45, 1.6)) - ease.inOut(seg(tl, 1.7, 2.0)));
+      rex = tl > 1.6 && tl < 1.95 ? 'shock' : tl > 2.0 ? 'pant' : 'angry';
+      sex = tl > 2.0 ? 'focus' : 'focus';
+      shakeOn = (tl > 0.9 && tl < 0.96) || (tl > 1.6 && tl < 1.66);
+      hits = [[0.9, 's'], [1.6, 'r']];
+    } else {
+      const v = tl - D, EX = [0.45, 1.6], k = EX.reduce((a, t, i) => (v >= t - 0.3 ? i : a), -1), t0 = k >= 0 ? EX[k] : -9, u = v - t0;
+      const rBase = Object.assign({}, bounce(rG, tl, 0, 3.4, 2.6)); sp = bounce(sG, tl, 0.4, 1.4, 1.4); rp = rBase; rex = 'angry';
+      if (k >= 0 && u < 1.0) {
+        rp = poseAt(u, [[-0.3, rBase], [-0.12, Object.assign({}, rG, { C: [-2, -82], hd: [-2, 2] })], [0, k ? PO.wild : Object.assign({}, jabP, { hB: [30, -96] })], [0.2, snapP], [0.45, Object.assign({}, snapP, { hd: [-6, 2] })], [1.0, rBase]]);
+        rx += 75 * ease.out(seg(u, -0.12, 0)) - 75 * ease.inOut(seg(u, 0.18, 0.6));
+        rex = u < 0 ? 'angry' : u < 0.18 ? 'shout' : u < 0.55 ? 'shock' : 'pant';
+        sp = poseAt(u, [[-0.05, sp], [0.06, slipP], [0.2, ctrP], [0.45, sG], [1.0, sp]]);
+        sx += -14 * ease.out(seg(u, 0.06, 0.2)) + 14 * ease.inOut(seg(u, 0.3, 0.7));
+        sex = u > 0.25 && u < 0.95 ? 'assured' : 'focus';
+        shakeOn = u > 0.2 && u < 0.26; hits = [[D + t0 + 0.2, 'r']];
+      } else if (k >= 0) { rex = 'pant'; sex = 'assured'; }
     }
-    const r = V.R({ x: rx, pose: rp, expr: rex, mouth: u >= 0 && u < 0.2 ? 0.9 : tired > 0.5 ? 0.5 : 0 });
-    let sp = bounce(sG, tl, 0.4, 1.8, 1.5), sx = SX + 40, sex = 'focus';
-    if (k >= 0 && u < 1.0) {
-      sp = poseAt(u, [[-0.05, sp], [0.06, slipP], [0.2, ctrP], [0.45, sG], [1.0, sp]]);
-      sx += -14 * ease.out(seg(u, 0.06, 0.2)) + 14 * ease.inOut(seg(u, 0.3, 0.7));
-      sex = u > 0.25 && u < 0.9 ? 'assured' : 'focus';
-    }
+    const r = V.R({ x: rx, pose: rp, expr: rex, mouth: rex === 'pant' ? 0.5 : rex === 'shout' ? 0.9 : 0 });
     const s = V.St({ x: sx, face: -1, pose: sp, expr: sex });
-    return { figs: [r, s], shake: k >= 0 && u > 0.2 && u < 0.26 ? 3 : 0,
-      back(g) { const X = 540 + (sx - 540) * 0.9; glow(g, X, F - 160, 420, 'rgba(255,255,255,0.24)'); g.save(); g.fillStyle = 'rgba(255,255,255,0.16)'; g.beginPath(); g.ellipse(X, F + 4, 150, 22, 0, 0, 6.283); g.fill(); g.restore(); },
-      front(g) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, 0.4 + 0.6 * tired); if (k >= 0) impactAt(g, tl, t0 + 0.2, H);
-        const d = 0.32 * ease.inOut(seg(tl, 0.4, 1.4)); if (d > 0) { const lg = g.createLinearGradient(0, 0, 560, 0); lg.addColorStop(0, `rgba(0,0,0,${d})`); lg.addColorStop(0.75, `rgba(0,0,0,${d * 0.7})`); lg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = lg; g.fillRect(-200, 300, 760, 1150); } },
+    const hl = ease.inOut(seg(tl, D, D + 0.6));
+    // breath: one puff from each mouth on the same beat (beat 1); in beat 2 only the Reactive is still blowing hard
+    const puff = (g, f, dir, ph) => { const H = V.figPoint(f, 'H'), c = ((tl * 1.1 + ph) % 1); if (c > 0.55) return; const u = c / 0.55; g.save(); g.globalAlpha = 0.55 * (1 - u); g.fillStyle = '#EEF0F4'; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(H[0] + dir * (40 + 50 * u + i * 14), H[1] + 18 - 8 * u - i * 6, 10 + 14 * u - i * 2, 0, 6.283); g.fill(); } g.restore(); };
+    const cut = (g, f, dir, a) => { if (a <= 0) return; const H = V.figPoint(f, 'H'); g.save(); g.globalAlpha = a; g.strokeStyle = '#B3121B'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(H[0] + dir * 14, H[1] - 14); g.lineTo(H[0] + dir * 26, H[1] - 4); g.stroke(); g.fillStyle = '#C3161F'; g.beginPath(); g.ellipse(H[0] + dir * 24, H[1] + 6 + 10 * a, 4, 6, 0, 0, 6.283); g.fill(); g.restore(); };
+    return { figs: [r, s], shake: shakeOn ? 4 : 0,
+      back(g) { if (hl <= 0) return; const X = 540 + (sx - 540) * 0.9; glow(g, X, F - 160, 420, `rgba(255,255,255,${0.24 * hl})`); g.save(); g.fillStyle = `rgba(255,255,255,${0.16 * hl})`; g.beginPath(); g.ellipse(X, F + 4, 150, 22, 0, 0, 6.283); g.fill(); g.restore(); },
+      front(g) {
+        cut(g, r, 1, cutR); cut(g, s, -1, cutS);
+        if (tl > 0.3 && !beat2) { puff(g, r, 1, 0); puff(g, s, -1, 0); }
+        if (beat2) { puff(g, r, 1, 0.3); const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, Math.min(1, (tl - D) * 2)); }
+        hits.forEach(([t, who]) => impactAt(g, tl, t, V.figPoint(who === 'r' ? r : s, 'H')));
+        const d = 0.32 * hl; if (d > 0) { const lg = g.createLinearGradient(0, 0, 560, 0); lg.addColorStop(0, `rgba(0,0,0,${d})`); lg.addColorStop(0.75, `rgba(0,0,0,${d * 0.7})`); lg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = lg; g.fillRect(-200, 300, 760, 1150); }
+      },
       overlay(g) {
         const w = seg(tl, 0, 0.4); if (w < 1) { const x = V.lerp(V.W + 500, -500, ease.inOut(w)); g.save(); g.translate(x, 960); g.rotate(-0.22); g.fillStyle = 'rgba(224,52,74,0.95)'; g.fillRect(-170, -1400, 340, 2800); g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(170, -1400, 14, 2800); g.restore(); }
         g.save(); g.letterSpacing = '0px';
