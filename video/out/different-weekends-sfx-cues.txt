@@ -1,0 +1,6 @@
+different-weekends — sound-effect cues (4)
+
+  0.06s  frame   2  stage_light  -7.0 dB  
+  0.30s  frame   9  stage_light  -6.0 dB  
+  0.00s  voiceover  episodes/ep32-weekends/vo/N_all.mp3
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -16.07 LUFS, -0.99 dBTP)

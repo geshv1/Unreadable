@@ -1,0 +1,21 @@
+different-weekends — scene transitions (27.749999999999996s @ 30fps)
+
+00:00.00  frame   0  hook
+00:03.62  frame 109  night
+00:06.18  frame 185  loan
+00:09.71  frame 291  eleven
+00:11.73  frame 352  garage
+00:13.87  frame 416  bag
+00:16.31  frame 489  receipts
+00:20.31  frame 609  door
+00:24.25  frame 727  cta
+
+Cuts (whoosh starts ~0.16s before, bass hit on the cut):
+  00:03.62  (3.62s, frame 109)  -> night
+  00:06.18  (6.18s, frame 185)  -> loan
+  00:09.71  (9.71s, frame 291)  -> eleven
+  00:11.73  (11.73s, frame 352)  -> garage
+  00:13.87  (13.87s, frame 416)  -> bag
+  00:16.31  (16.31s, frame 489)  -> receipts
+  00:20.31  (20.31s, frame 609)  -> door
+  00:24.25  (24.25s, frame 728)  -> cta
