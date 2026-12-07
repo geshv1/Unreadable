@@ -1,0 +1,377 @@
+{
+"words": [
+{
+"text": "Two",
+"type": "word",
+"start": 0.12,
+"end": 0.24
+},
+{
+"text": "men.",
+"type": "word",
+"start": 0.36,
+"end": 0.54
+},
+{
+"text": "Same",
+"type": "word",
+"start": 1.181,
+"end": 1.421
+},
+{
+"text": "age.",
+"type": "word",
+"start": 1.561,
+"end": 1.741
+},
+{
+"text": "But",
+"type": "word",
+"start": 2.121,
+"end": 2.221
+},
+{
+"text": "different",
+"type": "word",
+"start": 2.281,
+"end": 2.561
+},
+{
+"text": "weekends.",
+"type": "word",
+"start": 2.601,
+"end": 2.922
+},
+{
+"text": "The",
+"type": "word",
+"start": 3.682,
+"end": 3.762
+},
+{
+"text": "first",
+"type": "word",
+"start": 3.822,
+"end": 4.022
+},
+{
+"text": "one",
+"type": "word",
+"start": 4.162,
+"end": 4.262
+},
+{
+"text": "says",
+"type": "word",
+"start": 4.362,
+"end": 4.542
+},
+{
+"text": "yes",
+"type": "word",
+"start": 4.662,
+"end": 4.863
+},
+{
+"text": "to",
+"type": "word",
+"start": 4.923,
+"end": 5.003
+},
+{
+"text": "every",
+"type": "word",
+"start": 5.183,
+"end": 5.343
+},
+{
+"text": "night.",
+"type": "word",
+"start": 5.403,
+"end": 5.603
+},
+{
+"text": "Cheap",
+"type": "word",
+"start": 6.243,
+"end": 6.443
+},
+{
+"text": "fun",
+"type": "word",
+"start": 6.583,
+"end": 6.784
+},
+{
+"text": "is",
+"type": "word",
+"start": 7.044,
+"end": 7.104
+},
+{
+"text": "a",
+"type": "word",
+"start": 7.124,
+"end": 7.144
+},
+{
+"text": "loan.",
+"type": "word",
+"start": 7.264,
+"end": 7.464
+},
+{
+"text": "The",
+"type": "word",
+"start": 8.124,
+"end": 8.204
+},
+{
+"text": "morning",
+"type": "word",
+"start": 8.264,
+"end": 8.525
+},
+{
+"text": "collects.",
+"type": "word",
+"start": 8.605,
+"end": 8.965
+},
+{
+"text": "The",
+"type": "word",
+"start": 9.765,
+"end": 9.845
+},
+{
+"text": "second",
+"type": "word",
+"start": 9.925,
+"end": 10.205
+},
+{
+"text": "one",
+"type": "word",
+"start": 10.325,
+"end": 10.426
+},
+{
+"text": "leaves",
+"type": "word",
+"start": 10.506,
+"end": 10.686
+},
+{
+"text": "at",
+"type": "word",
+"start": 10.766,
+"end": 10.806
+},
+{
+"text": "eleven.",
+"type": "word",
+"start": 10.886,
+"end": 11.166
+},
+{
+"text": "Saturday,",
+"type": "word",
+"start": 11.786,
+"end": 12.226
+},
+{
+"text": "he's",
+"type": "word",
+"start": 12.467,
+"end": 12.627
+},
+{
+"text": "in",
+"type": "word",
+"start": 12.667,
+"end": 12.707
+},
+{
+"text": "the",
+"type": "word",
+"start": 12.747,
+"end": 12.807
+},
+{
+"text": "garage.",
+"type": "word",
+"start": 12.847,
+"end": 13.247
+},
+{
+"text": "Sunday,",
+"type": "word",
+"start": 13.927,
+"end": 14.308
+},
+{
+"text": "he's",
+"type": "word",
+"start": 14.588,
+"end": 14.748
+},
+{
+"text": "on",
+"type": "word",
+"start": 14.808,
+"end": 14.848
+},
+{
+"text": "the",
+"type": "word",
+"start": 14.908,
+"end": 14.968
+},
+{
+"text": "bag",
+"type": "word",
+"start": 15.028,
+"end": 15.188
+},
+{
+"text": "by",
+"type": "word",
+"start": 15.288,
+"end": 15.368
+},
+{
+"text": "seven.",
+"type": "word",
+"start": 15.488,
+"end": 15.748
+},
+{
+"text": "The",
+"type": "word",
+"start": 16.369,
+"end": 16.449
+},
+{
+"text": "body",
+"type": "word",
+"start": 16.509,
+"end": 16.749
+},
+{
+"text": "keeps",
+"type": "word",
+"start": 16.829,
+"end": 17.029
+},
+{
+"text": "receipts.",
+"type": "word",
+"start": 17.129,
+"end": 17.529
+},
+{
+"text": "Every",
+"type": "word",
+"start": 18.25,
+"end": 18.43
+},
+{
+"text": "night",
+"type": "word",
+"start": 18.51,
+"end": 18.71
+},
+{
+"text": "shows",
+"type": "word",
+"start": 18.81,
+"end": 19.03
+},
+{
+"text": "up",
+"type": "word",
+"start": 19.11,
+"end": 19.17
+},
+{
+"text": "in",
+"type": "word",
+"start": 19.23,
+"end": 19.27
+},
+{
+"text": "the",
+"type": "word",
+"start": 19.33,
+"end": 19.39
+},
+{
+"text": "ring.",
+"type": "word",
+"start": 19.45,
+"end": 19.63
+},
+{
+"text": "Talent",
+"type": "word",
+"start": 20.371,
+"end": 20.731
+},
+{
+"text": "opens",
+"type": "word",
+"start": 20.891,
+"end": 21.111
+},
+{
+"text": "the",
+"type": "word",
+"start": 21.191,
+"end": 21.251
+},
+{
+"text": "door.",
+"type": "word",
+"start": 21.311,
+"end": 21.531
+},
+{
+"text": "Your",
+"type": "word",
+"start": 22.112,
+"end": 22.272
+},
+{
+"text": "nights",
+"type": "word",
+"start": 22.372,
+"end": 22.592
+},
+{
+"text": "decide",
+"type": "word",
+"start": 22.672,
+"end": 23.032
+},
+{
+"text": "who",
+"type": "word",
+"start": 23.072,
+"end": 23.152
+},
+{
+"text": "walks",
+"type": "word",
+"start": 23.232,
+"end": 23.472
+},
+{
+"text": "through.",
+"type": "word",
+"start": 23.532,
+"end": 23.773
+}
+],
+"source": "tools/ctc_align.py (wav2vec2-base-960h CTC forced alignment)"
+}
