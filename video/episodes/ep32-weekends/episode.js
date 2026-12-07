@@ -110,7 +110,7 @@ V.EPISODE = {
   },
   {
    "id": "cta",
-   "dur": 4.5,
+   "dur": 3.5,
    "set": "stage",
    "action": "w_cta"
   }

@@ -267,24 +267,15 @@
 
   // ─────────── 9 · SILENT CTA. "Which one are you?" + the quiz card; it slides out as the Unreadable walks into his light and presents the book.
   V.actions.w_cta = function (tl, sc) {
-    const T = tl + sc.start, fin = finale(T), k = V.pop(tl - 0.15, 0.24), scan = tl < 0.8 ? 9 : Math.floor((tl - 0.8) / 0.22) % 4;
-    const push = ease.inOut(V.clamp((T - FIN.walk1) / (sc.start + sc.dur - FIN.walk1)));
+    // silent CTA: "Which one are you?" + "Comment down below." + the quiz card (its types light up one by one). No book scene.
+    const k = V.pop(tl - 0.15, 0.24), scan = tl < 0.8 ? 9 : Math.floor((tl - 0.8) / 0.22) % 4, push = ease.inOut(V.clamp(tl / sc.dur));
     return {
-      figs: fin.s ? [fin.s] : [], cam: { z: 1 + 0.05 * push, y: -24 * push },
-      back(g) { finaleBack(g, T); },
-      fg(g) {
-        finaleBook(g, T);
-        if (fin.card >= 1) return;
-        const y = 1230 + Math.sin(tl * 1.7) * 7; g.save(); g.translate(1000 * fin.card, -40 * fin.card); g.rotate(0.12 * fin.card);
-        quizCard4(g, 540, y, 1.3 * k, tl, 0.15, scan === 9 ? -1 : scan, scan === 9); g.restore();
-      },
+      cam: { z: 1 + 0.04 * push, y: -16 * push },
+      fg(g) { const y = 1250 + Math.sin(tl * 1.7) * 7; quizCard4(g, 540, y, 1.3 * k, tl, 0.15, scan === 9 ? -1 : scan, scan === 9); },
       overlay(g) {
-        const q = ease.out(seg(tl, 0.0, 0.3)) * (1 - ease.in(seg(tl, 1.8, 2.0)));
-        if (q > 0) { g.save(); g.globalAlpha = q; V.drawText(g, { top: '', headline: 'Which one are you?', red: 'you?' }, tl, false); g.restore();
-          text(g, 'Find out in 2 minutes. Free quiz in bio.', 540, 760, 46, '#F1EFEA', { font: V.FONT.serif, weight: 'italic 700', alpha: q * ease.out(seg(tl, 0.35, 0.65)) }); }
-        const b = ease.out(seg(T, FIN.raise + 0.2, FIN.raise + 0.5));
-        if (b > 0) { text(g, 'Free quiz in bio.', 540, 560, 64, RED, { font: V.FONT.serif, weight: 'italic 700', alpha: b });
-          text(g, 'The book: How to Become Unreadable.', 540, 640, 44, '#F1EFEA', { font: V.FONT.serif, weight: 'italic 700', alpha: b }); }
+        V.drawText(g, { top: '', headline: 'Which one are you?', red: 'you?' }, tl, true);
+        text(g, 'Comment down below.', 540, 720, 58, WHITE, { font: V.FONT.serif, weight: 'italic 700', alpha: ease.out(seg(tl, 0.35, 0.65)) });
+        text(g, 'Find out in 2 minutes. Free quiz in bio.', 540, 795, 42, RED, { font: V.FONT.serif, weight: 'italic 700', alpha: ease.out(seg(tl, 0.6, 0.9)) });
       },
     };
   };

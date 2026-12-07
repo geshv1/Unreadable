@@ -7,7 +7,7 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 _J = json.load(open(os.path.join(HERE, 'vo/words.json'))); _J = _J.get('words', _J) if isinstance(_J, dict) else _J
 W = [w for w in _J if w.get('type', 'word') == 'word']
-CTA0, END = 24.25, 28.75
+CTA0, END = 24.25, 27.75
 
 # scene cuts (absolute s): each scene starts as its sentence starts (first word − 0.06 s)
 def at(i): return round(W[i]['start'] - 0.06, 3)
