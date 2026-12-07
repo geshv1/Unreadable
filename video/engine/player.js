@@ -76,6 +76,7 @@
     const t = i / ep.fps;
     const sc = opts.scene || sceneAt(t);
     const tl = t - sc.start;
+    if (sc.split && !opts.sub) return renderSplit(i, g, sc, t, tl, opts);
     const act = V.actions[sc.action];
     if (!act) throw new Error('Unknown action ' + sc.action);
     // scene.speed > 1 plays the scene's choreography faster (dur is the real, shortened length)
@@ -124,7 +125,8 @@
     if (sc.grade || ep.grade) drawGrade(g, sc.grade || ep.grade, tl, sc.dur);   // ep.grade = the whole video's look (scene.grade overrides)
     // labels: scene setting wins (true/false), otherwise the episode setting
     if (ep.panel) V.drawPanel(g, ep.panel);
-    if (sc.labels != null ? sc.labels : ep.labels !== false) V.drawLabels(g, z, px, sc.labels === 'reactive' || sc.labels === 'steady' ? sc.labels : null, ep.labelY, ep.labelNames);
+    if (!opts.sub && (sc.labels != null ? sc.labels : ep.labels !== false)) V.drawLabels(g, z, px, sc.labels === 'reactive' || sc.labels === 'steady' ? sc.labels : null, ep.labelY, ep.labelNames);
+    if (opts.sub) { g.restore(); return { t, scene: sc.id }; }
     if (ep.vignette) drawVignette(g, ep.vignette);
     if (ep.grain && !opts.noGrain) drawGrain(g, ep.grain, Math.floor(i));
     // CONTROL meters above each character (screen space, follow the camera)
@@ -163,6 +165,37 @@
     return { t, scene: sc.id };
   };
 
+  // ── SPLIT COMPARISON (scene.split = { top, bottom, sets: [[until, set], ...], zoom }): two stacked stages.
+  //    Each panel is a full render of its own sub-action (own set, beam, dust, floor, reflection) at a smaller camera zoom,
+  //    cropped around its floor and faded softly into black at its top and bottom edges. The scene's own action draws the shared header (overlay).
+  const PANELS = [['top', 430, 1020, 910], ['bottom', 1030, 1620, 1510]];
+  let splitSrc = null, splitPan = null;
+  function renderSplit(i, g, sc, t, tl, opts) {
+    const ep = V.ep, sp = sc.split;
+    if (!splitSrc) { splitSrc = V.makeCanvas(V.W, V.H); splitPan = V.makeCanvas(V.W, 600); }
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, V.W, V.H);
+    const set = (sp.sets || [[99, sc.set]]).find(([u]) => tl < u)[1];
+    for (const [key, y0, y1, fy] of PANELS) {
+      const sub = Object.assign({}, sc, { split: null, action: sp[key], set, cam: { zoom: sp.zoom || 0.7 }, panel: key, smooth: sc.smooth });
+      const sg = splitSrc.getContext('2d'); sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, V.W, V.H);
+      V.renderFrame(i, sg, { scene: sub, sub: true, noGrain: true });
+      const h = y1 - y0, sy = V.FLOOR - (fy - y0), pg = splitPan.getContext('2d');
+      pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = 'source-over'; pg.clearRect(0, 0, V.W, 600);
+      pg.drawImage(splitSrc, 0, sy, V.W, h, 0, 0, V.W, h);
+      const m = pg.createLinearGradient(0, 0, 0, h); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(0.1, 'rgba(0,0,0,1)'); m.addColorStop(0.9, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+      pg.globalCompositeOperation = 'destination-in'; pg.fillStyle = m; pg.fillRect(0, 0, V.W, h); pg.globalCompositeOperation = 'source-over';
+      g.drawImage(splitPan, 0, 0, V.W, h, 0, y0, V.W, h);
+    }
+    g.fillStyle = '#2a2c34'; g.fillRect(120, 1025, V.W - 240, 2);
+    const act = V.actions[sc.action], st = act ? act(tl, sc, ep) || {} : {};
+    if (ep.vignette) drawVignette(g, ep.vignette);
+    if (st.overlay) st.overlay(g);
+    drawTransition(g, t);
+    if (ep.fadeOut && t > ep.duration - ep.fadeOut) { g.fillStyle = `rgba(0,0,0,${V.ease.inOut(V.clamp((t - (ep.duration - ep.fadeOut)) / ep.fadeOut)).toFixed(3)})`; g.fillRect(0, 0, V.W, V.H); }
+    g.restore();
+    return { t, scene: sc.id };
+  }
+
   // Cut transitions. type 'fade': quick dip to black (fade out `pre`, fade in `post`). type 'swipe': red band.
   function drawTransition(g, t) {
     const tr = V.ep.transition || { pre: 0.16, post: 0.08 };
@@ -189,7 +222,7 @@
         g.restore();
       }
       const f = t - c.t;
-      if (f >= 0 && f < 0.1) { g.fillStyle = `rgba(255,255,255,${0.22 * (1 - f / 0.1)})`; g.fillRect(-1200, -1200, V.W + 2400, V.H + 2400); }
+      if (!tr.noFlash && f >= 0 && f < 0.1) { g.fillStyle = `rgba(255,255,255,${0.22 * (1 - f / 0.1)})`; g.fillRect(-1200, -1200, V.W + 2400, V.H + 2400); }
     }
   }
 
