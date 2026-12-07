@@ -52,7 +52,7 @@
 
   // first person: the labels say who these two are. The Reactive is me before; the Unreadable is me now.
   function me(g, a = 1) {
-    if (a <= 0) return; g.save(); g.globalAlpha = a; g.font = `700 31px ${V.FONT.sans}`; g.letterSpacing = '9px'; g.textAlign = 'center';
+    return; if (a <= 0) return; g.save(); g.globalAlpha = a; g.font = `700 31px ${V.FONT.sans}`; g.letterSpacing = '9px'; g.textAlign = 'center';
     g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 10;
     g.fillStyle = V.COL.red; g.fillText('ME, BEFORE', 350, 1504); g.fillStyle = '#F4F5F7'; g.fillText('ME, NOW', 693, 1504); g.restore();
   }
