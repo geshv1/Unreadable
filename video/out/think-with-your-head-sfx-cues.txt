@@ -1,12 +1,14 @@
-think-with-your-head — sound-effect cues (10)
+think-with-your-head — sound-effect cues (12)
 
   0.00s  frame   0  bell        -12.0 dB  
-  0.55s  frame  16  swing       -12.0 dB  
-  2.05s  frame  61  swing       -12.0 dB  
-  2.75s  frame  82  swing       -12.0 dB  
-  3.45s  frame 104  swing       -12.0 dB  
-  3.90s  frame 117  punch        -9.0 dB  
-  5.92s  frame 178  squeak      -16.0 dB  
-  6.10s  frame 183  punch        -7.0 dB  
+  0.93s  frame  28  swing       -12.0 dB  
+  1.00s  frame  30  squeak      -16.0 dB  
+  1.12s  frame  34  punch        -7.0 dB  
+  2.92s  frame  88  swing       -12.0 dB  
+  3.42s  frame 103  swing       -12.0 dB  
+  3.92s  frame 118  swing       -12.0 dB  
+  4.30s  frame 129  punch        -9.0 dB  
+  6.52s  frame 196  squeak      -16.0 dB  
+  6.70s  frame 201  punch        -7.0 dB  
  14.55s  frame 436  sub_hit     -14.0 dB  
-loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -17.45 LUFS, -2.76 dBTP)
+loudness: two-pass loudnorm to -14 LUFS, TP -1.5 dBTP (input -16.80 LUFS, -1.79 dBTP)
