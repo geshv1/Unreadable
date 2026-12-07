@@ -140,10 +140,30 @@
   // ─────────── ENDING (15.5–20 s) — the red diagonal wipe, then the ring again in the opening composition: the Reactive bent over, gassed;
   // the Unreadable calm, guard up. Two beats of text, then @GESHV1. The last frame matches frame 1 so the video loops.
   V.actions.h_end = function (tl) {
-    const r = V.R({ x: RX - 40, pose: alive(PO.tired || PO.slump, tl), expr: 'pant' });
-    const s = V.St({ x: SX + 120, face: -1, pose: V.breathe ? V.breathe(sG, tl, 0.5, 1.6) : sG, expr: tl > 2.5 ? 'assured' : 'focus' });
-    return { figs: [r, s],
-      front(g) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, 1); },
+    // they keep sparring under the CTA. The Reactive forces it: impatient bounce, wild shots, more tired every exchange.
+    // The Unreadable stays loose and composed: slips, touches him with one short counter, resets. He gets the light.
+    const EX = [0.55, 1.85, 3.15, 4.45], k = EX.reduce((a, t, i) => (tl >= t - 0.3 ? i : a), -1), t0 = k >= 0 ? EX[k] : -9, u = tl - t0;
+    const tired = V.clamp(tl / 5.5);
+    const rBase = V.lerpPose(bounce(rG, tl, 0, 3.2 - 1.6 * tired, 2.3), Object.assign({}, rG, { C: [6, -80], hd: [5, 4], hF: [26, -82] }), tired * 0.7);
+    const wildP = k % 2 ? PO.wild : Object.assign({}, jabP, { hB: [30, -96] });
+    let rp = rBase, rx = RX - 20, rex = tired > 0.5 ? 'pant' : 'angry';
+    if (k >= 0 && u < 1.0) {
+      rp = poseAt(u, [[-0.3, rBase], [-0.12, Object.assign({}, rG, { C: [-2, -82], hd: [-2, 2] })], [0, wildP], [0.2, snapP], [0.45, Object.assign({}, snapP, { hd: [-6, 2] })], [1.0, rBase]]);
+      rx += 75 * ease.out(seg(u, -0.12, 0)) - 75 * ease.inOut(seg(u, 0.18, 0.6));
+      rex = u < 0 ? 'angry' : u < 0.18 ? 'shout' : u < 0.55 ? 'shock' : (tired > 0.5 ? 'pant' : 'angry');
+    }
+    const r = V.R({ x: rx, pose: rp, expr: rex, mouth: u >= 0 && u < 0.2 ? 0.9 : tired > 0.5 ? 0.5 : 0 });
+    let sp = bounce(sG, tl, 0.4, 1.8, 1.5), sx = SX + 40, sex = 'focus';
+    if (k >= 0 && u < 1.0) {
+      sp = poseAt(u, [[-0.05, sp], [0.06, slipP], [0.2, ctrP], [0.45, sG], [1.0, sp]]);
+      sx += -14 * ease.out(seg(u, 0.06, 0.2)) + 14 * ease.inOut(seg(u, 0.3, 0.7));
+      sex = u > 0.25 && u < 0.9 ? 'assured' : 'focus';
+    }
+    const s = V.St({ x: sx, face: -1, pose: sp, expr: sex });
+    return { figs: [r, s], shake: k >= 0 && u > 0.2 && u < 0.26 ? 3 : 0,
+      back(g) { const X = 540 + (sx - 540) * 0.9; glow(g, X, F - 160, 420, 'rgba(255,255,255,0.24)'); g.save(); g.fillStyle = 'rgba(255,255,255,0.16)'; g.beginPath(); g.ellipse(X, F + 4, 150, 22, 0, 0, 6.283); g.fill(); g.restore(); },
+      front(g) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, 0.4 + 0.6 * tired); if (k >= 0) impactAt(g, tl, t0 + 0.2, H);
+        const d = 0.32 * ease.inOut(seg(tl, 0.4, 1.4)); if (d > 0) { const lg = g.createLinearGradient(0, 0, 560, 0); lg.addColorStop(0, `rgba(0,0,0,${d})`); lg.addColorStop(0.75, `rgba(0,0,0,${d * 0.7})`); lg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = lg; g.fillRect(-200, 300, 760, 1150); } },
       overlay(g) {
         const w = seg(tl, 0, 0.4); if (w < 1) { const x = V.lerp(V.W + 500, -500, ease.inOut(w)); g.save(); g.translate(x, 960); g.rotate(-0.22); g.fillStyle = 'rgba(224,52,74,0.95)'; g.fillRect(-170, -1400, 340, 2800); g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(170, -1400, 14, 2800); g.restore(); }
         g.save(); g.letterSpacing = '0px';
