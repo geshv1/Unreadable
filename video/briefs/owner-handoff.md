@@ -57,3 +57,29 @@
 - **Labels:** "REACTIVE" (red) and "UNREADABLE" (white) under the feet, with wide letter spacing.
 - **Text:** a small spaced-caps kicker at the top, and a large serif italic headline with one red keyword.
 - **Bubbles:** rounded pills, red for Reactive and white for Unreadable, big enough to read on a phone.
+
+## 6) The approved format: Ep. 31 "Think with your head" (template `video/episodes/ep31-head/`). Owner: "we are getting somewhere"
+Keep this workflow and style for the next Reactive vs Unreadable episodes.
+- **Structure (20 s):**
+  1. **Fight opening (~2.5 s):** only the two characters in fighting stance, bouncing, with faces set (Reactive angry, Unreadable focused). The Reactive feints, throws and misses; the Unreadable slips and counters right away. Make it fast and dynamic.
+  2. **2 lessons, not 3.** Each lesson gets two separate scenes of ~3 s: first the Reactive alone with the other people, then the Unreadable alone with the same people. Never put every character in one scene. Each scene shows one label, under the character on screen.
+  3. **Ending (~5.5 s):** a red diagonal wipe, then the two of them spar from the start to the end of the scene. The action must clearly match each caption.
+     - On "We all breathe and bleed the same." they trade evenly: synced bounce, one hit each, a small cut on both, breath puffs in sync.
+     - On "So what makes you different?" the Reactive forces it and fades. The Unreadable slips and counters, the light moves onto him and the Reactive's side dims.
+- **Captions:** first person, from his life:
+  - the hook is "WHAT BOXING TAUGHT ME / He wanted me to swing."
+  - the kickers are "LESSON 1 · SPARRING" and "LESSON 2 · MY OLD CIRCLE"
+  - each caption stays on screen for ≥2.5 s (one caption can carry across both scenes of a lesson)
+  - one red keyword, italic serif
+  - no "ME, BEFORE / ME, NOW" labels
+- **Bubbles:** few and short, large pills (size 34–38 → ×1.45). Never overlapping: show them one after another.
+- **CTA:** big and bold under the floor, and it answers the last caption.
+  - "Find out in 2 minutes." in white, then "Free quiz in bio." in red, both 60 px italic 700
+  - "The book: How to Become Unreadable." at 46 px italic 700
+  - @GESHV1 small
+  - on screen for ~2.5 s
+  - no sfx in the CTA beyond the low hit on the wipe
+- **Characters:** keep their usual traits. Show feelings through expression and body language: the Reactive is angry, shouting, shocked when hit, panting and sweating as he tires; the Unreadable is focused, assured and economical.
+- **Animation:** smooth blends (no pose flicker), no overlapping figures, people sit on a visible surface, no clutter (no lamp posts).
+- **Sound:** physical sfx only (bell, swings, punches, squeak, sub_hit), no whooshes, no music.
+- **Process:** show stills (a contact sheet) before the full render; send the finished `-sfx.mp4`.

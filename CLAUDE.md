@@ -4,6 +4,7 @@
 - **OWNER HANDOFF — read `video/briefs/owner-handoff.md` FIRST for every Reactive vs Unreadable episode**: data insights, the rules
   (UNREADABLE label, 1 principle × 3 real scenarios, ≤20 s, action from frame 1, split stage, Unreadable 1–2 words, no music, one red wipe
   into a looping ending, phone-readable text), his real experiences, and the 6-step workflow (ask about his life → storyboard → 3 stills → render).
+- **APPROVED FORMAT (Ep. 31, owner: "we are getting somewhere")**: for Reactive vs Unreadable, follow §6 of `video/briefs/owner-handoff.md`. The template is `video/episodes/ep31-head/`: fight opening → 2 lessons, each split into a Reactive scene and an Unreadable scene → a sparring ending that matches its captions → a big bold quiz and book CTA.
 - **BRAND PHILOSOPHY — read `video/briefs/brand-philosophy.md` before writing any script or designing any scene** (quietly provocative,
   editorial, no motivational clichés; observation → recognisable moment → principle → reflection → natural CTA; motion craft: weight,
   anticipation, follow-through, secondary motion; recurring brand assets; captions centred italic, one highlighted word, no quote marks).
