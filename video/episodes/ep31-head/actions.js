@@ -52,13 +52,13 @@
 
   // first person: the labels say who these two are. The Reactive is me before; the Unreadable is me now.
   function me(g, a = 1) {
-    if (a <= 0) return; g.save(); g.globalAlpha = a; g.font = `600 24px ${V.FONT.sans}`; g.letterSpacing = '6px'; g.textAlign = 'center';
+    if (a <= 0) return; g.save(); g.globalAlpha = a; g.font = `700 31px ${V.FONT.sans}`; g.letterSpacing = '9px'; g.textAlign = 'center';
     g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 10;
-    g.fillStyle = '#E8A0A4'; g.fillText('ME, BEFORE', 345, 1496); g.fillStyle = '#C9CBD3'; g.fillText('ME, NOW', 688, 1496); g.restore();
+    g.fillStyle = V.COL.red; g.fillText('ME, BEFORE', 350, 1504); g.fillStyle = '#F4F5F7'; g.fillText('ME, NOW', 693, 1504); g.restore();
   }
   // two beats of headline inside one scene
   function beats(g, tl, list) {
-    for (let i = list.length - 1; i >= 0; i--) { const b = list[i]; if (tl >= b.t) { g.save(); g.letterSpacing = '0px'; V.drawText(g, b, tl - b.t, true); g.restore(); return; } }
+    for (let i = list.length - 1; i >= 0; i--) { const b = list[i]; if (tl >= b.t) { g.save(); g.letterSpacing = '0px'; V.drawText(g, b, tl - b.t, !b.hold); g.restore(); return; } }
   }
   V.actions.h_open_txt = me;
 
@@ -91,7 +91,7 @@
     const s = V.St({ x: 880, face: -1, pose: tl < LUNGE ? (V.breathe ? V.breathe(sG, tl, 0.5, 1.6) : sG) : sp, expr: tl > HIT + 0.2 ? 'assured' : 'focus' });
     return { figs: [r, o, s], shake: (tl > C1 && tl < C1 + 0.08) || (tl > HIT && tl < HIT + 0.08) ? 5 : 0,
       front(g) {
-        M.forEach((t0) => { if (tl > t0 && tl < t0 + 0.6) { g.save(); g.globalAlpha = 1 - V.clamp((tl - t0 - 0.38) / 0.22); text(g, 'MISS', 360, 880 - 70 * (tl - t0), 44, '#E8EAEE', { ls: '6px', alpha: on(tl, t0, 0.14) }); g.restore(); } });
+        M.forEach((t0) => { if (tl > t0 && tl < t0 + 0.6) { g.save(); g.globalAlpha = 1 - V.clamp((tl - t0 - 0.38) / 0.22); text(g, 'MISS', 290, 880 - 70 * (tl - t0), 44, '#E8EAEE', { ls: '6px', alpha: on(tl, t0, 0.14) }); g.restore(); } });
         g.save(); g.translate(215, 800); g.fillStyle = 'rgba(255,255,255,0.12)'; V.roundRect(g, -110, -12, 220, 24, 12); g.fill();
         const st = 1 - 0.8 * gas; g.fillStyle = st > 0.5 ? '#F4F5F7' : RED; V.roundRect(g, -110, -12, 220 * st, 24, 12); g.fill(); text(g, 'STAMINA', 0, -32, 20, '#C9CBD3', { ls: '5px' }); g.restore();
         const OH = V.figPoint(o, 'H');
@@ -101,18 +101,18 @@
         impact(C1, V.figPoint(r, 'H')); impact(HIT, OH);
         if (tl > C1 + 0.4) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, Math.min(1, (tl - C1) * 2)); }
       },
-      overlay(g) { beats(g, tl, [{ t: 0, top: 'LESSON 1 · THE RING', headline: 'I gave him what he wanted.', red: 'wanted.' }, { t: 3.4, top: 'LESSON 1 · THE RING', headline: 'Bait only works if you bite.', red: 'bite.' }]); me(g); } };
+      overlay(g) { beats(g, tl, [{ t: 0, hold: true, top: 'WHAT BOXING TAUGHT ME', headline: 'He wanted me to swing.', red: 'swing.' }, { t: 3.4, top: 'LESSON 1 · THE RING', headline: 'Bait only works if you bite.', red: 'bite.' }]); me(g); } };
   };
 
   // ─────────── LESSON 2 · MY OLD CIRCLE (8.5–15.5 s). Two of the old group on a low wall. "You changed." "Big shot now?"
   // Old me explains himself, and keeps explaining. Then they turn to me now: "And you?" "Maybe." He walks off; they're still on old me.
   V.actions.h_group = function (tl) {
     const r = V.R({ x: 225, pose: alive(tl > 1.5 ? V.lerpPose(PO.talkA, PO.explain, 0.5 + 0.5 * Math.sin(tl * 4.2)) : PO.stand, tl), expr: tl < 1.5 ? 'neutral' : tl > 4.6 ? 'nervous' : 'talk', mouth: tl > 1.5 ? 0.6 * Math.abs(Math.sin(tl * 9)) : 0 });
-    const W0 = 5.0, walk = ease.in(seg(tl, W0, 6.9)), sx = 870 + 420 * walk;
+    const W0 = 5.1, walk = ease.in(seg(tl, W0, 6.45)), sx = 870 + 420 * walk;
     const f2turn = tl > 3.4 && tl < 5.6;
     const f1 = V.X({ x: 470, y: F, s: 0.86, face: -1, pose: alive(PO.sit, tl, 1), tint: 0.3, expr: tl > 2.6 ? 'laugh' : 'sneer' });
     const f2 = V.X({ x: 615, y: F, s: 0.86, face: f2turn ? 1 : -1, pose: alive(PO.sit, tl, 2), tint: 0.3, expr: 'grin' });
-    const s = V.St({ x: sx, face: walk > 0 ? 1 : -1, pose: walk > 0 ? gait(PO.stand, (sx - 870) / 34) : alive(PO.stand, tl, 1), expr: 'assured', mouth: tl > 4.2 && tl < 4.6 ? 0.3 : 0 });
+    const s = V.St({ x: sx, face: walk > 0 ? 1 : -1, pose: walk > 0 ? gait(PO.stand, (sx - 870) / 34) : alive(PO.stand, tl, 1), expr: 'assured', mouth: tl > 4.45 && tl < 4.85 ? 0.3 : 0 });
     const out = (t1) => 1 - ease.in(seg(tl, t1, t1 + 0.2));
     return { figs: [r, f1, f2, s],
       back(g) { g.save(); g.fillStyle = '#2b2d36'; V.roundRect(g, 395, F - 22, 300, 22, 4); g.fill(); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(395, F - 22, 300, 3); g.restore(); },
@@ -120,9 +120,9 @@
         pill(g, 430, 800, 'You changed.', 'g', on(tl, 0.2) * out(1.45), 34);
         pill(g, 650, 905, 'Big shot now?', 'g', on(tl, 0.8) * out(1.45), 34);
         pill(g, 270, 880, "I'm still the same!", 'r', on(tl, 1.6), 34);
-        pill(g, 255, 775, 'Bro, just listen—', 'r', on(tl, 2.5), 34);
-        if (tl > 3.6 && tl < 5.0) pill(g, 690, 770, 'And you?', 'g', on(tl, 3.6) * out(4.8), 34);
-        if (tl > 4.2 && tl < 5.5) { const S = V.figPoint(s, 'H'); pill(g, S[0] - 20, S[1] - 120, 'Maybe.', 'u', on(tl, 4.2) * out(5.3), 38); }
+        pill(g, 240, 775, 'Bro, just listen—', 'r', on(tl, 2.5), 34);
+        if (tl > 3.3 && tl < 4.5) pill(g, 705, 770, 'You changed, bro.', 'g', on(tl, 3.3) * out(4.25), 34);
+        if (tl > 4.45 && tl < 5.8) { const S = V.figPoint(s, 'H'); pill(g, S[0] - 20, S[1] - 120, 'Maybe.', 'u', on(tl, 4.45) * out(5.55), 38); }
       },
       overlay(g) { beats(g, tl, [{ t: 0, top: 'LESSON 2 · MY OLD CIRCLE', headline: 'They said I changed.', red: 'changed.' }, { t: 3.5, top: 'LESSON 2 · MY OLD CIRCLE', headline: 'Not every jab needs an answer.', red: 'answer.' }]); me(g); } };
   };
@@ -137,11 +137,11 @@
       overlay(g) {
         const w = seg(tl, 0, 0.4); if (w < 1) { const x = V.lerp(V.W + 500, -500, ease.inOut(w)); g.save(); g.translate(x, 960); g.rotate(-0.22); g.fillStyle = 'rgba(224,52,74,0.95)'; g.fillRect(-170, -1400, 340, 2800); g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(170, -1400, 14, 2800); g.restore(); }
         g.save(); g.letterSpacing = '0px';
-        if (tl > 0.3 && tl < 1.6) V.drawText(g, { top: '', headline: 'We all breathe and bleed the same.', red: 'bleed' }, tl - 0.35, true);
-        if (tl > 1.6) V.drawText(g, { top: '', headline: 'So what makes you different?', red: 'different?' }, tl - 1.6, true);
+        if (tl > 0.3 && tl < 2.85) V.drawText(g, { top: '', headline: 'We all breathe and bleed the same.', red: 'bleed' }, tl - 0.35, true);
+        if (tl > 2.85) V.drawText(g, { top: '', headline: 'So what makes you different?', red: 'different?' }, tl - 2.85, true);
         g.restore();
         // the CTA answers the question: find out what makes YOU different. Big and bold enough for a phone.
-        const c1 = ease.out(seg(tl, 1.9, 2.2)), c2 = ease.out(seg(tl, 2.3, 2.6));
+        const c1 = ease.out(seg(tl, 3.0, 3.3)), c2 = ease.out(seg(tl, 3.3, 3.6));
         text(g, 'Find out in 2 minutes.', 540, 1575, 60, '#FFFFFF', { font: V.FONT.serif, weight: 'italic 700', alpha: c1 });
         text(g, 'Free quiz in bio.', 540, 1645, 60, RED, { font: V.FONT.serif, weight: 'italic 700', alpha: c1 });
         text(g, 'The book: How to Become Unreadable.', 540, 1730, 46, '#F1EFEA', { font: V.FONT.serif, weight: 'italic 700', alpha: c2 });

@@ -12,9 +12,9 @@ V.EPISODE = {
   loudness: { lufs: -14, tp: -1.5 },
   scenes: [
     { id: 'open', dur: 1.5, set: 'ring', action: 'h_open', top: 'WHAT BOXING TAUGHT ME', headline: 'He wanted me to swing.', red: 'swing.' },
-    { id: 'ring', dur: 7.0, set: 'ring', action: 'h_ring', top: '', headline: '' },
-    { id: 'group', dur: 7.0, set: 'stage', action: 'h_group', top: '', headline: '' },
-    { id: 'end', dur: 4.5, set: 'ring', action: 'h_end', top: '', headline: '' },
+    { id: 'ring', dur: 6.5, set: 'ring', action: 'h_ring', top: '', headline: '' },
+    { id: 'group', dur: 6.5, set: 'stage', action: 'h_group', top: '', headline: '' },
+    { id: 'end', dur: 5.5, set: 'ring', action: 'h_end', top: '', headline: '' },
   ],
   sfx: [
     { scene: 'open', at: 0.0, id: 'bell', gain: -12, args: { seed: 20, strikes: [0.0], d: 1.8 } },
