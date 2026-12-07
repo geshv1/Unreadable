@@ -39,92 +39,102 @@
   const oDrop = Object.assign({}, PO.stand, { hF: [16, -56], hB: [-4, -54], C: [-2, -90], hd: [-2, -2] });   // hands down, chin up: "come on"
   const hop = (t, hz, h) => -Math.abs(Math.sin(t * Math.PI * hz)) * h;
 
-  // ─────────── OPEN (0–1.5 s) — frame 1: the bigger name in the middle drops his hands and smirks, "Come on." The Reactive is already lunging
-  // at him; the Unreadable, guard up, doesn't move. The signature composition: red light left, grey right.
-  V.actions.h_open = function (tl) {
-    const lunge = ease.out(seg(tl, 0.35, 0.6)) - ease.inOut(seg(tl, 0.85, 1.3));
-    const r = V.R({ x: RX - 40 + 120 * lunge, pose: V.lerpPose(V.shift(rG, Math.sin(tl * 19) * 1.3, hop(tl, 3, 6), true), PO.wild, lunge), expr: 'shout', mouth: 0.9 });
-    const o = OPP({ x: 520, face: -1, pose: V.lerpPose(oDrop, PO.slip, 0.6 * lunge), expr: 'sneer' });
-    const s = V.St({ x: SX + 120, face: -1, pose: V.breathe ? V.breathe(sG, tl, 0.5, 1.6) : sG, expr: 'focus' });
-    return { figs: [r, o, s], cam: { z: V.lerp(1.1, 1.0, ease.out(seg(tl, 0, 1.5))) },
-      front(g) { const H = V.figPoint(o, 'H'); pill(g, H[0] + 10, H[1] - 120, 'Come on.', 'g', on(tl, 0.05)); }, overlay(g) { me(g); } };
-  };
-
-  // first person: the labels say who these two are. The Reactive is me before; the Unreadable is me now.
-  function me(g, a = 1) {
-    return; if (a <= 0) return; g.save(); g.globalAlpha = a; g.font = `700 31px ${V.FONT.sans}`; g.letterSpacing = '9px'; g.textAlign = 'center';
-    g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 10;
-    g.fillStyle = V.COL.red; g.fillText('ME, BEFORE', 350, 1504); g.fillStyle = '#F4F5F7'; g.fillText('ME, NOW', 693, 1504); g.restore();
-  }
-  // two beats of headline inside one scene
+  // two beats of headline inside one scene (hold: no pop, the caption carries over from the previous scene)
   function beats(g, tl, list) {
     for (let i = list.length - 1; i >= 0; i--) { const b = list[i]; if (tl >= b.t) { g.save(); g.letterSpacing = '0px'; V.drawText(g, b, tl - b.t, !b.hold); g.restore(); return; } }
   }
-  V.actions.h_open_txt = me;
+  // one label under one character (scenes where only one of them is on stage)
+  function lab(g, who, x) {
+    const sx = 540 + (x - 540) * 0.9; g.save(); g.font = `700 31px ${V.FONT.sans}`; g.letterSpacing = '10px'; g.textAlign = 'center';
+    g.shadowColor = 'rgba(0,0,0,0.9)'; g.shadowBlur = 12; g.fillStyle = who === 'r' ? V.COL.red : '#F4F5F7';
+    g.fillText(who === 'r' ? 'REACTIVE' : 'UNREADABLE', sx + 5, 1452); g.restore();
+  }
+  const impactAt = (g, tl, t0, H) => { if (tl > t0 && tl < t0 + 0.35) { const u = (tl - t0) / 0.35; g.save(); g.strokeStyle = `rgba(255,255,255,${1 - u})`; g.lineWidth = 5; for (let k = 0; k < 6; k++) { const a = k * 1.047, r0 = 34 + 40 * u; g.beginPath(); g.moveTo(H[0] + Math.cos(a) * r0, H[1] + Math.sin(a) * r0); g.lineTo(H[0] + Math.cos(a) * (r0 + 24), H[1] + Math.sin(a) * (r0 + 24)); g.stroke(); } g.restore(); } };
+  const jabP = Object.assign({}, PO.jab, { hF: [60, -94], C: [10, -86] });
+  const snapP = Object.assign({}, rG, { hd: [-12, -4], C: [-10, -82], hF: [20, -80] });
+  const ctrP = Object.assign({}, sG, { C: [8, -84], hF: [18, -92], hB: [60, -92] });
+  const slipP = Object.assign({}, sG, { C: [-12, -78], hd: [-7, 6] });
 
-  // ─────────── LESSON 1 · THE RING (1.5–8.5 s). The bigger name drops his hands at me: "Come on." Old me bites: three wild misses,
-  // the stamina drains, he counters. Then he turns to me now, same taunt; nothing. He has to come in, and that's the opening.
-  V.actions.h_ring = function (tl) {
-    const M = [0.6, 1.3, 2.0], C1 = 2.4, TURN = 2.95, LUNGE = 4.4, HIT = 4.6;
-    const swing = (t0) => ease.out(seg(tl, t0 - 0.18, t0)) - ease.inOut(seg(tl, t0 + 0.1, t0 + 0.38));
-    const sw = tl < C1 ? Math.max(0, ...M.map(swing)) : 0;
-    const gas = V.clamp(tl / C1);
-    // old me
-    let rp = V.lerpPose(V.shift(rG, 0, hop(tl, 3, 5) * (1 - gas), true), PO.wild, sw);
-    const snap = Object.assign({}, rG, { hd: [-12, -4], C: [-10, -82], hF: [20, -80] });
-    if (tl > C1) rp = poseAt(tl, [[C1, snap], [C1 + 0.35, Object.assign({}, snap, { hd: [-6, 2] })], [C1 + 0.9, PO.tired], [99, PO.tired]]);
-    const rx = 215 + 45 * sw - 45 * ease.out(seg(tl, C1, C1 + 0.35));
-    const r = V.R({ x: rx, pose: tl > C1 + 0.9 ? alive(rp, tl) : rp, expr: tl < C1 ? (tl < 0.4 ? 'angry' : 'shout') : tl < C1 + 0.5 ? 'shock' : 'pant', mouth: 0.9 });
-    // the bigger name: taunts left, slips, counters, turns, taunts right, lunges, eats the counter
-    const turned = tl > TURN, walk = seg(tl, TURN, TURN + 0.65);
-    let ox = 475 + 22 * sw + 175 * ease.inOut(walk), op;
-    if (!turned) {
-      op = V.lerpPose(alive(oDrop, tl), PO.slip, sw);
-      if (tl > C1 - 0.12) op = poseAt(tl, [[C1 - 0.12, rG], [C1, Object.assign({}, PO.jab, { hF: [58, -92] })], [C1 + 0.3, rG], [TURN, oDrop]]);
-    } else if (walk < 1) op = gait(oDrop, walk * 7);
-    else if (tl < LUNGE - 0.12) op = alive(oDrop, tl);
-    else op = poseAt(tl, [[LUNGE - 0.12, rG], [LUNGE + 0.08, Object.assign({}, PO.jab, { hF: [58, -92] })], [HIT, Object.assign({}, rG, { hd: [-12, -5], C: [-10, -84] })], [HIT + 0.5, Object.assign({}, oDrop, { hd: [-4, 2] })], [99, oDrop]]);
-    ox += 30 * ease.out(seg(tl, LUNGE - 0.12, LUNGE + 0.08)) - 60 * ease.out(seg(tl, HIT, HIT + 0.4));
-    const o = OPP({ x: ox, face: turned ? 1 : -1, pose: op, expr: tl > HIT ? 'shock' : 'sneer' });
-    // me now: still, guard up; one slip, one counter
-    const sp = poseAt(tl, [[0, sG], [LUNGE, sG], [LUNGE + 0.12, Object.assign({}, sG, { C: [-12, -78], hd: [-7, 6] })], [HIT - 0.05, sG], [HIT + 0.05, Object.assign({}, sG, { C: [8, -84], hF: [18, -92], hB: [60, -92] })], [HIT + 0.35, sG], [99, sG]]);
-    const s = V.St({ x: 880, face: -1, pose: tl < LUNGE ? (V.breathe ? V.breathe(sG, tl, 0.5, 1.6) : sG) : sp, expr: tl > HIT + 0.2 ? 'assured' : 'focus' });
-    return { figs: [r, o, s], shake: (tl > C1 && tl < C1 + 0.08) || (tl > HIT && tl < HIT + 0.08) ? 5 : 0,
-      front(g) {
-        M.forEach((t0) => { if (tl > t0 && tl < t0 + 0.6) { g.save(); g.globalAlpha = 1 - V.clamp((tl - t0 - 0.38) / 0.22); text(g, 'MISS', 290, 880 - 70 * (tl - t0), 44, '#E8EAEE', { ls: '6px', alpha: on(tl, t0, 0.14) }); g.restore(); } });
-        g.save(); g.translate(215, 800); g.fillStyle = 'rgba(255,255,255,0.12)'; V.roundRect(g, -110, -12, 220, 24, 12); g.fill();
-        const st = 1 - 0.8 * gas; g.fillStyle = st > 0.5 ? '#F4F5F7' : RED; V.roundRect(g, -110, -12, 220 * st, 24, 12); g.fill(); text(g, 'STAMINA', 0, -32, 20, '#C9CBD3', { ls: '5px' }); g.restore();
-        const OH = V.figPoint(o, 'H');
-        if (tl < 2.2) pill(g, OH[0] + 30, OH[1] - 125, 'Come on.', 'g', on(tl, 0.05), 34);
-        if (tl > 3.55 && tl < LUNGE - 0.1) pill(g, OH[0] - 20, OH[1] - 125, 'Come on.', 'g', on(tl, 3.55), 34);
-        const impact = (t0, H) => { if (tl > t0 && tl < t0 + 0.35) { const u = (tl - t0) / 0.35; g.save(); g.strokeStyle = `rgba(255,255,255,${1 - u})`; g.lineWidth = 5; for (let k = 0; k < 6; k++) { const a = k * 1.047, r0 = 34 + 40 * u; g.beginPath(); g.moveTo(H[0] + Math.cos(a) * r0, H[1] + Math.sin(a) * r0); g.lineTo(H[0] + Math.cos(a) * (r0 + 24), H[1] + Math.sin(a) * (r0 + 24)); g.stroke(); } g.restore(); } };
-        impact(C1, V.figPoint(r, 'H')); impact(HIT, OH);
-        if (tl > C1 + 0.4) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, Math.min(1, (tl - C1) * 2)); }
-      },
-      overlay(g) { beats(g, tl, [{ t: 0, hold: true, top: 'WHAT BOXING TAUGHT ME', headline: 'He wanted me to swing.', red: 'swing.' }, { t: 3.4, top: 'LESSON 1 · THE RING', headline: 'Bait only works if you bite.', red: 'bite.' }]); me(g); } };
+  // ─────────── OPEN (0–2.5 s) — just the two of them, squared up in the signature light. Both bouncing, faces set.
+  // The Reactive feints (a twitch of the lead hand and a dip), then commits; the Unreadable slips it and counters on the spot.
+  V.actions.h_open = function (tl) {
+    const FE = 0.45, TH = 0.95, CT = 1.12;
+    const feint = ease.out(seg(tl, FE - 0.08, FE + 0.04)) - ease.inOut(seg(tl, FE + 0.08, FE + 0.25));
+    let rp = V.lerpPose(bounce(rG, tl, 0, 3, 2.2), Object.assign({}, rG, { hF: [44, -92], C: [9, -80], hd: [5, 3] }), feint);
+    if (tl > TH - 0.12) rp = poseAt(tl, [[TH - 0.12, Object.assign({}, rG, { C: [-2, -82] })], [TH, jabP], [CT, snapP], [CT + 0.3, Object.assign({}, snapP, { hd: [-6, 2] })], [CT + 0.8, rG], [9, rG]]);
+    const rx = RX - 10 + 18 * feint + 70 * ease.out(seg(tl, TH - 0.12, TH)) - 95 * ease.out(seg(tl, CT, CT + 0.35));
+    const r = V.R({ x: rx, pose: tl > CT + 0.8 ? bounce(rG, tl, 0, 2, 2.2) : rp, expr: tl < CT ? 'angry' : tl < CT + 0.6 ? 'shock' : 'angry', mouth: tl > TH - 0.1 && tl < CT ? 0.9 : 0 });
+    const sp = tl < TH - 0.05 ? bounce(sG, tl, 0.4, 2, 1.6) : poseAt(tl, [[TH - 0.05, sG], [TH + 0.06, slipP], [CT, ctrP], [CT + 0.3, sG], [9, sG]]);
+    const s = V.St({ x: SX + 20 - 22 * ease.out(seg(tl, TH, CT)), face: -1, pose: tl > CT + 0.3 ? bounce(sG, tl, 0.4, 2, 1.6) : sp, expr: tl > CT + 0.25 ? 'assured' : 'focus' });
+    return { figs: [r, s], shake: tl > CT && tl < CT + 0.08 ? 6 : 0,
+      front(g) { impactAt(g, tl, CT, V.figPoint(r, 'H')); } };
   };
 
-  // ─────────── LESSON 2 · MY OLD CIRCLE (8.5–15.5 s). Two of the old group on a low wall. "You changed." "Big shot now?"
-  // Old me explains himself, and keeps explaining. Then they turn to me now: "And you?" "Maybe." He walks off; they're still on old me.
-  V.actions.h_group = function (tl) {
-    const r = V.R({ x: 225, pose: alive(tl > 1.5 ? V.lerpPose(PO.talkA, PO.explain, 0.5 + 0.5 * Math.sin(tl * 4.2)) : PO.stand, tl), expr: tl < 1.5 ? 'neutral' : tl > 4.6 ? 'nervous' : 'talk', mouth: tl > 1.5 ? 0.6 * Math.abs(Math.sin(tl * 9)) : 0 });
-    const W0 = 5.1, walk = ease.in(seg(tl, W0, 6.45)), sx = 870 + 420 * walk;
-    const f2turn = tl > 3.4 && tl < 5.6;
-    const f1 = V.X({ x: 470, y: F, s: 0.86, face: -1, pose: alive(PO.sit, tl, 1), tint: 0.3, expr: tl > 2.6 ? 'laugh' : 'sneer' });
-    const f2 = V.X({ x: 615, y: F, s: 0.86, face: f2turn ? 1 : -1, pose: alive(PO.sit, tl, 2), tint: 0.3, expr: 'grin' });
-    const s = V.St({ x: sx, face: walk > 0 ? 1 : -1, pose: walk > 0 ? gait(PO.stand, (sx - 870) / 34) : alive(PO.stand, tl, 1), expr: 'assured', mouth: tl > 4.45 && tl < 4.85 ? 0.3 : 0 });
-    const out = (t1) => 1 - ease.in(seg(tl, t1, t1 + 0.2));
-    return { figs: [r, f1, f2, s],
-      back(g) { g.save(); g.fillStyle = '#2b2d36'; V.roundRect(g, 395, F - 22, 300, 22, 4); g.fill(); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(395, F - 22, 300, 3); g.restore(); },
+  // ─────────── LESSON 1 · SPARRING — scene A: the Reactive and his sparring partner. "Come on." Three wild misses, the stamina drains, countered.
+  V.actions.h_ringR = function (tl) {
+    const M = [0.45, 0.95, 1.45], C1 = 1.8;
+    const swing = (t0) => ease.out(seg(tl, t0 - 0.16, t0)) - ease.inOut(seg(tl, t0 + 0.08, t0 + 0.32));
+    const sw = tl < C1 ? Math.max(0, ...M.map(swing)) : 0, gas = V.clamp(tl / C1);
+    let rp = V.lerpPose(V.shift(rG, 0, hop(tl, 3, 5) * (1 - gas), true), PO.wild, sw);
+    if (tl > C1) rp = poseAt(tl, [[C1, snapP], [C1 + 0.3, Object.assign({}, snapP, { hd: [-6, 2] })], [C1 + 0.8, PO.tired], [99, PO.tired]]);
+    const RXa = 330, r = V.R({ x: RXa + 45 * sw - 45 * ease.out(seg(tl, C1, C1 + 0.3)), pose: tl > C1 + 0.8 ? alive(rp, tl) : rp, expr: tl < C1 ? (tl < 0.3 ? 'angry' : 'shout') : tl < C1 + 0.5 ? 'shock' : 'pant', mouth: 0.9 });
+    let op = V.lerpPose(alive(oDrop, tl), PO.slip, sw);
+    if (tl > C1 - 0.12) op = poseAt(tl, [[C1 - 0.12, rG], [C1, jabP], [C1 + 0.3, rG], [C1 + 0.8, oDrop], [99, oDrop]]);
+    const o = OPP({ x: 665 + 22 * sw, face: -1, pose: op, expr: 'sneer' });
+    return { figs: [r, o], shake: tl > C1 && tl < C1 + 0.08 ? 5 : 0,
       front(g) {
-        pill(g, 430, 800, 'You changed.', 'g', on(tl, 0.2) * out(1.45), 34);
-        pill(g, 650, 905, 'Big shot now?', 'g', on(tl, 0.8) * out(1.45), 34);
-        pill(g, 270, 880, "I'm still the same!", 'r', on(tl, 1.6), 34);
-        pill(g, 240, 775, 'Bro, just listen—', 'r', on(tl, 2.5), 34);
-        if (tl > 3.3 && tl < 4.5) pill(g, 705, 770, 'You changed, bro.', 'g', on(tl, 3.3) * out(4.25), 34);
-        if (tl > 4.45 && tl < 5.8) { const S = V.figPoint(s, 'H'); pill(g, S[0] - 20, S[1] - 120, 'Maybe.', 'u', on(tl, 4.45) * out(5.55), 38); }
+        M.forEach((t0) => { if (tl > t0 && tl < t0 + 0.55) { g.save(); g.globalAlpha = 1 - V.clamp((tl - t0 - 0.35) / 0.2); text(g, 'MISS', 430, 880 - 70 * (tl - t0), 44, '#E8EAEE', { ls: '6px', alpha: on(tl, t0, 0.14) }); g.restore(); } });
+        g.save(); g.translate(RXa, 800); g.fillStyle = 'rgba(255,255,255,0.12)'; V.roundRect(g, -110, -12, 220, 24, 12); g.fill();
+        const st = 1 - 0.8 * gas; g.fillStyle = st > 0.5 ? '#F4F5F7' : RED; V.roundRect(g, -110, -12, 220 * st, 24, 12); g.fill(); text(g, 'STAMINA', 0, -32, 20, '#C9CBD3', { ls: '5px' }); g.restore();
+        const OH = V.figPoint(o, 'H'); if (tl < 1.7) pill(g, OH[0] + 70, OH[1] - 125, 'Come on.', 'g', on(tl, 0.05), 34);
+        impactAt(g, tl, C1, V.figPoint(r, 'H'));
+        if (tl > C1 + 0.3) { const H = V.figPoint(r, 'H'); V.sweat(g, H[0], H[1], tl, Math.min(1, (tl - C1) * 2)); }
       },
-      overlay(g) { beats(g, tl, [{ t: 0, top: 'LESSON 2 · MY OLD CIRCLE', headline: 'They said I changed.', red: 'changed.' }, { t: 3.5, top: 'LESSON 2 · MY OLD CIRCLE', headline: 'Not every jab needs an answer.', red: 'answer.' }]); me(g); } };
+      overlay(g) { beats(g, tl, [{ t: 0, top: 'LESSON 1 · SPARRING', headline: 'Bait only works if you bite.', red: 'bite.' }]); lab(g, 'r', RXa); } };
+  };
+
+  // ─────────── LESSON 1 · SPARRING — scene B: the Unreadable and the same partner. Same taunt; nothing. The partner has to come in: slip, one counter.
+  V.actions.h_ringU = function (tl) {
+    const LUNGE = 1.0, HIT = 1.2, SXa = 760;
+    const op = tl < LUNGE - 0.12 ? alive(oDrop, tl) : poseAt(tl, [[LUNGE - 0.12, rG], [LUNGE + 0.08, jabP], [HIT, Object.assign({}, rG, { hd: [-12, -5], C: [-10, -84] })], [HIT + 0.5, Object.assign({}, oDrop, { hd: [-4, 2] })], [99, oDrop]]);
+    const o = OPP({ x: 420 + 30 * ease.out(seg(tl, LUNGE - 0.12, LUNGE + 0.08)) - 70 * ease.out(seg(tl, HIT, HIT + 0.4)), face: 1, pose: op, expr: tl > HIT ? 'shock' : 'sneer' });
+    const sp = tl < LUNGE ? (V.breathe ? V.breathe(sG, tl, 0.5, 1.6) : sG) : poseAt(tl, [[LUNGE, sG], [LUNGE + 0.12, slipP], [HIT - 0.05, sG], [HIT + 0.05, ctrP], [HIT + 0.35, sG], [99, sG]]);
+    const s = V.St({ x: SXa, face: -1, pose: sp, expr: tl > HIT + 0.2 ? 'assured' : 'focus' });
+    return { figs: [o, s], shake: tl > HIT && tl < HIT + 0.08 ? 5 : 0,
+      front(g) { const OH = V.figPoint(o, 'H'); if (tl < LUNGE - 0.1) pill(g, OH[0] - 10, OH[1] - 125, 'Come on.', 'g', on(tl, 0.05), 34); impactAt(g, tl, HIT, OH); },
+      overlay(g) { beats(g, tl, [{ t: 0, hold: true, top: 'LESSON 1 · SPARRING', headline: 'Bait only works if you bite.', red: 'bite.' }]); lab(g, 'u', SXa); } };
+  };
+
+  const curb = (g, x0, w) => { g.save(); g.fillStyle = '#2b2d36'; V.roundRect(g, x0, F - 22, w, 22, 4); g.fill(); g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(x0, F - 22, w, 3); g.restore(); };
+  // ─────────── LESSON 2 · MY OLD CIRCLE — scene A: the Reactive and two of the old group. "You changed." "Big shot now?" He explains, and keeps explaining.
+  V.actions.h_groupR = function (tl) {
+    const RXa = 290, out = (t1) => 1 - ease.in(seg(tl, t1, t1 + 0.2));
+    const r = V.R({ x: RXa, pose: alive(tl > 1.2 ? V.lerpPose(PO.talkA, PO.explain, 0.5 + 0.5 * Math.sin(tl * 4.2)) : PO.stand, tl), expr: tl < 1.2 ? 'neutral' : 'talk', mouth: tl > 1.2 ? 0.6 * Math.abs(Math.sin(tl * 9)) : 0 });
+    const f1 = V.X({ x: 560, y: F, s: 0.86, face: -1, pose: alive(PO.sit, tl, 1), tint: 0.3, expr: tl > 2.0 ? 'laugh' : 'sneer' });
+    const f2 = V.X({ x: 705, y: F, s: 0.86, face: -1, pose: alive(PO.sit, tl, 2), tint: 0.3, expr: 'grin' });
+    return { figs: [r, f1, f2], back(g) { curb(g, 485, 300); },
+      front(g) {
+        pill(g, 560, 800, 'You changed.', 'g', on(tl, 0.1) * out(1.1), 34);
+        pill(g, 700, 905, 'Big shot now?', 'g', on(tl, 0.5) * out(1.1), 34);
+        pill(g, 330, 880, "I'm still the same!", 'r', on(tl, 1.25), 34);
+        pill(g, 320, 775, 'Bro, just listen—', 'r', on(tl, 1.95), 34);
+      },
+      overlay(g) { beats(g, tl, [{ t: 0, top: 'LESSON 2 · MY OLD CIRCLE', headline: 'They said I changed.', red: 'changed.' }]); lab(g, 'r', RXa); } };
+  };
+
+  // ─────────── LESSON 2 · MY OLD CIRCLE — scene B: the Unreadable and the same two. "You changed, bro." "Maybe." He walks off.
+  V.actions.h_groupU = function (tl) {
+    const out = (t1) => 1 - ease.in(seg(tl, t1, t1 + 0.2));
+    const f1 = V.X({ x: 360, y: F, s: 0.86, face: 1, pose: alive(PO.sit, tl, 1), tint: 0.3, expr: 'sneer' });
+    const f2 = V.X({ x: 505, y: F, s: 0.86, face: 1, pose: alive(PO.sit, tl, 2), tint: 0.3, expr: tl > 2.0 ? 'neutral' : 'grin' });
+    const W0 = 1.9, walk = ease.in(seg(tl, W0, 3.0)), SXa = 790, sx = SXa + 380 * walk;
+    const s = V.St({ x: sx, face: walk > 0 ? 1 : -1, pose: walk > 0 ? gait(PO.stand, (sx - SXa) / 34) : alive(PO.stand, tl, 1), expr: 'assured', mouth: tl > 1.15 && tl < 1.5 ? 0.3 : 0 });
+    return { figs: [f1, f2, s], back(g) { curb(g, 285, 300); },
+      front(g) {
+        pill(g, 470, 800, 'You changed, bro.', 'g', on(tl, 0.1) * out(1.0), 34);
+        if (tl > 1.1 && tl < 2.4) { const S = V.figPoint(s, 'H'); pill(g, S[0] - 20, S[1] - 120, 'Maybe.', 'u', on(tl, 1.1) * out(2.2), 38); }
+      },
+      overlay(g) { beats(g, tl, [{ t: 0, top: 'LESSON 2 · MY OLD CIRCLE', headline: 'Not every jab needs an answer.', red: 'answer.' }]); lab(g, 'u', SXa); } };
   };
 
   // ─────────── ENDING (15.5–20 s) — the red diagonal wipe, then the ring again in the opening composition: the Reactive bent over, gassed;
@@ -146,7 +156,6 @@
         text(g, 'Free quiz in bio.', 540, 1645, 60, RED, { font: V.FONT.serif, weight: 'italic 700', alpha: c1 });
         text(g, 'The book: How to Become Unreadable.', 540, 1730, 46, '#F1EFEA', { font: V.FONT.serif, weight: 'italic 700', alpha: c2 });
         text(g, '@GESHV1', 540, 1800, 26, '#9a9aa0', { ls: '9px', alpha: c2 });
-        me(g, 1 - c1);
       } };
   };
 })();
