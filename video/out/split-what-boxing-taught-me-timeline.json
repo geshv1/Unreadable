@@ -1,15 +1,11 @@
 {
  "title": "split-what-boxing-taught-me",
- "duration": 18.5,
+ "duration": 16.9,
  "fps": 30,
  "cuts": [
   {
-   "t": 2.4,
-   "scene": "lessons"
-  },
-  {
-   "t": 13,
-   "scene": "end"
+   "t": 12.9,
+   "scene": "cta"
   }
  ],
  "sfx": [],
@@ -20,19 +16,14 @@
  },
  "scenes": [
   {
-   "id": "hook",
-   "start": 0,
-   "end": 2.4
-  },
-  {
    "id": "lessons",
-   "start": 2.4,
-   "end": 13
+   "start": 0,
+   "end": 12.9
   },
   {
-   "id": "end",
-   "start": 13,
-   "end": 18.5
+   "id": "cta",
+   "start": 12.9,
+   "end": 16.9
   }
  ]
 }

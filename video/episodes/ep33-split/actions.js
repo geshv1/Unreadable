@@ -217,20 +217,54 @@
     g.fillStyle = v > 0.5 ? '#F4F5F7' : RED; V.roundRect(g, -130, -14, 260 * v, 28, 14); g.fill(); text(g, 'STAMINA', 0, -38, 24, '#C9CBD3', { ls: '6px' }); g.restore();
   }
   const bub = (tl, t0, t1 = 99) => V.pop(tl - t0, 0.3) * (tl < t1 ? 1 : 0);
-  const L2 = 5.3;   // lesson 2 starts here (scene-local)
+  const L2 = 7.6, T0 = 2.3;   // rule II starts at L2; rule I's beats are offset by T0 so the intro (0–2.6 s) already shows both men in their stance
+  const TYPES = [['NICE GUY', 'Liked by everyone,', 'respected by no one.'], ['OVERTHINKER', 'Sees every move,', 'makes none.'],
+    ['HOTHEAD', 'Strong, and', 'easy to control.'], ['DREAMER', 'Big plans', 'every Monday.']];
+  function quizCard4(g, x, y, k, tl, t0, scan, all = false) {
+    if (k <= 0) return;
+    const CW = 430, CH = 600;
+    g.save(); g.translate(x, y); g.scale(k, k); g.rotate(0.02);
+    g.shadowColor = 'rgba(0,0,0,0.75)'; g.shadowBlur = 50; g.fillStyle = '#101116'; V.roundRect(g, -CW / 2, -CH / 2, CW, CH, 24); g.fill(); g.shadowBlur = 0;
+    g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 3.5; g.stroke();
+    g.fillStyle = RED; V.roundRect(g, -CW / 2 + 24, -CH / 2 + 24, 104, 40, 20); g.fill(); text(g, 'FREE', -CW / 2 + 76, -CH / 2 + 45, 21, '#fff', { ls: '5px' });
+    g.fillStyle = 'rgba(255,255,255,0.12)'; V.roundRect(g, CW / 2 - 128, -CH / 2 + 24, 104, 40, 20); g.fill(); text(g, '2 MIN', CW / 2 - 76, -CH / 2 + 45, 18, '#E8EAEE', { ls: '3px' });
+    text(g, 'PERSONALITY QUIZ', 0, -CH / 2 + 104, 17, '#9a9da7', { ls: '6px' });
+    text(g, 'Which one are you?', 0, -CH / 2 + 150, 44, WHITE, { font: V.FONT.serif, weight: 'italic 400' });
+    const TW = 186, TH = 150, GX = 12, GY = 12, top = -CH / 2 + 196;
+    TYPES.forEach(([name, l1, l2], i) => {
+      const u = V.pop(tl - t0 - 0.12 - i * 0.12, 0.18); if (u <= 0) return;
+      const cx = (i % 2 ? 1 : -1) * (TW / 2 + GX / 2), cy = top + TH / 2 + Math.floor(i / 2) * (TH + GY), on = all || scan === i;
+      g.save(); g.translate(cx, cy); g.scale(u, u);
+      g.fillStyle = on ? 'rgba(245,185,66,0.14)' : 'rgba(255,255,255,0.05)'; V.roundRect(g, -TW / 2, -TH / 2, TW, TH, 14); g.fill();
+      g.strokeStyle = on ? GOLD : 'rgba(255,255,255,0.22)'; g.lineWidth = on ? 3.5 : 1.5; if (on) { g.shadowColor = GOLD; g.shadowBlur = 18; } g.stroke(); g.shadowBlur = 0;
+      text(g, '0' + (i + 1), -TW / 2 + 22, -TH / 2 + 22, 14, on ? GOLD : '#6c6f78', { weight: 700 });
+      text(g, 'THE', 0, -TH / 2 + 46, 13, '#9a9da7', { ls: '5px', weight: 700 });
+      g.save(); g.font = `800 25px ${V.FONT.sans}`; const nw = g.measureText(name).width; g.restore();
+      text(g, name, 0, -TH / 2 + 74, Math.min(25, 25 * (TW - 22) / nw), on ? GOLD : WHITE, { ls: '0.5px' });
+      text(g, l1, 0, TH / 2 - 46, 19, '#c9ccd4', { font: V.FONT.serif, weight: 'italic 400' });
+      text(g, l2, 0, TH / 2 - 24, 19, '#c9ccd4', { font: V.FONT.serif, weight: 'italic 400' });
+      g.restore();
+    });
+    g.fillStyle = WHITE; V.roundRect(g, -150, CH / 2 - 82, 300, 58, 29); g.fill(); text(g, 'TAKE IT · LINK IN BIO  →', 0, CH / 2 - 53, 19, '#0d0e12', { ls: '2px' });
+    g.restore();
+  }
+
+
 
   // header for the split scene: lesson 1, then lesson 2 (its title swaps to the Unreadable takeaway mid-lesson)
   V.actions.s_head = function (tl) {
     return { overlay(g) {
-      if (tl < L2) hdr(g, 'LESSON 1 · SPARRING', 'Bait only works if you bite.', 'bite.', tl, true);
-      else if (tl < L2 + 2.6) hdr(g, 'LESSON 2 · MY OLD CIRCLE', 'They said I changed.', 'changed.', tl - L2, true);
-      else hdr(g, 'LESSON 2 · MY OLD CIRCLE', 'Not every jab needs an answer.', 'answer.', tl - L2 - 2.6, true);
+      if (tl < 2.6) hdr(g, 'WHAT BOXING TAUGHT ME', 'Same bait. Different man.', 'man.', tl, false);
+      else if (tl < L2) hdr(g, 'RULE I · SPARRING', 'Bait only works if you bite.', 'bite.', tl - 2.6, true);
+      else if (tl < L2 + 2.6) hdr(g, 'RULE II · MY OLD CIRCLE', 'They said I changed.', 'changed.', tl - L2, true);
+      else hdr(g, 'RULE II · MY OLD CIRCLE', 'Not every jab needs an answer.', 'answer.', tl - L2 - 2.6, true);
     } };
   };
 
   // ── TOP PANEL · the Reactive. L1: "Come on." → three wild misses, stamina drains, "Come here!", countered. L2: "You changed." "Big shot now?" → he argues.
-  V.actions.s_top = function (tl) {
-    if (tl < L2) {
+  V.actions.s_top = function (T) {
+    const tl = T - T0;
+    if (T < L2) {
       const M = [0.9, 1.5, 2.1], C1 = 2.6, RXa = 400;
       const swing = (t0) => ease.out(seg(tl, t0 - 0.16, t0)) - ease.inOut(seg(tl, t0 + 0.08, t0 + 0.32));
       const sw = tl < C1 ? Math.max(0, ...M.map(swing)) : 0, gas = V.clamp((tl - 0.6) / (C1 - 0.6));
@@ -239,7 +273,7 @@
       const r = V.R({ x: RXa + 50 * sw - 50 * ease.out(seg(tl, C1, C1 + 0.3)), pose: tl > C1 + 0.8 ? alive(rp, tl) : rp, expr: tl < 0.5 ? 'angry' : tl < C1 ? 'shout' : tl < C1 + 0.5 ? 'shock' : 'pant', mouth: tl > 0.5 ? 0.9 : 0 });
       let op = V.lerpPose(alive(tl < 0.3 ? rG : oDrop, tl), PO.slip, sw);
       if (tl > C1 - 0.12) op = poseAt(tl, [[C1 - 0.12, rG], [C1, jabP], [C1 + 0.3, rG], [C1 + 0.8, oDrop], [99, oDrop]]);
-      const o = OPP({ x: 690 + 25 * sw, face: -1, pose: op, expr: 'sneer' });
+      const o = OPP({ x: 690 + 25 * sw + 70 * (1 - ease.inOut(V.clamp(T / T0))) + 12 * Math.sin(T * 3), face: -1, pose: op, expr: 'sneer' });
       return { figs: [r, o], shake: tl > C1 && tl < C1 + 0.08 ? 5 : 0,
         front(g) {
           M.forEach((t0) => { if (tl > t0 && tl < t0 + 0.55) { g.save(); g.globalAlpha = 1 - V.clamp((tl - t0 - 0.35) / 0.2); text(g, 'MISS', 545, 790 - 60 * (tl - t0), 56, '#E8EAEE', { ls: '8px', alpha: on(tl, t0, 0.14) }); g.restore(); } });
@@ -251,7 +285,7 @@
         },
         fg(g) { panelLabel(g, 'r', RXa); } };
     }
-    const u = tl - L2, RXa = 430;
+    const u = T - L2, RXa = 430;
     const r = V.R({ x: RXa, pose: alive(u > 1.3 ? V.lerpPose(PO.talkA, PO.explain, 0.5 + 0.5 * Math.sin(u * 4.6)) : PO.stand, u), expr: u < 1.3 ? 'neutral' : u > 3.4 ? 'nervous' : 'talk', mouth: u > 1.3 ? 0.6 * Math.abs(Math.sin(u * 9)) : 0 });
     const f1 = V.X({ x: 690, y: F, s: 0.86, face: -1, pose: alive(PO.sit, u, 1), tint: 0.3, expr: u > 2.6 ? 'laugh' : 'sneer' });
     const f2 = V.X({ x: 830, y: F, s: 0.86, face: -1, pose: alive(PO.sit, u, 2), tint: 0.3, expr: 'grin' });
@@ -265,18 +299,19 @@
 
   // ── BOTTOM PANEL · the Unreadable, the SAME moment, mirrored (others on the left). L1: same "Come on."; nothing. The partner has to come in:
   // slip, one clean counter (lands ~0.15 s after the Reactive gets hit), stamina stays full. L2: same two lines; "Maybe." and he walks off.
-  V.actions.s_bot = function (tl) {
-    if (tl < L2) {
+  V.actions.s_bot = function (T) {
+    const tl = T - T0;
+    if (T < L2) {
       const LUNGE = 2.55, HIT = 2.75, SXa = 690;
       const op = tl < LUNGE - 0.12 ? alive(tl < 0.3 ? rG : oDrop, tl) : poseAt(tl, [[LUNGE - 0.12, rG], [LUNGE + 0.08, jabP], [HIT, Object.assign({}, rG, { hd: [-12, -5], C: [-10, -84] })], [HIT + 0.5, Object.assign({}, oDrop, { hd: [-4, 2] })], [99, oDrop]]);
-      const o = OPP({ x: 420 + 35 * ease.out(seg(tl, LUNGE - 0.12, LUNGE + 0.08)) - 70 * ease.out(seg(tl, HIT, HIT + 0.4)), face: 1, pose: op, expr: tl > HIT ? 'shock' : 'sneer' });
+      const o = OPP({ x: 420 - 70 * (1 - ease.inOut(V.clamp(T / T0))) - 12 * Math.sin(T * 3) + 35 * ease.out(seg(tl, LUNGE - 0.12, LUNGE + 0.08)) - 70 * ease.out(seg(tl, HIT, HIT + 0.4)), face: 1, pose: op, expr: tl > HIT ? 'shock' : 'sneer' });
       const sp = tl < LUNGE ? (V.breathe ? V.breathe(sG, tl, 0.5, 1.6) : sG) : poseAt(tl, [[LUNGE, sG], [LUNGE + 0.12, slipP], [HIT - 0.05, sG], [HIT + 0.05, ctrP], [HIT + 0.35, sG], [99, sG]]);
       const s = V.St({ x: SXa, face: -1, pose: tl > HIT + 0.4 ? V.shift(sG, 0, hop(tl, 1.4, 2), true) : sp, expr: tl > HIT + 0.2 ? 'assured' : 'focus' });
       return { figs: [o, s], shake: tl > HIT && tl < HIT + 0.08 ? 5 : 0,
         front(g) { stamina(g, 930, 1150, 1); const OH = V.figPoint(o, 'H'); pill(g, OH[0] - 90, OH[1] - 130, 'Come on.', 'g', bub(tl, 0.3, LUNGE - 0.1), 40); impactAt(g, tl, HIT, OH); },
         fg(g) { panelLabel(g, 'u', SXa); } };
     }
-    const u = tl - L2, SX0 = 680;
+    const u = T - L2, SX0 = 680;
     const f1 = V.X({ x: 300, y: F, s: 0.86, face: 1, pose: alive(PO.sit, u, 1), tint: 0.3, expr: 'sneer' });
     const f2 = V.X({ x: 440, y: F, s: 0.86, face: 1, pose: alive(PO.sit, u, 2), tint: 0.3, expr: u > 3 ? 'neutral' : 'grin' });
     const walk = ease.in(seg(u, 2.4, 4.6)), sx = SX0 + 520 * walk;
@@ -307,5 +342,16 @@
       text(g, '@GESHV1', 540, 1592, 24, '#9a9aa0', { ls: '9px', alpha: c2 });
     };
     return st;
+  };
+  // ── the CTA (full frame after the red wipe): Which one are you? · Comment down below. · Find out in 2 minutes. Free quiz in bio. · the quiz card
+  V.actions.s_cta = function (tl) {
+    const k = V.pop(tl - 0.15, 0.24), scan = tl < 0.8 ? 9 : Math.floor((tl - 0.8) / 0.22) % 4;
+    return {
+      fg(g) { quizCard4(g, 540, 1080 + Math.sin(tl * 1.7) * 6, 1.18 * k, tl, 0.15, scan === 9 ? -1 : scan, scan === 9); },
+      overlay(g) {
+        hdr(g, '', 'Which one are you?', 'you?', tl, true);
+        text(g, 'Comment down below.', 540, 470, 60, WHITE, { font: V.FONT.serif, weight: 'italic 700', alpha: ease.out(seg(tl, 0.3, 0.6)) });
+        text(g, 'Find out in 2 minutes. Free quiz in bio.', 540, 545, 42, RED, { font: V.FONT.serif, weight: 'italic 700', alpha: ease.out(seg(tl, 0.55, 0.85)) });
+      } };
   };
 })();
