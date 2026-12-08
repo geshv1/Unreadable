@@ -275,86 +275,105 @@
     g.save(); g.globalAlpha = hit ? 1 - V.clamp((u - 1) / 0.15) : 1 - V.clamp((u - 1.3) / 0.9); pill(g, x, y, txt, 'g', 1, 38); g.restore();
   }
 
-  // ── TOP PANEL · the Reactive. 1) The partner dangles BAIT; he bites: the hook catches his glove, three wild misses as he's yanked around,
-  // stamina drains, countered. 2) The old circle throws words like jabs: each one hits him; he fires back in red; another one hits.
+  // ═══ TOPIC 3 · "THEY TALK BEHIND YOUR BACK" — told with objects only (no captions until the CTA).
+  // Rule I · finding out: the same group-chat screenshot buzzes in both panels on the same frame.
+  // Rule II · face to face: the same guy walks up, "Bro, it was a joke." Reactive explains himself; Unreadable: "Noted." and leaves.
+  const BUZZ = 0.8, CHAT = [[1.15, 'lol he thinks he\'s him'], [1.6, '😂😂😂'], [2.05, 'fr he\'s done']];
+  // the screenshot: a dark chat window with a header; msgs = [[t, text, kind]] (kind 'g' = them, 'r' = him, typed in red)
+  function chatCard(g, cx, cy, T, msgs, k, shake = 0) {
+    if (k <= 0) return; const W = 500, rowH = 74, n = msgs.filter((m) => T > m[0]).length, H = 96 + Math.max(3, n) * rowH;
+    g.save(); g.translate(cx + shake * Math.sin(T * 70) * 5, cy); g.scale(k, k);
+    g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 30; g.fillStyle = '#121318'; g.strokeStyle = '#cfd2da'; g.lineWidth = 4;
+    V.roundRect(g, -W / 2, -H / 2, W, H, 28); g.fill(); g.shadowBlur = 0; g.stroke();
+    g.fillStyle = '#1e2027'; V.roundRect(g, -W / 2 + 4, -H / 2 + 4, W - 8, 64, 24); g.fill();
+    g.font = `700 30px ${V.FONT.sans}`; g.letterSpacing = '5px'; g.fillStyle = '#E8EAEE'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('THE BOYS · 4', 0, -H / 2 + 37); g.letterSpacing = '0px';
+    let y = -H / 2 + 100;
+    msgs.forEach((m) => { if (T < m[0]) return; const p = V.pop(T - m[0], 0.25), me = m[2] === 'r';
+      g.save(); g.font = `600 38px ${V.FONT.sans}`; const w = Math.min(W - 40, g.measureText(m[1]).width + 44), x = me ? W / 2 - 20 - w / 2 : -W / 2 + 20 + w / 2;
+      g.translate(x, y + 30); g.scale(p, p); g.fillStyle = me ? RED : '#3a3c46'; V.roundRect(g, -w / 2, -29, w, 58, 26); g.fill();
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(m[1], 0, 2); g.restore(); y += rowH; });
+    g.restore();
+  }
+  // a thin "zoom" line from the phone in his hand to the screenshot card
+  function tether(g, a, b, k) { if (k <= 0) return; g.save(); g.globalAlpha = k * 0.7; g.strokeStyle = '#cfd2da'; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.restore(); }
+  const buzz = (T, t0) => (T > t0 && T < t0 + 0.4 ? Math.sin(T * 90) * 4 : 0);
+  // the circle on the floor around him and his friends
+  function circle(g, x, rx, k) { g.save(); g.translate(x, F - 2); g.scale(1, 0.11); g.globalAlpha = k; g.strokeStyle = 'rgba(232,234,238,0.75)'; g.lineWidth = 13; g.setLineDash([30, 18]); g.beginPath(); g.arc(0, 0, rx, 0, 6.283); g.stroke(); g.restore(); }
+
+  // ── TOP PANEL · the Reactive.
   V.actions.s_top = function (T) {
-    const tl = T - T0;
+    const RXa = 430;
     if (T < L2) {
-      const M = [0.9, 1.5, 2.1], C1 = 2.6, RXa = 400;
-      const swing = (t0) => ease.out(seg(tl, t0 - 0.16, t0)) - ease.inOut(seg(tl, t0 + 0.08, t0 + 0.32));
-      const sw = tl < C1 ? Math.max(0, ...M.map(swing)) : 0, gas = V.clamp((tl - 0.6) / (C1 - 0.6));
-      let rp = V.lerpPose(V.shift(rG, 0, hop(T, 3, 5) * (1 - gas), true), PO.wild, sw);
-      if (tl > C1) rp = poseAt(tl, [[C1, snapP], [C1 + 0.3, Object.assign({}, snapP, { hd: [-6, 2] })], [C1 + 0.8, PO.tired], [99, PO.tired]]);
-      const r = V.R({ x: RXa + 50 * sw - 50 * ease.out(seg(tl, C1, C1 + 0.3)), pose: tl > C1 + 0.8 ? alive(rp, tl) : rp, expr: tl < 0.5 ? 'angry' : tl < C1 ? 'shout' : tl < C1 + 0.5 ? 'shock' : 'pant', mouth: tl > 0.5 ? 0.9 : 0 });
-      let op = V.lerpPose(alive(oDrop, T), PO.slip, sw);
-      if (tl > C1 - 0.12) op = poseAt(tl, [[C1 - 0.12, rG], [C1, jabP], [C1 + 0.3, rG], [C1 + 0.8, oDrop], [99, oDrop]]);
-      const o = OPP({ x: 690 + 25 * sw + 70 * (1 - ease.inOut(V.clamp(T / T0))) + 12 * Math.sin(T * 3), face: -1, pose: op, expr: 'sneer' });
-      return { figs: [r, o], shake: tl > C1 && tl < C1 + 0.08 ? 5 : 0,
+      const REPLY = [3.1, 'WHO SAID THAT??', 'r'], R2 = [3.9, 'say it to my face', 'r'], LOL = [4.7, 'relax 😂', 'g'], LOL2 = [5.3, 'he\'s typing lmao', 'g'];
+      const typing = T > 2.9 && T < 4.3, rage = V.clamp((T - 2.6) / 0.4);
+      let rp = alive(T < 2.6 ? PO.phone : V.lerpPose(PO.phone, Object.assign({}, PO.phoneUp, { C: [6, -87] }), rage), T);
+      if (typing) rp = V.shift(rp, Math.sin(T * 30) * 1.2, 0);
+      if (T > 5.4) rp = V.lerpPose(rp, Object.assign({}, PO.phone, { C: [6, -84], hd: [4, 5] }), ease.inOut(seg(T, 5.4, 6.0)));
+      const r = V.R({ x: RXa + 18 * Math.sin(T * 1.6) * V.clamp(T - 4.4), pose: rp, expr: T < 1.4 ? 'neutral' : T < 2.6 ? 'shock' : T < 5.4 ? 'shout' : 'nervous', mouth: typing ? 0.5 : 0 });
+      const fr = [680, 850, 1020].map((x, i) => V.X({ x, y: F, s: 0.8, face: -1, pose: alive(i === 1 ? PO.phone : PO.stand, T, i + 1), tint: 0.3, expr: T > 4.8 ? 'laugh' : 'grin' }));
+      return { figs: [r, ...fr], shake: 0, back(g) { circle(g, 725, 420, 1); },
         front(g) {
-          const hooked = tl > M[0] - 0.05 && tl < C1; const b = rod(g, o, T, hooked ? V.figPoint(r, 'hF') : null);
-          callout(g, 'BAIT', b[0] + 40, b[1] - 400, b[0] + 4, b[1] - 30, ease.out(seg(T, 0.3, 0.6)) * (1 - ease.in(seg(tl, M[0] - 0.1, M[0] + 0.1))));
-          M.forEach((t0) => { if (tl > t0 && tl < t0 + 0.55) { g.save(); g.globalAlpha = 1 - V.clamp((tl - t0 - 0.35) / 0.2); text(g, 'MISS', 545, 790 - 60 * (tl - t0), 56, '#E8EAEE', { ls: '8px', alpha: on(tl, t0, 0.14) }); g.restore(); } });
-          stamina(g, 150, 1150, 1 - 0.8 * gas);
-          const RH = V.figPoint(r, 'H'); impactAt(g, tl, C1, RH);
-          if (tl > C1 + 0.3) V.sweat(g, RH[0], RH[1], tl, Math.min(1, (tl - C1) * 2));
+          const hp = V.figPoint(r, 'hF'), cy = F - 540; V.phone(g, hp[0] + 6 + buzz(T, BUZZ), hp[1] - 10, -0.2, 64, T > BUZZ ? 'on' : 'down', T);
+          const k = V.pop(T - (BUZZ + 0.15), 0.3) * (1 - ease.in(seg(T, 7.1, 7.45)));
+          tether(g, [hp[0], hp[1] - 30], [190 + 160, cy + 120], k);
+          chatCard(g, 190, cy, T, CHAT.map((m) => [m[0], m[1], 'g']).concat([REPLY, R2, LOL, LOL2]).filter((m) => T > m[0]).slice(-4), k * 0.85, T > 3 && T < 4.4 ? 1 : 0);
+          if (T > 3.2) V.sweat(g, V.figPoint(r, 'H')[0], V.figPoint(r, 'H')[1], T, Math.min(1, (T - 3.2)));
         },
         fg(g) { panelLabel(g, 'r', RXa); } };
     }
-    const u = T - L2, RXa = 430, HITS = [0.65, 1.35, 3.35];
-    const hitK = Math.max(0, ...HITS.map((t) => ease.out(seg(u, t, t + 0.08)) - ease.inOut(seg(u, t + 0.1, t + 0.45))));
-    const talk = u > 1.6 && u < 3.2;
-    let rp = alive(talk ? V.lerpPose(PO.talkA, PO.explain, 0.5 + 0.5 * Math.sin(u * 4.6)) : PO.stand, u);
-    rp = V.lerpPose(rp, Object.assign({}, PO.stand, { hd: [-12, -3], C: [-8, -86] }), hitK);
-    const r = V.R({ x: RXa - 25 * hitK, pose: rp, expr: hitK > 0.3 ? 'shock' : talk ? 'talk' : u > 3.4 ? 'nervous' : 'angry', mouth: talk ? 0.6 * Math.abs(Math.sin(u * 9)) : 0 });
-    const f1 = V.X({ x: 690, y: F, s: 0.86, face: -1, pose: alive(PO.sit, u, 1), tint: 0.3, expr: u > 2.0 ? 'laugh' : 'sneer' });
-    const f2 = V.X({ x: 830, y: F, s: 0.86, face: -1, pose: alive(PO.sit, u, 2), tint: 0.3, expr: 'grin' });
-    return { figs: [r, f1, f2], back(g) { curb(g, 615, 300); },
+    const u = T - L2, IN = ease.out(seg(u, 0, 0.8)), fx = 860 - 170 * IN;
+    const talk = u > 2.6 && u < 4.9;
+    let rp = alive(talk ? V.lerpPose(PO.talkA, PO.explain, 0.5 + 0.5 * Math.sin(u * 5)) : PO.stand, u);
+    const r = V.R({ x: RXa, pose: rp, expr: u < 2.5 ? 'neutral' : talk ? 'talk' : 'nervous', mouth: talk ? 0.6 * Math.abs(Math.sin(u * 9)) : 0 });
+    const guy = V.X({ x: fx, y: F, s: 0.95, face: u > 3.6 ? 1 : -1, pose: IN < 1 ? gait(PO.stand, u * 7) : alive(u < 2.6 ? Object.assign({}, PO.point, {}) : PO.stand, u, 2), tint: 0.3, expr: u > 3.6 ? 'laugh' : 'grin' });
+    const others = [880, 1020].map((x, i) => V.X({ x, y: F, s: 0.8, face: -1, pose: alive(PO.stand, u, i + 3), tint: 0.3, expr: u > 3.6 ? 'laugh' : 'grin' }));
+    return { figs: [r, guy, ...others],
       front(g) {
-        const RH = V.figPoint(r, 'H'), A1 = V.figPoint(f1, 'H'), A2 = V.figPoint(f2, 'H');
-        wordJab(g, 'You changed.', [A1[0], A1[1] - 60], [RH[0] + 40, RH[1]], u, HITS[0] - 0.35, true);
-        wordJab(g, 'Big shot now?', [A2[0], A2[1] - 60], [RH[0] + 40, RH[1]], u, HITS[1] - 0.35, true);
-        wordJab(g, 'Big shot!', [A1[0], A1[1] - 60], [RH[0] + 40, RH[1]], u, HITS[2] - 0.35, true);
-        HITS.forEach((t) => impactAt(g, u, t, RH));
-        pill(g, 520, 900, "I'm still the same!", 'r', bub(u, 1.7, 3.25), 40); pill(g, 480, 790, 'Bro, listen—', 'r', bub(u, 2.4, 3.25), 40);
-        callout(g, 'WORDS', 760, 760, A1[0] - 40, A1[1] - 80, ease.out(seg(u, 0.1, 0.35)) * (1 - ease.in(seg(u, 1.4, 1.6))));
+        const G = V.figPoint(guy, 'H'), R = V.figPoint(r, 'H');
+        pill(g, G[0] + 60, G[1] - 130, 'Bro, it was a joke.', 'g', V.pop(u - 0.9, 0.3) * (1 - V.clamp((u - 2.5) / 0.15)), 36);
+        pill(g, R[0] - 30, R[1] - 125, 'I wasn\'t even mad!', 'r', bub(u, 2.7, 4.9), 36);
+        pill(g, R[0] - 250, R[1] + 40, 'I just think—', 'r', bub(u, 3.5, 4.9), 36);
       },
       fg(g) { panelLabel(g, 'r', RXa); } };
   };
 
-  // ── BOTTOM PANEL · the Unreadable, the SAME moment, mirrored. 1) Same bait dangling: he doesn't bite; stamina full; the partner drops the rod and
-  // has to come in: slip, one clean counter. 2) The same words thrown: he slips them and they fly past; "Maybe." and he walks off.
+  // ── BOTTOM PANEL · the Unreadable, the SAME screenshot on the same frame. He reads it, the screen goes dark, the phone goes in the pocket,
+  // and the circle on the floor shrinks: two of them are left outside it. Then the same guy, the same line: "Noted." and he walks.
   V.actions.s_bot = function (T) {
-    const tl = T - T0;
+    const SXa = 650;
     if (T < L2) {
-      const LUNGE = 2.55, HIT = 2.75, SXa = 690;
-      const op = tl < LUNGE - 0.12 ? alive(oDrop, T) : poseAt(tl, [[LUNGE - 0.12, rG], [LUNGE + 0.08, jabP], [HIT, Object.assign({}, rG, { hd: [-12, -5], C: [-10, -84] })], [HIT + 0.5, Object.assign({}, oDrop, { hd: [-4, 2] })], [99, oDrop]]);
-      const o = OPP({ x: 420 - 70 * (1 - ease.inOut(V.clamp(T / T0))) - 12 * Math.sin(T * 3) + 35 * ease.out(seg(tl, LUNGE - 0.12, LUNGE + 0.08)) - 70 * ease.out(seg(tl, HIT, HIT + 0.4)), face: 1, pose: op, expr: tl > HIT ? 'shock' : tl > 1.6 ? 'angry' : 'sneer' });
-      const sp = tl < LUNGE ? (V.breathe ? V.breathe(sG, T, 0.5, 1.6) : sG) : poseAt(tl, [[LUNGE, sG], [LUNGE + 0.12, slipP], [HIT - 0.05, sG], [HIT + 0.05, ctrP], [HIT + 0.35, sG], [99, sG]]);
-      const s = V.St({ x: SXa, face: -1, pose: tl > HIT + 0.4 ? V.shift(sG, 0, hop(tl, 1.4, 2), true) : sp, expr: tl > HIT + 0.2 ? 'assured' : 'focus' });
-      return { figs: [o, s], shake: tl > HIT && tl < HIT + 0.08 ? 5 : 0,
+      const OFF = 3.3, POCKET = 3.9, SHRINK = [4.4, 5.8];
+      const sp = T < POCKET ? alive(PO.phone, T) : V.lerpPose(alive(PO.phone, T), alive(PO.stand, T), ease.inOut(seg(T, POCKET, POCKET + 0.4)));
+      const s = V.St({ x: SXa, face: T > POCKET + 0.3 ? -1 : 1, pose: sp, expr: T < 1.4 ? 'neutral' : T < POCKET ? 'focus' : 'knowing' });
+      const sh = ease.inOut(seg(T, SHRINK[0], SHRINK[1]));
+      const fr = [400, 230, 60].map((x, i) => { const w = i > 0 ? ease.inOut(seg(T, SHRINK[0] + 0.15 * i, SHRINK[1] + 0.15 * i)) : 0;
+        return V.X({ x: x - 420 * w, y: F, s: 0.8, face: w > 0.02 ? -1 : 1, pose: w > 0.02 && w < 0.98 ? gait(PO.stand, (420 * w) / 34) : alive(i === 1 ? PO.phone : PO.stand, T, i + 1), tint: 0.3 + 0.4 * w, expr: T > 4.2 ? (i > 0 ? 'shock' : 'neutral') : 'grin' }); });
+      return { figs: [...fr, s], back(g) { circle(g, V.lerp(340, 515, sh), V.lerp(420, 210, sh), 1); },
         front(g) {
-          const drop = ease.in(seg(tl, LUNGE - 0.5, LUNGE - 0.1)); if (drop < 1) { g.save(); g.globalAlpha = 1 - drop; const b = rod(g, o, T, null, drop); g.restore();
-            callout(g, 'BAIT', b[0] - 40, b[1] - 400, b[0] - 4, b[1] - 30, ease.out(seg(T, 0.3, 0.6)) * (1 - ease.in(seg(tl, 0.8, 1.0)))); }
-          stamina(g, 930, 1150, 1); impactAt(g, tl, HIT, V.figPoint(o, 'H'));
+          const hp = V.figPoint(s, 'hF'), cy = F - 560, on = T > BUZZ && T < OFF;
+          if (T < POCKET + 0.2) V.phone(g, hp[0] - 6 + buzz(T, BUZZ), hp[1] - 10, 0.2, 64, on ? 'on' : 'down', T);
+          const k = V.pop(T - (BUZZ + 0.15), 0.3) * (1 - ease.in(seg(T, OFF - 0.25, OFF)));
+          tether(g, [hp[0], hp[1] - 30], [850 - 160, cy + 120], k);
+          chatCard(g, 850, cy, T, CHAT.map((m) => [m[0], m[1], 'g']), k * 0.85);
+          
+          callout(g, 'CIRCLE', 860, F - 360, V.lerp(340, 515, sh) + V.lerp(420, 210, sh) * 0.85, F - 10, ease.out(seg(T, SHRINK[0], SHRINK[0] + 0.3)) * (1 - ease.in(seg(T, 7.0, 7.4))));
         },
         fg(g) { panelLabel(g, 'u', SXa); } };
     }
-    const u = T - L2, SX0 = 680, SL = [0.6, 1.3];
-    const f1 = V.X({ x: 300, y: F, s: 0.86, face: 1, pose: alive(PO.sit, u, 1), tint: 0.3, expr: 'sneer' });
-    const f2 = V.X({ x: 440, y: F, s: 0.86, face: 1, pose: alive(PO.sit, u, 2), tint: 0.3, expr: u > 3 ? 'neutral' : 'grin' });
-    const walk = ease.in(seg(u, 2.6, 4.8)), sx = SX0 + 520 * walk;
-    const slip = Math.max(0, ...SL.map((t) => ease.out(seg(u, t - 0.12, t)) - ease.inOut(seg(u, t + 0.1, t + 0.4))));
-    const base = walk > 0 ? gait(PO.stand, (sx - SX0) / 34) : alive(PO.stand, u, 1);
-    const s = V.St({ x: sx, face: walk > 0 ? 1 : -1, pose: V.lerpPose(base, Object.assign({}, PO.stand, { C: [-12, -80], hd: [-8, 7] }), slip), expr: 'assured', mouth: u > 1.9 && u < 2.2 ? 0.3 : 0 });
-    return { figs: [f1, f2, s], back(g) { curb(g, 225, 300); },
+    const u = T - L2, IN = ease.out(seg(u, 0, 0.8)), gx = 220 + 170 * IN;
+    const walk = ease.in(seg(u, 3.4, 5.3)), sx = SXa + 560 * walk;
+    const base = walk > 0 ? gait(PO.stand, (sx - SXa) / 34) : alive(PO.stand, u, 1);
+    const s = V.St({ x: sx, face: walk > 0 ? 1 : -1, pose: u > 2.7 && u < 3.3 ? V.lerpPose(base, Object.assign({}, PO.stand, { hd: [2, 5] }), Math.sin((u - 2.7) / 0.6 * Math.PI)) : base, expr: 'assured', mouth: u > 2.8 && u < 3.1 ? 0.3 : 0 });
+    const guy = V.X({ x: gx, y: F, s: 0.95, face: 1, pose: IN < 1 ? gait(PO.stand, u * 7) : alive(PO.stand, u, 2), tint: 0.3, expr: u < 3.0 ? 'grin' : u < 4.2 ? 'neutral' : 'shock' });
+    const others = [];
+    return { figs: [...others, guy, s],
       front(g) {
-        const S = V.figPoint(s, 'H'), A1 = V.figPoint(f1, 'H'), A2 = V.figPoint(f2, 'H'), past = (a) => [a[0] + 520, a[1] - 60];
-        wordJab(g, 'You changed.', [A1[0], A1[1] - 60], [S[0], S[1]], u, SL[0] - 0.35, false);
-        wordJab(g, 'Big shot now?', [A2[0], A2[1] - 60], [S[0], S[1]], u, SL[1] - 0.35, false);
-        pill(g, S[0] - 10, S[1] - 130, 'Maybe.', 'u', bub(u, 1.9, 3.6), 44);
-        callout(g, 'WORDS', 320, 760, A1[0] + 40, A1[1] - 80, ease.out(seg(u, 0.1, 0.35)) * (1 - ease.in(seg(u, 1.4, 1.6))));
+        const G = V.figPoint(guy, 'H'), S = V.figPoint(s, 'H');
+        pill(g, G[0] - 20, G[1] - 130, 'Bro, it was a joke.', 'g', V.pop(u - 0.9, 0.3) * (1 - V.clamp((u - 2.5) / 0.15)), 36);
+        pill(g, S[0], S[1] - 130, 'Noted.', 'u', bub(u, 2.8, 4.4), 44);
       },
-      fg(g) { if (walk < 0.3) panelLabel(g, 'u', SX0); } };
+      fg(g) { if (walk < 0.3) panelLabel(g, 'u', SXa); } };
   };
 
   // ── full-frame hook and ending: the floor sits higher (y≈1260) so the CTA clears TikTok's bottom UI; header at the top

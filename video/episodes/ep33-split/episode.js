@@ -11,7 +11,7 @@ V.EPISODE = {
   transition: { type: 'swipe', pre: 0.17, post: 0.18, noFlash: true },
   loudness: { lufs: -14, tp: -1.5 },
   scenes: [
-    { id: 'lessons', dur: 12.9, set: 'ring', action: 's_head', top: '', headline: '', split: { top: 's_top', bottom: 's_bot', sets: [[7.6, 'ring'], [99, 'stage']], zoom: 0.8, panels: [['top', 190, 900, 800], ['bottom', 910, 1620, 1500]], sepY: 904 } },
+    { id: 'lessons', dur: 12.9, set: 'stage', action: 's_head', top: '', headline: '', split: { top: 's_top', bottom: 's_bot', sets: [[99, 'stage']], zoom: 0.8, panels: [['top', 190, 900, 800], ['bottom', 910, 1620, 1500]], sepY: 904 } },
     { id: 'cta', dur: 4.0, set: 'stage', action: 's_cta', top: '', headline: '', labels: false },
   ],
   sfx: [],
