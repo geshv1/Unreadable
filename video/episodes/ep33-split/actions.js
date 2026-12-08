@@ -465,7 +465,7 @@
 
   // ═══ v3 · MINIMAL, CENTRALISED, CINEMATIC. One focal point per shot; elements arrive when they matter and leave when they're done.
   // Composition: each panel is a soft-edged stage (no box) inside x 150–930; the camera frames wide → medium → close-up with a reason.
-  const BZM = 1.0, MID = 316;   // the panels' base zoom; the panel's vertical centre sits MID px above the floor line
+  const BZM = 0.8, MID = 190;   // the panels' base zoom; the panel's vertical centre sits MID px above the floor line
   // frame a world point at the panel centre with relative zoom z → cam {z, x, y}
   const frame = (wx, wy, z) => ({ z, x: wx - 540, y: wy - F + MID / (BZM * z) });
   const wide = (x) => ({ z: 1, x, y: 0 });
@@ -581,8 +581,7 @@
           packet(g, [jp2[0], jp2[1] - 20], [hip[0], hip[1]], T, BZ - 0.26, BZ);
           rings(g, hip[0], hip[1], T, BZ, 2);
           const ph = V.figPoint(r, 'hF');
-          const cw = ease.inOut(seg(T, 2.95, 3.3));   // in the wide shot the card rises above the boys, clear of his face
-          chat(g, [ph[0], ph[1] - 20], [V.lerp(RX + 270, 860, cw), V.lerp(F - 440, F - 560, cw)], T, MSG.concat(RE, FR), cardK, T > 3.8 && T < 5.0 ? 1 : 0);
+          chat(g, [ph[0], ph[1] - 20], [RX + 270, F - 440], T, MSG.concat(RE, FR), cardK, T > 3.8 && T < 5.0 ? 1 : 0);
           if (T > 3.6) V.sweat(g, R[0], R[1], T, Math.min(1, (T - 3.6) * 1.2));
         },
         fg(g) { lit(g, A, () => tag(g, 'r')); } };
