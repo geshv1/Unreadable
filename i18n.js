@@ -90,7 +90,7 @@
     var dd = document.querySelector(".lang-dd");
     if (dd) {
       var L = LANGS[CODES.indexOf(lang)];
-      dd.querySelector(".cur").textContent = L[1];
+      dd.querySelector(".cur").textContent = L[2];
       var os = dd.querySelectorAll("li button"); for (var j = 0; j < os.length; j++) os[j].setAttribute("aria-selected", os[j].dataset.l === lang ? "true" : "false");
     }
     walk(document.body);
@@ -164,6 +164,12 @@
     + '.lang-dd li button[aria-selected=true]{color:#fff;background:rgba(196,50,63,.12)}'
     + '.lang-dd li button[aria-selected=true] small{color:#c4323f}'
     + '@media (max-width:380px){.lang-dd{left:16px}}'
+    /* in the top bar: right of the logo row on phones, after the menu on wide screens */
+    + '.top .wrap{position:relative}'
+    + '.top .lang-dd{position:relative;top:auto;left:auto;order:3;margin-left:28px;animation:none}'
+    + '.top .lang-dd>button{padding:6px 10px 6px 9px;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.12em}'
+    + '.top .lang-dd ul{left:auto;right:0}'
+    + '@media (max-width:520px){.top .lang-dd{position:absolute;top:7px;right:14px;margin:0}}'
     + 'footer .lang-btn{padding:0;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--muted,#6b6a6e)}'
     + '.top .nav a{white-space:nowrap}'
     + 'html:not([lang=en]) .top .nav{gap:14px;letter-spacing:.08em}'
@@ -173,13 +179,13 @@
     + '';
 
   function button(){
-    var hello = document.querySelector("#home section");   // the first section (the quiz)
+    var hello = document.querySelector(".top .wrap");   // the top bar, next to the GESHV1 logo
     if (hello && !hello.querySelector(".lang-dd")) {
       var dd = document.createElement("div");
       dd.className = "lang-dd";
       dd.innerHTML = '<button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">'
         + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>'
-        + '<span class="cur">' + LANGS[CODES.indexOf(lang)][1] + '</span>'
+        + '<span class="cur">' + LANGS[CODES.indexOf(lang)][2] + '</span>'
         + '<svg class="chev" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
         + '<ul role="listbox" aria-label="Language">' + LANGS.map(function(l){
             return '<li><button type="button" role="option" data-l="' + l[0] + '" aria-selected="' + (l[0] === lang) + '"><span>' + l[1] + '</span><small>' + l[2] + '</small></button></li>';
@@ -188,7 +194,7 @@
       var list = dd.querySelector("ul");
       var setOpen = function(o){
         if (o) {   // fit the list inside the welcome area; it scrolls if there isn't room for all nine
-          var room = hello.getBoundingClientRect().bottom - toggle.getBoundingClientRect().bottom - 20;
+          var room = window.innerHeight - toggle.getBoundingClientRect().bottom - 20;
           list.style.maxHeight = Math.max(160, Math.min(room, 420)) + "px";
         }
         dd.classList.toggle("open", o); toggle.setAttribute("aria-expanded", o ? "true" : "false");
@@ -200,7 +206,7 @@
       });
       document.addEventListener("click", function(e){ if (!dd.contains(e.target)) setOpen(false); });
       document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
-      hello.insertBefore(dd, hello.firstChild);
+      hello.appendChild(dd);
     }
     var foot = document.querySelector("footer .wrap");
     if (foot && !foot.querySelector(".lang-btn")) {
