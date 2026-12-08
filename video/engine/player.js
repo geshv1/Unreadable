@@ -182,6 +182,18 @@
       const h = y1 - y0, sy = V.FLOOR - (fy - y0), pg = splitPan.getContext('2d');
       pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = 'source-over'; pg.clearRect(0, 0, V.W, 900);
       pg.drawImage(splitSrc, 0, sy, V.W, h, 0, 0, V.W, h);
+      if (sp.soft) {   // CENTRALISED, NO BOX: the panel melts into the black negative space with feathered edges on all four sides
+        const { x0 = 150, x1 = 930, fx = 90, fy = 70 } = sp.soft;
+        pg.globalCompositeOperation = 'destination-in';
+        const mh = pg.createLinearGradient(x0, 0, x1, 0), a = fx / (x1 - x0);
+        mh.addColorStop(0, 'rgba(0,0,0,0)'); mh.addColorStop(a, 'rgba(0,0,0,1)'); mh.addColorStop(1 - a, 'rgba(0,0,0,1)'); mh.addColorStop(1, 'rgba(0,0,0,0)');
+        pg.fillStyle = mh; pg.fillRect(0, 0, V.W, h);
+        const mv = pg.createLinearGradient(0, 0, 0, h), b = fy / h;
+        mv.addColorStop(0, 'rgba(0,0,0,0)'); mv.addColorStop(b, 'rgba(0,0,0,1)'); mv.addColorStop(1 - b, 'rgba(0,0,0,1)'); mv.addColorStop(1, 'rgba(0,0,0,0)');
+        pg.fillStyle = mv; pg.fillRect(0, 0, V.W, h); pg.globalCompositeOperation = 'source-over';
+        g.drawImage(splitPan, 0, 0, V.W, h, 0, y0, V.W, h);
+        continue;
+      }
       if (sp.card) {   // clean framed card: hard rounded edges + a hairline border, no soft fades
         const M = sp.card.margin || 24, R = sp.card.radius || 30;
         g.save(); V.roundRect(g, M, y0, V.W - 2 * M, h, R); g.clip(); g.drawImage(splitPan, 0, 0, V.W, h, 0, y0, V.W, h); g.restore();
@@ -192,7 +204,7 @@
       pg.globalCompositeOperation = 'destination-in'; pg.fillStyle = m; pg.fillRect(0, 0, V.W, h); pg.globalCompositeOperation = 'source-over';
       g.drawImage(splitPan, 0, 0, V.W, h, 0, y0, V.W, h);
     }
-    if (!sp.card) { g.fillStyle = '#2a2c34'; g.fillRect(120, sp.sepY || 1025, V.W - 240, 2); }
+    if (!sp.card && !sp.soft) { g.fillStyle = '#2a2c34'; g.fillRect(120, sp.sepY || 1025, V.W - 240, 2); }
     const act = V.actions[sc.action], st = act ? act(tl, sc, ep) || {} : {};
     if (ep.vignette) drawVignette(g, ep.vignette);
     if (st.overlay) st.overlay(g);
