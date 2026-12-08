@@ -83,3 +83,12 @@ Keep this workflow and style for the next Reactive vs Unreadable episodes.
 - **Animation:** smooth blends (no pose flicker), no overlapping figures, people sit on a visible surface, no clutter (no lamp posts).
 - **Sound:** physical sfx only (bell, swings, punches, squeak, sub_hit), no whooshes, no music.
 - **Process:** show stills (a contact sheet) before the full render; send the finished `-sfx.mp4`.
+
+## 7) Animation direction priorities (owner, after the Ep. 33 "behind your back" director's pass) — apply to EVERY video
+Work on improvements in this order:
+1. **The first 3–5 seconds.** This is the biggest chance to grab attention. Use a dramatic reveal, camera movement, atmosphere, suspense and an immediate visual hook. The hook must come from the video's own subject. Ep. 33 example: a pitch-dark close-up of the boys' glowing phone while a message is typed, then the camera pulls back as the message flies to a silhouette, and his spotlight bangs on.
+2. **Facial expressions.** Use subtle eye movements, eyebrow changes, controlled expressions and believable reactions. Expressions build over time and never snap. The eyes move first and the face follows. Keep it mature and restrained, never cartoon-exaggerated. Tool: the rig's parametric face, `f.fx`, plus the `FX` presets and `fxAt()` in `episodes/ep33-split/actions.js`, with natural blinks. The character designs stay exactly the same.
+3. **Continuous visual storytelling.** Characters, objects, backgrounds and the camera all work together. Every event causes a visible reaction. No static scenes.
+4. **Pacing and transitions.** Every scene has a reason to exist. Every transition should make viewers want to see what happens next.
+
+**Important:** "no wasted seconds" does NOT mean "make everything move constantly". That creates visual noise. The goal is constant visual *engagement*. Sometimes a dramatic pause on an expressive close-up is more interesting than ten objects flying around the screen. Choose the motivated beat over more effects; that is what separates animation direction from adding effects.
