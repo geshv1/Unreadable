@@ -581,7 +581,7 @@
           packet(g, [jp2[0], jp2[1] - 20], [hip[0], hip[1]], T, BZ - 0.26, BZ);
           rings(g, hip[0], hip[1], T, BZ, 2);
           const ph = V.figPoint(r, 'hF');
-          chat(g, [ph[0], ph[1] - 20], [RX + 270, F - 470], T, MSG.concat(RE, FR), cardK, T > 3.8 && T < 5.0 ? 1 : 0);
+          chat(g, [ph[0], ph[1] - 20], [RX + 270, F - 440], T, MSG.concat(RE, FR), cardK, T > 3.8 && T < 5.0 ? 1 : 0);
           if (T > 3.6) V.sweat(g, R[0], R[1], T, Math.min(1, (T - 3.6) * 1.2));
         },
         fg(g) { lit(g, A, () => tag(g, 'r')); } };
@@ -606,15 +606,15 @@
       fx: fxAt(u, [[0, 'smirk'], [1.3, 'amused', 0.2], [2.95, ['deadpan', { lx: -1 }], 0.3], [3.8, 'laugh', 0.15]], 2) });
     const lq = V.clamp((u - 3.85) / 0.2);
     const b = V.X({ x: 880, y: F, s: 0.8, face: -1, pose: V.shift(idle(V.lerpPose(PO.stand, LAUGH, lq * 0.7), u, 3), 0, -bob(u, 5.3, 2.2) * lq), tint: 0.3, fx: fxAt(u, [[0, 'smirk'], [3.85, 'laugh', 0.15]], 3) });
-    const cam = shots(u, [[0, wide(60)], [1.0, wide(60)], [1.45, frame(430, F - 370, 1.3)], [3.55, frame(430, F - 370, 1.3)], [3.95, wide(60)], [4.4, wide(60)], [4.9, frame(RX0 + 40, F - 390, 1.62)], [5.4, frame(RX0 + 40, F - 390, 1.66)]]);
+    const cam = shots(u, [[0, wide(60)], [1.0, wide(60)], [1.45, frame(430, F - 480, 1.22)], [4.4, frame(430, F - 480, 1.22)], [4.9, frame(RX0 + 40, F - 390, 1.62)], [5.4, frame(RX0 + 40, F - 390, 1.66)]]);
     cam.z += punch(u, [1.2], 0.025);
     return { figs: [b, j, r], shake: shakeAt(u, [1.2], 3), cam,
       back(g) { lamp(g, 60, A); },
       front(g) {
         const J = V.figPoint(j, 'H'), R = V.figPoint(r, 'H');
         say(g, J[0] + 30, J[1] - 135, 'Bro, it was a joke.', 'g', u, 1.3, 2.9);
-        say(g, R[0] + 40, R[1] - 130, 'I wasn\'t even mad!', 'r', u, 2.95, 3.65);
-        say(g, R[0] + 40, R[1] - 130, 'I just think—', 'r', u, 3.7, 4.4);
+        say(g, R[0] + 40, R[1] - 120, 'I wasn\'t even mad!', 'r', u, 2.95, 3.65);
+        say(g, R[0] + 40, R[1] - 120, 'I just think—', 'r', u, 3.7, 4.4);
         if (u > 4.6) V.sweat(g, R[0], R[1], u, Math.min(1, (u - 4.6) * 2));
       },
       fg(g) { tag(g, 'r'); } };
@@ -658,7 +658,7 @@
           packet(g, [jp2[0], jp2[1] - 20], [hip[0], hip[1]], T, BZ - 0.26, BZ);
           rings(g, hip[0], hip[1], T, BZ, 2);
           const hp = V.figPoint(s, 'hF');
-          chat(g, [hp[0], hp[1] - 20], [UX - 270, F - 470], T, MSG, cardK);
+          chat(g, [hp[0], hp[1] - 20], [UX - 270, F - 440], T, MSG, cardK);
           lock(g, hp[0], hp[1] - 80, sIn(T, OFF + 0.05, OFF + 0.7, 3, 0.45));
         },
         fg(g) { lit(g, A, () => tag(g, 'u')); } };
@@ -684,7 +684,7 @@
       if (u > 4.85) jp = P(jp, { hB: [jp.hB[0] + Math.sin(u * 7) * 2, jp.hB[1]] }); }
     const j = V.X({ x: jw.x, y: F, s: 0.82, face: 1, pose: jp, tint: 0.3, speak: u > 1.35 && u < 2.6 ? 0.3 + 0.4 * Math.abs(Math.sin(u * 9)) : 0,
       fx: fxAt(u, [[0, 'smirk'], [1.3, 'amused', 0.2], [2.9, 'expect', 0.25], [3.5, ['disbelief', { lx: 1 }], 0.45], [4.4, 'embarrassed', 0.5]], 2) });
-    const cam = shots(u, [[0, wide(-40)], [1.0, wide(-40)], [1.45, frame(650, F - 370, 1.22)], [2.85, frame(650, F - 370, 1.22)], [3.25, frame(700, F - 385, 1.5)], [3.4, frame(700, F - 385, 1.5)], [3.9, frame(JX + 60, F - 380, 1.45)], [5.4, frame(JX + 50, F - 385, 1.55)]]);
+    const cam = shots(u, [[0, wide(-40)], [1.0, wide(-40)], [1.45, frame(650, F - 370, 1.22)], [2.85, frame(650, F - 370, 1.22)], [3.25, frame(700, F - 480, 1.36)], [4.2, frame(700, F - 480, 1.36)], [4.7, frame(JX + 60, F - 380, 1.45)], [5.4, frame(JX + 50, F - 385, 1.55)]]);
     return { figs: [j, s], cam,
       back(g) { lamp(g, 1020, A); },
       front(g) {
