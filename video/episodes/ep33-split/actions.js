@@ -350,8 +350,7 @@
       fg(g) { quizCard4(g, 540, 1080 + Math.sin(tl * 1.7) * 6, 1.18 * k, tl, 0.15, scan === 9 ? -1 : scan, scan === 9); },
       overlay(g) {
         hdr(g, '', 'Which one are you?', 'you?', tl, true);
-        text(g, 'Comment down below.', 540, 470, 60, WHITE, { font: V.FONT.serif, weight: 'italic 700', alpha: ease.out(seg(tl, 0.3, 0.6)) });
-        text(g, 'Find out in 2 minutes. Free quiz in bio.', 540, 545, 42, RED, { font: V.FONT.serif, weight: 'italic 700', alpha: ease.out(seg(tl, 0.55, 0.85)) });
+        text(g, 'Find out in 2 minutes. Free quiz in bio.', 540, 480, 42, RED, { font: V.FONT.serif, weight: 'italic 700', alpha: ease.out(seg(tl, 0.55, 0.85)) });
       } };
   };
 })();
