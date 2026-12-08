@@ -182,11 +182,17 @@
       const h = y1 - y0, sy = V.FLOOR - (fy - y0), pg = splitPan.getContext('2d');
       pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = 'source-over'; pg.clearRect(0, 0, V.W, 900);
       pg.drawImage(splitSrc, 0, sy, V.W, h, 0, 0, V.W, h);
+      if (sp.card) {   // clean framed card: hard rounded edges + a hairline border, no soft fades
+        const M = sp.card.margin || 24, R = sp.card.radius || 30;
+        g.save(); V.roundRect(g, M, y0, V.W - 2 * M, h, R); g.clip(); g.drawImage(splitPan, 0, 0, V.W, h, 0, y0, V.W, h); g.restore();
+        g.save(); g.strokeStyle = sp.card.border || 'rgba(255,255,255,0.10)'; g.lineWidth = 2; V.roundRect(g, M, y0, V.W - 2 * M, h, R); g.stroke(); g.restore();
+        continue;
+      }
       const m = pg.createLinearGradient(0, 0, 0, h); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(0.1, 'rgba(0,0,0,1)'); m.addColorStop(0.9, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
       pg.globalCompositeOperation = 'destination-in'; pg.fillStyle = m; pg.fillRect(0, 0, V.W, h); pg.globalCompositeOperation = 'source-over';
       g.drawImage(splitPan, 0, 0, V.W, h, 0, y0, V.W, h);
     }
-    g.fillStyle = '#2a2c34'; g.fillRect(120, sp.sepY || 1025, V.W - 240, 2);
+    if (!sp.card) { g.fillStyle = '#2a2c34'; g.fillRect(120, sp.sepY || 1025, V.W - 240, 2); }
     const act = V.actions[sc.action], st = act ? act(tl, sc, ep) || {} : {};
     if (ep.vignette) drawVignette(g, ep.vignette);
     if (st.overlay) st.overlay(g);

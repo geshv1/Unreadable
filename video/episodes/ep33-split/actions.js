@@ -252,7 +252,10 @@
 
 
   // NO CAPTIONS in the split: the story is told by action and objects (owner). Callout tags label the key objects, like a diagram.
-  V.actions.s_head = function () { return {}; };
+  V.actions.s_head = function (T) {   // short black fade between the two rules (out 0.25 s, a beat of black, in 0.3 s)
+    const a = T < L2 ? ease.in(seg(T, L2 - 0.3, L2 - 0.05)) : 1 - ease.out(seg(T, L2 + 0.1, L2 + 0.4));
+    return { overlay(g) { if (a > 0) { g.save(); g.fillStyle = `rgba(0,0,0,${a.toFixed(3)})`; g.fillRect(0, 0, V.W, V.H); g.restore(); } } };
+  };
   function callout(g, label, x, y, tx, ty, k) {   // spaced caps tag + thin leader line to the object
     if (k <= 0) return; g.save(); g.globalAlpha = Math.min(1, k); g.strokeStyle = 'rgba(232,234,238,0.85)'; g.lineWidth = 2.5;
     g.beginPath(); g.moveTo(tx, ty); g.lineTo(x + (tx > x ? 60 : -60) * 0, y + 16); g.stroke(); g.fillStyle = '#E8EAEE'; g.beginPath(); g.arc(tx, ty, 5, 0, 6.283); g.fill();
