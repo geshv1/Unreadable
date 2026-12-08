@@ -251,75 +251,108 @@
 
 
 
-  // header for the split scene: lesson 1, then lesson 2 (its title swaps to the Unreadable takeaway mid-lesson)
-  V.actions.s_head = function (tl) {
-    return { overlay(g) {
-      if (tl < 2.6) hdr(g, 'WHAT BOXING TAUGHT ME', 'Same bait. Different man.', 'man.', tl, false);
-      else if (tl < L2) hdr(g, 'RULE I · SPARRING', 'Bait only works if you bite.', 'bite.', tl - 2.6, true);
-      else if (tl < L2 + 2.6) hdr(g, 'RULE II · MY OLD CIRCLE', 'They said I changed.', 'changed.', tl - L2, true);
-      else hdr(g, 'RULE II · MY OLD CIRCLE', 'Not every jab needs an answer.', 'answer.', tl - L2 - 2.6, true);
-    } };
-  };
+  // NO CAPTIONS in the split: the story is told by action and objects (owner). Callout tags label the key objects, like a diagram.
+  V.actions.s_head = function () { return {}; };
+  function callout(g, label, x, y, tx, ty, k) {   // spaced caps tag + thin leader line to the object
+    if (k <= 0) return; g.save(); g.globalAlpha = Math.min(1, k); g.strokeStyle = 'rgba(232,234,238,0.85)'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(tx, ty); g.lineTo(x + (tx > x ? 60 : -60) * 0, y + 16); g.stroke(); g.fillStyle = '#E8EAEE'; g.beginPath(); g.arc(tx, ty, 5, 0, 6.283); g.fill();
+    text(g, label, x, y, 40, '#F4F5F7', { ls: '10px', weight: 700 }); g.restore();
+  }
+  // the partner's fishing rod: held in his rear hand, line down to a red lure. hookTo = a point the hook is caught on (else it dangles)
+  function rod(g, o, T, hookTo, drop = 0) {
+    const h = V.figPoint(o, 'hB'), f = o.face, tipX = h[0] + f * (150 - 60 * drop), tipY = h[1] - 150 + 200 * drop;
+    g.save(); g.strokeStyle = '#b08a4e'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(h[0] - f * 20, h[1] + 20); g.lineTo(tipX, tipY); g.stroke();
+    const bx = hookTo ? hookTo[0] : tipX + f * 30 + Math.sin(T * 2.2) * 10, by = hookTo ? hookTo[1] : h[1] + 40 + Math.cos(T * 2.2) * 4;
+    g.strokeStyle = 'rgba(230,230,235,0.8)'; g.lineWidth = 2; g.beginPath(); g.moveTo(tipX, tipY);
+    if (hookTo) g.lineTo(bx, by); else g.quadraticCurveTo(tipX + f * 20, (tipY + by) / 2, bx, by); g.stroke();
+    g.fillStyle = RED; g.beginPath(); g.ellipse(bx, by + 22, 18, 26, 0, 0, 6.283); g.fill(); g.strokeStyle = '#d9dbe0'; g.lineWidth = 4; g.beginPath(); g.arc(bx + 8, by + 44, 10, Math.PI, Math.PI * 2.4); g.stroke();
+    g.restore(); return [bx, by + 18];
+  }
+  // a word thrown like a jab: flies from a to b over 0.35 s; on 'hit' it bursts on the target, on 'miss' it flies past and fades
+  function wordJab(g, txt, a, b, tl, t0, hit) {
+    const u = (tl - t0) / 0.35; if (u < 0) return; if (hit && u > 1.15) return; if (!hit && u > 2.2) return;
+    const x = V.lerp(a[0], b[0], u), y = V.lerp(a[1], b[1], u) - 40 * Math.sin(Math.min(1, u) * Math.PI);
+    g.save(); g.globalAlpha = hit ? 1 - V.clamp((u - 1) / 0.15) : 1 - V.clamp((u - 1.3) / 0.9); pill(g, x, y, txt, 'g', 1, 38); g.restore();
+  }
 
-  // ── TOP PANEL · the Reactive. L1: "Come on." → three wild misses, stamina drains, "Come here!", countered. L2: "You changed." "Big shot now?" → he argues.
+  // ── TOP PANEL · the Reactive. 1) The partner dangles BAIT; he bites: the hook catches his glove, three wild misses as he's yanked around,
+  // stamina drains, countered. 2) The old circle throws words like jabs: each one hits him; he fires back in red; another one hits.
   V.actions.s_top = function (T) {
     const tl = T - T0;
     if (T < L2) {
       const M = [0.9, 1.5, 2.1], C1 = 2.6, RXa = 400;
       const swing = (t0) => ease.out(seg(tl, t0 - 0.16, t0)) - ease.inOut(seg(tl, t0 + 0.08, t0 + 0.32));
       const sw = tl < C1 ? Math.max(0, ...M.map(swing)) : 0, gas = V.clamp((tl - 0.6) / (C1 - 0.6));
-      let rp = V.lerpPose(V.shift(rG, 0, hop(tl, 3, 5) * (1 - gas), true), PO.wild, sw);
+      let rp = V.lerpPose(V.shift(rG, 0, hop(T, 3, 5) * (1 - gas), true), PO.wild, sw);
       if (tl > C1) rp = poseAt(tl, [[C1, snapP], [C1 + 0.3, Object.assign({}, snapP, { hd: [-6, 2] })], [C1 + 0.8, PO.tired], [99, PO.tired]]);
       const r = V.R({ x: RXa + 50 * sw - 50 * ease.out(seg(tl, C1, C1 + 0.3)), pose: tl > C1 + 0.8 ? alive(rp, tl) : rp, expr: tl < 0.5 ? 'angry' : tl < C1 ? 'shout' : tl < C1 + 0.5 ? 'shock' : 'pant', mouth: tl > 0.5 ? 0.9 : 0 });
-      let op = V.lerpPose(alive(tl < 0.3 ? rG : oDrop, tl), PO.slip, sw);
+      let op = V.lerpPose(alive(oDrop, T), PO.slip, sw);
       if (tl > C1 - 0.12) op = poseAt(tl, [[C1 - 0.12, rG], [C1, jabP], [C1 + 0.3, rG], [C1 + 0.8, oDrop], [99, oDrop]]);
       const o = OPP({ x: 690 + 25 * sw + 70 * (1 - ease.inOut(V.clamp(T / T0))) + 12 * Math.sin(T * 3), face: -1, pose: op, expr: 'sneer' });
       return { figs: [r, o], shake: tl > C1 && tl < C1 + 0.08 ? 5 : 0,
         front(g) {
+          const hooked = tl > M[0] - 0.05 && tl < C1; const b = rod(g, o, T, hooked ? V.figPoint(r, 'hF') : null);
+          callout(g, 'BAIT', b[0] + 40, b[1] - 400, b[0] + 4, b[1] - 30, ease.out(seg(T, 0.3, 0.6)) * (1 - ease.in(seg(tl, M[0] - 0.1, M[0] + 0.1))));
           M.forEach((t0) => { if (tl > t0 && tl < t0 + 0.55) { g.save(); g.globalAlpha = 1 - V.clamp((tl - t0 - 0.35) / 0.2); text(g, 'MISS', 545, 790 - 60 * (tl - t0), 56, '#E8EAEE', { ls: '8px', alpha: on(tl, t0, 0.14) }); g.restore(); } });
           stamina(g, 150, 1150, 1 - 0.8 * gas);
-          const OH = V.figPoint(o, 'H'); pill(g, OH[0] + 110, OH[1] - 130, 'Come on.', 'g', bub(tl, 0.3, C1), 40);
-          const RH = V.figPoint(r, 'H'); pill(g, RH[0] - 100, RH[1] - 130, 'Come here!', 'r', bub(tl, 1.6, C1), 40);
-          impactAt(g, tl, C1, RH);
+          const RH = V.figPoint(r, 'H'); impactAt(g, tl, C1, RH);
           if (tl > C1 + 0.3) V.sweat(g, RH[0], RH[1], tl, Math.min(1, (tl - C1) * 2));
         },
         fg(g) { panelLabel(g, 'r', RXa); } };
     }
-    const u = T - L2, RXa = 430;
-    const r = V.R({ x: RXa, pose: alive(u > 1.3 ? V.lerpPose(PO.talkA, PO.explain, 0.5 + 0.5 * Math.sin(u * 4.6)) : PO.stand, u), expr: u < 1.3 ? 'neutral' : u > 3.4 ? 'nervous' : 'talk', mouth: u > 1.3 ? 0.6 * Math.abs(Math.sin(u * 9)) : 0 });
-    const f1 = V.X({ x: 690, y: F, s: 0.86, face: -1, pose: alive(PO.sit, u, 1), tint: 0.3, expr: u > 2.6 ? 'laugh' : 'sneer' });
+    const u = T - L2, RXa = 430, HITS = [0.65, 1.35, 3.35];
+    const hitK = Math.max(0, ...HITS.map((t) => ease.out(seg(u, t, t + 0.08)) - ease.inOut(seg(u, t + 0.1, t + 0.45))));
+    const talk = u > 1.6 && u < 3.2;
+    let rp = alive(talk ? V.lerpPose(PO.talkA, PO.explain, 0.5 + 0.5 * Math.sin(u * 4.6)) : PO.stand, u);
+    rp = V.lerpPose(rp, Object.assign({}, PO.stand, { hd: [-12, -3], C: [-8, -86] }), hitK);
+    const r = V.R({ x: RXa - 25 * hitK, pose: rp, expr: hitK > 0.3 ? 'shock' : talk ? 'talk' : u > 3.4 ? 'nervous' : 'angry', mouth: talk ? 0.6 * Math.abs(Math.sin(u * 9)) : 0 });
+    const f1 = V.X({ x: 690, y: F, s: 0.86, face: -1, pose: alive(PO.sit, u, 1), tint: 0.3, expr: u > 2.0 ? 'laugh' : 'sneer' });
     const f2 = V.X({ x: 830, y: F, s: 0.86, face: -1, pose: alive(PO.sit, u, 2), tint: 0.3, expr: 'grin' });
     return { figs: [r, f1, f2], back(g) { curb(g, 615, 300); },
       front(g) {
-        pill(g, 690, 900, 'You changed.', 'g', bub(u, 0.2, 1.3), 40); pill(g, 840, 1010, 'Big shot now?', 'g', bub(u, 0.7, 1.3), 40);
-        pill(g, 470, 900, "I'm still the same!", 'r', bub(u, 1.35), 40); pill(g, 450, 780, 'Bro, just listen—', 'r', bub(u, 2.3), 40);
+        const RH = V.figPoint(r, 'H'), A1 = V.figPoint(f1, 'H'), A2 = V.figPoint(f2, 'H');
+        wordJab(g, 'You changed.', [A1[0], A1[1] - 60], [RH[0] + 40, RH[1]], u, HITS[0] - 0.35, true);
+        wordJab(g, 'Big shot now?', [A2[0], A2[1] - 60], [RH[0] + 40, RH[1]], u, HITS[1] - 0.35, true);
+        wordJab(g, 'Big shot!', [A1[0], A1[1] - 60], [RH[0] + 40, RH[1]], u, HITS[2] - 0.35, true);
+        HITS.forEach((t) => impactAt(g, u, t, RH));
+        pill(g, 520, 900, "I'm still the same!", 'r', bub(u, 1.7, 3.25), 40); pill(g, 480, 790, 'Bro, listen—', 'r', bub(u, 2.4, 3.25), 40);
+        callout(g, 'WORDS', 760, 760, A1[0] - 40, A1[1] - 80, ease.out(seg(u, 0.1, 0.35)) * (1 - ease.in(seg(u, 1.4, 1.6))));
       },
       fg(g) { panelLabel(g, 'r', RXa); } };
   };
 
-  // ── BOTTOM PANEL · the Unreadable, the SAME moment, mirrored (others on the left). L1: same "Come on."; nothing. The partner has to come in:
-  // slip, one clean counter (lands ~0.15 s after the Reactive gets hit), stamina stays full. L2: same two lines; "Maybe." and he walks off.
+  // ── BOTTOM PANEL · the Unreadable, the SAME moment, mirrored. 1) Same bait dangling: he doesn't bite; stamina full; the partner drops the rod and
+  // has to come in: slip, one clean counter. 2) The same words thrown: he slips them and they fly past; "Maybe." and he walks off.
   V.actions.s_bot = function (T) {
     const tl = T - T0;
     if (T < L2) {
       const LUNGE = 2.55, HIT = 2.75, SXa = 690;
-      const op = tl < LUNGE - 0.12 ? alive(tl < 0.3 ? rG : oDrop, tl) : poseAt(tl, [[LUNGE - 0.12, rG], [LUNGE + 0.08, jabP], [HIT, Object.assign({}, rG, { hd: [-12, -5], C: [-10, -84] })], [HIT + 0.5, Object.assign({}, oDrop, { hd: [-4, 2] })], [99, oDrop]]);
-      const o = OPP({ x: 420 - 70 * (1 - ease.inOut(V.clamp(T / T0))) - 12 * Math.sin(T * 3) + 35 * ease.out(seg(tl, LUNGE - 0.12, LUNGE + 0.08)) - 70 * ease.out(seg(tl, HIT, HIT + 0.4)), face: 1, pose: op, expr: tl > HIT ? 'shock' : 'sneer' });
-      const sp = tl < LUNGE ? (V.breathe ? V.breathe(sG, tl, 0.5, 1.6) : sG) : poseAt(tl, [[LUNGE, sG], [LUNGE + 0.12, slipP], [HIT - 0.05, sG], [HIT + 0.05, ctrP], [HIT + 0.35, sG], [99, sG]]);
+      const op = tl < LUNGE - 0.12 ? alive(oDrop, T) : poseAt(tl, [[LUNGE - 0.12, rG], [LUNGE + 0.08, jabP], [HIT, Object.assign({}, rG, { hd: [-12, -5], C: [-10, -84] })], [HIT + 0.5, Object.assign({}, oDrop, { hd: [-4, 2] })], [99, oDrop]]);
+      const o = OPP({ x: 420 - 70 * (1 - ease.inOut(V.clamp(T / T0))) - 12 * Math.sin(T * 3) + 35 * ease.out(seg(tl, LUNGE - 0.12, LUNGE + 0.08)) - 70 * ease.out(seg(tl, HIT, HIT + 0.4)), face: 1, pose: op, expr: tl > HIT ? 'shock' : tl > 1.6 ? 'angry' : 'sneer' });
+      const sp = tl < LUNGE ? (V.breathe ? V.breathe(sG, T, 0.5, 1.6) : sG) : poseAt(tl, [[LUNGE, sG], [LUNGE + 0.12, slipP], [HIT - 0.05, sG], [HIT + 0.05, ctrP], [HIT + 0.35, sG], [99, sG]]);
       const s = V.St({ x: SXa, face: -1, pose: tl > HIT + 0.4 ? V.shift(sG, 0, hop(tl, 1.4, 2), true) : sp, expr: tl > HIT + 0.2 ? 'assured' : 'focus' });
       return { figs: [o, s], shake: tl > HIT && tl < HIT + 0.08 ? 5 : 0,
-        front(g) { stamina(g, 930, 1150, 1); const OH = V.figPoint(o, 'H'); pill(g, OH[0] - 90, OH[1] - 130, 'Come on.', 'g', bub(tl, 0.3, LUNGE - 0.1), 40); impactAt(g, tl, HIT, OH); },
+        front(g) {
+          const drop = ease.in(seg(tl, LUNGE - 0.5, LUNGE - 0.1)); if (drop < 1) { g.save(); g.globalAlpha = 1 - drop; const b = rod(g, o, T, null, drop); g.restore();
+            callout(g, 'BAIT', b[0] - 40, b[1] - 400, b[0] - 4, b[1] - 30, ease.out(seg(T, 0.3, 0.6)) * (1 - ease.in(seg(tl, 0.8, 1.0)))); }
+          stamina(g, 930, 1150, 1); impactAt(g, tl, HIT, V.figPoint(o, 'H'));
+        },
         fg(g) { panelLabel(g, 'u', SXa); } };
     }
-    const u = T - L2, SX0 = 680;
+    const u = T - L2, SX0 = 680, SL = [0.6, 1.3];
     const f1 = V.X({ x: 300, y: F, s: 0.86, face: 1, pose: alive(PO.sit, u, 1), tint: 0.3, expr: 'sneer' });
     const f2 = V.X({ x: 440, y: F, s: 0.86, face: 1, pose: alive(PO.sit, u, 2), tint: 0.3, expr: u > 3 ? 'neutral' : 'grin' });
-    const walk = ease.in(seg(u, 2.4, 4.6)), sx = SX0 + 520 * walk;
-    const s = V.St({ x: sx, face: walk > 0 ? 1 : -1, pose: walk > 0 ? gait(PO.stand, (sx - SX0) / 34) : alive(PO.stand, u, 1), expr: 'assured', mouth: u > 1.5 && u < 1.8 ? 0.3 : 0 });
+    const walk = ease.in(seg(u, 2.6, 4.8)), sx = SX0 + 520 * walk;
+    const slip = Math.max(0, ...SL.map((t) => ease.out(seg(u, t - 0.12, t)) - ease.inOut(seg(u, t + 0.1, t + 0.4))));
+    const base = walk > 0 ? gait(PO.stand, (sx - SX0) / 34) : alive(PO.stand, u, 1);
+    const s = V.St({ x: sx, face: walk > 0 ? 1 : -1, pose: V.lerpPose(base, Object.assign({}, PO.stand, { C: [-12, -80], hd: [-8, 7] }), slip), expr: 'assured', mouth: u > 1.9 && u < 2.2 ? 0.3 : 0 });
     return { figs: [f1, f2, s], back(g) { curb(g, 225, 300); },
       front(g) {
-        pill(g, 300, 900, 'You changed.', 'g', bub(u, 0.2, 1.3), 40); pill(g, 470, 1010, 'Big shot now?', 'g', bub(u, 0.7, 1.3), 40);
-        const S = V.figPoint(s, 'H'); pill(g, S[0] - 10, S[1] - 130, 'Maybe.', 'u', bub(u, 1.5, 3.4), 44);
+        const S = V.figPoint(s, 'H'), A1 = V.figPoint(f1, 'H'), A2 = V.figPoint(f2, 'H'), past = (a) => [a[0] + 520, a[1] - 60];
+        wordJab(g, 'You changed.', [A1[0], A1[1] - 60], [S[0], S[1]], u, SL[0] - 0.35, false);
+        wordJab(g, 'Big shot now?', [A2[0], A2[1] - 60], [S[0], S[1]], u, SL[1] - 0.35, false);
+        pill(g, S[0] - 10, S[1] - 130, 'Maybe.', 'u', bub(u, 1.9, 3.6), 44);
+        callout(g, 'WORDS', 320, 760, A1[0] + 40, A1[1] - 80, ease.out(seg(u, 0.1, 0.35)) * (1 - ease.in(seg(u, 1.4, 1.6))));
       },
       fg(g) { if (walk < 0.3) panelLabel(g, 'u', SX0); } };
   };

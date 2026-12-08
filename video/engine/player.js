@@ -172,21 +172,21 @@
   let splitSrc = null, splitPan = null;
   function renderSplit(i, g, sc, t, tl, opts) {
     const ep = V.ep, sp = sc.split;
-    if (!splitSrc) { splitSrc = V.makeCanvas(V.W, V.H); splitPan = V.makeCanvas(V.W, 600); }
+    if (!splitSrc) { splitSrc = V.makeCanvas(V.W, V.H); splitPan = V.makeCanvas(V.W, 900); }
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, V.W, V.H);
     const set = (sp.sets || [[99, sc.set]]).find(([u]) => tl < u)[1];
-    for (const [key, y0, y1, fy] of PANELS) {
+    for (const [key, y0, y1, fy] of (sp.panels || PANELS)) {
       const sub = Object.assign({}, sc, { split: null, action: sp[key], set, cam: { zoom: sp.zoom || 0.7 }, panel: key, smooth: sc.smooth });
       const sg = splitSrc.getContext('2d'); sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, V.W, V.H);
       V.renderFrame(i, sg, { scene: sub, sub: true, noGrain: true });
       const h = y1 - y0, sy = V.FLOOR - (fy - y0), pg = splitPan.getContext('2d');
-      pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = 'source-over'; pg.clearRect(0, 0, V.W, 600);
+      pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = 'source-over'; pg.clearRect(0, 0, V.W, 900);
       pg.drawImage(splitSrc, 0, sy, V.W, h, 0, 0, V.W, h);
       const m = pg.createLinearGradient(0, 0, 0, h); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(0.1, 'rgba(0,0,0,1)'); m.addColorStop(0.9, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
       pg.globalCompositeOperation = 'destination-in'; pg.fillStyle = m; pg.fillRect(0, 0, V.W, h); pg.globalCompositeOperation = 'source-over';
       g.drawImage(splitPan, 0, 0, V.W, h, 0, y0, V.W, h);
     }
-    g.fillStyle = '#2a2c34'; g.fillRect(120, 1025, V.W - 240, 2);
+    g.fillStyle = '#2a2c34'; g.fillRect(120, sp.sepY || 1025, V.W - 240, 2);
     const act = V.actions[sc.action], st = act ? act(tl, sc, ep) || {} : {};
     if (ep.vignette) drawVignette(g, ep.vignette);
     if (st.overlay) st.overlay(g);
