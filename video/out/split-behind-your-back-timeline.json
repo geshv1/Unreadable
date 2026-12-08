@@ -1,10 +1,10 @@
 {
  "title": "split-behind-your-back",
- "duration": 16.9,
+ "duration": 17.3,
  "fps": 60,
  "cuts": [
   {
-   "t": 12.9,
+   "t": 13.3,
    "scene": "cta"
   }
  ],
@@ -18,12 +18,12 @@
   {
    "id": "lessons",
    "start": 0,
-   "end": 12.9
+   "end": 13.3
   },
   {
    "id": "cta",
-   "start": 12.9,
-   "end": 16.9
+   "start": 13.3,
+   "end": 17.3
   }
  ]
 }
