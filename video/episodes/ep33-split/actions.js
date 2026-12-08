@@ -217,7 +217,7 @@
     g.fillStyle = v > 0.5 ? '#F4F5F7' : RED; V.roundRect(g, -130, -14, 260 * v, 28, 14); g.fill(); text(g, 'STAMINA', 0, -38, 24, '#C9CBD3', { ls: '6px' }); g.restore();
   }
   const bub = (tl, t0, t1 = 99) => V.pop(tl - t0, 0.3) * (tl < t1 ? 1 : 0);
-  const L2 = 7.6, T0 = 2.3;   // rule II starts at L2; rule I's beats are offset by T0 so the intro (0–2.6 s) already shows both men in their stance
+  const L2 = 8.0, T0 = 2.3;   // rule II starts at L2; rule I's beats are offset by T0 so the intro (0–2.6 s) already shows both men in their stance
   const TYPES = [['NICE GUY', 'Liked by everyone,', 'respected by no one.'], ['OVERTHINKER', 'Sees every move,', 'makes none.'],
     ['HOTHEAD', 'Strong, and', 'easy to control.'], ['DREAMER', 'Big plans', 'every Monday.']];
   function quizCard4(g, x, y, k, tl, t0, scan, all = false) {
@@ -427,18 +427,93 @@
     g.restore();
   }
 
-  // ── shared beats (the same frame in both panels) ───────────────────────────────────────
-  const BZ = 1.1;   // the first message lands → buzz
+  // ── FACIAL ACTING: mature, restrained expressions built from the rig's own features (engine faceFx). They develop over time:
+  // fxAt(t, [[t0, preset], [t1, preset, dur], ...]) eases from one to the next over `dur`; eyes can move first, the face follows.
+  const FX = {
+    neutral: {}, reading: { ly: 0.6, lid: 0.9 },
+    confident: { bl: -0.1, br: 0.05, al: 0.1, lid: 0.82, sm: 0.15, as: 0.45 },
+    curious: { bl: 0.7, br: 0.15, al: -0.1, sm: 0.05 },
+    disbelief: { bl: 1, br: 0.2, lid: 0.95, sm: -0.12, w: 0.85 },
+    concern: { bl: 0.35, br: 0.35, al: -0.45, ar: -0.45, sm: -0.15 },
+    surprised: { bl: 1.1, br: 1.1, wide: 0.55, op: 0.28, sm: -0.05 },
+    frustrated: { bl: -0.7, br: -0.7, al: 0.55, ar: 0.55, lid: 0.85, sm: -0.3, tense: 1, w: 0.9 },
+    angry: { bl: -0.9, br: -0.9, al: 0.8, ar: 0.8, lid: 0.8, sm: -0.35, op: 0.12, tense: 1 },
+    shout: { bl: -1, br: -1, al: 0.9, ar: 0.9, op: 0.85, sm: -0.25 },
+    disappointed: { bl: 0.25, br: 0.25, al: -0.55, ar: -0.55, lid: 0.7, ly: 0.7, sm: -0.35 },
+    embarrassed: { bl: 0.2, br: 0.3, al: -0.4, ar: -0.35, lid: 0.65, lx: -0.8, ly: 0.7, sm: -0.1, as: -0.3, wob: 1 },
+    nervous: { bl: 0.55, br: 0.55, al: -0.6, ar: -0.6, wide: 0.3, sm: -0.15, wob: 1 },
+    knowing: { bl: 0.65, br: -0.1, ar: 0.15, lid: 0.82, sm: 0.12, as: 0.65 },
+    deadpan: { lid: 0.72, w: 0.8 },
+    amused: { bl: 0.15, br: 0.15, lid: 0.78, sm: 0.35, as: 0.4 },
+    smirk: { bl: -0.2, br: 0.45, lid: 0.72, sm: 0.28, as: 0.85 },
+    sarcastic: { bl: 0.6, br: -0.2, lid: 0.7, sm: 0.3, as: 0.9, lx: 1 },
+    laugh: { happy: 1, op: 0.75, sm: 0.8, bl: 0.2, br: 0.2 },
+    expect: { bl: 0.4, br: 0.4, sm: 0.2, lx: 1 },
+    confused: { bl: 0.6, br: -0.2, al: -0.2, ar: 0.3, sm: -0.1, as: -0.4 },
+    warm: { lid: 0.8, sm: 0.45, bl: 0.15, br: 0.15 },
+  };
+  const FXD = { lid: 1, w: 1 };
+  function mixFx(a, b, u) { const o = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const d = FXD[k] || 0; o[k] = V.lerp(a[k] == null ? d : a[k], b[k] == null ? d : b[k], u); } return o; }
+  const fxOf = (k) => (typeof k === 'string' ? FX[k] : Array.isArray(k) ? P(FX[k[0]], k[1]) : k);
+  function fxAt(t, keys, sd = 1) {
+    let cur = Object.assign({}, fxOf(keys[0][1]));
+    for (let i = 1; i < keys.length; i++) { const [t0, k, d = 0.3] = keys[i]; if (t <= t0) break; cur = mixFx(cur, fxOf(k), ease.inOut(V.clamp((t - t0) / d))); }
+    const per = 2.7 + (sd % 3) * 0.8, ph = (t + sd * 0.61 + 10) % per, bk = ph < 0.14 ? Math.abs(ph - 0.07) / 0.07 : 1;   // natural blinks, own rhythm per character
+    cur.lid = (cur.lid == null ? 1 : cur.lid) * (cur.happy > 0.5 ? 1 : bk);
+    return cur;
+  }
+
+  // ── CINEMATIC OPENING (both panels, same frames): pitch dark, a close-up on the boys' phone glowing in the huddle, typing, a laugh;
+  // the camera pulls back as the message leaves the phone, a silhouette walks in under the street lamp, his pocket lights up — BANG, his light.
+  const O = 0.4;                    // Rule I's choreography runs O seconds later to make room for the opening
+  const BANG = 1.52;                // abs time the spotlight hits
+  const dark = (A) => (A < BANG ? 1 : A < BANG + 0.05 ? 0.25 : A < BANG + 0.1 ? 0.75 : 1 - ease.out(V.clamp((A - BANG - 0.1) / 0.3)));
+  function night(g, A, glows, lampX, pocket) {
+    const k = dark(A); if (k <= 0.01) return;
+    g.save(); g.fillStyle = `rgba(3,3,6,${0.9 * k})`; g.fillRect(-3000, -3000, 8000, 8000);
+    g.globalCompositeOperation = 'lighter';
+    const glow = (x, y, r, c, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${c},${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
+    glows.forEach(([x, y, a, hx, hy]) => { glow(x, y, 260, '120,160,230', 0.55 * a * k); if (hx != null) glow(hx, hy, 120, '140,175,235', 0.32 * a * k); });
+    // the street lamp keeps a rim of warm light, enough to read a silhouette walking through it
+    g.globalAlpha = 0.5 * k; const cone = g.createLinearGradient(0, F - 640, 0, F); cone.addColorStop(0, 'rgba(255,214,150,0.30)'); cone.addColorStop(1, 'rgba(255,214,150,0.05)');
+    g.fillStyle = cone; g.beginPath(); g.moveTo(lampX - 32, F - 636); g.lineTo(lampX + 32, F - 636); g.lineTo(lampX + 200, F); g.lineTo(lampX - 200, F); g.closePath(); g.fill(); g.globalAlpha = 1;
+    if (pocket) glow(pocket[0], pocket[1], 160, '170,200,255', 0.7 * pocket[2] * k);
+    // dust motes drifting through the phone light
+    const r = V.rng(5); g.fillStyle = `rgba(200,215,255,${0.6 * k})`;
+    glows.forEach(([x, y]) => { for (let m = 0; m < 9; m++) { const a = r() * 6.283, d = 40 + r() * 150, sp = 0.2 + r() * 0.4; g.beginPath(); g.arc(x + Math.cos(a + A * sp) * d, y + Math.sin(a + A * sp) * d * 0.7 - A * 12, 1.6 + r() * 1.6, 0, 6.283); g.fill(); } });
+    g.restore();
+  }
+  // the message being typed in the dark, letter by letter, right above the phone; on "send" it folds into the flying chip
+  function typed(g, ph, A, txt, t0, t1, tSend) {
+    if (A < t0 || A > tSend + 0.12) return; const n = Math.max(1, Math.round(txt.length * V.clamp((A - t0) / (t1 - t0)))), sh = 1 - ease.in(V.clamp((A - tSend) / 0.12));
+    g.save(); g.translate(ph[0], ph[1] - 95); g.scale(0.8 * sh, 0.8 * sh); g.font = `600 38px ${V.FONT.sans}`;
+    const full = g.measureText(txt).width + 44, cur = txt.slice(0, n) + (A < t1 && Math.floor(A * 6) % 2 ? '|' : '');
+    g.fillStyle = '#3a3c46'; g.strokeStyle = '#cfd2da'; g.lineWidth = 3; V.roundRect(g, -full / 2, -29, full, 58, 26); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(cur, -full / 2 + 22, 2); g.restore();
+  }
+  function lit(g, A, fn) { const a = V.clamp((A - BANG) / 0.25); if (a <= 0) return; g.save(); g.globalAlpha = a; fn(); g.restore(); }
+  // the opening camera: tight on the glowing phone, then a pull-back to the wide two-shot; then the scene's own camera
+  function openCam(A, phoneX, phoneY, rest) {
+    if (A >= 1.4) return rest;
+    const zc = K(A, [[0, 2.25], [0.78, 2.34]], ease.lin), xc = phoneX - 540, yc = phoneY - F + 258 / (0.84 * zc);
+    const u = ease.inOut(V.clamp((A - 0.78) / 0.62));
+    return { z: V.lerp(zc, rest.z, u), x: V.lerp(xc, rest.x, u), y: V.lerp(yc, 0, u) };
+  }
+
+  // ── shared beats (rel time, the same frame in both panels) ───────────────────────────────
+  const BZ = 1.1;   // the first message lands → buzz   (abs 1.5; the light bangs on at 1.52)
   const MSG = [[1.1, 'lol he thinks he\'s him', 'g', 'J'], [2.2, '😂😂😂', 'g', 'B'], [2.95, 'fr he\'s done', 'g', 'J']];
   const CARD = 1.5, CY = F - 455;
 
   // ════════ TOP PANEL · the Reactive ════════
-  V.actions.s_top = function (T) {
-    if (T < L2) {
+  V.actions.s_top = function (A) {
+    if (A < L2) {
+      const T = A - O;
       const RE = [[3.95, 'WHO SAID THAT??', 'r'], [4.45, 'say it to my face', 'r']], FR = [[5.3, 'relax 😂', 'g', 'J'], [5.85, 'he\'s typing lmao', 'g', 'B']];
       const STOMP = [3.86, 4.12, 5.8];
-      // the Reactive: walks in → buzz → pulls the phone → reads, leaning in → double take → winds up → stomps over typing → points → deflates, rubs his neck
-      const w = track(T, [[0, -90], [0.95, 450], [3.7, 450], [4.2, 530], [5.95, 530], [6.5, 485]], 30);
+      // the Reactive: a silhouette walking in through the dark → buzz → pulls the phone → reads, leaning in → double take → winds up →
+      // stomps over typing → points and shouts → deflates, avoids their eyes, rubs his neck
+      const w = track(T, [[-0.25, -130], [1.12, 450], [3.7, 450], [4.2, 530], [5.95, 530], [6.5, 485]], 30);
       let rp = idle(PO.stand, T, 1);
       if (T > 1.12) rp = poseAt(T, [[1.12, PO.stand], [1.28, REACH], [1.5, HOLD], [1.85, P(HOLD, { C: [3, -88], hd: [3, 4] })], [2.2, P(HOLD, { C: [5, -87], hd: [4, 5] })], [2.95, P(HOLD, { C: [6, -86], hd: [5, 5] })],
         [3.05, P(HOLD, { C: [-2, -89], hd: [1, -3] })], [3.18, P(HOLD, { C: [5, -87], hd: [4, 5] })], [3.38, P(PO.handsUp, { hB: [10, -84], hF: [18, -84], C: [-5, -89], hd: [-2, -3] })],
@@ -446,156 +521,180 @@
       if (T > 3.8 && T < 5.0) rp = V.shift(rp, Math.sin(T * 38) * 1.1, Math.abs(Math.sin(T * 19)) * 0.8);   // furious thumbs
       if (T > 6.75) rp = P(rp, { hB: [rp.hB[0] + Math.sin(T * 9) * 2.5, rp.hB[1] + Math.cos(T * 9) * 1.5] });
       rp = walkPose(T > 1.12 ? idle(rp, T, 1, 0.6) : rp, w, 10);
-      const ex = T < 1.15 ? 'neutral' : T < 2.95 ? (T < 2.2 ? 'neutral' : 'shock') : T < 3.38 ? 'shock' : T < 3.68 ? 'angry' : T < 6.0 ? 'shout' : 'nervous';
-      const r = V.R({ x: w.x, pose: rp, expr: ex, speak: T > 5.25 && T < 5.85 ? Math.abs(Math.sin(T * 11)) * 0.7 : 0, look: T > 3.0 && T < 3.38 ? 1 : 0,
-        blush: V.clamp((T - 3.5) / 0.4) * (1 - V.clamp((T - 6.2) / 0.8)), headTilt: T > 6.7 ? -0.08 : 0 });
-      // the boys: Q (quiet, nearest), J (joker, types), B (types the emojis). A huddle over J's phone.
+      const rfx = fxAt(T, [[0, ['neutral', { lx: 0.4 }]], [1.12, ['curious', { ly: 0.8 }], 0.25], [1.5, 'reading', 0.2], [1.65, ['disbelief', { ly: 0.6 }], 0.5], [2.25, ['concern', { ly: 0.6 }], 0.45],
+        [2.97, ['concern', { lx: 1, ly: -0.2 }], 0.1], [3.1, ['surprised', { lx: 1 }], 0.22], [3.38, 'frustrated', 0.3], [3.8, ['angry', { ly: 0.6 }], 0.3], [5.2, ['shout', { lx: 1 }], 0.15],
+        [5.9, ['frustrated', { lx: 1 }], 0.2], [6.1, 'disappointed', 0.5], [6.6, 'embarrassed', 0.5]], 1);
+      const r = V.R({ x: w.x, pose: rp, fx: rfx, speak: T > 5.25 && T < 5.85 ? Math.abs(Math.sin(T * 11)) * 0.7 : T > 3.85 && T < 4.9 ? 0.25 * Math.abs(Math.sin(T * 13)) : 0,
+        blush: V.clamp((T - 3.5) / 0.4) * (1 - V.clamp((T - 6.2) / 0.8)) + 0.45 * V.clamp((T - 6.8) / 0.5), headTilt: T > 6.7 ? -0.08 : 0 });
+      // the boys: Q (quiet, nearest), J (the joker, types), B (types the emojis). A huddle over J's phone.
       const qw = track(T, [[0, 630], [4.0, 630], [4.35, 680], [9, 680]], 26);
       const qp = poseAt(T, [[0, LEAN(5)], [2.95, LEAN(5)], [3.25, P(PO.stand, { hd: [1, 1] })], [4.0, P(PO.cross, {})], [7.6, PO.cross]]);
-      const q = V.X({ x: qw.x, y: F, s: 0.8, face: T < 3.0 ? 1 : -1, pose: walkPose(idle(qp, T, 4), qw, 7), tint: 0.3, expr: T < 2.95 ? 'smile' : 'nervous', headTilt: T > 3.3 ? 0.06 : 0 });
-      const jLaugh = Math.max(ease.inOut(seg(T, 0.2, 0.5)) * (1 - ease.inOut(seg(T, 0.8, 1.0))), V.clamp((T - 4.6) / 0.2) * (1 - V.clamp((T - 6.6) / 0.4)));
+      const q = V.X({ x: qw.x, y: F, s: 0.8, face: T < 3.0 ? 1 : -1, pose: walkPose(idle(qp, T, 4), qw, 7), tint: 0.3, headTilt: T > 3.3 ? 0.06 : 0,
+        fx: fxAt(T, [[0, 'amused'], [2.95, ['concern', { lx: 1 }], 0.4], [4.0, ['nervous', { lx: -0.6 }], 0.4]], 4) });
+      const jLaugh = Math.max(ease.inOut(seg(A, 0.2, 0.45)) * (1 - ease.inOut(seg(A, 0.75, 0.95))), V.clamp((T - 4.6) / 0.2) * (1 - V.clamp((T - 6.6) / 0.4)));
       let jp = poseAt(T, [[0, HOLD], [4.3, HOLD], [4.55, SHOW], [5.05, SHOW], [5.15, TYPE], [5.3, HOLD], [7.6, HOLD]]);
+      if (A < 0.9) jp = V.shift(TYPE, Math.sin(A * 34) * 0.6, 0);
       jp = V.lerpPose(jp, LAUGH, jLaugh * 0.5); jp = V.shift(jp, 0, -bob(T, 4.6, 2.2) * jLaugh);
-      const j = V.X({ x: 805, y: F, s: 0.82, face: -1, pose: idle(jp, T, 2), tint: 0.3, expr: jLaugh > 0.3 ? 'laugh' : T > 2.95 && T < 3.6 ? 'sneer' : 'grin', look: T > 2.95 && T < 3.6 ? 1 : 0 });
-      const bLaugh = V.clamp((T - 4.6) / 0.25) * (1 - V.clamp((T - 7.0) / 0.4));
+      const j = V.X({ x: 805, y: F, s: 0.82, face: -1, pose: idle(jp, T, 2), tint: 0.3,
+        fx: fxAt(A, [[0, ['smirk', { ly: 0.7 }]], [0.2, 'laugh', 0.15], [0.8, ['smirk', { ly: 0.7 }], 0.2], [O + 2.95, 'sarcastic', 0.25], [O + 3.7, ['smirk', { ly: 0.6 }], 0.3], [O + 4.6, 'laugh', 0.15], [O + 6.6, ['smirk', { lx: 1 }], 0.3]], 2) });
+      const bLaugh = Math.max(ease.inOut(seg(A, 0.25, 0.5)) * (1 - ease.inOut(seg(A, 0.8, 1.0))), V.clamp((T - 4.6) / 0.25) * (1 - V.clamp((T - 7.0) / 0.4)));
       let bp = poseAt(T, [[0, LEAN(-5)], [1.55, LEAN(-5)], [1.7, TYPE], [2.2, TYPE], [2.35, LEAN(-5)], [4.6, LEAN(-5)], [4.85, DOUBLE], [5.4, DOUBLE], [5.6, P(PO.pointYou, { C: [-2, -89] })], [6.4, PO.pointYou], [6.7, LAUGH], [7.6, LAUGH]]);
       bp = V.shift(bp, 0, -bob(T, 5.2, 2.6) * bLaugh);
-      const b = V.X({ x: 985, y: F, s: 0.8, face: -1, pose: idle(bp, T, 3), tint: 0.3, expr: bLaugh > 0.3 || (T > 2.95 && T < 3.6) ? 'laugh' : 'grin' });
+      const b = V.X({ x: 985, y: F, s: 0.8, face: -1, pose: idle(bp, T, 3), tint: 0.3, fx: fxAt(A, [[0, 'amused'], [0.25, 'laugh', 0.15], [0.95, 'amused', 0.2], [O + 2.95, 'laugh', 0.15], [O + 3.6, 'smirk', 0.3], [O + 4.6, 'laugh', 0.15]], 3) });
       const cardK = sIn(T, CARD, 7.05, 2.2, 0.5);
-      return { figs: [q, j, b, r], shake: shakeAt(T, STOMP, 5),
-        cam: { z: K(T, [[0, 1], [1.5, 1], [2.9, 1.07], [3.4, 1.09], [4.6, 1.0], [6.2, 1.0], [7.6, 1.07]]) + punch(T, STOMP, 0.025), x: K(T, [[0, 0], [1.5, 0], [2.9, -70], [3.4, -60], [4.6, 40], [6.2, 0], [7.6, -50]]) },
-        back(g) { street(g, T, 20, 7); circle(g, 800, 290, T, 0.55); },
+      const rest = { z: K(T, [[0.95, 1], [1.5, 1], [2.9, 1.07], [3.4, 1.09], [4.6, 1.0], [6.2, 1.0], [7.6, 1.07]]) + punch(T, STOMP, 0.025), x: K(T, [[0.95, 0], [1.5, 0], [2.9, -70], [3.4, -60], [4.6, 40], [6.2, 0], [7.6, -50]]) };
+      const jPhone = V.figPoint(j, 'hF');
+      return { figs: [q, j, b, r], shake: shakeAt(T, STOMP, 5), cam: openCam(A, jPhone[0], jPhone[1] - 30, rest),
+        back(g) { street(g, A, 20, 7); lit(g, A, () => circle(g, 800, 290, A, 0.55)); },
         front(g) {
           const J = V.figPoint(j, 'H'), B = V.figPoint(b, 'H'), R = V.figPoint(r, 'H'), hip = V.figPoint(r, 'hipF');
           const jp2 = V.figPoint(j, 'hF'), bp2 = V.figPoint(b, 'hF');
+          phoneIn(g, j, T, 'on', RE.some(([t0]) => T > t0 + 0.32 && T < t0 + 0.6) ? 1 : 0.35); phoneIn(g, b, T, 'on', 0.3);
+          if (T > 1.3) phoneIn(g, r, T, 'on', 0.6);
+          night(g, A, [[jp2[0], jp2[1] - 20, 1, J[0], J[1]], [bp2[0], bp2[1] - 20, 0.6, B[0], B[1]]], 20, [hip[0], hip[1], ease.out(seg(T, BZ, BZ + 0.08))]);
+          typed(g, jp2, A, MSG[0][1], 0.12, 0.8, O + BZ - 0.26);
           // the boys' messages: typing dots above the sender, then the chip flies to his pocket / phone
-          MSG.concat(FR).forEach(([t0, , , who]) => { const S = who === 'J' ? J : B, sp = who === 'J' ? jp2 : bp2; typing(g, S[0] - 10, S[1] - 110, T, t0 - 0.62, t0 - 0.24); packet(g, [sp[0], sp[1] - 20], t0 < 1.3 ? [hip[0], hip[1]] : [V.figPoint(r, 'hF')[0], V.figPoint(r, 'hF')[1] - 20], T, t0 - 0.26, t0); });
-          // his replies fly the other way, into J's phone, which lights up
+          MSG.concat(FR).forEach(([t0, , , who]) => { const S = who === 'J' ? J : B, sp = who === 'J' ? jp2 : bp2; if (t0 > 1.3) typing(g, S[0] - 10, S[1] - 110, T, t0 - 0.62, t0 - 0.24); packet(g, [sp[0], sp[1] - 20], t0 < 1.3 ? [hip[0], hip[1]] : [V.figPoint(r, 'hF')[0], V.figPoint(r, 'hF')[1] - 20], T, t0 - 0.26, t0); });
           RE.forEach(([t0]) => packet(g, [V.figPoint(r, 'hF')[0], V.figPoint(r, 'hF')[1] - 30], [jp2[0], jp2[1] - 20], T, t0, t0 + 0.32, RED, 170));
           rings(g, hip[0], hip[1], T, BZ, 2);
-          if (T > 1.3) { const ph = phoneIn(g, r, T, 'on', 0.6); MSG.concat(RE, FR).forEach(([t0]) => rings(g, ph[0], ph[1], T, t0, 1)); }
-          phoneIn(g, j, T, 'on', RE.some(([t0]) => T > t0 + 0.32 && T < t0 + 0.6) ? 1 : 0.35); phoneIn(g, b, T, 'on', 0.3);
+          if (T > 1.3) { const ph = V.figPoint(r, 'hF'); MSG.concat(RE, FR).forEach(([t0]) => rings(g, ph[0], ph[1] - 12, T, t0, 1)); }
           const ph = V.figPoint(r, 'hF');
           if (cardK > 0.02) { tether(g, [ph[0], ph[1] - 30], [190 + 150, CY + 110], V.clamp(cardK)); chatCard(g, [ph[0], ph[1] - 20], [190, CY], T, MSG.concat(RE, FR), cardK, T > 3.8 && T < 5.0 ? 1 : 0); }
           emojis(g, B[0], B[1], T, 4.7, 4, 11); emojis(g, J[0], J[1], T, 4.75, 3, 12); emojis(g, B[0], B[1], T, 6.0, 3, 13, 1.3);
-          if (T > 3.0 && T < 3.4) burst(g, R[0], R[1] - 40, T, 3.02, 40);   // double-take shock
-          battery(g, R[0] + 10, R[1] - 150, K(T, [[0, 1], [3.95, 1], [4.1, 0.7], [4.45, 0.7], [4.6, 0.45], [5.3, 0.45], [5.45, 0.3], [5.85, 0.3], [6.0, 0.12]]), T, sIn(T, 0.9, 7.2, 3, 0.5));
+          if (T > 3.0 && T < 3.4) burst(g, R[0], R[1] - 40, T, 3.02, 40);   // the double take
+          battery(g, R[0] + 10, R[1] - 150, K(T, [[0, 1], [3.95, 1], [4.1, 0.7], [4.45, 0.7], [4.6, 0.45], [5.3, 0.45], [5.45, 0.3], [5.85, 0.3], [6.0, 0.12]]), T, sIn(T, 1.3, 7.2, 3, 0.5));
           if (T > 3.6) V.sweat(g, R[0], R[1], T, Math.min(1, (T - 3.6) * 1.5));
         },
-        fg(g) { panelLabel(g, 'r', 450); } };
+        fg(g) { lit(g, A, () => panelLabel(g, 'r', 450)); } };
     }
     // ── Rule II · the joker walks up: hand on the shoulder → "Bro, it was a joke." → he explains → they laugh → facepalm
-    const u = T - L2, RX0 = 470;
-    const jw = track(u, [[0, 1180], [0.2, 1180], [1.15, 655], [3.05, 655], [3.6, 770], [9, 770]], 28);
+    const u = A - L2, RX0 = 470;
+    const jw = track(u, [[0, 1180], [0.1, 1180], [1.05, 655], [3.05, 655], [3.6, 770], [9, 770]], 28);
     const rw = track(u, [[0, RX0], [9, RX0]], 26);
-    let rp = poseAt(u, [[0, PO.slump], [1.28, PO.slump], [1.38, P(PO.flinch, { hB: [-2, -70], hF: [6, -74] })], [1.7, PO.stand], [2.7, PO.stand], [2.95, PO.talkA], [3.25, PO.explain], [3.45, PO.talkB], [3.8, PO.explain], [4.0, P(PO.talkA, { hF: [36, -90] })], [4.3, P(PO.talkA, { hF: [38, -92] })], [4.55, PO.facepalm], [5.3, PO.facepalm]]);
+    let rp = poseAt(u, [[0, PO.slump], [1.18, PO.slump], [1.28, P(PO.flinch, { hB: [-2, -70], hF: [6, -74] })], [1.6, PO.stand], [2.6, PO.stand], [2.85, PO.talkA], [3.15, PO.explain], [3.35, PO.talkB], [3.7, PO.explain], [3.9, P(PO.talkA, { hF: [36, -90] })], [4.3, P(PO.talkA, { hF: [38, -92] })], [4.55, PO.facepalm], [5.3, PO.facepalm]]);
     rp = walkPose(idle(rp, u, 5, 0.7), rw, 7);
-    const talk = u > 2.9 && u < 4.2;
-    const r = V.R({ x: rw.x, pose: rp, expr: u < 1.3 ? 'nervous' : u < 2.6 ? 'shock' : talk ? 'talk' : u < 4.5 ? 'nervous' : 'shame', speak: talk ? 0.4 + 0.5 * Math.abs(Math.sin(u * 10)) : 0, look: u > 1.6 && u < 4.3 ? 1 : 0,
-      headTilt: u > 4.1 && u < 4.5 ? -0.1 : 0, blush: V.clamp((u - 4.5) / 0.4) });
-    const jx = jw.x, jtmp = { x: jx, s: 0.82, face: u > 3.62 ? 1 : -1 };
+    const talk = u > 2.85 && u < 4.2;
+    const r = V.R({ x: rw.x, pose: rp, speak: talk ? 0.4 + 0.5 * Math.abs(Math.sin(u * 10)) : 0, headTilt: u > 4.1 && u < 4.5 ? -0.1 : 0, blush: V.clamp((u - 4.5) / 0.4),
+      fx: fxAt(u, [[0, 'disappointed'], [0.75, ['disappointed', { lx: 1, ly: 0 }], 0.25], [1.2, ['surprised', { lx: 1 }], 0.12], [1.55, ['concern', { lx: 1 }], 0.3], [2.8, ['nervous', { lx: 1 }], 0.3],
+        [4.05, ['nervous', { lx: 1, ly: -0.2 }], 0.1], [4.15, ['disbelief', { lx: 1 }], 0.25], [4.5, 'embarrassed', 0.4]], 5) });
+    const jtmp = { x: jw.x, s: 0.82, face: u > 3.52 ? 1 : -1 };
     let jp;
-    if (u < 1.05) jp = walkPose(idle(PO.stand, u, 2), jw, 10);
-    else if (u < 3.0) { const sh = V.figPoint(r, 'sF'), hand = toLocal(jtmp, [sh[0] + 6, sh[1] - 4]); const reach = ease.out(seg(u, 1.05, 1.3));
-      jp = V.lerpPose(idle(P(PO.stand, { C: [-2, -89] }), u, 2), P(PO.stand, { C: [3, -88], hF: hand, eF: [0.3, 1] }), reach); jp = V.shift(jp, 0, u < 1.3 ? -3 * Math.sin(seg(u, 1.05, 1.3) * Math.PI) : 0); }
+    if (u < 0.95) jp = walkPose(idle(PO.stand, u, 2), jw, 10);
+    else if (u < 3.0) { const sh = V.figPoint(r, 'sF'), hand = toLocal(jtmp, [sh[0] + 6, sh[1] - 4]); const reach = ease.out(seg(u, 0.95, 1.2));
+      jp = V.lerpPose(idle(P(PO.stand, { C: [-2, -89] }), u, 2), P(PO.stand, { C: [3, -88], hF: hand, eF: [0.3, 1] }), reach); jp = V.shift(jp, 0, u < 1.2 ? -3 * Math.sin(seg(u, 0.95, 1.2) * Math.PI) : 0); }
     else jp = walkPose(idle(poseAt(u, [[3.0, PO.stand], [3.3, P(PO.stand, { hd: [-2, -2] })], [3.8, LAUGH], [5.3, LAUGH]]), u, 2), jw, 8);
     const jl = V.clamp((u - 3.8) / 0.2); if (jl) jp = V.shift(jp, 0, -bob(u, 4.8, 2.2) * jl);
-    const j = V.X({ x: jx, y: F, s: 0.82, face: jtmp.face, pose: jp, tint: 0.3, expr: u > 3.8 ? 'laugh' : u > 3.0 ? 'sleepy' : 'grin', speak: u > 1.45 && u < 2.7 ? 0.3 + 0.4 * Math.abs(Math.sin(u * 9)) : 0 });
-    const nud = ease.inOut(seg(u, 1.7, 1.9)) * (1 - ease.inOut(seg(u, 2.1, 2.35)));
+    const j = V.X({ x: jw.x, y: F, s: 0.82, face: jtmp.face, pose: jp, tint: 0.3, speak: u > 1.35 && u < 2.6 ? 0.3 + 0.4 * Math.abs(Math.sin(u * 9)) : 0,
+      fx: fxAt(u, [[0, 'smirk'], [1.3, 'amused', 0.2], [2.95, ['deadpan', { lx: -1 }], 0.3], [3.8, 'laugh', 0.15]], 2) });
+    const nud = ease.inOut(seg(u, 1.6, 1.8)) * (1 - ease.inOut(seg(u, 2.0, 2.25)));
     const bpz = V.lerpPose(idle(PO.stand, u, 3), P(PO.stand, { hB: [26, -66], C: [-3, -89] }), nud), lq = V.clamp((u - 3.85) / 0.2);
-    const b = V.X({ x: 880, y: F, s: 0.8, face: -1, pose: V.shift(lq ? V.lerpPose(bpz, DOUBLE, lq * 0.8) : bpz, 0, -bob(u, 5.3, 2.4) * lq), tint: 0.3, expr: lq ? 'laugh' : 'grin' });
-    const q = V.X({ x: 1010, y: F, s: 0.8, face: -1, pose: idle(V.lerpPose(PO.stand, LAUGH, lq * 0.6), u, 4), tint: 0.3, expr: lq ? 'laugh' : 'smile' });
-    return { figs: [q, b, j, r], shake: shakeAt(u, [1.3], 4),
-      cam: { z: K(u, [[0, 1.0], [1.3, 1.04], [2.8, 1.09], [4.1, 1.09], [4.6, 1.0], [5.3, 1.03]]) + punch(u, [1.3], 0.03), x: K(u, [[0, 60], [1.3, 70], [2.8, 40], [4.1, 50], [4.6, 80], [5.3, 60]]) },
-      back(g) { street(g, T, 70, 7); },
+    const b = V.X({ x: 880, y: F, s: 0.8, face: -1, pose: V.shift(lq ? V.lerpPose(bpz, DOUBLE, lq * 0.8) : bpz, 0, -bob(u, 5.3, 2.4) * lq), tint: 0.3, fx: fxAt(u, [[0, 'smirk'], [1.6, 'amused', 0.2], [3.85, 'laugh', 0.15]], 3) });
+    const q = V.X({ x: 1010, y: F, s: 0.8, face: -1, pose: idle(V.lerpPose(PO.stand, LAUGH, lq * 0.6), u, 4), tint: 0.3, fx: fxAt(u, [[0, 'neutral'], [1.6, 'amused', 0.3], [3.9, 'laugh', 0.2]], 4) });
+    return { figs: [q, b, j, r], shake: shakeAt(u, [1.2], 4),
+      cam: { z: K(u, [[0, 1.0], [1.2, 1.04], [2.8, 1.09], [4.1, 1.09], [4.6, 1.0], [5.3, 1.03]]) + punch(u, [1.2], 0.03), x: K(u, [[0, 60], [1.2, 70], [2.8, 40], [4.1, 50], [4.6, 80], [5.3, 60]]) },
+      back(g) { street(g, A, 20, 7); },
       front(g) {
         const J = V.figPoint(j, 'H'), R = V.figPoint(r, 'H'), B = V.figPoint(b, 'H'), sh = V.figPoint(r, 'sF');
-        burst(g, sh[0], sh[1], u, 1.3, 16);
-        say(g, J[0] + 60, J[1] - 135, 'Bro, it was a joke.', 'g', u, 1.4, 3.05);
-        say(g, R[0] - 30, R[1] - 125, 'I wasn\'t even mad!', 'r', u, 2.95, 4.45);
-        say(g, R[0] - 250, R[1] + 40, 'I just think—', 'r', u, 3.6, 4.45);
+        burst(g, sh[0], sh[1], u, 1.2, 16);
+        say(g, J[0] + 60, J[1] - 135, 'Bro, it was a joke.', 'g', u, 1.3, 2.95);
+        say(g, R[0] - 30, R[1] - 125, 'I wasn\'t even mad!', 'r', u, 2.85, 4.45);
+        say(g, R[0] - 250, R[1] + 40, 'I just think—', 'r', u, 3.5, 4.45);
         emojis(g, B[0] + 40, B[1], u, 3.95, 4, 21);
-        battery(g, R[0] + 10, R[1] - 150, 0.12, T, sIn(u, 0.4, 1.25, 3, 0.5));
+        battery(g, R[0] + 10, R[1] - 150, 0.12, A, sIn(u, 0.3, 1.15, 3, 0.5));
         if (u > 4.5) V.sweat(g, R[0], R[1], u, Math.min(1, (u - 4.5) * 2));
       },
       fg(g) { panelLabel(g, 'r', RX0); } };
   };
 
   // ════════ BOTTOM PANEL · the Unreadable — the same frames, mirrored ════════
-  V.actions.s_bot = function (T) {
-    if (T < L2) {
+  V.actions.s_bot = function (A) {
+    if (A < L2) {
+      const T = A - O;
       const OFF = 3.3, POCK = 3.65, SHR = [4.6, 5.9], BUMP = 6.3;
-      // the Unreadable: an unhurried walk in → buzz → takes the phone out calmly → reads (head tilt, the knowing look) → screen off → pocket → looks at them
-      const w = track(T, [[0, 1180], [1.0, 650], [9, 650]], 32);
+      // the Unreadable: an unhurried silhouette through the dark → buzz → takes the phone out calmly → reads (one brow, the knowing look)
+      // → screen off → pocket → looks at them → the circle closes → a fist bump with the one who stayed
+      const w = track(T, [[-0.25, 1210], [1.12, 650], [9, 650]], 32);
       let sp = idle(POCKET, T, 6, 0.8);
       if (T > 1.15) sp = poseAt(T, [[1.15, POCKET], [1.4, REACH], [1.7, HOLD], [2.2, P(HOLD, { hd: [3, 5] })], [2.95, P(HOLD, { hd: [3, 5] })], [3.25, P(HOLD, { hd: [1, 2], C: [0, -89] })],
         [3.4, P(HOLD, { hF: [15, -72] })], [POCK, REACH], [POCK + 0.35, POCKET], [4.1, POCKET], [4.35, P(PO.shrug, { hB: [-14, -70], hF: [14, -72] })], [4.7, POCKET], [5.9, POCKET],
         [6.2, P(POCKET, { hF: toLocal({ x: 650, s: 1, face: -1 }, [556, F - 300]) })], [6.45, P(POCKET, { hF: toLocal({ x: 650, s: 1, face: -1 }, [561, F - 300]) })], [6.8, POCKET], [7.6, POCKET]]);
       sp = walkPose(T > 1.15 ? idle(sp, T, 6, 0.6) : sp, w, 7);
-      const s = V.St({ x: w.x, face: -1, pose: sp, expr: T < 2.2 ? 'neutral' : T < 2.9 ? 'focus' : T < 6.2 ? 'knowing' : 'smile', headTilt: T > 2.2 && T < 3.0 ? 0.1 : 0, look: T > 3.9 ? 1 : 0 });
-      // the boys, mirrored: Q (quiet, nearest), J, B. They expect a reaction; none comes. The circle closes: J and B are left outside and walk off; Q steps in.
+      const s = V.St({ x: w.x, face: -1, pose: sp, headTilt: T > 2.2 && T < 3.0 ? 0.1 : 0,
+        fx: fxAt(T, [[0, 'confident'], [1.12, ['confident', { ly: 0.8 }], 0.2], [1.7, 'reading', 0.25], [2.25, ['curious', { ly: 0.6 }], 0.5], [2.97, ['knowing', { ly: 0.6 }], 0.7],
+          [3.15, ['knowing', { lx: 1, ly: 0 }], 0.15], [3.3, 'confident', 0.3], [4.0, ['deadpan', { lx: 1 }], 0.3], [4.35, ['amused', { lx: 1 }], 0.3], [4.9, 'confident', 0.4], [6.05, 'warm', 0.3], [6.9, 'confident', 0.5]], 6) });
+      // the boys, mirrored: Q (quiet, nearest), J, B. They expect a reaction; none comes. The circle closes: J and B are left outside and walk off; Q stays.
       const qw = track(T, [[0, 465], [5.3, 465], [5.9, 455], [9, 455]], 26);
       const qp = poseAt(T, [[0, LEAN(5)], [2.95, LEAN(5)], [3.2, P(PO.stand, { hd: [0, -1] })], [5.95, PO.stand], [6.2, P(PO.stand, { hF: toLocal({ x: 455, s: 0.8, face: 1 }, [548, F - 300]) })], [6.45, P(PO.stand, { hF: toLocal({ x: 455, s: 0.8, face: 1 }, [543, F - 300]) })], [6.8, PO.stand], [7.6, PO.stand]]);
-      const q = V.X({ x: qw.x, y: F, s: 0.8, face: T < 3.0 ? -1 : 1, pose: walkPose(idle(qp, T, 4), qw, 7), tint: 0.3, expr: T < 3.0 ? 'smile' : T < 5.3 ? 'glance' : 'smile' });
+      const q = V.X({ x: qw.x, y: F, s: 0.8, face: T < 3.0 ? -1 : 1, pose: walkPose(idle(qp, T, 4), qw, 7), tint: 0.3,
+        fx: fxAt(T, [[0, 'amused'], [3.0, ['curious', { lx: 1 }], 0.4], [4.4, ['amused', { lx: 1 }], 0.5], [6.05, 'warm', 0.3]], 4) });
       const jw = track(T, [[0, 290], [5.2, 290], [7.4, -160], [9, -160]], 28), bw = track(T, [[0, 115], [5.0, 115], [7.0, -260], [9, -260]], 28);
       const jFace = T < 4.25 ? 1 : T < 4.75 ? -1 : T < 5.2 ? 1 : -1;
       let jp = poseAt(T, [[0, HOLD], [2.95, HOLD], [3.1, P(HOLD, { hd: [0, -2] })], [3.9, P(HOLD, { hd: [3, 4] })], [4.25, PO.stand], [4.75, PO.stand], [5.2, PO.stand]]);
-      const j = V.X({ x: jw.x, y: F, s: 0.82, face: jFace, pose: walkPose(idle(jp, T, 2), jw, 9), tint: 0.3, expr: T < 2.95 ? 'grin' : T < 3.9 ? 'sneer' : T < 5.2 ? 'glance' : 'nervous', look: T > 3.0 && T < 3.9 ? 1 : 0 });
+      if (A < 0.9) jp = V.shift(TYPE, Math.sin(A * 34) * 0.6, 0);
+      const j = V.X({ x: jw.x, y: F, s: 0.82, face: jFace, pose: walkPose(idle(jp, T, 2), jw, 9), tint: 0.3,
+        fx: fxAt(A, [[0, ['smirk', { ly: 0.7 }]], [0.2, 'laugh', 0.15], [0.8, ['smirk', { ly: 0.7 }], 0.2], [O + 2.95, 'expect', 0.25], [O + 3.35, ['disbelief', { lx: 1 }], 0.35], [O + 3.9, ['confused', { ly: 0.6 }], 0.3], [O + 4.3, 'confused', 0.2], [O + 5.2, 'embarrassed', 0.4]], 2) });
       let bp = poseAt(T, [[0, LEAN(5)], [1.55, LEAN(5)], [1.7, TYPE], [2.2, TYPE], [2.35, LEAN(5)], [4.4, LEAN(0)], [4.55, PO.shrug], [4.95, PO.stand]]);
-      const b = V.X({ x: bw.x, y: F, s: 0.8, face: T < 5.0 ? 1 : -1, pose: walkPose(idle(bp, T, 3), bw, 9), tint: 0.3, expr: T < 2.95 ? 'laugh' : T < 4.4 ? 'grin' : 'glance', look: T > 2.95 && T < 3.9 ? 1 : 0 });
+      const b = V.X({ x: bw.x, y: F, s: 0.8, face: T < 5.0 ? 1 : -1, pose: walkPose(idle(bp, T, 3), bw, 9), tint: 0.3,
+        fx: fxAt(A, [[0, 'amused'], [0.25, 'laugh', 0.15], [0.95, 'amused', 0.2], [O + 2.95, ['expect', { lx: 1 }], 0.25], [O + 3.5, ['confused', { lx: 1 }], 0.35], [O + 4.5, 'confused', 0.2], [O + 5.0, 'deadpan', 0.3]], 3) });
       const shK = ease.inOut(seg(T, SHR[0], SHR[1]));
       const cardK = sIn(T, CARD, OFF, 2.2, 0.5);
-      return { figs: [b, j, q, s], shake: 0,
-        cam: { z: K(T, [[0, 1], [1.7, 1], [2.6, 1.08], [3.3, 1.09], [4.4, 1.0], [6.0, 1.03], [7.6, 1.06]]), x: K(T, [[0, 0], [1.7, 0], [2.6, 90], [3.3, 90], [4.4, 0], [6.0, 20], [7.6, 50]]) },
-        back(g) { street(g, T, 1010, 8); circle(g, V.lerp(380, 560, shK), V.lerp(420, 200, shK), T, 0.75 + 0.25 * shK); },
+      const rest = { z: K(T, [[0.95, 1], [1.7, 1], [2.6, 1.08], [3.3, 1.09], [4.4, 1.0], [6.0, 1.03], [7.6, 1.06]]), x: K(T, [[0.95, 0], [1.7, 0], [2.6, 90], [3.3, 90], [4.4, 0], [6.0, 20], [7.6, 50]]) };
+      const jPhone = V.figPoint(j, 'hF');
+      return { figs: [b, j, q, s], shake: 0, cam: openCam(A, jPhone[0], jPhone[1] - 30, rest),
+        back(g) { street(g, A, 1010, 8); lit(g, A, () => circle(g, V.lerp(380, 560, shK), V.lerp(420, 200, shK), A, 0.75 + 0.25 * shK)); },
         front(g) {
           const J = V.figPoint(j, 'H'), B = V.figPoint(b, 'H'), S = V.figPoint(s, 'H'), hip = V.figPoint(s, 'hipF');
           const jp2 = V.figPoint(j, 'hF'), bp2 = V.figPoint(b, 'hF');
-          MSG.forEach(([t0, , , who]) => { const W2 = who === 'J' ? J : B, sp2 = who === 'J' ? jp2 : bp2; typing(g, W2[0] + 10, W2[1] - 110, T, t0 - 0.62, t0 - 0.24); packet(g, [sp2[0], sp2[1] - 20], t0 < 1.3 ? [hip[0], hip[1]] : [V.figPoint(s, 'hF')[0], V.figPoint(s, 'hF')[1] - 20], T, t0 - 0.26, t0); });
+          if (T < 5.2) phoneIn(g, j, T, 'on', 0.35); if (T < 2.35) phoneIn(g, b, T, 'on', 0.3);
+          if (T > 1.5 && T < POCK + 0.2) phoneIn(g, s, T, T < OFF ? 'on' : 'down', T < OFF ? 0.6 : 0);
+          night(g, A, [[jp2[0], jp2[1] - 20, 1, J[0], J[1]], [bp2[0], bp2[1] - 20, 0.6, B[0], B[1]]], 1010, [hip[0], hip[1], ease.out(seg(T, BZ, BZ + 0.08))]);
+          typed(g, jp2, A, MSG[0][1], 0.12, 0.8, O + BZ - 0.26);
+          MSG.forEach(([t0, , , who]) => { const W2 = who === 'J' ? J : B, sp2 = who === 'J' ? jp2 : bp2; if (t0 > 1.3) typing(g, W2[0] + 10, W2[1] - 110, T, t0 - 0.62, t0 - 0.24); packet(g, [sp2[0], sp2[1] - 20], t0 < 1.3 ? [hip[0], hip[1]] : [V.figPoint(s, 'hF')[0], V.figPoint(s, 'hF')[1] - 20], T, t0 - 0.26, t0); });
           rings(g, hip[0], hip[1], T, BZ, 2);
-          let ph = null;
-          if (T > 1.5 && T < POCK + 0.2) { ph = phoneIn(g, s, T, T < OFF ? 'on' : 'down', T < OFF ? 0.6 : 0); MSG.forEach(([t0]) => { if (t0 > 1.5) rings(g, ph[0], ph[1], T, t0, 1); }); }
-          if (T < 5.2) phoneIn(g, j, T, 'on', 0.35); if (T > 1.55 && T < 2.35) phoneIn(g, b, T, 'on', 0.3);
           const hp = V.figPoint(s, 'hF');
+          if (T > 1.5 && T < OFF) MSG.forEach(([t0]) => { if (t0 > 1.5) rings(g, hp[0], hp[1] - 12, T, t0, 1); });
           if (cardK > 0.02) { tether(g, [hp[0], hp[1] - 30], [900 - 150, CY + 110], V.clamp(cardK)); chatCard(g, [hp[0], hp[1] - 20], [900, CY], T, MSG, cardK); }
           if (T > OFF - 0.02 && T < OFF + 0.4) burst(g, hp[0], hp[1] - 14, T, OFF, 8);
           lock(g, hp[0], hp[1] - 80, sIn(T, OFF + 0.05, OFF + 0.75, 3, 0.45));
-          battery(g, S[0] - 10, S[1] - 150, 1, T, sIn(T, 1.0, 7.2, 3, 0.5));
+          battery(g, S[0] - 10, S[1] - 150, 1, T, sIn(T, 1.3, 7.2, 3, 0.5));
           qmark(g, J[0], J[1] - 120, sIn(T, 4.0, 4.9, 3, 0.45)); qmark(g, B[0], B[1] - 120, sIn(T, 4.15, 4.9, 3, 0.45));
           burst(g, 552, F - 300, T, BUMP, 14);
           callout(g, 'CIRCLE', 880, F - 380, V.lerp(380, 560, shK) + V.lerp(420, 200, shK) * 0.85, F - 10, ease.out(seg(T, SHR[0], SHR[0] + 0.3)) * (1 - ease.in(seg(T, 7.0, 7.35))));
         },
-        fg(g) { panelLabel(g, 'u', 650); } };
+        fg(g) { lit(g, A, () => panelLabel(g, 'u', 650)); } };
     }
     // ── Rule II · the same joker, the same hand on the shoulder. No flinch. A look at the hand, "Noted.", and he walks into his light.
-    const u = T - L2, SX0 = 650;
-    const jw = track(u, [[0, -120], [0.2, -120], [1.15, 445], [9, 445]], 28);
+    const u = A - L2, SX0 = 650;
+    const jw = track(u, [[0, -120], [0.1, -120], [1.05, 445], [9, 445]], 28);
     const sw = track(u, [[0, SX0], [3.45, SX0], [5.3, 1190]], 32);
     const turned = u > 3.35;
     let sp = poseAt(u, [[0, POCKET], [1.85, POCKET], [2.05, P(POCKET, { hd: [3, 6] })], [2.45, POCKET], [2.95, P(POCKET, { hd: [2, 5] })], [3.15, POCKET], [5.3, POCKET]]);
     sp = walkPose(idle(sp, u, 6, 0.7), sw, 7);
-    const s = V.St({ x: sw.x, face: turned ? 1 : -1, pose: sp, expr: 'assured', speak: u > 2.95 && u < 3.2 ? 0.35 : 0, headTilt: u > 1.85 && u < 2.45 ? -0.12 : 0, look: u > 1.85 && u < 2.45 ? -1 : 0 });
+    const s = V.St({ x: sw.x, face: turned ? 1 : -1, pose: sp, speak: u > 2.95 && u < 3.2 ? 0.35 : 0, headTilt: u > 1.85 && u < 2.45 ? -0.12 : 0,
+      fx: fxAt(u, [[0, 'confident'], [0.6, ['confident', { lx: 1 }], 0.3], [1.85, ['deadpan', { lx: -1, ly: 0.8 }], 0.18], [2.45, ['deadpan', { lx: 1 }], 0.2], [2.85, 'knowing', 0.35], [3.4, 'confident', 0.4]], 6) });
     const jtmp = { x: jw.x, s: 0.82, face: 1 };
     let jp;
     const shoulder = [SX0 - 70, F - 385];
-    if (u < 1.05) jp = walkPose(idle(PO.stand, u, 2), jw, 10);
+    if (u < 0.95) jp = walkPose(idle(PO.stand, u, 2), jw, 10);
     else { const hand = toLocal(jtmp, u < 3.35 ? (() => { const sh = V.figPoint(s, 'sF'); return [sh[0] - 6, sh[1] - 4]; })() : shoulder);
-      const reach = ease.out(seg(u, 1.05, 1.3)), drop = ease.inOut(seg(u, 3.9, 4.3));
+      const reach = ease.out(seg(u, 0.95, 1.2)), drop = ease.inOut(seg(u, 3.9, 4.3));
       jp = V.lerpPose(idle(PO.stand, u, 2), P(PO.stand, { C: [3, -88], hF: hand, eF: [0.3, 1] }), reach * (1 - drop));
       jp = V.lerpPose(jp, NECK, ease.inOut(seg(u, 4.4, 4.75)));
       if (u > 4.75) jp = P(jp, { hB: [jp.hB[0] + Math.sin(u * 9) * 2.5, jp.hB[1]] }); }
-    const j = V.X({ x: jw.x, y: F, s: 0.82, face: 1, pose: jp, tint: 0.3, expr: u < 3.5 ? 'grin' : u < 4.3 ? 'shock' : 'nervous', speak: u > 1.45 && u < 2.7 ? 0.3 + 0.4 * Math.abs(Math.sin(u * 9)) : 0, look: u > 3.6 ? 1 : 0 });
-    const b = V.X({ x: 150, y: F, s: 0.8, face: 1, pose: idle(poseAt(u, [[0, HOLD], [4.5, HOLD], [4.75, PO.shrug], [5.3, PO.shrug]]), u, 3), tint: 0.3, expr: u < 4.5 ? 'grin' : 'glance' });
+    const j = V.X({ x: jw.x, y: F, s: 0.82, face: 1, pose: jp, tint: 0.3, speak: u > 1.35 && u < 2.6 ? 0.3 + 0.4 * Math.abs(Math.sin(u * 9)) : 0,
+      fx: fxAt(u, [[0, 'smirk'], [1.3, 'amused', 0.2], [2.9, 'expect', 0.25], [3.45, ['disbelief', { lx: 1 }], 0.4], [4.3, 'embarrassed', 0.4]], 2) });
+    const b = V.X({ x: 150, y: F, s: 0.8, face: 1, pose: idle(poseAt(u, [[0, HOLD], [4.5, HOLD], [4.75, PO.shrug], [5.3, PO.shrug]]), u, 3), tint: 0.3,
+      fx: fxAt(u, [[0, ['smirk', { ly: 0.6 }]], [2.0, ['amused', { lx: 1 }], 0.3], [3.6, ['disbelief', { lx: 1 }], 0.4], [4.5, 'confused', 0.3]], 3) });
     return { figs: [b, j, s],
-      cam: { z: K(u, [[0, 1.0], [1.3, 1.05], [2.9, 1.09], [3.5, 1.04], [5.3, 1.0]]), x: K(u, [[0, -40], [1.3, -20], [2.9, 20], [3.5, 30], [5.3, 120]]) },
-      back(g) { street(g, T, 1010, 8); },
+      cam: { z: K(u, [[0, 1.0], [1.2, 1.05], [2.9, 1.09], [3.5, 1.04], [5.3, 1.0]]), x: K(u, [[0, -40], [1.2, -20], [2.9, 20], [3.5, 30], [5.3, 120]]) },
+      back(g) { street(g, A, 1010, 8); },
       front(g) {
-        const J = V.figPoint(j, 'H'), S = V.figPoint(s, 'H'), B = V.figPoint(b, 'H');
-        say(g, J[0] - 20, J[1] - 135, 'Bro, it was a joke.', 'g', u, 1.4, 3.05);
+        const J = V.figPoint(j, 'H'), S = V.figPoint(s, 'H');
+        say(g, J[0] - 20, J[1] - 135, 'Bro, it was a joke.', 'g', u, 1.3, 2.95);
         say(g, S[0], S[1] - 130, 'Noted.', 'u', u, 2.95, 4.5, 44);
         if (u < 4.5) phoneIn(g, b, u, 'on', 0.3);
         qmark(g, J[0] + 10, J[1] - 125, sIn(u, 4.3, 5.4, 3, 0.45));
-        battery(g, S[0] - 10, S[1] - 150, 1, T, sIn(u, 0.4, 2.85, 3, 0.5));
+        battery(g, S[0] - 10, S[1] - 150, 1, A, sIn(u, 0.3, 2.85, 3, 0.5));
       },
       fg(g) { if (sw.mv < 0.3 && u < 3.6) panelLabel(g, 'u', SX0); } };
   };

@@ -325,7 +325,39 @@
   }
 
   // Simple expressive faces (drawn only when f.expr is set — default rig is faceless like the original)
+  // PARAMETRIC FACE (f.fx): the same features as the preset faces (dot eyes, line brows, one mouth line), but every part moves
+  // independently, so expressions can build over time and blend: fx = { bl, br: brow height (+up), al, ar: brow slant (+ = inner end down),
+  // lid: 0 closed .. 1 open, wide: eye whites 0..1, lx, ly: gaze, sm: smile -1..1, op: mouth open 0..1, as: one-sided corner lift,
+  // w: mouth width, happy: ^^ eyes 0..1, wob: wavy mouth 0..1, tense: pressed lips 0..1 }. f.speak opens the mouth with the syllables.
+  function faceFx(g, f, inkCol, skin) {
+    const x = f.fx, ink = inkCol || '#101116', n = (v, d = 0) => (v == null ? d : v);
+    g.strokeStyle = ink; g.fillStyle = ink; g.lineCap = 'round'; g.lineJoin = 'round';
+    const ln = (pts, w = 1.5) => { g.lineWidth = w; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.stroke(); };
+    const lx = n(x.lx) * 1.2 + n(f.look) * 1.2, ly = n(x.ly) * 0.9, lid = Math.max(0, Math.min(1, n(x.lid, 1))), wide = n(x.wide), happy = n(x.happy);
+    for (const cx of [3.5, 9.5]) {
+      const cy = 2.6;
+      if (happy > 0.5) { ln([[cx - 1.7, cy + 0.9], [cx, cy - 0.9], [cx + 1.7, cy + 0.9]], 1.5); continue; }
+      if (lid < 0.22) { ln([[cx - 1.7, cy + 0.6], [cx + 1.7, cy + 0.6]], 1.4); continue; }
+      if (wide > 0.05) { const R = 1.9 + 1.1 * wide; g.fillStyle = '#fff'; g.beginPath(); g.ellipse(cx, cy - 0.3 * wide, R, R * lid, 0, 0, 7); g.fill(); g.lineWidth = 1.1; g.stroke(); g.fillStyle = ink; }
+      const pr = 1.7 - 0.6 * wide; g.beginPath(); g.ellipse(cx + lx, cy + ly, pr, pr * Math.max(0.35, lid), 0, 0, 7); g.fill();
+      if (lid < 0.85 && wide < 0.3) ln([[cx - 2.2, cy - 1.75 * lid + 0.35], [cx + 2.2, cy - 1.75 * lid + 0.35]], 1.3);   // the upper lid: heavy, half-closed eyes
+    }
+    const bl = n(x.bl), br = n(x.br), al = n(x.al), ar = n(x.ar), bA = Math.min(1, 4 * Math.max(Math.abs(bl), Math.abs(br), Math.abs(al), Math.abs(ar)));
+    if (bA > 0.02) { g.globalAlpha = bA; const y0 = -0.9;
+      ln([[1.3, y0 - bl * 1.6 - al * 1.2], [5.6, y0 - bl * 1.6 + al * 1.2]], 1.6); ln([[7.4, y0 - br * 1.6 + ar * 1.2], [11.7, y0 - br * 1.6 - ar * 1.2]], 1.6); g.globalAlpha = 1; }
+    const sm = n(x.sm), as = n(x.as), w0 = 3 * n(x.w, 1), op = Math.max(n(x.op), n(f.speak) * 0.85), mx = 7.5, my = 8.6;
+    const yl = my - sm * 1.5 + as * 0.3, yr = my - sm * 1.5 - as * 1.3, ym = my + sm * 1.3;
+    if (op > 0.06) {
+      g.beginPath();
+      if (sm > 0.35) { g.moveTo(mx - w0, yl); g.quadraticCurveTo(mx, ym + 3.6 * op, mx + w0, yr); g.quadraticCurveTo(mx, ym - 0.6, mx - w0, yl); }
+      else g.ellipse(mx + as * 0.5, my + 0.3 - sm * 0.4, w0 * (0.5 + 0.25 * op), 0.45 + 2.4 * op, -as * 0.12, 0, 7);
+      g.fillStyle = '#3a0d14'; g.fill(); g.strokeStyle = ink; g.lineWidth = 1.2; g.stroke(); g.fillStyle = ink;
+    } else if (n(x.wob) > 0.5) ln([[mx - w0, my + 0.5], [mx - w0 / 2, my - 0.4], [mx, my + 0.5], [mx + w0 / 2, my - 0.4], [mx + w0, my + 0.5]], 1.3);
+    else { g.lineWidth = 1.5 + 0.4 * n(x.tense); g.beginPath(); g.moveTo(mx - w0, yl); g.quadraticCurveTo(mx, ym, mx + w0, yr); g.stroke(); }
+  }
+
   function face(g, f, inkCol, skin) {
+    if (f.fx) { faceFx(g, f, inkCol, skin); return; }
     const e = f.expr; if (!e) return;
     const ink = inkCol || '#101116';
     const lx = (f.look || 0) * 1.6;
