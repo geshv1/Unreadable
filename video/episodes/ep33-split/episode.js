@@ -2,7 +2,7 @@
    starts IN the split (no fight intro): two stacked stages (top REACTIVE, bottom UNREADABLE), the same moment in both, 2 lessons → red wipe → full-frame ending + CTA.
    No music; room for a voiceover + sfx afterwards. */
 V.EPISODE = {
-  id: 'ep33-split', series: 'Reactive vs Unreadable', episode: 33, handle: '@GESHV1', title: 'split-what-boxing-taught-me',
+  id: 'ep33-split', series: 'Reactive vs Unreadable', episode: 33, handle: '@GESHV1', title: 'split-behind-your-back',
   fps: 30, width: 1080, height: 1920,
   vignette: 0.92, zoom: 0.9, smooth: 0.03, labelY: 1318,
   labelNames: { reactive: 'REACTIVE', steady: 'UNREADABLE' }, labels: true,

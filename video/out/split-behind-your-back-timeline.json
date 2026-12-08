@@ -1,0 +1,29 @@
+{
+ "title": "split-behind-your-back",
+ "duration": 16.9,
+ "fps": 30,
+ "cuts": [
+  {
+   "t": 12.9,
+   "scene": "cta"
+  }
+ ],
+ "sfx": [],
+ "voiceover": null,
+ "loudness": {
+  "lufs": -14,
+  "tp": -1.5
+ },
+ "scenes": [
+  {
+   "id": "lessons",
+   "start": 0,
+   "end": 12.9
+  },
+  {
+   "id": "cta",
+   "start": 12.9,
+   "end": 16.9
+  }
+ ]
+}
