@@ -278,106 +278,329 @@
     g.save(); g.globalAlpha = hit ? 1 - V.clamp((u - 1) / 0.15) : 1 - V.clamp((u - 1.3) / 0.9); pill(g, x, y, txt, 'g', 1, 38); g.restore();
   }
 
-  // ═══ TOPIC 3 · "THEY TALK BEHIND YOUR BACK" — told with objects only (no captions until the CTA).
-  // Rule I · finding out: the same group-chat screenshot buzzes in both panels on the same frame.
-  // Rule II · face to face: the same guy walks up, "Bro, it was a joke." Reactive explains himself; Unreadable: "Noted." and leaves.
-  const BUZZ = 0.8, CHAT = [[1.15, 'lol he thinks he\'s him'], [1.6, '😂😂😂'], [2.05, 'fr he\'s done']];
-  // the screenshot: a dark chat window with a header; msgs = [[t, text, kind]] (kind 'g' = them, 'r' = him, typed in red)
-  function chatCard(g, cx, cy, T, msgs, k, shake = 0) {
-    if (k <= 0) return; const W = 500, rowH = 74, n = msgs.filter((m) => T > m[0]).length, H = 96 + Math.max(3, n) * rowH;
-    g.save(); g.translate(cx + shake * Math.sin(T * 70) * 5, cy); g.scale(k, k);
-    g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 30; g.fillStyle = '#121318'; g.strokeStyle = '#cfd2da'; g.lineWidth = 4;
-    V.roundRect(g, -W / 2, -H / 2, W, H, 28); g.fill(); g.shadowBlur = 0; g.stroke();
+  // ═══ TOPIC 3 · "THEY TALK BEHIND YOUR BACK" — ANIMATION v2: same rig, same characters; richer acting, props, camera and cause-and-effect.
+  // Rule I · finding out: the boys type in their huddle → a message visibly flies to his pocket → buzz → screenshot springs out of his phone.
+  // Rule II · face to face: the joker walks up, hand on the shoulder, "Bro, it was a joke." Reactive explains himself; Unreadable: "Noted." and walks.
+
+  // ── motion kit ─────────────────────────────────────────────────────────────────────────────
+  const P = (b, o) => Object.assign({}, b, o);
+  const K = (t, keys, e = ease.inOut) => V.kf(t, keys, e);
+  // damped spring 0 → 1 with a little overshoot (f = Hz, z = damping)
+  const spring = (t, f = 2.6, z = 0.42) => (t <= 0 ? 0 : 1 - Math.exp(-z * 6.283 * f * t) * Math.cos(6.283 * f * Math.sqrt(1 - z * z) * t));
+  const sIn = (t, t0, t1 = 99, f, z) => (t < t0 ? 0 : t < t1 ? spring(t - t0, f, z) : Math.max(0, 1 - ease.in(V.clamp((t - t1) / 0.18))));
+  // idle life: breathing, a slow weight shift, small head and hand drift. Every character gets its own rates (sd), so nothing loops in sync.
+  function idle(p, t, sd = 1, amp = 1) {
+    const r = 0.2 + 0.04 * (sd % 3), br = Math.sin(t * 6.283 * r + sd * 1.3), sw = Math.sin(t * (0.31 + 0.05 * (sd % 2)) + sd * 1.7) * amp;
+    const o = V.shift(p, 0.7 * sw, -0.9 * amp * (0.5 + 0.5 * br));
+    o.P = [o.P[0] + 0.5 * sw, o.P[1]];
+    const hd = p.hd || [0, 0]; o.hd = [hd[0] + Math.sin(t * 0.53 + sd * 2.3) * 0.6 * amp, hd[1] + Math.sin(t * 0.41 + sd) * 0.4 * amp];
+    o.hB = [o.hB[0] + Math.sin(t * 0.6 + sd) * 0.5 * amp, o.hB[1] - 0.6 * amp * (0.5 + 0.5 * br)];
+    o.hF = [o.hF[0] + Math.sin(t * 0.7 + sd * 2) * 0.5 * amp, o.hF[1] - 0.6 * amp * (0.5 + 0.5 * br)];
+    return o;
+  }
+  // walking along keyed x positions: [[t, x], ...]. Speed ramps in and out; stride phase follows distance (no foot sliding).
+  function track(t, keys, stride = 30) {
+    let x = keys[0][1], mv = 0, dist = 0, dir = 0;
+    for (let i = 1; i < keys.length; i++) {
+      const [t0, x0] = keys[i - 1], [t1, x1] = keys[i];
+      if (t >= t1) { dist += Math.abs(x1 - x0); x = x1; continue; }
+      if (t > t0) { const u = (t - t0) / (t1 - t0), e = 0.55 * u + 0.45 * ease.inOut(u); x = V.lerp(x0, x1, e); dist += Math.abs(x - x0); if (x1 !== x0) { mv = Math.min(1, u * 6, (1 - u) * 6); dir = Math.sign(x1 - x0); } }
+      break;
+    }
+    return { x, mv, ph: dist / stride, dir };
+  }
+  const walkPose = (base, w, A = 9) => (w.mv > 0 ? V.lerpPose(base, gait(P(PO.stand, {}), w.ph, A), w.mv) : base);
+  // world point → rig-local point of a figure (to put a hand exactly on someone's shoulder, a fist on a fist)
+  const toLocal = (f, w) => { const k = V.S * (f.s || 1); return [(w[0] - f.x) / (k * (f.face || 1)), (w[1] - (f.y == null ? F : f.y)) / k]; };
+  const bob = (t, hz, a) => Math.abs(Math.sin(t * Math.PI * hz)) * a;
+  const punch = (t, list, a = 0.03, d = 0.18) => list.reduce((s, t0) => s + (t > t0 ? a * Math.exp(-(t - t0) / d) : 0), 0);
+  const shakeAt = (t, list, a = 6) => list.reduce((s, t0) => s + (t > t0 && t < t0 + 0.12 ? a * (1 - (t - t0) / 0.12) : 0), 0);
+
+  // ── acting poses (all built from the existing rig poses) ─────────────────────────────────
+  const HOLD = P(PO.phone, {});                                                   // reading the phone at chest height
+  const TYPE = P(PO.phone, { C: [4, -86], hF: [20, -76], hB: [17, -73], hd: [4, 4] });   // hunched, thumbs going
+  const REACH = P(PO.stand, { C: [2, -88], hF: [12, -53], hd: [3, 4], eF: [0.6, 1] });   // hand to the pocket
+  const POCKET = P(PO.stand, { C: [-1, -90], P: [-1, -56], hB: [-5, -52], hF: [5, -53], hd: [-1, -1] });   // hands in pockets, chest up
+  const LAUGH = P(PO.stand, { C: [-4, -88], hB: [3, -60], hF: [13, -59], hd: [-3, -3], eB: [0.4, 1], eF: [0.4, 1] });
+  const DOUBLE = P(PO.bend, { C: [12, -76], hB: [14, -50], hF: [22, -48], hd: [4, 2] });   // doubled over laughing, hands on knees
+  const FIST = P(PO.fists, { C: [6, -84], P: [-1, -53], fB: [-13, -5], fF: [13, -5], hd: [3, 1] });
+  const SHOW = P(PO.phoneUp, { C: [2, -89], hF: [34, -98], hd: [0, -1] });          // holding the phone out for the others
+  const NECK = P(PO.stand, { C: [4, -86], hB: [-1, -105], eB: [-1, 0.5], hd: [3, 4] });   // rubbing the back of the neck
+  const LEAN = (dx) => P(PO.stand, { C: [dx, -88], hd: [dx * 0.6, 2] });
+
+  // ── props (same outline language as the rig: dark fill, light 3–4 px outline, red accent) ────────────
+  function phoneIn(g, f, T, screen, glow = 0, tilt = 0) {
+    const h = V.figPoint(f, 'hF'); V.phone(g, h[0] + (f.face || 1) * 4, h[1] - 12, (f.face || 1) * (-0.18 + tilt), 66, screen, T);
+    if (glow > 0) { g.save(); g.globalAlpha = glow; g.globalCompositeOperation = 'lighter'; const r = g.createRadialGradient(h[0], h[1] - 12, 0, h[0], h[1] - 12, 90); r.addColorStop(0, 'rgba(160,200,255,0.55)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(h[0] - 90, h[1] - 102, 180, 180); g.restore(); }
+    return [h[0], h[1] - 12];
+  }
+  function rings(g, x, y, t, t0, n = 2, col = '232,234,238') {   // buzz: arcs either side of the phone
+    for (let k = 0; k < n; k++) { const u = (t - t0 - k * 0.16) / 0.42; if (u < 0 || u > 1) continue;
+      g.save(); g.strokeStyle = `rgba(${col},${(1 - u) * 0.9})`; g.lineWidth = 4; g.lineCap = 'round';
+      for (const s of [-1, 1]) { g.beginPath(); g.arc(x, y, 30 + 40 * u, s > 0 ? -0.6 : Math.PI - 0.6, s > 0 ? 0.6 : Math.PI + 0.6); g.stroke(); } g.restore(); }
+  }
+  // a message in flight: a little chat-bubble chip travelling on an arc with a fading trail
+  function packet(g, a, b, t, t0, t1, col = '#9a9daa', lift = 140) {
+    if (t < t0 || t > t1) return; const at = (u) => { const e = ease.inOut(u); return [V.lerp(a[0], b[0], e), V.lerp(a[1], b[1], e) - lift * Math.sin(Math.PI * e)]; };
+    const u = (t - t0) / (t1 - t0); g.save();
+    for (let k = 6; k >= 0; k--) { const uu = Math.max(0, u - k * 0.035), p = at(uu); g.globalAlpha = k ? 0.35 * (1 - k / 7) : 1; g.fillStyle = col; g.beginPath(); g.arc(p[0], p[1], k ? 9 - k : 0, 0, 6.283); g.fill(); }
+    const p = at(u); g.translate(p[0], p[1]); g.rotate(Math.sin(u * Math.PI) * 0.3); g.fillStyle = col; g.strokeStyle = '#121318'; g.lineWidth = 3;
+    V.roundRect(g, -24, -17, 48, 34, 14); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-8, 15); g.lineTo(-14, 26); g.lineTo(2, 15); g.fill();
+    g.fillStyle = '#121318'; for (let d = -1; d <= 1; d++) { g.beginPath(); g.arc(d * 10, 0, 3.2, 0, 6.283); g.fill(); } g.restore();
+  }
+  function typing(g, x, y, t, t0, t1) {   // "…" typing bubble above someone's head
+    const k = sIn(t, t0, t1, 3.2, 0.5); if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k);
+    g.fillStyle = '#3a3c46'; g.strokeStyle = '#cfd2da'; g.lineWidth = 3; V.roundRect(g, -46, -26, 92, 52, 26); g.fill(); g.stroke();
+    for (let d = -1; d <= 1; d++) { g.fillStyle = '#E8EAEE'; g.beginPath(); g.arc(d * 22, -6 * Math.max(0, Math.sin((t - t0) * 12 - d * 1.1)), 7, 0, 6.283); g.fill(); }
+    g.restore();
+  }
+  function emojis(g, x, y, t, t0, n = 4, sd = 1, dur = 1.5) {   // laughing faces floating up from a laugh
+    const r = V.rng(sd); for (let k = 0; k < n; k++) { const d0 = t0 + k * 0.17 + r() * 0.08, u = (t - d0) / dur, dx = (r() - 0.5) * 140, sp = r() * 0.6 - 0.3;
+      if (u < 0 || u > 1) continue; const s = Math.min(spring(t - d0, 3, 0.45), 1 - ease.in(V.clamp((u - 0.75) / 0.25)));
+      g.save(); g.translate(x + dx * ease.out(u) + Math.sin(u * 6 + k) * 10, y - 40 - 230 * ease.out(u)); g.rotate(sp * u * 2); g.scale(s, s);
+      g.font = `44px ${V.FONT.sans}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('😂', 0, 0); g.restore(); }
+  }
+  // social battery above the head: drains with every reply he fires off; low = red and blinking
+  function battery(g, x, y, v, t, k = 1) {
+    if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); const low = v < 0.3, blink = low ? 0.55 + 0.45 * Math.sin(t * 14) : 1;
+    g.fillStyle = '#121318'; g.strokeStyle = '#cfd2da'; g.lineWidth = 4; V.roundRect(g, -38, -20, 76, 40, 9); g.fill(); g.stroke();
+    g.fillStyle = '#cfd2da'; V.roundRect(g, 38, -8, 8, 16, 3); g.fill();
+    g.globalAlpha = blink; g.fillStyle = low ? RED : '#F4F5F7'; V.roundRect(g, -32, -14, 64 * V.clamp(v), 28, 5); g.fill(); g.restore();
+  }
+  function lock(g, x, y, k) {   // screen locked
+    if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); g.strokeStyle = '#E8EAEE'; g.lineWidth = 5; g.beginPath(); g.arc(0, -14, 13, Math.PI, 0); g.stroke();
+    g.fillStyle = '#E8EAEE'; V.roundRect(g, -20, -14, 40, 32, 7); g.fill(); g.fillStyle = '#121318'; g.beginPath(); g.arc(0, 1, 4.5, 0, 6.283); g.fill(); g.restore();
+  }
+  function burst(g, x, y, t, t0, r0 = 22, col = '255,255,255') {   // contact: a ring + spark lines
+    const u = (t - t0) / 0.32; if (u < 0 || u > 1) return; g.save(); g.strokeStyle = `rgba(${col},${1 - u})`; g.lineWidth = 4;
+    g.beginPath(); g.arc(x, y, r0 + 34 * ease.out(u), 0, 6.283); g.stroke();
+    for (let k = 0; k < 8; k++) { const a = k * 0.785 + 0.3, r1 = r0 + 20 + 40 * ease.out(u); g.beginPath(); g.moveTo(x + Math.cos(a) * (r1 - 16), y + Math.sin(a) * (r1 - 16)); g.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); g.stroke(); }
+    g.restore();
+  }
+  function qmark(g, x, y, k) { if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); g.fillStyle = '#121318'; g.strokeStyle = '#cfd2da'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 30, 0, 6.283); g.fill(); g.stroke(); text(g, '?', 0, 2, 40, '#F4F5F7'); g.restore(); }
+  // the screenshot springs OUT of the phone (origin o) to its spot (c); messages slide in one by one; red = his replies
+  function chatCard(g, o, c, T, msgs, k, shake = 0) {
+    if (k <= 0.01) return; const W = 500, rowH = 74, shown = msgs.filter((m) => T > m[0]).slice(-4), H = 96 + Math.max(3, shown.length) * rowH;
+    const x = V.lerp(o[0], c[0], V.clamp(k)) + shake * Math.sin(T * 70) * 5, y = V.lerp(o[1], c[1], V.clamp(k));
+    g.save(); g.translate(x, y); g.scale(0.85 * k, 0.85 * k); g.rotate((1 - V.clamp(k)) * 0.25);
+    g.fillStyle = '#121318'; g.strokeStyle = '#cfd2da'; g.lineWidth = 4; V.roundRect(g, -W / 2, -H / 2, W, H, 28); g.fill(); g.stroke();
     g.fillStyle = '#1e2027'; V.roundRect(g, -W / 2 + 4, -H / 2 + 4, W - 8, 64, 24); g.fill();
     g.font = `700 30px ${V.FONT.sans}`; g.letterSpacing = '5px'; g.fillStyle = '#E8EAEE'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText('THE BOYS · 4', 0, -H / 2 + 37); g.letterSpacing = '0px';
-    let y = -H / 2 + 100;
-    msgs.forEach((m) => { if (T < m[0]) return; const p = V.pop(T - m[0], 0.25), me = m[2] === 'r';
-      g.save(); g.font = `600 38px ${V.FONT.sans}`; const w = Math.min(W - 40, g.measureText(m[1]).width + 44), x = me ? W / 2 - 20 - w / 2 : -W / 2 + 20 + w / 2;
-      g.translate(x, y + 30); g.scale(p, p); g.fillStyle = me ? RED : '#3a3c46'; V.roundRect(g, -w / 2, -29, w, 58, 26); g.fill();
-      g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(m[1], 0, 2); g.restore(); y += rowH; });
+    let yy = -H / 2 + 100;
+    shown.forEach((m) => { const p = spring(T - m[0], 3.4, 0.5), me = m[2] === 'r';
+      g.save(); g.font = `600 38px ${V.FONT.sans}`; const w = Math.min(W - 40, g.measureText(m[1]).width + 44), mx = me ? W / 2 - 20 - w / 2 : -W / 2 + 20 + w / 2;
+      g.translate(mx + (me ? 60 : -60) * (1 - V.clamp(p)), yy + 30); g.scale(V.clamp(0.6 + 0.4 * p, 0, 1.1), V.clamp(0.6 + 0.4 * p, 0, 1.1));
+      g.fillStyle = me ? RED : '#3a3c46'; V.roundRect(g, -w / 2, -29, w, 58, 26); g.fill();
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(m[1], 0, 2); g.restore(); yy += rowH; });
     g.restore();
   }
-  // a thin "zoom" line from the phone in his hand to the screenshot card
-  function tether(g, a, b, k) { if (k <= 0) return; g.save(); g.globalAlpha = k * 0.7; g.strokeStyle = '#cfd2da'; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.restore(); }
-  const buzz = (T, t0) => (T > t0 && T < t0 + 0.4 ? Math.sin(T * 90) * 4 : 0);
-  // the circle on the floor around him and his friends
-  function circle(g, x, rx, k) { g.save(); g.translate(x, F - 2); g.scale(1, 0.11); g.globalAlpha = k; g.strokeStyle = 'rgba(232,234,238,0.75)'; g.lineWidth = 13; g.setLineDash([30, 18]); g.beginPath(); g.arc(0, 0, rx, 0, 6.283); g.stroke(); g.restore(); }
+  // speech bubble: springs in from its tail, floats a touch, shrinks away
+  function say(g, x, y, txt, kind, t, t0, t1, size = 36) {
+    const k = sIn(t, t0, t1, 2.8, 0.45); if (k <= 0) return; pill(g, x, y - 6 * Math.sin((t - t0) * 2.2), txt, kind, k, size);
+  }
+  // the circle of friends on the floor: marching dashes
+  function circle(g, x, rx, t, k = 1) { if (k <= 0) return; g.save(); g.translate(x, F - 2); g.scale(1, 0.11); g.globalAlpha = k; g.strokeStyle = 'rgba(232,234,238,0.8)'; g.lineWidth = 13; g.setLineDash([30, 18]); g.lineDashOffset = -t * 40; g.beginPath(); g.arc(0, 0, rx, 0, 6.283); g.stroke(); g.restore(); }
+  // the night street behind them: a far skyline (parallax), lit windows that switch, a street lamp with moths
+  function street(g, t, lampX, sd) {
+    const px = (V.cam ? V.cam.px : 0) * 0.45, r = V.rng(sd);
+    g.save(); g.translate(px, 0);
+    for (let b = 0; b < 9; b++) {
+      const bx = -260 + b * 190 + r() * 40, bw = 130 + r() * 60, bh = 240 + r() * 300, top = F - 140 - bh;
+      g.fillStyle = '#14151b'; g.strokeStyle = 'rgba(207,210,218,0.10)'; g.lineWidth = 3; g.fillRect(bx, top, bw, bh + 140); g.strokeRect(bx, top, bw, bh + 140);
+      for (let wy = top + 26; wy < F - 170; wy += 46) for (let wx = bx + 18; wx < bx + bw - 24; wx += 36) {
+        const id = (b * 97 + wy * 3 + wx) | 0, on = V.hash(id, 5) > 0.35 ? (V.hash(Math.floor(t * 0.7 + V.hash(id, 6) * 9), id) > -0.7 ? 1 : 0) : 0;
+        if (on) { g.fillStyle = V.hash(id, 8) > 0.5 ? 'rgba(242,193,78,0.22)' : 'rgba(170,190,230,0.16)'; g.fillRect(wx, wy, 16, 22); }
+      }
+    }
+    g.restore();
+    // lamp post (world layer), flickers now and then; moths circle the light
+    const fl = V.hash(Math.floor(t * 9), sd) > 0.93 ? 0.45 : 1, hx = lampX, hy = F - 640;
+    g.save(); g.strokeStyle = '#cfd2da'; g.lineWidth = 4; g.fillStyle = '#121318';
+    V.roundRect(g, hx - 9, hy, 18, F - hy, 6); g.fill(); g.stroke(); V.roundRect(g, hx - 40, hy - 26, 80, 30, 10); g.fill(); g.stroke();
+    g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.55 * fl;
+    const cone = g.createLinearGradient(0, hy, 0, F); cone.addColorStop(0, 'rgba(255,214,150,0.35)'); cone.addColorStop(1, 'rgba(255,214,150,0)');
+    g.fillStyle = cone; g.beginPath(); g.moveTo(hx - 32, hy + 4); g.lineTo(hx + 32, hy + 4); g.lineTo(hx + 190, F); g.lineTo(hx - 190, F); g.closePath(); g.fill();
+    g.globalAlpha = fl; g.fillStyle = 'rgba(255,224,170,0.9)'; V.roundRect(g, hx - 30, hy - 2, 60, 8, 4); g.fill();
+    g.globalAlpha = 0.9; g.fillStyle = '#E8EAEE';
+    for (let m = 0; m < 3; m++) { const a = t * (2.1 + m * 0.7) + m * 2; g.beginPath(); g.arc(hx + Math.cos(a) * (26 + m * 10), hy + 30 + Math.sin(a * 1.3) * 16, 2.6, 0, 6.283); g.fill(); }
+    g.restore();
+  }
 
-  // ── TOP PANEL · the Reactive.
+  // ── shared beats (the same frame in both panels) ───────────────────────────────────────
+  const BZ = 1.1;   // the first message lands → buzz
+  const MSG = [[1.1, 'lol he thinks he\'s him', 'g', 'J'], [2.2, '😂😂😂', 'g', 'B'], [2.95, 'fr he\'s done', 'g', 'J']];
+  const CARD = 1.5, CY = F - 455;
+
+  // ════════ TOP PANEL · the Reactive ════════
   V.actions.s_top = function (T) {
-    const RXa = 430;
     if (T < L2) {
-      const REPLY = [3.1, 'WHO SAID THAT??', 'r'], R2 = [3.9, 'say it to my face', 'r'], LOL = [4.7, 'relax 😂', 'g'], LOL2 = [5.3, 'he\'s typing lmao', 'g'];
-      const typing = T > 2.9 && T < 4.3, rage = V.clamp((T - 2.6) / 0.4);
-      let rp = alive(T < 2.6 ? PO.phone : V.lerpPose(PO.phone, Object.assign({}, PO.phoneUp, { C: [6, -87] }), rage), T);
-      if (typing) rp = V.shift(rp, Math.sin(T * 30) * 1.2, 0);
-      if (T > 5.4) rp = V.lerpPose(rp, Object.assign({}, PO.phone, { C: [6, -84], hd: [4, 5] }), ease.inOut(seg(T, 5.4, 6.0)));
-      const r = V.R({ x: RXa + 18 * Math.sin(T * 1.6) * V.clamp(T - 4.4), pose: rp, expr: T < 1.4 ? 'neutral' : T < 2.6 ? 'shock' : T < 5.4 ? 'shout' : 'nervous', mouth: typing ? 0.5 : 0 });
-      const fr = [680, 850, 1020].map((x, i) => V.X({ x, y: F, s: 0.8, face: -1, pose: alive(i === 1 ? PO.phone : PO.stand, T, i + 1), tint: 0.3, expr: T > 4.8 ? 'laugh' : 'grin' }));
-      return { figs: [r, ...fr], shake: 0, back(g) { circle(g, 725, 420, 1); },
+      const RE = [[3.95, 'WHO SAID THAT??', 'r'], [4.45, 'say it to my face', 'r']], FR = [[5.3, 'relax 😂', 'g', 'J'], [5.85, 'he\'s typing lmao', 'g', 'B']];
+      const STOMP = [3.86, 4.12, 5.8];
+      // the Reactive: walks in → buzz → pulls the phone → reads, leaning in → double take → winds up → stomps over typing → points → deflates, rubs his neck
+      const w = track(T, [[0, -90], [0.95, 450], [3.7, 450], [4.2, 530], [5.95, 530], [6.5, 485]], 30);
+      let rp = idle(PO.stand, T, 1);
+      if (T > 1.12) rp = poseAt(T, [[1.12, PO.stand], [1.28, REACH], [1.5, HOLD], [1.85, P(HOLD, { C: [3, -88], hd: [3, 4] })], [2.2, P(HOLD, { C: [5, -87], hd: [4, 5] })], [2.95, P(HOLD, { C: [6, -86], hd: [5, 5] })],
+        [3.05, P(HOLD, { C: [-2, -89], hd: [1, -3] })], [3.18, P(HOLD, { C: [5, -87], hd: [4, 5] })], [3.38, P(PO.handsUp, { hB: [10, -84], hF: [18, -84], C: [-5, -89], hd: [-2, -3] })],
+        [3.68, FIST], [3.8, TYPE], [5.0, TYPE], [5.25, PO.pointYou], [5.75, PO.pointYou], [5.85, P(FIST, { C: [8, -82] })], [6.3, PO.slump], [6.75, NECK], [7.6, NECK]]);
+      if (T > 3.8 && T < 5.0) rp = V.shift(rp, Math.sin(T * 38) * 1.1, Math.abs(Math.sin(T * 19)) * 0.8);   // furious thumbs
+      if (T > 6.75) rp = P(rp, { hB: [rp.hB[0] + Math.sin(T * 9) * 2.5, rp.hB[1] + Math.cos(T * 9) * 1.5] });
+      rp = walkPose(T > 1.12 ? idle(rp, T, 1, 0.6) : rp, w, 10);
+      const ex = T < 1.15 ? 'neutral' : T < 2.95 ? (T < 2.2 ? 'neutral' : 'shock') : T < 3.38 ? 'shock' : T < 3.68 ? 'angry' : T < 6.0 ? 'shout' : 'nervous';
+      const r = V.R({ x: w.x, pose: rp, expr: ex, speak: T > 5.25 && T < 5.85 ? Math.abs(Math.sin(T * 11)) * 0.7 : 0, look: T > 3.0 && T < 3.38 ? 1 : 0,
+        blush: V.clamp((T - 3.5) / 0.4) * (1 - V.clamp((T - 6.2) / 0.8)), headTilt: T > 6.7 ? -0.08 : 0 });
+      // the boys: Q (quiet, nearest), J (joker, types), B (types the emojis). A huddle over J's phone.
+      const qw = track(T, [[0, 630], [4.0, 630], [4.35, 680], [9, 680]], 26);
+      const qp = poseAt(T, [[0, LEAN(5)], [2.95, LEAN(5)], [3.25, P(PO.stand, { hd: [1, 1] })], [4.0, P(PO.cross, {})], [7.6, PO.cross]]);
+      const q = V.X({ x: qw.x, y: F, s: 0.8, face: T < 3.0 ? 1 : -1, pose: walkPose(idle(qp, T, 4), qw, 7), tint: 0.3, expr: T < 2.95 ? 'smile' : 'nervous', headTilt: T > 3.3 ? 0.06 : 0 });
+      const jLaugh = Math.max(ease.inOut(seg(T, 0.2, 0.5)) * (1 - ease.inOut(seg(T, 0.8, 1.0))), V.clamp((T - 4.6) / 0.2) * (1 - V.clamp((T - 6.6) / 0.4)));
+      let jp = poseAt(T, [[0, HOLD], [4.3, HOLD], [4.55, SHOW], [5.05, SHOW], [5.15, TYPE], [5.3, HOLD], [7.6, HOLD]]);
+      jp = V.lerpPose(jp, LAUGH, jLaugh * 0.5); jp = V.shift(jp, 0, -bob(T, 4.6, 2.2) * jLaugh);
+      const j = V.X({ x: 805, y: F, s: 0.82, face: -1, pose: idle(jp, T, 2), tint: 0.3, expr: jLaugh > 0.3 ? 'laugh' : T > 2.95 && T < 3.6 ? 'sneer' : 'grin', look: T > 2.95 && T < 3.6 ? 1 : 0 });
+      const bLaugh = V.clamp((T - 4.6) / 0.25) * (1 - V.clamp((T - 7.0) / 0.4));
+      let bp = poseAt(T, [[0, LEAN(-5)], [1.55, LEAN(-5)], [1.7, TYPE], [2.2, TYPE], [2.35, LEAN(-5)], [4.6, LEAN(-5)], [4.85, DOUBLE], [5.4, DOUBLE], [5.6, P(PO.pointYou, { C: [-2, -89] })], [6.4, PO.pointYou], [6.7, LAUGH], [7.6, LAUGH]]);
+      bp = V.shift(bp, 0, -bob(T, 5.2, 2.6) * bLaugh);
+      const b = V.X({ x: 985, y: F, s: 0.8, face: -1, pose: idle(bp, T, 3), tint: 0.3, expr: bLaugh > 0.3 || (T > 2.95 && T < 3.6) ? 'laugh' : 'grin' });
+      const cardK = sIn(T, CARD, 7.05, 2.2, 0.5);
+      return { figs: [q, j, b, r], shake: shakeAt(T, STOMP, 5),
+        cam: { z: K(T, [[0, 1], [1.5, 1], [2.9, 1.07], [3.4, 1.09], [4.6, 1.0], [6.2, 1.0], [7.6, 1.07]]) + punch(T, STOMP, 0.025), x: K(T, [[0, 0], [1.5, 0], [2.9, -70], [3.4, -60], [4.6, 40], [6.2, 0], [7.6, -50]]) },
+        back(g) { street(g, T, 20, 7); circle(g, 800, 290, T, 0.55); },
         front(g) {
-          const hp = V.figPoint(r, 'hF'), cy = F - 540; V.phone(g, hp[0] + 6 + buzz(T, BUZZ), hp[1] - 10, -0.2, 64, T > BUZZ ? 'on' : 'down', T);
-          const k = V.pop(T - (BUZZ + 0.15), 0.3) * (1 - ease.in(seg(T, 7.1, 7.45)));
-          tether(g, [hp[0], hp[1] - 30], [190 + 160, cy + 120], k);
-          chatCard(g, 190, cy, T, CHAT.map((m) => [m[0], m[1], 'g']).concat([REPLY, R2, LOL, LOL2]).filter((m) => T > m[0]).slice(-4), k * 0.85, T > 3 && T < 4.4 ? 1 : 0);
-          if (T > 3.2) V.sweat(g, V.figPoint(r, 'H')[0], V.figPoint(r, 'H')[1], T, Math.min(1, (T - 3.2)));
+          const J = V.figPoint(j, 'H'), B = V.figPoint(b, 'H'), R = V.figPoint(r, 'H'), hip = V.figPoint(r, 'hipF');
+          const jp2 = V.figPoint(j, 'hF'), bp2 = V.figPoint(b, 'hF');
+          // the boys' messages: typing dots above the sender, then the chip flies to his pocket / phone
+          MSG.concat(FR).forEach(([t0, , , who]) => { const S = who === 'J' ? J : B, sp = who === 'J' ? jp2 : bp2; typing(g, S[0] - 10, S[1] - 110, T, t0 - 0.62, t0 - 0.24); packet(g, [sp[0], sp[1] - 20], t0 < 1.3 ? [hip[0], hip[1]] : [V.figPoint(r, 'hF')[0], V.figPoint(r, 'hF')[1] - 20], T, t0 - 0.26, t0); });
+          // his replies fly the other way, into J's phone, which lights up
+          RE.forEach(([t0]) => packet(g, [V.figPoint(r, 'hF')[0], V.figPoint(r, 'hF')[1] - 30], [jp2[0], jp2[1] - 20], T, t0, t0 + 0.32, RED, 170));
+          rings(g, hip[0], hip[1], T, BZ, 2);
+          if (T > 1.3) { const ph = phoneIn(g, r, T, 'on', 0.6); MSG.concat(RE, FR).forEach(([t0]) => rings(g, ph[0], ph[1], T, t0, 1)); }
+          phoneIn(g, j, T, 'on', RE.some(([t0]) => T > t0 + 0.32 && T < t0 + 0.6) ? 1 : 0.35); phoneIn(g, b, T, 'on', 0.3);
+          const ph = V.figPoint(r, 'hF');
+          if (cardK > 0.02) { tether(g, [ph[0], ph[1] - 30], [190 + 150, CY + 110], V.clamp(cardK)); chatCard(g, [ph[0], ph[1] - 20], [190, CY], T, MSG.concat(RE, FR), cardK, T > 3.8 && T < 5.0 ? 1 : 0); }
+          emojis(g, B[0], B[1], T, 4.7, 4, 11); emojis(g, J[0], J[1], T, 4.75, 3, 12); emojis(g, B[0], B[1], T, 6.0, 3, 13, 1.3);
+          if (T > 3.0 && T < 3.4) burst(g, R[0], R[1] - 40, T, 3.02, 40);   // double-take shock
+          battery(g, R[0] + 10, R[1] - 150, K(T, [[0, 1], [3.95, 1], [4.1, 0.7], [4.45, 0.7], [4.6, 0.45], [5.3, 0.45], [5.45, 0.3], [5.85, 0.3], [6.0, 0.12]]), T, sIn(T, 0.9, 7.2, 3, 0.5));
+          if (T > 3.6) V.sweat(g, R[0], R[1], T, Math.min(1, (T - 3.6) * 1.5));
         },
-        fg(g) { panelLabel(g, 'r', RXa); } };
+        fg(g) { panelLabel(g, 'r', 450); } };
     }
-    const u = T - L2, IN = ease.out(seg(u, 0, 0.8)), fx = 860 - 170 * IN;
-    const talk = u > 2.6 && u < 4.9;
-    let rp = alive(talk ? V.lerpPose(PO.talkA, PO.explain, 0.5 + 0.5 * Math.sin(u * 5)) : PO.stand, u);
-    const r = V.R({ x: RXa, pose: rp, expr: u < 2.5 ? 'neutral' : talk ? 'talk' : 'nervous', mouth: talk ? 0.6 * Math.abs(Math.sin(u * 9)) : 0 });
-    const guy = V.X({ x: fx, y: F, s: 0.95, face: u > 3.6 ? 1 : -1, pose: IN < 1 ? gait(PO.stand, u * 7) : alive(u < 2.6 ? Object.assign({}, PO.point, {}) : PO.stand, u, 2), tint: 0.3, expr: u > 3.6 ? 'laugh' : 'grin' });
-    const others = [880, 1020].map((x, i) => V.X({ x, y: F, s: 0.8, face: -1, pose: alive(PO.stand, u, i + 3), tint: 0.3, expr: u > 3.6 ? 'laugh' : 'grin' }));
-    return { figs: [r, guy, ...others],
+    // ── Rule II · the joker walks up: hand on the shoulder → "Bro, it was a joke." → he explains → they laugh → facepalm
+    const u = T - L2, RX0 = 470;
+    const jw = track(u, [[0, 1180], [0.2, 1180], [1.15, 655], [3.05, 655], [3.6, 770], [9, 770]], 28);
+    const rw = track(u, [[0, RX0], [9, RX0]], 26);
+    let rp = poseAt(u, [[0, PO.slump], [1.28, PO.slump], [1.38, P(PO.flinch, { hB: [-2, -70], hF: [6, -74] })], [1.7, PO.stand], [2.7, PO.stand], [2.95, PO.talkA], [3.25, PO.explain], [3.45, PO.talkB], [3.8, PO.explain], [4.0, P(PO.talkA, { hF: [36, -90] })], [4.3, P(PO.talkA, { hF: [38, -92] })], [4.55, PO.facepalm], [5.3, PO.facepalm]]);
+    rp = walkPose(idle(rp, u, 5, 0.7), rw, 7);
+    const talk = u > 2.9 && u < 4.2;
+    const r = V.R({ x: rw.x, pose: rp, expr: u < 1.3 ? 'nervous' : u < 2.6 ? 'shock' : talk ? 'talk' : u < 4.5 ? 'nervous' : 'shame', speak: talk ? 0.4 + 0.5 * Math.abs(Math.sin(u * 10)) : 0, look: u > 1.6 && u < 4.3 ? 1 : 0,
+      headTilt: u > 4.1 && u < 4.5 ? -0.1 : 0, blush: V.clamp((u - 4.5) / 0.4) });
+    const jx = jw.x, jtmp = { x: jx, s: 0.82, face: u > 3.62 ? 1 : -1 };
+    let jp;
+    if (u < 1.05) jp = walkPose(idle(PO.stand, u, 2), jw, 10);
+    else if (u < 3.0) { const sh = V.figPoint(r, 'sF'), hand = toLocal(jtmp, [sh[0] + 6, sh[1] - 4]); const reach = ease.out(seg(u, 1.05, 1.3));
+      jp = V.lerpPose(idle(P(PO.stand, { C: [-2, -89] }), u, 2), P(PO.stand, { C: [3, -88], hF: hand, eF: [0.3, 1] }), reach); jp = V.shift(jp, 0, u < 1.3 ? -3 * Math.sin(seg(u, 1.05, 1.3) * Math.PI) : 0); }
+    else jp = walkPose(idle(poseAt(u, [[3.0, PO.stand], [3.3, P(PO.stand, { hd: [-2, -2] })], [3.8, LAUGH], [5.3, LAUGH]]), u, 2), jw, 8);
+    const jl = V.clamp((u - 3.8) / 0.2); if (jl) jp = V.shift(jp, 0, -bob(u, 4.8, 2.2) * jl);
+    const j = V.X({ x: jx, y: F, s: 0.82, face: jtmp.face, pose: jp, tint: 0.3, expr: u > 3.8 ? 'laugh' : u > 3.0 ? 'sleepy' : 'grin', speak: u > 1.45 && u < 2.7 ? 0.3 + 0.4 * Math.abs(Math.sin(u * 9)) : 0 });
+    const nud = ease.inOut(seg(u, 1.7, 1.9)) * (1 - ease.inOut(seg(u, 2.1, 2.35)));
+    const bpz = V.lerpPose(idle(PO.stand, u, 3), P(PO.stand, { hB: [26, -66], C: [-3, -89] }), nud), lq = V.clamp((u - 3.85) / 0.2);
+    const b = V.X({ x: 880, y: F, s: 0.8, face: -1, pose: V.shift(lq ? V.lerpPose(bpz, DOUBLE, lq * 0.8) : bpz, 0, -bob(u, 5.3, 2.4) * lq), tint: 0.3, expr: lq ? 'laugh' : 'grin' });
+    const q = V.X({ x: 1010, y: F, s: 0.8, face: -1, pose: idle(V.lerpPose(PO.stand, LAUGH, lq * 0.6), u, 4), tint: 0.3, expr: lq ? 'laugh' : 'smile' });
+    return { figs: [q, b, j, r], shake: shakeAt(u, [1.3], 4),
+      cam: { z: K(u, [[0, 1.0], [1.3, 1.04], [2.8, 1.09], [4.1, 1.09], [4.6, 1.0], [5.3, 1.03]]) + punch(u, [1.3], 0.03), x: K(u, [[0, 60], [1.3, 70], [2.8, 40], [4.1, 50], [4.6, 80], [5.3, 60]]) },
+      back(g) { street(g, T, 70, 7); },
       front(g) {
-        const G = V.figPoint(guy, 'H'), R = V.figPoint(r, 'H');
-        pill(g, G[0] + 60, G[1] - 130, 'Bro, it was a joke.', 'g', V.pop(u - 0.9, 0.3) * (1 - V.clamp((u - 2.5) / 0.15)), 36);
-        pill(g, R[0] - 30, R[1] - 125, 'I wasn\'t even mad!', 'r', bub(u, 2.7, 4.9), 36);
-        pill(g, R[0] - 250, R[1] + 40, 'I just think—', 'r', bub(u, 3.5, 4.9), 36);
+        const J = V.figPoint(j, 'H'), R = V.figPoint(r, 'H'), B = V.figPoint(b, 'H'), sh = V.figPoint(r, 'sF');
+        burst(g, sh[0], sh[1], u, 1.3, 16);
+        say(g, J[0] + 60, J[1] - 135, 'Bro, it was a joke.', 'g', u, 1.4, 3.05);
+        say(g, R[0] - 30, R[1] - 125, 'I wasn\'t even mad!', 'r', u, 2.95, 4.45);
+        say(g, R[0] - 250, R[1] + 40, 'I just think—', 'r', u, 3.6, 4.45);
+        emojis(g, B[0] + 40, B[1], u, 3.95, 4, 21);
+        battery(g, R[0] + 10, R[1] - 150, 0.12, T, sIn(u, 0.4, 1.25, 3, 0.5));
+        if (u > 4.5) V.sweat(g, R[0], R[1], u, Math.min(1, (u - 4.5) * 2));
       },
-      fg(g) { panelLabel(g, 'r', RXa); } };
+      fg(g) { panelLabel(g, 'r', RX0); } };
   };
 
-  // ── BOTTOM PANEL · the Unreadable, the SAME screenshot on the same frame. He reads it, the screen goes dark, the phone goes in the pocket,
-  // and the circle on the floor shrinks: two of them are left outside it. Then the same guy, the same line: "Noted." and he walks.
+  // ════════ BOTTOM PANEL · the Unreadable — the same frames, mirrored ════════
   V.actions.s_bot = function (T) {
-    const SXa = 650;
     if (T < L2) {
-      const OFF = 3.3, POCKET = 3.9, SHRINK = [4.4, 5.8];
-      const sp = T < POCKET ? alive(PO.phone, T) : V.lerpPose(alive(PO.phone, T), alive(PO.stand, T), ease.inOut(seg(T, POCKET, POCKET + 0.4)));
-      const s = V.St({ x: SXa, face: T > POCKET + 0.3 ? -1 : 1, pose: sp, expr: T < 1.4 ? 'neutral' : T < POCKET ? 'focus' : 'knowing' });
-      const sh = ease.inOut(seg(T, SHRINK[0], SHRINK[1]));
-      const fr = [400, 230, 60].map((x, i) => { const w = i > 0 ? ease.inOut(seg(T, SHRINK[0] + 0.15 * i, SHRINK[1] + 0.15 * i)) : 0;
-        return V.X({ x: x - 420 * w, y: F, s: 0.8, face: w > 0.02 ? -1 : 1, pose: w > 0.02 && w < 0.98 ? gait(PO.stand, (420 * w) / 34) : alive(i === 1 ? PO.phone : PO.stand, T, i + 1), tint: 0.3 + 0.4 * w, expr: T > 4.2 ? (i > 0 ? 'shock' : 'neutral') : 'grin' }); });
-      return { figs: [...fr, s], back(g) { circle(g, V.lerp(340, 515, sh), V.lerp(420, 210, sh), 1); },
+      const OFF = 3.3, POCK = 3.65, SHR = [4.6, 5.9], BUMP = 6.3;
+      // the Unreadable: an unhurried walk in → buzz → takes the phone out calmly → reads (head tilt, the knowing look) → screen off → pocket → looks at them
+      const w = track(T, [[0, 1180], [1.0, 650], [9, 650]], 32);
+      let sp = idle(POCKET, T, 6, 0.8);
+      if (T > 1.15) sp = poseAt(T, [[1.15, POCKET], [1.4, REACH], [1.7, HOLD], [2.2, P(HOLD, { hd: [3, 5] })], [2.95, P(HOLD, { hd: [3, 5] })], [3.25, P(HOLD, { hd: [1, 2], C: [0, -89] })],
+        [3.4, P(HOLD, { hF: [15, -72] })], [POCK, REACH], [POCK + 0.35, POCKET], [4.1, POCKET], [4.35, P(PO.shrug, { hB: [-14, -70], hF: [14, -72] })], [4.7, POCKET], [5.9, POCKET],
+        [6.2, P(POCKET, { hF: toLocal({ x: 650, s: 1, face: -1 }, [556, F - 300]) })], [6.45, P(POCKET, { hF: toLocal({ x: 650, s: 1, face: -1 }, [561, F - 300]) })], [6.8, POCKET], [7.6, POCKET]]);
+      sp = walkPose(T > 1.15 ? idle(sp, T, 6, 0.6) : sp, w, 7);
+      const s = V.St({ x: w.x, face: -1, pose: sp, expr: T < 2.2 ? 'neutral' : T < 2.9 ? 'focus' : T < 6.2 ? 'knowing' : 'smile', headTilt: T > 2.2 && T < 3.0 ? 0.1 : 0, look: T > 3.9 ? 1 : 0 });
+      // the boys, mirrored: Q (quiet, nearest), J, B. They expect a reaction; none comes. The circle closes: J and B are left outside and walk off; Q steps in.
+      const qw = track(T, [[0, 465], [5.3, 465], [5.9, 455], [9, 455]], 26);
+      const qp = poseAt(T, [[0, LEAN(5)], [2.95, LEAN(5)], [3.2, P(PO.stand, { hd: [0, -1] })], [5.95, PO.stand], [6.2, P(PO.stand, { hF: toLocal({ x: 455, s: 0.8, face: 1 }, [548, F - 300]) })], [6.45, P(PO.stand, { hF: toLocal({ x: 455, s: 0.8, face: 1 }, [543, F - 300]) })], [6.8, PO.stand], [7.6, PO.stand]]);
+      const q = V.X({ x: qw.x, y: F, s: 0.8, face: T < 3.0 ? -1 : 1, pose: walkPose(idle(qp, T, 4), qw, 7), tint: 0.3, expr: T < 3.0 ? 'smile' : T < 5.3 ? 'glance' : 'smile' });
+      const jw = track(T, [[0, 290], [5.2, 290], [7.4, -160], [9, -160]], 28), bw = track(T, [[0, 115], [5.0, 115], [7.0, -260], [9, -260]], 28);
+      const jFace = T < 4.25 ? 1 : T < 4.75 ? -1 : T < 5.2 ? 1 : -1;
+      let jp = poseAt(T, [[0, HOLD], [2.95, HOLD], [3.1, P(HOLD, { hd: [0, -2] })], [3.9, P(HOLD, { hd: [3, 4] })], [4.25, PO.stand], [4.75, PO.stand], [5.2, PO.stand]]);
+      const j = V.X({ x: jw.x, y: F, s: 0.82, face: jFace, pose: walkPose(idle(jp, T, 2), jw, 9), tint: 0.3, expr: T < 2.95 ? 'grin' : T < 3.9 ? 'sneer' : T < 5.2 ? 'glance' : 'nervous', look: T > 3.0 && T < 3.9 ? 1 : 0 });
+      let bp = poseAt(T, [[0, LEAN(5)], [1.55, LEAN(5)], [1.7, TYPE], [2.2, TYPE], [2.35, LEAN(5)], [4.4, LEAN(0)], [4.55, PO.shrug], [4.95, PO.stand]]);
+      const b = V.X({ x: bw.x, y: F, s: 0.8, face: T < 5.0 ? 1 : -1, pose: walkPose(idle(bp, T, 3), bw, 9), tint: 0.3, expr: T < 2.95 ? 'laugh' : T < 4.4 ? 'grin' : 'glance', look: T > 2.95 && T < 3.9 ? 1 : 0 });
+      const shK = ease.inOut(seg(T, SHR[0], SHR[1]));
+      const cardK = sIn(T, CARD, OFF, 2.2, 0.5);
+      return { figs: [b, j, q, s], shake: 0,
+        cam: { z: K(T, [[0, 1], [1.7, 1], [2.6, 1.08], [3.3, 1.09], [4.4, 1.0], [6.0, 1.03], [7.6, 1.06]]), x: K(T, [[0, 0], [1.7, 0], [2.6, 90], [3.3, 90], [4.4, 0], [6.0, 20], [7.6, 50]]) },
+        back(g) { street(g, T, 1010, 8); circle(g, V.lerp(380, 560, shK), V.lerp(420, 200, shK), T, 0.75 + 0.25 * shK); },
         front(g) {
-          const hp = V.figPoint(s, 'hF'), cy = F - 560, on = T > BUZZ && T < OFF;
-          if (T < POCKET + 0.2) V.phone(g, hp[0] - 6 + buzz(T, BUZZ), hp[1] - 10, 0.2, 64, on ? 'on' : 'down', T);
-          const k = V.pop(T - (BUZZ + 0.15), 0.3) * (1 - ease.in(seg(T, OFF - 0.25, OFF)));
-          tether(g, [hp[0], hp[1] - 30], [850 - 160, cy + 120], k);
-          chatCard(g, 850, cy, T, CHAT.map((m) => [m[0], m[1], 'g']), k * 0.85);
-          
-          callout(g, 'CIRCLE', 860, F - 360, V.lerp(340, 515, sh) + V.lerp(420, 210, sh) * 0.85, F - 10, ease.out(seg(T, SHRINK[0], SHRINK[0] + 0.3)) * (1 - ease.in(seg(T, 7.0, 7.4))));
+          const J = V.figPoint(j, 'H'), B = V.figPoint(b, 'H'), S = V.figPoint(s, 'H'), hip = V.figPoint(s, 'hipF');
+          const jp2 = V.figPoint(j, 'hF'), bp2 = V.figPoint(b, 'hF');
+          MSG.forEach(([t0, , , who]) => { const W2 = who === 'J' ? J : B, sp2 = who === 'J' ? jp2 : bp2; typing(g, W2[0] + 10, W2[1] - 110, T, t0 - 0.62, t0 - 0.24); packet(g, [sp2[0], sp2[1] - 20], t0 < 1.3 ? [hip[0], hip[1]] : [V.figPoint(s, 'hF')[0], V.figPoint(s, 'hF')[1] - 20], T, t0 - 0.26, t0); });
+          rings(g, hip[0], hip[1], T, BZ, 2);
+          let ph = null;
+          if (T > 1.5 && T < POCK + 0.2) { ph = phoneIn(g, s, T, T < OFF ? 'on' : 'down', T < OFF ? 0.6 : 0); MSG.forEach(([t0]) => { if (t0 > 1.5) rings(g, ph[0], ph[1], T, t0, 1); }); }
+          if (T < 5.2) phoneIn(g, j, T, 'on', 0.35); if (T > 1.55 && T < 2.35) phoneIn(g, b, T, 'on', 0.3);
+          const hp = V.figPoint(s, 'hF');
+          if (cardK > 0.02) { tether(g, [hp[0], hp[1] - 30], [900 - 150, CY + 110], V.clamp(cardK)); chatCard(g, [hp[0], hp[1] - 20], [900, CY], T, MSG, cardK); }
+          if (T > OFF - 0.02 && T < OFF + 0.4) burst(g, hp[0], hp[1] - 14, T, OFF, 8);
+          lock(g, hp[0], hp[1] - 80, sIn(T, OFF + 0.05, OFF + 0.75, 3, 0.45));
+          battery(g, S[0] - 10, S[1] - 150, 1, T, sIn(T, 1.0, 7.2, 3, 0.5));
+          qmark(g, J[0], J[1] - 120, sIn(T, 4.0, 4.9, 3, 0.45)); qmark(g, B[0], B[1] - 120, sIn(T, 4.15, 4.9, 3, 0.45));
+          burst(g, 552, F - 300, T, BUMP, 14);
+          callout(g, 'CIRCLE', 880, F - 380, V.lerp(380, 560, shK) + V.lerp(420, 200, shK) * 0.85, F - 10, ease.out(seg(T, SHR[0], SHR[0] + 0.3)) * (1 - ease.in(seg(T, 7.0, 7.35))));
         },
-        fg(g) { panelLabel(g, 'u', SXa); } };
+        fg(g) { panelLabel(g, 'u', 650); } };
     }
-    const u = T - L2, IN = ease.out(seg(u, 0, 0.8)), gx = 220 + 170 * IN;
-    const walk = ease.in(seg(u, 3.4, 5.3)), sx = SXa + 560 * walk;
-    const base = walk > 0 ? gait(PO.stand, (sx - SXa) / 34) : alive(PO.stand, u, 1);
-    const s = V.St({ x: sx, face: walk > 0 ? 1 : -1, pose: u > 2.7 && u < 3.3 ? V.lerpPose(base, Object.assign({}, PO.stand, { hd: [2, 5] }), Math.sin((u - 2.7) / 0.6 * Math.PI)) : base, expr: 'assured', mouth: u > 2.8 && u < 3.1 ? 0.3 : 0 });
-    const guy = V.X({ x: gx, y: F, s: 0.95, face: 1, pose: IN < 1 ? gait(PO.stand, u * 7) : alive(PO.stand, u, 2), tint: 0.3, expr: u < 3.0 ? 'grin' : u < 4.2 ? 'neutral' : 'shock' });
-    const others = [];
-    return { figs: [...others, guy, s],
+    // ── Rule II · the same joker, the same hand on the shoulder. No flinch. A look at the hand, "Noted.", and he walks into his light.
+    const u = T - L2, SX0 = 650;
+    const jw = track(u, [[0, -120], [0.2, -120], [1.15, 445], [9, 445]], 28);
+    const sw = track(u, [[0, SX0], [3.45, SX0], [5.3, 1190]], 32);
+    const turned = u > 3.35;
+    let sp = poseAt(u, [[0, POCKET], [1.85, POCKET], [2.05, P(POCKET, { hd: [3, 6] })], [2.45, POCKET], [2.95, P(POCKET, { hd: [2, 5] })], [3.15, POCKET], [5.3, POCKET]]);
+    sp = walkPose(idle(sp, u, 6, 0.7), sw, 7);
+    const s = V.St({ x: sw.x, face: turned ? 1 : -1, pose: sp, expr: 'assured', speak: u > 2.95 && u < 3.2 ? 0.35 : 0, headTilt: u > 1.85 && u < 2.45 ? -0.12 : 0, look: u > 1.85 && u < 2.45 ? -1 : 0 });
+    const jtmp = { x: jw.x, s: 0.82, face: 1 };
+    let jp;
+    const shoulder = [SX0 - 70, F - 385];
+    if (u < 1.05) jp = walkPose(idle(PO.stand, u, 2), jw, 10);
+    else { const hand = toLocal(jtmp, u < 3.35 ? (() => { const sh = V.figPoint(s, 'sF'); return [sh[0] - 6, sh[1] - 4]; })() : shoulder);
+      const reach = ease.out(seg(u, 1.05, 1.3)), drop = ease.inOut(seg(u, 3.9, 4.3));
+      jp = V.lerpPose(idle(PO.stand, u, 2), P(PO.stand, { C: [3, -88], hF: hand, eF: [0.3, 1] }), reach * (1 - drop));
+      jp = V.lerpPose(jp, NECK, ease.inOut(seg(u, 4.4, 4.75)));
+      if (u > 4.75) jp = P(jp, { hB: [jp.hB[0] + Math.sin(u * 9) * 2.5, jp.hB[1]] }); }
+    const j = V.X({ x: jw.x, y: F, s: 0.82, face: 1, pose: jp, tint: 0.3, expr: u < 3.5 ? 'grin' : u < 4.3 ? 'shock' : 'nervous', speak: u > 1.45 && u < 2.7 ? 0.3 + 0.4 * Math.abs(Math.sin(u * 9)) : 0, look: u > 3.6 ? 1 : 0 });
+    const b = V.X({ x: 150, y: F, s: 0.8, face: 1, pose: idle(poseAt(u, [[0, HOLD], [4.5, HOLD], [4.75, PO.shrug], [5.3, PO.shrug]]), u, 3), tint: 0.3, expr: u < 4.5 ? 'grin' : 'glance' });
+    return { figs: [b, j, s],
+      cam: { z: K(u, [[0, 1.0], [1.3, 1.05], [2.9, 1.09], [3.5, 1.04], [5.3, 1.0]]), x: K(u, [[0, -40], [1.3, -20], [2.9, 20], [3.5, 30], [5.3, 120]]) },
+      back(g) { street(g, T, 1010, 8); },
       front(g) {
-        const G = V.figPoint(guy, 'H'), S = V.figPoint(s, 'H');
-        pill(g, G[0] - 20, G[1] - 130, 'Bro, it was a joke.', 'g', V.pop(u - 0.9, 0.3) * (1 - V.clamp((u - 2.5) / 0.15)), 36);
-        pill(g, S[0], S[1] - 130, 'Noted.', 'u', bub(u, 2.8, 4.4), 44);
+        const J = V.figPoint(j, 'H'), S = V.figPoint(s, 'H'), B = V.figPoint(b, 'H');
+        say(g, J[0] - 20, J[1] - 135, 'Bro, it was a joke.', 'g', u, 1.4, 3.05);
+        say(g, S[0], S[1] - 130, 'Noted.', 'u', u, 2.95, 4.5, 44);
+        if (u < 4.5) phoneIn(g, b, u, 'on', 0.3);
+        qmark(g, J[0] + 10, J[1] - 125, sIn(u, 4.3, 5.4, 3, 0.45));
+        battery(g, S[0] - 10, S[1] - 150, 1, T, sIn(u, 0.4, 2.85, 3, 0.5));
       },
-      fg(g) { if (walk < 0.3) panelLabel(g, 'u', SXa); } };
+      fg(g) { if (sw.mv < 0.3 && u < 3.6) panelLabel(g, 'u', SX0); } };
   };
+
+  function tether(g, a, b, k) { if (k <= 0) return; g.save(); g.globalAlpha = k * 0.7; g.strokeStyle = '#cfd2da'; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.restore(); }
 
   // ── full-frame hook and ending: the floor sits higher (y≈1260) so the CTA clears TikTok's bottom UI; header at the top
   V.actions.s_hook = function (tl, sc) {

@@ -3,7 +3,7 @@
    No music; room for a voiceover + sfx afterwards. */
 V.EPISODE = {
   id: 'ep33-split', series: 'Reactive vs Unreadable', episode: 33, handle: '@GESHV1', title: 'split-behind-your-back',
-  fps: 30, width: 1080, height: 1920,
+  fps: 60, width: 1080, height: 1920,
   vignette: 0.3, zoom: 0.9, smooth: 0.03, labelY: 1318,
   labelNames: { reactive: 'REACTIVE', steady: 'UNREADABLE' }, labels: true,
   stars: false, dust: false, grid: false, gridBoost: 0,
