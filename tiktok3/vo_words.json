@@ -1,0 +1,352 @@
+[
+{
+"word": "Have",
+"start": 0.0,
+"end": 0.24
+},
+{
+"word": "you",
+"start": 0.24,
+"end": 0.44
+},
+{
+"word": "won",
+"start": 0.44,
+"end": 0.58
+},
+{
+"word": "every",
+"start": 0.58,
+"end": 0.86
+},
+{
+"word": "argument",
+"start": 0.86,
+"end": 1.2
+},
+{
+"word": "in",
+"start": 1.2,
+"end": 1.44
+},
+{
+"word": "your",
+"start": 1.44,
+"end": 1.58
+},
+{
+"word": "head",
+"start": 1.58,
+"end": 1.82
+},
+{
+"word": "and",
+"start": 1.82,
+"end": 2.02
+},
+{
+"word": "missed",
+"start": 2.02,
+"end": 2.22
+},
+{
+"word": "every",
+"start": 2.22,
+"end": 2.58
+},
+{
+"word": "chance",
+"start": 2.58,
+"end": 2.9
+},
+{
+"word": "you",
+"start": 2.9,
+"end": 3.1
+},
+{
+"word": "didn't",
+"start": 3.1,
+"end": 3.34
+},
+{
+"word": "take?",
+"start": 3.34,
+"end": 3.66
+},
+{
+"word": "That's",
+"start": 4.62,
+"end": 4.86
+},
+{
+"word": "the",
+"start": 4.86,
+"end": 5.0
+},
+{
+"word": "over",
+"start": 5.0,
+"end": 5.22
+},
+{
+"word": "-thinker.",
+"start": 5.22,
+"end": 5.7
+},
+{
+"word": "He",
+"start": 6.68,
+"end": 6.94
+},
+{
+"word": "waits",
+"start": 6.94,
+"end": 7.18
+},
+{
+"word": "for",
+"start": 7.18,
+"end": 7.38
+},
+{
+"word": "a",
+"start": 7.38,
+"end": 7.64
+},
+{
+"word": "certainty",
+"start": 7.64,
+"end": 8.0
+},
+{
+"word": "that",
+"start": 8.0,
+"end": 8.26
+},
+{
+"word": "never",
+"start": 8.26,
+"end": 8.48
+},
+{
+"word": "comes,",
+"start": 8.48,
+"end": 8.94
+},
+{
+"word": "so",
+"start": 9.24,
+"end": 9.7
+},
+{
+"word": "one",
+"start": 9.7,
+"end": 9.96
+},
+{
+"word": "question",
+"start": 9.96,
+"end": 10.42
+},
+{
+"word": "stops",
+"start": 10.42,
+"end": 10.8
+},
+{
+"word": "him.",
+"start": 10.8,
+"end": 11.14
+},
+{
+"word": "Are",
+"start": 11.7,
+"end": 11.9
+},
+{
+"word": "you",
+"start": 11.9,
+"end": 12.04
+},
+{
+"word": "sure?",
+"start": 12.04,
+"end": 12.42
+},
+{
+"word": "That's",
+"start": 13.14,
+"end": 13.56
+},
+{
+"word": "his",
+"start": 13.56,
+"end": 13.68
+},
+{
+"word": "button.",
+"start": 13.68,
+"end": 13.98
+},
+{
+"word": "Doubt.",
+"start": 14.9,
+"end": 15.28
+},
+{
+"word": "The",
+"start": 16.02,
+"end": 16.26
+},
+{
+"word": "ring",
+"start": 16.26,
+"end": 16.46
+},
+{
+"word": "taught",
+"start": 16.46,
+"end": 16.76
+},
+{
+"word": "me",
+"start": 16.76,
+"end": 16.94
+},
+{
+"word": "the",
+"start": 16.94,
+"end": 17.1
+},
+{
+"word": "fix.",
+"start": 17.1,
+"end": 17.44
+},
+{
+"word": "Stop",
+"start": 18.06,
+"end": 18.3
+},
+{
+"word": "replaying.",
+"start": 18.3,
+"end": 18.94
+},
+{
+"word": "Decide.",
+"start": 19.54,
+"end": 20.02
+},
+{
+"word": "Don't",
+"start": 20.54,
+"end": 20.82
+},
+{
+"word": "wait",
+"start": 20.82,
+"end": 20.9
+},
+{
+"word": "to",
+"start": 20.9,
+"end": 21.04
+},
+{
+"word": "be",
+"start": 21.04,
+"end": 21.16
+},
+{
+"word": "sure.",
+"start": 21.16,
+"end": 21.48
+},
+{
+"word": "Move",
+"start": 22.14,
+"end": 22.36
+},
+{
+"word": "anyway.",
+"start": 22.36,
+"end": 22.78
+},
+{
+"word": "Are",
+"start": 23.58,
+"end": 23.68
+},
+{
+"word": "you",
+"start": 23.68,
+"end": 23.84
+},
+{
+"word": "the",
+"start": 23.84,
+"end": 24.02
+},
+{
+"word": "over",
+"start": 24.02,
+"end": 24.26
+},
+{
+"word": "-thinker?",
+"start": 24.26,
+"end": 24.76
+},
+{
+"word": "Comment",
+"start": 24.76,
+"end": 25.8
+},
+{
+"word": "yes",
+"start": 25.8,
+"end": 26.14
+},
+{
+"word": "or",
+"start": 26.14,
+"end": 26.34
+},
+{
+"word": "no.",
+"start": 26.34,
+"end": 26.82
+},
+{
+"word": "Free",
+"start": 27.58,
+"end": 27.68
+},
+{
+"word": "2",
+"start": 27.68,
+"end": 27.98
+},
+{
+"word": "-minute",
+"start": 27.98,
+"end": 28.14
+},
+{
+"word": "quiz",
+"start": 28.14,
+"end": 28.52
+},
+{
+"word": "in",
+"start": 28.52,
+"end": 28.76
+},
+{
+"word": "bio.",
+"start": 28.76,
+"end": 29.08
+}
+]
