@@ -1,0 +1,72 @@
+{
+ "01_wanderer": {
+  "file": "images/01_wanderer.jpg",
+  "source": "Wikimedia Commons (direct)",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/6b3071ea-bd79-5c72-aa80-3c3b165e18e9.jpeg"
+ },
+ "02_morningmist": {
+  "file": "images/02_morningmist.jpg",
+  "source": "PD12M mirror of Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/26d168b5-f795-5ef8-b447-f37bcb5e89a8.jpeg"
+ },
+ "03_twomen": {
+  "file": "images/03_twomen.jpg",
+  "source": "PD12M mirror of Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/aac193dc-238a-5166-b46c-defa7eaa60a7.jpeg"
+ },
+ "05_monk": {
+  "file": "images/05_monk.jpg",
+  "source": "PD12M mirror of Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/7b6e4953-7c3a-57d3-af94-5d1a581f100a.jpeg"
+ },
+ "06_snowstorm": {
+  "file": "images/06_snowstorm.jpg",
+  "source": "PD12M mirror of Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/97630051-69b7-50d4-9292-fe1d3c4f5fb9.jpeg"
+ },
+ "07_ninthwave": {
+  "file": "images/07_ninthwave.jpg",
+  "source": "PD12M mirror of Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/6b09eb99-f691-57fb-8636-99240a3ade05.jpeg"
+ },
+ "08_watzmann": {
+  "file": "images/08_watzmann.jpg",
+  "source": "PD12M mirror of Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/be4f1bfb-e9ae-5e82-b2bf-b712e09886d5.jpeg"
+ },
+ "09_bierstadt": {
+  "file": "images/09_bierstadt.jpg",
+  "source": "Wikimedia Commons (direct)",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/ac8d0b04-23a7-5c6a-9f92-db0193e5b730.jpeg"
+ },
+ "10_riesengebirge": {
+  "file": "images/10_riesengebirge.jpg",
+  "source": "PD12M mirror of Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/2247049d-3a2d-5c27-8993-bbd568e00c54.jpeg"
+ },
+ "11_burning": {
+  "file": "images/11_burning.jpg",
+  "source": "PD12M mirror of Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/6ff0dba3-d286-554e-ac3b-7a2657f2aa83.jpeg"
+ },
+ "12_seaofice": {
+  "file": "images/12_seaofice.jpg",
+  "source": "PD12M mirror of Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/d6057eea-e9f0-5e43-8554-fb6a93ec9894.jpeg"
+ },
+ "04_moonrise": {
+  "file": "images/04_moonrise.jpg",
+  "source": "WikiArt scan via Hugging Face dataset asahi417/wikiart-all (750 px; Commons rate-limited)",
+  "painting": "Two Men by the Sea (Friedrich, 1817) - stand-in until Commons serves 'Moonrise over the Sea'"
+ },
+ "13_destruction": {
+  "file": "images/13_destruction.jpg",
+  "source": "WikiArt scan via Hugging Face dataset asahi417/wikiart-all (750 px; Commons rate-limited)",
+  "painting": "The Course of Empire: Destruction (Cole, 1836)"
+ },
+ "14_abbey": {
+  "file": "images/14_abbey.jpg",
+  "source": "WikiArt scan via Hugging Face dataset asahi417/wikiart-all (750 px; Commons rate-limited)",
+  "painting": "The Abbey in the Oakwood (Friedrich, 1810)"
+ }
+}
