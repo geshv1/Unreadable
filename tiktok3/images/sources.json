@@ -1,60 +1,4 @@
 {
- "hook_face": {
-  "title": "Marble portrait of a young man",
-  "artist": "Roman (unknown sculptor)",
-  "year": null,
-  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/f8c5b18b-8d18-5b7c-a300-eba65d1f8aa9.jpeg",
-  "rights": "verified: CC0 (per PD12M metadata)",
-  "library_id": "roman--marble-portrait-head-young-man"
- },
- "hook_maze": {
-  "title": "Carceri d'invenzione (plate; number unverified)",
-  "artist": "Giovanni Battista Piranesi",
-  "year": 1761,
-  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/1dc6f0fb-0fbe-5560-93c3-ca0fc479ed28.jpeg",
-  "rights": "verified: CC0 (per PD12M metadata)",
-  "library_id": "piranesi--carceri-plate"
- },
- "missed_sea": {
-  "title": "The Monk by the Sea",
-  "artist": "Caspar David Friedrich",
-  "year": 1810,
-  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/7b6e4953-7c3a-57d3-af94-5d1a581f100a.jpeg",
-  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)",
-  "library_id": "friedrich--the-monk-by-the-sea"
- },
- "wait_moon": {
-  "title": "Two Men Contemplating the Moon",
-  "artist": "Caspar David Friedrich",
-  "year": 1830,
-  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/aac193dc-238a-5166-b46c-defa7eaa60a7.jpeg",
-  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)",
-  "library_id": "friedrich--two-men-contemplating-the-moon"
- },
- "sure_hourglass": {
-  "title": "Portrait of a Man with a Skull and Hourglass",
-  "artist": "Unverified (16th-century painter)",
-  "year": null,
-  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/c4e995c9-ef70-5bb8-9401-94faed2d250a.jpeg",
-  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)",
-  "library_id": "unknown--portrait-of-a-man-with-skull-and-hourglass"
- },
- "doubt_jerome": {
-  "title": "St. Jerome Hears the Last Trumpet",
-  "artist": "Jusepe de Ribera",
-  "year": 1626,
-  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/ed669028-4484-5d88-a074-4f135c5a4788.jpeg",
-  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)",
-  "library_id": "ribera--st-jerome-hears-the-last-trumpet"
- },
- "move_hannibal": {
-  "title": "Snow Storm, Hannibal and His Army Crossing the Alps",
-  "artist": "J.M.W. Turner",
-  "year": 1812,
-  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/2776a737-00fa-53e8-b54c-4f300216ae0e.jpeg",
-  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)",
-  "library_id": "turner--snow-storm-hannibal-and-his-army-crossing-the-alps"
- },
  "ring_club": {
   "source": "National Gallery of Art",
   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/8fd40b82-10f2-5100-98a8-90456fd09c17.jpeg",
@@ -66,5 +10,51 @@
   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/aba0c7bb-bf84-5d95-bbe1-ebc54c84fa52.jpeg",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "note": "PD12M dataset; boxing scene in the style of George Bellows, artist/title not verified"
+ },
+ "hook_medusa": {
+  "source": "Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/22a96955-d0b9-5be9-936e-79b26056870c.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title as identified visually, not verified: The image shows a painting of Medusa, the head of the Greek god of the underworld, with two snakes coiled around his hea",
+  "identified_as": "Caravaggio, Medusa (c.1597), by eye"
+ },
+ "head_snakes": {
+  "source": "Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/f0fa134b-af0b-5541-b8c3-0f98e9e2d75b.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title as identified visually, not verified: The image shows a painting of a woman with snakes around her head, surrounded by plants and other objects on the ground,",
+  "identified_as": "Rubens, Head of Medusa (c.1618), by eye"
+ },
+ "missed_fire": {
+  "source": "Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/7574960d-7c69-50c9-ac8a-3518fbc5d900.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title as identified visually, not verified: The image shows a painting of a burning ship in the water at night, with a group of people in a boat in the foreground. "
+ },
+ "wait_francis": {
+  "source": "Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/7825d202-29b2-5684-a10a-1172eec55ce8.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title as identified visually, not verified: The image shows a painting of Saint Francis of Assisi, painted by Caravaggio, depicting him kneeling in prayer with a bo",
+  "identified_as": "Caravaggio, Saint Francis in Meditation, by eye"
+ },
+ "sure_demon": {
+  "source": "Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/31707577-3a92-543c-bb63-697a91cc4b4e.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title as identified visually, not verified: The image shows a black and white painting of a demon with its mouth open, set against a dark background."
+ },
+ "doubt_thomas": {
+  "source": "Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/bc998940-3700-5f7a-80c5-7c9f23da71b4.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title as identified visually, not verified: The image shows a painting of three men, one of whom is holding a cloth, with a dark background. The painting is titled ",
+  "identified_as": "Caravaggio, The Incredulity of Saint Thomas (c.1602), by eye"
+ },
+ "move_storm": {
+  "source": "Wikimedia Commons",
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/f7f245cb-f58b-54e0-970a-f823c4dd2132.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title as identified visually, not verified: The image shows a black and white drawing of a man walking across a field, with another person in the background. At the"
  }
 }

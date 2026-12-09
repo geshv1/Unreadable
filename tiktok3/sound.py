@@ -6,7 +6,7 @@ import json, os, subprocess, wave
 import numpy as np
 from scipy.signal import butter, sosfilt
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-SR, DUR = 48000, 29.9
+SR, DUR = 48000, 32.0
 N = int(SR * DUR); t = np.arange(N) / SR
 rng = np.random.default_rng(3)
 VW = json.load(open("vo_words.json")); ws = lambda i: VW[i]["start"]
@@ -41,7 +41,7 @@ def thump():
     return np.sin(2 * np.pi * (48 + 20 * np.exp(-tt / 0.03)) * tt) * env(0.003, 0.09, n)
 
 sfx = np.zeros(N)
-PICS = [(0.0, 4.30), (6.61, 9.17), (11.63, 13.07), (14.83, 18.94), (19.47, 22.95)]   # when paintings are on screen (render.py)
+PICS = [(0.0, 4.30), (4.52, 6.58), (6.61, 9.17), (11.63, 13.07), (14.83, 18.94), (19.47, 22.95)]   # when paintings are on screen (render.py)
 def riser(length=0.5):                 # swell that ends exactly on a hard cut
     n = int(length * SR); x = bp(rng.normal(0, 1, n), 600, 7000) * np.linspace(0, 1, n) ** 2.5
     return x * 0.3
@@ -57,7 +57,7 @@ level[t < 0.25] = 1.0                                                           
 level[(t >= 18.94) & (t < 19.47)] = 0                                                # dead stop after "Stop replaying."
 level[(t >= 23.0) & (t < 24.75)] = 0                                                 # silence for "Are you the overthinker?"
 level *= np.where(t >= 24.75, np.clip((t - 24.75) / 0.6, 0, 1), 1)
-level *= np.clip((DUR - t) / 1.2, 0, 1)
+level *= np.clip((DUR - t) / 2.5, 0, 1)
 sfx += drone * level * 0.05
 
 for at, s in [(0.0, 1.3), (1.13, .8), (ws(14), .5), (11.63, 1.0), (ws(37), .7), (14.83, 1.1), (15.95, .7), (19.47, 1.2), (ws(53), .9), (ws(58), 1.0), (ws(63), .5)]:
@@ -77,6 +77,14 @@ for k, at in enumerate(np.linspace(1.55, 1.77, 4)):    # the replay stutter on "
 k = 0; tt0 = ws(27)                                    # the clock... stops on "sure?"
 while tt0 < ws(34) + 0.05:
     place(sfx, tick(k % 2 == 0), tt0, 0.55); tt0 += 0.5; k += 1
+def crack(length=0.75):                              # stone cracking: a run of dry, band-limited snaps
+    n = int(length * SR); x = np.zeros(n)
+    for k in range(14):
+        at = int((k / 14) ** 1.4 * (n - 2000)); m = 900 + int(rng.integers(0, 900))
+        x[at:at + m] += bp(rng.normal(0, 1, m), 1500, 7000) * np.exp(-np.arange(m) / (0.004 * SR)) * (0.6 + 0.4 * rng.random())
+    return x + lp(rng.normal(0, 1, n), 180) * env(0.005, 0.25, n) * 0.6
+place(sfx, crack(), 4.98, 0.9)                         # the statue cracks on "overthinker."
+place(sfx, boom(0.6), 27.45, 0.45)                     # the end card arrives, then stillness
 for at in [ws(55) - 0.05, ws(57) - 0.05]:              # heartbeat under "Are you the overthinker?"
     place(sfx, thump(), at, 0.9); place(sfx, thump(), at + 0.22, 0.6)
 

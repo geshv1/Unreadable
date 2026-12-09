@@ -8,9 +8,11 @@ Needs: vo_words.json (word timings of voiceover.mp3), images/, fonts/Fraunces.tt
 import json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "visual-library", "motion"))
+import motion as M
 Image.MAX_IMAGE_PIXELS = None
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
-W, H, FPS, DUR = 1440, 1080, 30, 29.9
+W, H, FPS, DUR = 1440, 1080, 30, 32.0
 IVORY, CRIMSON, PILL = (243, 238, 227), (222, 58, 50), (150, 30, 30)
 FONT = "fonts/Fraunces.ttf"
 VW = json.load(open("vo_words.json"))
@@ -26,25 +28,28 @@ def ease_in(u): return clamp(u) ** 2.2
 # ---------------- shots (paintings). Anything not covered is black. ----------------
 # inn: ("cut", flash) | ("fade", secs) | ("dissolve", secs)   out: ("cut",) | ("fade", secs)
 S = [
- # HOOK, frame 0: extreme close on the marble face, snap zoom-out + flash + shake; the question is already on screen
- dict(img="hook_face", box=(.22, .10, .82, .62), t0=0.0, t1=1.13, z=(2.10, 1.40), f=((.47, .58), (.47, .55)), ease="out",
+ # HOOK, frame 0: Caravaggio's Medusa, extreme close on the scream; snaps out. The question is already on screen.
+ dict(img="hook_medusa", box=(.10, .18, .90, .78), t0=0.0, t1=1.13, z=(2.05, 1.22), f=((.50, .47), (.50, .47)), ease="out",
       inn=("cut", "r"), shake=0.0, chroma=0.0, snap=True),
- # "in your head?" — inside the maze: hard push-in, the replay stutter on "head?"
- dict(img="hook_maze", box=(0, .28, 1, .78), t0=1.13, t1=1.82, z=(1.15, 1.55), f=((.5, .45), (.5, .40)), ease="out",
+ # "in your head?" — Rubens: the thoughts as snakes growing out of the head; the replay stutter on "head?"
+ dict(img="head_snakes", box=(0, 0, 1, 1), t0=1.13, t1=1.82, z=(1.30, 1.75), f=((.58, .36), (.60, .34)), ease="out",
       inn=("cut", "w"), stutter=(1.55, 0.22), chroma=1.55),
- # "and missed every chance you didn't take?" — the empty sea; slow drift, fade to black
- dict(img="missed_sea", box=(0, 0, 1, 1), t0=1.82, t1=4.30, z=(1.25, 1.06), f=((.30, .62), (.25, .60)), ease="out",
-      inn=("dissolve", .30), out=("fade", .55), leak=(2.0, 2.2, (190, 200, 235))),
- # "He waits for a certainty that never comes," — two men watching the moon
- dict(img="wait_moon", box=(0, 0, 1, 1), t0=6.61, t1=9.17, z=(1.0, 1.16), f=((.45, .45), (.38, .42)),
-      inn=("fade", .35), out=("fade", .35)),
- # "Are you sure?" — the hourglass; time freezes on "sure?", hard cut to black
- dict(img="sure_hourglass", box=(0, .14, 1, .72), t0=11.63, t1=13.07, z=(1.30, 1.42), f=((.46, .30), (.60, .55)), ease="out",
+ # "and missed every chance you didn't take?" — a ship burning in the night: the chances, gone; embers rise
+ dict(img="missed_fire", box=(0, 0, 1, 1), t0=1.82, t1=4.30, z=(1.30, 1.12), f=((.42, .56), (.44, .56)), ease="out",
+      inn=("dissolve", .30), out=("fade", .55), fx=["embers"]),
+ # "That's the overthinker." — the marble mind emerges from darkness, and cracks on "overthinker."
+ dict(img="statue_head", box=(0, .01, 1, .55), t0=4.52, t1=6.58, z=(1.10, 1.18), f=((.48, .50), (.48, .46)),
+      reveal=((0.85, 0.15), (0.40, 0.38), 1.3), cracks=(4.98, 0.75), out=("fade", .30)),
+ # "He waits for a certainty that never comes," — Caravaggio's St Francis with the skull; fog of uncertainty drifts in
+ dict(img="wait_francis", box=(0, .38, 1, .92), t0=6.61, t1=9.17, z=(1.0, 1.12), f=((.45, .40), (.42, .45)),
+      inn=("fade", .35), out=("fade", .35), fx=["fog"]),
+ # "Are you sure?" — the whisper of doubt; freezes on "sure?" (the clock stops), hard cut to black
+ dict(img="sure_demon", box=(0, .20, 1, .76), t0=11.63, t1=13.07, z=(1.25, 1.42), f=((.56, .45), (.58, .45)), ease="out",
       inn=("cut", "w"), freeze=12.04, blur_in=.16),
- # "Doubt." — the startled man
- dict(img="doubt_jerome", box=(0, .10, 1, .62), t0=14.83, t1=15.95, z=(1.45, 1.60), f=((.55, .42), (.55, .40)), ease="out",
+ # "Doubt." — Caravaggio's Doubting Thomas: the finger in the wound
+ dict(img="doubt_thomas", box=(0, .10, 1, .69), t0=14.83, t1=15.95, z=(1.45, 1.62), f=((.55, .55), (.56, .56)), ease="out",
       inn=("cut", "w"), shake=14.83, chroma=14.83, blur_in=.14),
- # "The ring taught me the fix." — Bellows, the club fight; warm light
+ # "The ring taught me the fix." — Bellows-style club fight; warm light
  dict(img="ring_club", box=(0, 0, 1, 1), t0=15.95, t1=17.99, z=(1.10, 1.30), f=((.42, .40), (.40, .36)), ease="out",
       inn=("cut", "r"), leak=(16.0, 1.8, (255, 170, 110))),
  # "Stop replaying." — every picture of the video flashes past backwards, then a dead stop
@@ -52,9 +57,12 @@ S = [
  # "Decide." — the punch lands
  dict(img="decide_punch", box=(0, 0, 1, 1), t0=19.47, t1=20.47, z=(1.55, 1.38), f=((.36, .28), (.38, .32)), ease="out",
       inn=("cut", "r"), shake=19.47, chroma=19.47),
- # "Don't wait to be sure. Move anyway." — Hannibal crosses the Alps in the storm
- dict(img="move_hannibal", box=(0, 0, 1, 1), t0=20.47, t1=22.95, z=(1.0, 1.12), f=((.50, .40), (.44, .55)), ease="in",
-      inn=("dissolve", .25), shake=22.14, out=("fade", .30), leak=(21.2, 1.6, (255, 220, 170))),
+ # "Don't wait to be sure. Move anyway." — a man bent into the storm, walking on; rain drives across
+ dict(img="move_storm", box=(0, .04, 1, .54), t0=20.47, t1=22.95, z=(1.0, 1.16), f=((.32, .50), (.36, .48)), ease="in",
+      inn=("dissolve", .25), shake=22.14, out=("fade", .30), fx=["rain"], dark=0.75),
+ # END CARD: the cracked statue returns in low light behind the quiz — then stillness
+ dict(img="statue_head", box=(0, .06, 1, .62), t0=27.45, t1=31.95, z=(1.18, 1.24), f=((.48, .46), (.48, .46)),
+      reveal=((0.15, 0.10), (0.62, 0.30), 2.2), cracks=(0, 0.01), dim=0.30, inn=("fade", .6)),
 ]
 for k, s in enumerate(S):
     s.setdefault("inn", ("cut", None)); s.setdefault("out", ("cut",)); s["prev"] = S[k - 1] if k and abs(S[k - 1]["t1"] - s["t0"]) < 1e-6 else None
@@ -109,10 +117,8 @@ def rewind_frame(sh, t, i):
     a = np.asarray(im, np.float32) / 255
     l = (a @ np.array([.299, .587, .114], np.float32))[..., None]
     a = a * 0.45 + l * 0.55
-    d = 10                                                               # colour split + a tracking tear
+    d = 6                                                                # light colour split
     a = np.dstack([np.roll(a[..., 0], d, 1), a[..., 1], np.roll(a[..., 2], -d, 1)])
-    y0 = int((0.15 + 0.7 * ((i * 37) % 17) / 17) * H); hh = 40 + (i * 13) % 60
-    a[y0:y0 + hh] = np.roll(a[y0:y0 + hh], 60 + (i * 29) % 80, 1) * 1.15
     return a * (0.9 + 0.2 * ((i % 2) == 0))
 
 def raw_shot(sh, t, i):
@@ -133,6 +139,14 @@ def raw_shot(sh, t, i):
         dx += amp * math.sin(t * 53); dy += amp * math.cos(t * 61)
     if "sink" in sh and t > sh["sink"]: dy -= 40 * ease_out((t - sh["sink"]) / 0.8)
     im = view(source(sh), z, fx, fy, dx, dy)
+    if "cracks" in sh:                                                   # marble cracks, only on the stone (bright pixels)
+        p = clamp((t - sh["cracks"][0]) / sh["cracks"][1]) if sh["cracks"][1] > 0.02 else 1.0
+        if p > 0:
+            if "crk" not in sh: sh["crk"] = M.Cracks(W, H, seed=5, origin=(0.47, 0.34))
+            dk, lt = sh["crk"].mask(p if sh["cracks"][1] > 0.02 else 1.0)
+            b = np.asarray(im, np.float32) / 255; stone = np.clip((b.mean(2) - 0.28) * 5, 0, 1)
+            b = b * (1 - 0.85 * (dk * stone)[..., None]) + (lt * stone)[..., None] * 0.22
+            im = Image.fromarray((np.clip(b, 0, 1) * 255).astype(np.uint8))
     if "blur_in" in sh and t - sh["t0"] < sh["blur_in"]:               # focus pull
         im = im.filter(ImageFilter.GaussianBlur(14 * (1 - ease_out((t - sh["t0"]) / sh["blur_in"]))))
     a = np.asarray(im, np.float32) / 255
@@ -140,6 +154,11 @@ def raw_shot(sh, t, i):
         k = ease_out((t - sh["freeze"]) / 0.45)
         l = (a @ np.array([.299, .587, .114], np.float32))[..., None]
         a = (a * (1 - k) + l * k) * (1 - 0.2 * k)
+    if "reveal" in sh:                                                   # emerges from darkness under a travelling light
+        p0, p1, dur = sh["reveal"]
+        a = a * M.spotlight(t - sh["t0"], W, H, path=(p0, p1), dur=dur, radius=0.5, floor=0.0)[..., None]
+    if "dark" in sh: a = a * sh["dark"]
+    if "dim" in sh: a = a * sh["dim"]
     return a * FLICK[i]
 
 def leak(a, t, t0, dur, color):
@@ -169,6 +188,10 @@ def shot_frame(sh, t, i):
         d = int(round(9 * (1 - (t - sh["chroma"]) / 0.3)))
         if d: a = np.dstack([np.roll(a[..., 0], d, 1), a[..., 1], np.roll(a[..., 2], -d, 1)])
     if "leak" in sh: a = leak(a, t, *sh["leak"])
+    for fx in sh.get("fx", []):
+        if fx == "embers": a = a + M.embers(t, W, H, area=(0.25, 0.7)) * 0.9
+        if fx == "fog": f = M.fog(t, W, H, density=0.42)[..., None]; a = a * (1 - f) + f * np.array([.42, .44, .48], np.float32)
+        if fx == "rain": r = M.rain(t, W, H)[..., None]; a = a + r * 0.32 * (1 - a)
     return a
 
 # ---------------- captions ----------------
@@ -178,11 +201,11 @@ G = [
  dict(lines=[[("have", 0), ("you", 1), ("won", 2)], [("every", 3), ("argument", 4, "k")]], end=1.13, instant=True, size=116),
  dict(lines=[[("in", 5), ("your", 6), ("head?", 7, "K")]], end=1.80, hard=True),
  dict(lines=[[("and", 8), ("missed", 9), ("every", 10), ("chance", 11)], [("you", 12), ("didn't", 13), ("take?", 14, "k")]], end=4.20),
- dict(lines=[[("that's", 15), ("the", 16)], [("overthinker.", 17, "k")]], y=BLACK_Y, size=124, end=6.55),
+ dict(lines=[[("that's", 15), ("the", 16)], [("overthinker.", 17, "k")]], y=880, size=118, end=6.55),
  dict(lines=[[("he", 19), ("waits", 20), ("for", 21), ("a", 22), ("certainty", 23)], [("that", 24), ("never", 25), ("comes,", 26, "k")]], end=9.10),
- dict(lines=[[("so", 27), ("one", 28), ("question", 29)], [("stops", 30), ("him.", 31, "k")]], y=BLACK_Y, size=124, end=11.60),
+ dict(lines=[[("so", 27), ("one", 28), ("question", 29)], [("stops", 30), ("him.", 31, "k")]], y=850, size=110, end=11.60),
  dict(lines=[[("are", 32), ("you", 33), ("sure?", 34, "k")]], end=13.07, hard=True),
- dict(lines=[[("that's", 35), ("his", 36), ("button.", 37, "k")]], y=BLACK_Y, size=124, end=14.83),
+ dict(lines=[[("that's", 35), ("his", 36), ("button.", 37, "k")]], y=850, size=118, end=14.83),
  dict(lines=[[("doubt.", 38, "K")]], end=15.95, hard=True),
  dict(lines=[[("the", 39), ("ring", 40, "k")], [("taught", 41), ("me", 42), ("the", 43), ("fix.", 44)]], end=17.96),
  dict(lines=[[("stop", 45), ("replaying.", 46, "k")]], end=18.94, hard=True),
@@ -192,7 +215,7 @@ G = [
  dict(lines=[[("are", 55), ("you", 56), ("the", 57)], [("overthinker?", 58, "k")]], y=BLACK_Y, size=146, end=24.70),
  dict(lines=[[("comment", 60)], [("yes", 61), ("or", 62), ("no.", 63, "k")]], y=BLACK_Y, size=124, end=27.45),
  dict(lines=[[("free", 64), ("2-minute", 65), ("quiz", 67)]], y=600, size=104, end=28.48),
- dict(lines=[[("in", 68), ("bio.", 69)]], y=600, size=92, pill=True, end=29.85, hard=True),
+ dict(lines=[[("in", 68), ("bio.", 69)]], y=600, size=92, pill=True, end=31.95, hard=True),
 ]
 for g in G:
     g["start"] = 0.0 if g.get("instant") else ws([w for l in g["lines"] for w in l][0][1]) - 0.07
@@ -261,7 +284,7 @@ def pill(a, g, t, fade):
     return paste(a, sub, (W - sub.shape[1]) / 2, yc + hh / 2 + 10, alpha=k)
 
 TYPES = ["the nice guy", "the overthinker", "the hothead", "the dreamer"]
-T0, T1 = 27.51, 29.85             # the four quiz results above the end card
+T0, T1 = 27.75, 31.95             # the four quiz results above the end card
 def type_list(a, t):
     """quiz card on black: the four results, two per line, one after another"""
     if not T0 <= t < T1: return a
@@ -307,9 +330,38 @@ SHADE = (VIG * LOWER)[..., None]
 rng = np.random.default_rng(7)
 GRAIN = [np.asarray(Image.fromarray(((rng.normal(0, 1, (H // 2, W // 2)) * 40) + 128).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)[..., None] * (3.4 / 255 / 40) - 128 * (3.4 / 255 / 40) for _ in range(10)]
 
+TICKS = []
+_tt = ws(27)
+while _tt < ws(34) + 0.05: TICKS.append(_tt); _tt += 0.5             # same times as the ticks in sound.py
+CLOCK_ON = [(9.17, 11.60, 1.0, (1.00, 1.05)), (13.07, 14.83, 1.0, (1.05, 1.09))]
+CLOCK_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "clock3d")
+_plates = {}
+def plate(name):
+    if name not in _plates: _plates[name] = np.asarray(Image.open(os.path.join(CLOCK_DIR, name + ".png")).convert("RGB"), np.float32) / 255
+    return _plates[name]
+def clock_layer(a, t):
+    """3D clock rendered in Blender (Cycles): ticks with the sound, stopped and dimmed after "sure?"."""
+    for c0, c1, op, (z0, z1) in CLOCK_ON:
+        if not c0 <= t < c1: continue
+        k = op * ease_out((t - c0) / 0.35) * (1 - ease_io((t - (c1 - 0.18)) / 0.18))
+        if c0 > 12: name = "s29_dim"
+        else:
+            n = sum(1 for x in TICKS if x <= t); name = f"s{23 + n}"
+            if n:
+                dt = t - TICKS[n - 1]
+                if dt < 1 / 30 + 1e-6: name += "_j1"
+                elif dt < 2 / 30 + 1e-6: name += "_j2"
+        p = plate(name)
+        z = z0 + (z1 - z0) * ease_io((t - c0) / (c1 - c0))           # slow lens push
+        im = Image.fromarray((p * 255).astype(np.uint8))
+        cw, ch = W / z, H / z; x0, y0 = (W - cw) / 2, (H - ch) * 0.42
+        im = im.transform((W, H), Image.EXTENT, (x0, y0, x0 + cw, y0 + ch), Image.BICUBIC)
+        a = np.asarray(im, np.float32) / 255 * k
+    return a
+
 def frame(t, i=0):
     sh = next((s for s in S if s["t0"] <= t < s["t1"]), None)
-    a = shot_frame(sh, t, i) * SHADE if sh is not None else np.zeros((H, W, 3), np.float32)
+    a = shot_frame(sh, t, i) * SHADE if sh is not None else clock_layer(np.zeros((H, W, 3), np.float32), t)
     a = captions(a, t)
     if sh is not None: a = a + GRAIN[i % len(GRAIN)]
     return (np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)
