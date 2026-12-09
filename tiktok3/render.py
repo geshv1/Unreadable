@@ -304,11 +304,25 @@ def type_list(a, t):
             x += adv + gap
     return a
 
+def scrim(a, g, t, fade):
+    """soft, feathered darkening behind a caption on a picture: no box, no outline"""
+    if "scr" not in g:
+        lay = layout(g); pad = 40 if len(g["lines"]) > 1 or len(g["lines"][0]) > 1 else 90
+        x0 = min(x + spr.shape[1] * 0.25 for _, spr, x, y in lay) - pad; x1 = max(x + spr.shape[1] * 0.75 for _, spr, x, y in lay) + pad
+        y0 = min(y + spr.shape[0] * 0.3 for _, spr, x, y in lay) - pad / 2; y1 = max(y + spr.shape[0] * 0.75 for _, spr, x, y in lay) + pad / 2
+        m = Image.new("L", (W // 4, H // 4), 0); ImageDraw.Draw(m).ellipse((x0 / 4, y0 / 4, x1 / 4, y1 / 4), fill=255)
+        m = m.filter(ImageFilter.GaussianBlur(22)).resize((W, H), Image.BICUBIC)
+        g["scr"] = np.asarray(m, np.float32)[..., None] / 255
+    big = any(len(w) > 2 and w[2] == "K" for l in g["lines"] for w in l)   # big red words on bright paint need more shade
+    k = ease_out((t - g["start"]) / 0.25) * fade * (0.92 if big else 0.72)
+    return a * (1 - g["scr"] * k)
+
 def captions(a, t):
     for g in G:
         if not (g["start"] <= t < g["end"]): continue
         fade = 1.0 if g.get("hard") else 1 - ease_io((t - (g["end"] - 0.16)) / 0.16)
         drift = 1 + 0.035 * clamp((t - g["start"]) / max(0.5, g["end"] - g["start"])) if g["black"] else 1.0
+        if not g["black"]: a = scrim(a, g, t, fade)
         if g.get("pill"): a = pill(a, g, t, fade)
         if g.get("rule"):                                                # thin red rule draws out under the CTA
             yb = g["y"] + 178
