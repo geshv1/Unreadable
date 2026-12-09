@@ -587,43 +587,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   </div>
 </section>
 
-<!-- 2 · The words: fades in when it scrolls into view -->
-<section class="hello" id="words">
-  <div class="wrap">
-    <h1>He who conquers others is strong; he who conquers himself is <span class="r">mighty.</span></h1>
-    <p class="by">Lao Tzu · Tao Te Ching</p>
-    <p class="lede">Fighter's psychology for a calm mind and quiet confidence.</p>
-  </div>
-</section>
-
-<!-- 3 · The idea -->
-<section class="idea" id="idea">
-  <div class="wrap">
-    <div class="eyebrow">The idea</div>
-    <h2>Learned in the ring. <span class="r">Used everywhere else.</span></h2>
-    <ol>
-      <li><span>01</span><div><h3>Read them</h3><p>See it before it works on you.</p></div></li>
-      <li><span>02</span><div><h3>Stay calm</h3><p>Don't give the reaction they came for.</p></div></li>
-      <li><span>03</span><div><h3>Back it up</h3><p>A built body keeps the mind steady.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 4 · The book: opens the book view on this page. No checkout here. -->
-<section id="shelf">
-  <div class="wrap">
-    <div class="eyebrow">The book</div>
-    <a class="card" href="./#book" data-umami-event="shelf-book">
-      <img src="cover.jpg" alt="How to Become Unreadable, the book cover" width="643" height="1040" loading="lazy">
-      <div>
-        <div class="kick">12 weeks · Mind · Body</div>
-        <div class="wordmark" aria-label="How to Become Unreadable"><small aria-hidden="true">HOW TO BECOME</small><span aria-hidden="true">UN<span class="o">READ</span>ABLE</span></div>
-        <p class="tl">Read them. Stay unreadable.</p>
-        <span class="go">See the book <i aria-hidden="true">→</i></span>
-      </div>
-    </a>
-  </div>
-</section>
 
 </div>
 
@@ -1321,7 +1284,7 @@ const RESULTS = {
 
 /* ===== One page, two views =====
    #bv: the book, shown as Home (./#top, ./#book, ./#offer, ./?type=..#you).
-   #home: the quiz page, shown as "The Quiz" (./, ./#quiz, ./#words, ./#idea, ./#shelf).
+   #home: the quiz page, shown as "The Quiz" (./, ./#quiz).
    Links to these addresses never leave the page: they switch the view and update the address bar.
    (TikTok's in-app browser refuses to open other pages, so staying on one page also keeps it working there.) */
 const BOOK_IDS = ["book", "you", "how", "body", "pages", "story", "offer", "faq", "bv"];
@@ -1349,7 +1312,7 @@ function go(url, push){
   const q = new URLSearchParams(url.search);
   if (push && url.href !== location.href) history.pushState({ v: 1 }, "", url.href);
   const page = PAGE_IDS.includes(id) ? id : null;
-  // Home is the book. Only the quiz page's own sections (#quiz, #words, #idea, #shelf) open The Quiz.
+  // Home is the book. Only the quiz page (#quiz) opens The Quiz.
   const target = id && id !== "top" ? document.getElementById(id) : null;
   // the bare link (geshv1.com, e.g. from the TikTok bio) opens The Quiz; Home (./#top) is the book
   const landing = !id && !RESULTS[q.get("type")];
