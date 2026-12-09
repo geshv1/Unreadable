@@ -49,3 +49,13 @@ sets `placed` and `placed_odds`.
 - No edge = no bet. Only one bet per match. Parlays only from value bets on different matches.
 - Be honest: past data found only a small, unproven edge in top leagues. Don't promise profit or use hype words.
 - Always show the minimum odds ("skip below") so the user can check Betano themselves.
+
+## TikTok video work (geshv1)
+
+- Final TikTok videos are **exactly 4:3 landscape, 1440x1080** (not 9:16). When the user sends a CapCut edit,
+  enhance it and deliver one upload-ready 1440x1080 file: H.264 High, yuv420p, same fps, AAC audio,
+  `+faststart`. Never stretch: scale to fit and fill the leftover space (blurred or black), keep captions inside.
+- Keep the user's voiceover untouched unless asked. Never change the user's words.
+- Artwork comes from `visual-library/` (catalogue + rights status); style rules in `visual-library/guides/`.
+- CTA facts (from the site, don't invent others): free 2-minute quiz "Who are you when no one's watching?"
+  at geshv1.com, with four results (Nice Guy, Overthinker, Hothead, Dreamer); the book is *How to Become Unreadable*.
