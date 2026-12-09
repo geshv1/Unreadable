@@ -155,5 +155,6 @@ window.I18N_PACK={lang:"it",t:{
 411:"C'è di più",412:"Vai più a fondo",
 413:"· ego, paura e il sangue freddo di un lottatore",
 414:"Come usarlo nel modo giusto",
-415:"La parte migliore?"
+415:"La parte migliore?",
+416:"Il quiz"
 }};

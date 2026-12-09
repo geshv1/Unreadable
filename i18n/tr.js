@@ -155,5 +155,6 @@ window.I18N_PACK={lang:"tr",t:{
 411:"Dahası var",412:"Daha derine in",
 413:"· ego, korku ve bir dövüşçünün soğukkanlılığı",
 414:"Doğru nasıl kullanılır",
-415:"En güzel yanı?"
+415:"En güzel yanı?",
+416:"Test"
 }};

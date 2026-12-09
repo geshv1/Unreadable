@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=17"></script>
+<script src="i18n.js?v=18"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -547,9 +547,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
     <a class="logo" href="./#top">GESHV<b>1</b></a>
     <nav class="nav" aria-label="Main">
-      <a class="home" href="./#top" data-view="home" data-umami-event="nav-home" aria-current="page">Home</a>
+      <a class="home" href="./#top" data-view="book" data-umami-event="nav-home" aria-current="page">Home</a>
       <a href="./#about" data-view="about" data-umami-event="nav-about">About</a>
-      <a href="./#book" data-view="book" data-umami-event="nav-book">The Book</a>
+      <a href="./#quiz" data-view="home" data-umami-event="nav-quiz">The Quiz</a>
       <a href="./#results" data-view="results" data-umami-event="nav-results">Results</a>
       <a href="./#contact" data-view="contact" data-umami-event="nav-contact">Contact</a>
     </nav>
@@ -559,7 +559,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <main>
 
 <!-- ===== WELCOME VIEW ===== -->
-<div class="view" id="home">
+<div class="view" id="home" hidden>
 
 <div id="top" aria-hidden="true"></div>
 
@@ -632,8 +632,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 </div>
 
 <!-- ===== BOOK VIEW: opens on this same page (./#book) ===== -->
-<div class="view" id="bv" hidden>
-<div class="backbar"><a href="./#shelf" id="bvBack">← Back</a></div>
+<div class="view" id="bv">
+<div class="backbar" hidden><a href="./#quiz" id="bvBack">← Back</a></div>
 <div class="qbar" id="qbar" hidden>
   <a href="#how"><span class="txt"></span><span class="go">See it ↓</span></a>
 </div>
@@ -1328,7 +1328,8 @@ const RESULTS = {
 
 
 /* ===== One page, two views =====
-   #home: welcome, quiz, idea, book card.  #bv: the book (opens at ./#book, ./#offer, ./?type=..#you).
+   #bv: the book, shown as Home (./, ./#top, ./#book, ./#offer, ./?type=..#you).
+   #home: the quiz page, shown as "The Quiz" (./#quiz, ./#words, ./#idea, ./#shelf).
    Links to these addresses never leave the page: they switch the view and update the address bar.
    (TikTok's in-app browser refuses to open other pages, so staying on one page also keeps it working there.) */
 const BOOK_IDS = ["book", "you", "how", "body", "pages", "story", "offer", "faq", "bv"];
@@ -1354,21 +1355,27 @@ function setView(name, navName){
 function go(url, push){
   const id = decodeURIComponent(url.hash.slice(1));
   const q = new URLSearchParams(url.search);
-  const book = BOOK_IDS.includes(id) || (!id && RESULTS[q.get("type")]);
   if (push && url.href !== location.href) history.pushState({ v: 1 }, "", url.href);
   const page = PAGE_IDS.includes(id) ? id : null;
+  // Home is the book. Only the quiz page's own sections (#quiz, #words, #idea, #shelf) open The Quiz.
+  const target = id && id !== "top" ? document.getElementById(id) : null;
+  const quizPage = !!(target && $("home").contains(target));
+  const book = !page && !quizPage;
   // a fresh quiz result (?type=..) is its own page that ends at "See the book / Retake the quiz";
   // ./#book (menu: The Book) always opens the book itself at "How to Become Unreadable"
   const resultOnly = book && id !== "book" && !!RESULTS[q.get("type")];
   setView(page || (book ? "book" : "home"), resultOnly ? null : undefined);
   bv.classList.toggle("resonly", resultOnly);
+  bv.querySelector(".backbar").hidden = !resultOnly;   // "← Back" only on a quiz result, back to the quiz
   if (book) showResult(id === "book" ? new URLSearchParams() : q, id === "book");
   if (id === "quiz" && window.resetQuiz) window.resetQuiz();
   const el = id && document.getElementById(id);
   const top = !el || page || resultOnly || id === "book" || id === "top" || (id === "you" && !$("you").hidden);
   requestAnimationFrame(() => { if (top) window.scrollTo(0, 0); else el.scrollIntoView(); });
-  if (book && window.track) track("book-view", { from: id || "result" });
-  if (book && window.gcCount) gcCount("book-open", "Book section opened");
+  // landing on Home isn't counted as opening the book; a link to it or a quiz result is
+  const opened = book && ((id && id !== "top") || resultOnly);
+  if (opened && window.track) track("book-view", { from: id || "result" });
+  if (opened && window.gcCount) gcCount("book-open", "Book section opened");
 }
 window.siteGo = go;
 // "There's more ↓" under the result: scroll down to the book box

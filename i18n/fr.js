@@ -155,5 +155,6 @@ window.I18N_PACK={lang:"fr",t:{
 411:"Il y a plus",412:"Aller plus loin",
 413:"· l'ego, la peur et le sang-froid d'un combattant",
 414:"Comment bien t'en servir",
-415:"Le meilleur ?"
+415:"Le meilleur ?",
+416:"Le quiz"
 }};

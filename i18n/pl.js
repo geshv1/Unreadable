@@ -155,5 +155,6 @@ window.I18N_PACK={lang:"pl",t:{
 411:"To nie wszystko",412:"Idź głębiej",
 413:"· ego, strach i opanowanie wojownika",
 414:"Jak dobrze to wykorzystać",
-415:"Najlepsze?"
+415:"Najlepsze?",
+416:"Quiz"
 }};

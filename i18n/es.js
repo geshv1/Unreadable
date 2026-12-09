@@ -155,5 +155,6 @@ window.I18N_PACK={lang:"es",t:{
 411:"Hay más",412:"Ir más a fondo",
 413:"· el ego, el miedo y la compostura de un luchador",
 414:"Cómo usarlo bien",
-415:"¿Lo mejor?"
+415:"¿Lo mejor?",
+416:"El test"
 }};

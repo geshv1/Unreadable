@@ -155,5 +155,6 @@ window.I18N_PACK={lang:"pt",t:{
 411:"Tem mais",412:"Ir mais fundo",
 413:"· ego, medo e a calma de um lutador",
 414:"Como usar do jeito certo",
-415:"A melhor parte?"
+415:"A melhor parte?",
+416:"O quiz"
 }};

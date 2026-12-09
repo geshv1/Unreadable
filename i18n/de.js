@@ -155,5 +155,6 @@ window.I18N_PACK={lang:"de",t:{
 411:"Da ist noch mehr",412:"Tiefer gehen",
 413:"· Ego, Angst und die Gelassenheit eines Kämpfers",
 414:"Wie du es richtig nutzt",
-415:"Das Beste?"
+415:"Das Beste?",
+416:"Das Quiz"
 }};
