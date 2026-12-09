@@ -1,0 +1,22 @@
+{
+  "_note": "cut = second at which the image is fully in (0.3s crossfade centred on it); cuts sit on word boundaries from transcript.json",
+  "segments": [
+    {"cut": 0.65,  "words": "A strong man is recognized by three things", "image": "01_wanderer"},
+    {"cut": 3.10,  "words": "and none of them are loud.", "image": "02_morningmist"},
+    {"cut": 5.27,  "words": "1. He reads people.", "image": "03_twomen"},
+    {"cut": 7.58,  "words": "He knows what they want before they ask.", "image": "04_moonrise"},
+    {"cut": 10.22, "words": "2. He doesn't react.", "image": "05_monk"},
+    {"cut": 12.55, "words": "They push, they poke,", "image": "06_snowstorm"},
+    {"cut": 14.21, "words": "they wait for him to snap.", "image": "07_ninthwave"},
+    {"cut": 15.89, "words": "He doesn't give it to them.", "image": "08_watzmann"},
+    {"cut": 17.75, "words": "3. His body backs up his mind.", "image": "09_bierstadt"},
+    {"cut": 20.62, "words": "Because calm means nothing if you can't stand behind it.", "image": "10_riesengebirge"},
+    {"cut": 24.21, "words": "Most men show everything.", "image": "11_burning"},
+    {"cut": 26.10, "words": "Every feeling, every weakness,", "image": "12_seaofice"},
+    {"cut": 28.40, "words": "every button you can press.", "image": "13_destruction"},
+    {"cut": 30.46, "words": "Don't be one of them.", "image": "14_abbey"},
+    {"cut": 31.87, "words": "Read them.", "image": "03_twomen"},
+    {"cut": 32.79, "words": "Stay calm.", "image": "05_monk"},
+    {"cut": 33.82, "words": "Back it up.", "image": "01_wanderer"}
+  ]
+}
