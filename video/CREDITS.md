@@ -59,7 +59,7 @@ The voiceover is the user's own file (`strongman.mp3`). It is used as supplied, 
 |---|---|---|
 | a strong man is recognized by three things | Michelangelo, *David* (1501–04), photo by Livioandronico2013 | Wikimedia Commons "Michelangelo's David 2015.jpg" · **CC BY-SA 4.0: credit required** |
 | he reads people… before they ask | Auguste Rodin, *The Thinker* (cast c. 1910) | The Met 191811 · CC0 |
-| they push, they poke, they wait for him to snap | *Laocoön and His Sons*, Vatican Museums, photo by Marie-Lan Nguyen | Wikimedia Commons · public domain |
+| they push, they poke, they wait for him to snap | Katsushika Hokusai, *Under the Wave off Kanagawa* ("The Great Wave"), c. 1830–32 | The Met 39799 · CC0 |
 | his body backs up his mind… stand behind it | Antonio Canova, *Perseus with the Head of Medusa* (1804–06) | The Met 204758 · CC0 |
 | most men show everything… every button you can press | Jean-Baptiste Carpeaux, *Ugolino and His Sons* (1865–67) | The Met 204812 · CC0 |
 | become unreadable | Caspar David Friedrich, *Wanderer above the Sea of Fog* (c. 1818) | Wikimedia Commons · public domain |
