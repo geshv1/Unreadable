@@ -1,0 +1,427 @@
+[
+{
+"word": "He's",
+"start": 0.0,
+"end": 0.42
+},
+{
+"word": "not",
+"start": 0.42,
+"end": 0.58
+},
+{
+"word": "lazy.",
+"start": 0.58,
+"end": 1.06
+},
+{
+"word": "He's",
+"start": 1.44,
+"end": 1.74
+},
+{
+"word": "careful.",
+"start": 1.74,
+"end": 2.08
+},
+{
+"word": "He",
+"start": 2.78,
+"end": 2.88
+},
+{
+"word": "checks",
+"start": 2.88,
+"end": 3.14
+},
+{
+"word": "the",
+"start": 3.14,
+"end": 3.36
+},
+{
+"word": "plan",
+"start": 3.36,
+"end": 3.62
+},
+{
+"word": "one",
+"start": 3.62,
+"end": 3.9
+},
+{
+"word": "more",
+"start": 3.9,
+"end": 4.12
+},
+{
+"word": "time,",
+"start": 4.12,
+"end": 4.54
+},
+{
+"word": "then",
+"start": 4.72,
+"end": 5.0
+},
+{
+"word": "once",
+"start": 5.0,
+"end": 5.28
+},
+{
+"word": "more.",
+"start": 5.28,
+"end": 5.72
+},
+{
+"word": "And",
+"start": 6.26,
+"end": 6.44
+},
+{
+"word": "while",
+"start": 6.44,
+"end": 6.58
+},
+{
+"word": "he's",
+"start": 6.58,
+"end": 6.86
+},
+{
+"word": "still",
+"start": 6.86,
+"end": 7.06
+},
+{
+"word": "deciding,",
+"start": 7.06,
+"end": 7.64
+},
+{
+"word": "someone",
+"start": 7.92,
+"end": 8.14
+},
+{
+"word": "else",
+"start": 8.14,
+"end": 8.4
+},
+{
+"word": "has",
+"start": 8.4,
+"end": 8.62
+},
+{
+"word": "already",
+"start": 8.62,
+"end": 9.04
+},
+{
+"word": "moved.",
+"start": 9.04,
+"end": 9.54
+},
+{
+"word": "That's",
+"start": 10.24,
+"end": 10.56
+},
+{
+"word": "what",
+"start": 10.56,
+"end": 10.66
+},
+{
+"word": "it",
+"start": 10.66,
+"end": 10.82
+},
+{
+"word": "costs",
+"start": 10.82,
+"end": 11.06
+},
+{
+"word": "him.",
+"start": 11.06,
+"end": 11.42
+},
+{
+"word": "Not",
+"start": 11.72,
+"end": 12.0
+},
+{
+"word": "effort,",
+"start": 12.0,
+"end": 12.44
+},
+{
+"word": "timing.",
+"start": 12.88,
+"end": 13.14
+},
+{
+"word": "The",
+"start": 13.96,
+"end": 14.12
+},
+{
+"word": "chance",
+"start": 14.12,
+"end": 14.42
+},
+{
+"word": "never",
+"start": 14.42,
+"end": 14.78
+},
+{
+"word": "leaves",
+"start": 14.78,
+"end": 15.16
+},
+{
+"word": "loudly.",
+"start": 15.16,
+"end": 15.6
+},
+{
+"word": "It",
+"start": 15.86,
+"end": 16.08
+},
+{
+"word": "just",
+"start": 16.08,
+"end": 16.26
+},
+{
+"word": "stops",
+"start": 16.26,
+"end": 16.58
+},
+{
+"word": "waiting.",
+"start": 16.58,
+"end": 17.0
+},
+{
+"word": "I",
+"start": 17.82,
+"end": 17.96
+},
+{
+"word": "know",
+"start": 17.96,
+"end": 18.16
+},
+{
+"word": "him",
+"start": 18.16,
+"end": 18.34
+},
+{
+"word": "well.",
+"start": 18.34,
+"end": 18.64
+},
+{
+"word": "Every",
+"start": 19.0,
+"end": 19.26
+},
+{
+"word": "time",
+"start": 19.26,
+"end": 19.56
+},
+{
+"word": "I",
+"start": 19.56,
+"end": 19.72
+},
+{
+"word": "got",
+"start": 19.72,
+"end": 19.9
+},
+{
+"word": "serious",
+"start": 19.9,
+"end": 20.32
+},
+{
+"word": "about",
+"start": 20.32,
+"end": 20.7
+},
+{
+"word": "something,",
+"start": 20.7,
+"end": 21.18
+},
+{
+"word": "I",
+"start": 21.28,
+"end": 21.44
+},
+{
+"word": "missed",
+"start": 21.44,
+"end": 21.66
+},
+{
+"word": "my",
+"start": 21.66,
+"end": 21.9
+},
+{
+"word": "moment",
+"start": 21.9,
+"end": 22.24
+},
+{
+"word": "exactly",
+"start": 22.24,
+"end": 22.84
+},
+{
+"word": "like",
+"start": 22.84,
+"end": 23.1
+},
+{
+"word": "that.",
+"start": 23.1,
+"end": 23.46
+},
+{
+"word": "How",
+"start": 24.08,
+"end": 24.2
+},
+{
+"word": "to",
+"start": 24.2,
+"end": 24.38
+},
+{
+"word": "stop",
+"start": 24.38,
+"end": 24.72
+},
+{
+"word": "is",
+"start": 24.72,
+"end": 24.92
+},
+{
+"word": "in",
+"start": 24.92,
+"end": 25.08
+},
+{
+"word": "the",
+"start": 25.08,
+"end": 25.22
+},
+{
+"word": "book.",
+"start": 25.22,
+"end": 25.46
+},
+{
+"word": "How",
+"start": 25.86,
+"end": 26.0
+},
+{
+"word": "to",
+"start": 26.0,
+"end": 26.14
+},
+{
+"word": "become",
+"start": 26.14,
+"end": 26.48
+},
+{
+"word": "unreadable.",
+"start": 26.48,
+"end": 27.08
+},
+{
+"word": "Not",
+"start": 27.08,
+"end": 27.88
+},
+{
+"word": "sure",
+"start": 27.88,
+"end": 28.18
+},
+{
+"word": "if",
+"start": 28.18,
+"end": 28.38
+},
+{
+"word": "you're",
+"start": 28.38,
+"end": 28.6
+},
+{
+"word": "him.",
+"start": 28.6,
+"end": 28.78
+},
+{
+"word": "The",
+"start": 29.12,
+"end": 29.18
+},
+{
+"word": "free",
+"start": 29.18,
+"end": 29.38
+},
+{
+"word": "2",
+"start": 29.38,
+"end": 29.58
+},
+{
+"word": "minute",
+"start": 29.58,
+"end": 29.78
+},
+{
+"word": "quiz",
+"start": 29.78,
+"end": 30.16
+},
+{
+"word": "is",
+"start": 30.16,
+"end": 30.46
+},
+{
+"word": "in",
+"start": 30.46,
+"end": 30.58
+},
+{
+"word": "my",
+"start": 30.58,
+"end": 30.78
+},
+{
+"word": "bio.",
+"start": 30.78,
+"end": 31.12
+}
+]
