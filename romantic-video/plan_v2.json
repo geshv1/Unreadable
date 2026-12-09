@@ -1,0 +1,207 @@
+{
+ "_note": "v2 edit: ~55% paintings, rule headlines on black. t = start second (cut on word boundaries from transcript.json). in = transition into this segment: [type, seconds], type cut|fade. motion: z0->z1 zoom toward focus point fx,fy (0-1 of the frame), ease linear|out|inout.",
+ "end": 35.0,
+ "fade_out_end": 0.4,
+ "segments": [
+  {
+   "t": 0.0,
+   "img": null,
+   "words": "A strong"
+  },
+  {
+   "t": 0.85,
+   "img": "01_wanderer",
+   "in": [
+    "fade",
+    0.6
+   ],
+   "z0": 1.0,
+   "z1": 1.1,
+   "fx": 0.5,
+   "fy": 0.28,
+   "ease": "inout",
+   "words": "man is recognized by three things"
+  },
+  {
+   "t": 3.15,
+   "img": null,
+   "in": [
+    "fade",
+    0.4
+   ],
+   "words": "and none of them are loud. 1. He reads people."
+  },
+  {
+   "t": 7.58,
+   "img": "03_twomen",
+   "in": [
+    "fade",
+    0.4
+   ],
+   "z0": 1.0,
+   "z1": 1.1,
+   "fx": 0.3,
+   "fy": 0.4,
+   "ease": "inout",
+   "words": "He knows what they want before they ask."
+  },
+  {
+   "t": 10.22,
+   "img": null,
+   "in": [
+    "fade",
+    0.3
+   ],
+   "words": "2. He doesn't react."
+  },
+  {
+   "t": 12.7,
+   "img": "06_snowstorm",
+   "in": [
+    "cut",
+    0
+   ],
+   "z0": 1.05,
+   "z1": 1.16,
+   "fx": 0.45,
+   "fy": 0.5,
+   "ease": "out",
+   "words": "They push, they poke,",
+   "sat": 0.85,
+   "contrast": 1.15
+  },
+  {
+   "t": 14.21,
+   "img": "07_ninthwave",
+   "in": [
+    "cut",
+    0
+   ],
+   "z0": 1.04,
+   "z1": 1.18,
+   "fx": 0.3,
+   "fy": 0.78,
+   "ease": "out",
+   "words": "they wait for him to snap.",
+   "sat": 0.9,
+   "contrast": 1.15
+  },
+  {
+   "t": 15.89,
+   "img": "05_monk",
+   "in": [
+    "cut",
+    0
+   ],
+   "z0": 1.0,
+   "z1": 1.0,
+   "fx": 0.5,
+   "fy": 0.5,
+   "ease": "linear",
+   "words": "He doesn't give it to them."
+  },
+  {
+   "t": 17.75,
+   "img": null,
+   "in": [
+    "fade",
+    0.5
+   ],
+   "words": "3. His body backs up his mind. Because"
+  },
+  {
+   "t": 21.1,
+   "img": "10_riesengebirge",
+   "in": [
+    "fade",
+    0.5
+   ],
+   "z0": 1.0,
+   "z1": 1.1,
+   "fx": 0.46,
+   "fy": 0.32,
+   "ease": "inout",
+   "words": "calm means nothing if you can't stand behind it."
+  },
+  {
+   "t": 24.21,
+   "img": null,
+   "in": [
+    "fade",
+    0.3
+   ],
+   "words": "Most men show everything."
+  },
+  {
+   "t": 26.1,
+   "img": "11_burning",
+   "in": [
+    "cut",
+    0
+   ],
+   "z0": 1.03,
+   "z1": 1.12,
+   "fx": 0.22,
+   "fy": 0.45,
+   "ease": "out",
+   "words": "Every feeling,",
+   "sat": 1.4,
+   "contrast": 1.15
+  },
+  {
+   "t": 27.3,
+   "img": "12_seaofice",
+   "in": [
+    "cut",
+    0
+   ],
+   "z0": 1.04,
+   "z1": 1.13,
+   "fx": 0.52,
+   "fy": 0.4,
+   "ease": "out",
+   "words": "every weakness,",
+   "sat": 0.8,
+   "contrast": 1.12
+  },
+  {
+   "t": 28.4,
+   "img": "13_destruction",
+   "in": [
+    "cut",
+    0
+   ],
+   "z0": 1.03,
+   "z1": 1.16,
+   "fx": 0.8,
+   "fy": 0.3,
+   "ease": "out",
+   "words": "every button you can press.",
+   "sat": 0.9,
+   "contrast": 1.12
+  },
+  {
+   "t": 30.46,
+   "img": null,
+   "in": [
+    "cut",
+    0
+   ],
+   "words": "Don't be one of them. Read them. Stay calm."
+  },
+  {
+   "t": 33.82,
+   "img": "01_wanderer",
+   "in": [
+    "cut",
+    0
+   ],
+   "z0": 1.12,
+   "z1": 1.0,
+   "fx": 0.5,
+   "fy": 0.28,
+   "ease": "out",
+   "words": "Back it up."
+  }
+ ]
+}

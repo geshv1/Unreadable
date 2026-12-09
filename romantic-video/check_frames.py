@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 W, H = 1398, 1080
+FINAL = os.environ.get("FINAL", "final.mp4")
 os.makedirs("checks", exist_ok=True)
 
 def frame(path, t, gray=True):
@@ -24,7 +25,7 @@ def lum(v):  # sRGB 8-bit -> relative luminance
 
 ok_all = True
 for t in map(float, sys.argv[1:]):
-    src, fin = frame("source.mov", t), frame("final.mp4", t)
+    src, fin = frame("source.mov", t), frame(FINAL, t)
     glyph = src > 200
     if not glyph.any():
         print(f"t={t:5.2f}: no caption on screen"); continue
@@ -40,5 +41,5 @@ for t in map(float, sys.argv[1:]):
     ok_all &= ok
     print(f"t={t:5.2f}: glyph luma p5={g:.0f}  bg behind text p95={bg95:.0f}  contrast {ratio:4.1f}:1  "
           f"bbox x{xs.min()}-{xs.max()} y{ys.min()}-{ys.max()}  {'PASS' if ok else 'FAIL'}")
-    Image.fromarray(frame("final.mp4", t, gray=False)).save(f"checks/frame_{t:05.2f}.png")
+    Image.fromarray(frame(FINAL, t, gray=False)).save(f"checks/frame_{t:05.2f}.png")
 print("ALL PASS" if ok_all else "SOME FAIL")
