@@ -44,3 +44,24 @@ The cut-outs were made with rembg's IS-Net model (`isnet-general-use`, open sour
 ## Voice
 
 The voiceover is the user's own file (`strongman.mp3`). It is used as supplied, with no added music.
+
+---
+
+# `geshv1-unreadable-capcut-art.mp4` (the user's CapCut edit + artwork)
+
+1398×1080, 24 fps, 38.6 s. The captions are the user's own CapCut export, used as a text layer. Font, positions and timing are untouched.
+
+- **Highlights:** eight words are swapped to Instrument Serif Italic in the site's red (#c4323f): loud, reads, react, snap, body, stand, everything, calm.
+- **Ending:** the CapCut export stopped at 35.0 s, before the last line. "become *unreadable*" was added from the original voiceover. "become" is built from the edit's own letters.
+- **Backgrounds:** each one fades in and out through black and runs on the line it illustrates. Black stays on the lines about restraint (none of them are loud · he doesn't react · he doesn't give it to them · don't be one of them / read them / stay calm / back it up).
+
+| Line | Work | Source · licence |
+|---|---|---|
+| a strong man is recognized by three things | Michelangelo, *David* (1501–04), photo by Livioandronico2013 | Wikimedia Commons "Michelangelo's David 2015.jpg" · **CC BY-SA 4.0: credit required** |
+| he reads people… before they ask | Auguste Rodin, *The Thinker* (cast c. 1910) | The Met 191811 · CC0 |
+| they push, they poke, they wait for him to snap | *Laocoön and His Sons*, Vatican Museums, photo by Marie-Lan Nguyen | Wikimedia Commons · public domain |
+| his body backs up his mind… stand behind it | Antonio Canova, *Perseus with the Head of Medusa* (1804–06) | The Met 204758 · CC0 |
+| most men show everything… every button you can press | Jean-Baptiste Carpeaux, *Ugolino and His Sons* (1865–67) | The Met 204812 · CC0 |
+| become unreadable | Caspar David Friedrich, *Wanderer above the Sea of Fog* (c. 1818) | Wikimedia Commons · public domain |
+
+**David credit line, required wherever the video is posted:** *"David" photo: Livioandronico2013, CC BY-SA 4.0.*
