@@ -1,0 +1,84 @@
+{
+ "guilt_bound": {
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/57163290-ad02-5071-a5d6-5eaddc5cd680.jpeg",
+  "source": "Wikimedia Commons",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title not verified (The image shows a painting of a group of people in a dark room, with a man kneeling on the)"
+ },
+ "guilt_folds": {
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/d3135ac2-e606-5835-83de-03bf9a525214.jpeg",
+  "source": "Rijksmuseum",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title not verified (The image shows a black and white drawing of a man kneeling on the ground with his head in)"
+ },
+ "over_stairs": {
+  "title": "Carceri d'invenzione (plate; number unverified)",
+  "artist": "Giovanni Battista Piranesi",
+  "year": 1761,
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/1dc6f0fb-0fbe-5560-93c3-ca0fc479ed28.jpeg",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "rights": "verified: CC0 (per PD12M metadata)"
+ },
+ "over_doubt": {
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/e7662f02-8a12-53d3-8f3d-3795f7b7a51e.jpeg",
+  "source": "Wikimedia Commons",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "note": "PD12M dataset; artist/title not verified (The image shows a painting of a man with his head in his hands, set against a dark backgro)"
+ },
+ "over_sure": {
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/0656656f-888e-5489-8d17-495aa98c68e1.jpeg",
+  "source": "Wikimedia Commons",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title not verified (The image shows a painting of a man with a hat on his head, holding a brush in one hand an)"
+ },
+ "hot_volcano": {
+  "title": "Eruption of Vesuvius",
+  "artist": "Johan Christian Dahl",
+  "year": 1826,
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/ad5bc797-9863-57cb-89d7-38a3eb869a0f.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)"
+ },
+ "hot_fight": {
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/e019b8d8-7717-52b0-a638-4857ea3d753d.jpeg",
+  "source": "Wikimedia Commons",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "note": "PD12M dataset; artist/title not verified (The image shows a statue of two men fighting in front of a building, with a wall in the ba)"
+ },
+ "dream_moon": {
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/6d1f7c48-15a1-57ca-ac11-5525693c5d60.jpeg",
+  "source": "Wikimedia Commons",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title not verified (The image shows a painting of a boat in the ocean at night, illuminated by the moonlight a)"
+ },
+ "dream_hype": {
+  "title": "Heroic Landscape with Rainbow",
+  "artist": "Joseph Anton Koch",
+  "year": 1815,
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/594bf72d-3211-5ac7-bc92-1a788ede4276.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)"
+ },
+ "dream_wave": {
+  "title": "The Ninth Wave",
+  "artist": "Ivan Aivazovsky",
+  "year": 1850,
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/6b09eb99-f691-57fb-8636-99240a3ade05.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)"
+ },
+ "crowd_bull": {
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/b9c37263-ae06-50b8-a791-4b8eb6b09bbb.jpeg",
+  "source": "Wikimedia Commons",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "note": "PD12M dataset; artist/title not verified (The image shows a painting of a bullfight in a bullring, with people and horses in the for)"
+ },
+ "end_wanderer": {
+  "title": "The Wanderer Above the Sea of Fog",
+  "artist": "Caspar David Friedrich",
+  "year": 1818,
+  "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/10c3c83c-be29-565b-9dca-e84cc3abfbc1.jpeg",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)"
+ }
+}
