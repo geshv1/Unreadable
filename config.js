@@ -6,8 +6,9 @@
 window.GUMROAD_URL = "";
 
 // Checkout link: every "Get the book" button goes here (used while GUMROAD_URL is empty).
-// Payhip product page for Unreadable.
-window.BUY_URL = "https://payhip.com/b/fPu7S";
+// Payhip direct checkout for Unreadable (skips the Payhip product page).
+// Product page instead: "https://payhip.com/b/fPu7S"
+window.BUY_URL = "https://payhip.com/buy?link=fPu7S";
 
 // Someone tapped "Get the book" inside TikTok/Instagram, then used the app's ••• → "Open in browser":
 // the address carries ?buy=1, so in the real browser send them straight to the Payhip product page.

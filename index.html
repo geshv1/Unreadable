@@ -1103,7 +1103,7 @@ $("back").addEventListener("click", () => {
 const $ = id => document.getElementById(id);
 /* Settings (checkout link, analytics, email list) are in config.js */
 const GUMROAD_URL = window.GUMROAD_URL || "";
-// Every buy button opens the Payhip product page (BUY_URL in config.js), so people see the offer before paying
+// Every buy button opens Payhip checkout (BUY_URL in config.js)
 const BUY_URL = GUMROAD_URL
   ? GUMROAD_URL + (GUMROAD_URL.includes("?") ? "&" : "?") + "wanted=true"   // open straight on the payment step
   : (window.BUY_URL || "");
