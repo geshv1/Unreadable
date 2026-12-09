@@ -56,5 +56,17 @@
   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/f7f245cb-f58b-54e0-970a-f823c4dd2132.jpeg",
   "license": "https://creativecommons.org/publicdomain/mark/1.0/",
   "note": "PD12M dataset; artist/title as identified visually, not verified: The image shows a black and white drawing of a man walking across a field, with another person in the background. At the"
+ },
+ "hook_stare.jpg": {
+  "identified_as": "Portrait of a young man in a dark coat (early 19th-century oil); artist not verified",
+  "source": "Wikimedia Commons via PD12M",
+  "license": "Public Domain Mark 1.0",
+  "note": "replaces hook_medusa (user: too scary)"
+ },
+ "head_candle.jpg": {
+  "identified_as": "Georges de La Tour, The Repentant Magdalene (likely the 'Fabius' Magdalene, National Gallery of Art); identification not fully verified",
+  "source": "Wikimedia Commons via PD12M",
+  "license": "Public Domain Mark 1.0",
+  "note": "replaces head_snakes (user: too scary)"
  }
 }

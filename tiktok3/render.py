@@ -29,11 +29,11 @@ def ease_in(u): return clamp(u) ** 2.2
 # ---------------- shots (paintings). Anything not covered is black. ----------------
 # inn: ("cut", flash) | ("fade", secs) | ("dissolve", secs)   out: ("cut",) | ("fade", secs)
 S = [
- # HOOK, frame 0: Caravaggio's Medusa, extreme close on the scream; snaps out. The question is already on screen.
- dict(img="hook_medusa", box=(.10, .18, .90, .78), t0=0.0, t1=1.13, z=(2.05, 1.22), f=((.50, .60), (.50, .56)), ease="out",
+ # HOOK, frame 0: a young man's direct stare (19th-c. portrait), extreme close on the eyes; snaps out. The question is already on screen.
+ dict(img="hook_stare", box=(0, .10, 1, .70), t0=0.0, t1=1.13, z=(2.05, 1.18), f=((.50, .40), (.50, .45)), ease="out",
       inn=("cut", "r"), shake=0.0, chroma=0.0, snap=True),
- # "in your head?" — Rubens: the thoughts as snakes growing out of the head; the replay stutter on "head?"
- dict(img="head_snakes", box=(0, 0, 1, 1), t0=1.13, t1=1.82, z=(1.30, 1.75), f=((.58, .36), (.60, .34)), ease="out",
+ # "in your head?" — La Tour: a woman lost in thought by a candle; the replay stutter on "head?"
+ dict(img="head_candle", box=(.22, 0, 1, .50), t0=1.13, t1=1.82, z=(1.02, 1.32), f=((.56, .48), (.66, .42)), ease="out",
       inn=("cut", "w"), stutter=(1.55, 0.22), chroma=1.55),
  # "and missed every chance you didn't take?" — a ship burning in the night: the chances, gone; embers rise
  dict(img="missed_fire", box=(0, 0, 1, 1), t0=1.82, t1=4.30, z=(1.30, 1.12), f=((.42, .56), (.44, .56)), ease="out",

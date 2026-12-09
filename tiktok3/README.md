@@ -11,7 +11,7 @@
   - A soft shadow, plus a feathered shade behind captions on paintings. No outline boxes.
   - Sentence case, at most two lines.
   - Words reveal with the voice: a fade with a small settle, and key words zoom in.
-- **Hook:** Caravaggio's *Medusa*, extreme close on the scream, then a snap out.
+- **Hook:** a young man staring straight at the viewer, extreme close on the eyes, then a snap out.
   - "Have you won" is on screen from frame 0 at a large size. "every / argument" reveals word by word, with "argument" in red.
 - **End:** "Comment / YES or NO?" in large type, with a thin red rule drawing out underneath.
   - Then the quiz line, then the end card: the cracked statue dimly lit, the four quiz results, the "in bio." pill and geshv1.com.
@@ -20,8 +20,8 @@
 ## Shots and motion (each tied to the words)
 | Time | Words | Picture | Motion |
 |---|---|---|---|
-| 0–1.1 | Have you won every argument | Caravaggio, *Medusa* | snap zoom, red flash, bass hit |
-| 1.1–1.8 | in your head? | Rubens, *Head of Medusa* (snakes from the head) | push in, replay stutter |
+| 0–1.1 | Have you won every argument | young man staring at the viewer (19th-c. portrait) | snap zoom, flash, bass hit |
+| 1.1–1.8 | in your head? | La Tour, woman lost in thought by a candle | push in, replay stutter |
 | 1.8–4.3 | and missed every chance… | ship burning at night | rising embers |
 | 4.5–6.6 | That's the overthinker. | Roman marble head (photo, CC0) | emerges under a travelling light; cracks spread on "overthinker." (stone-crack sound) |
 | 6.6–9.2 | He waits for a certainty… | Caravaggio, *St Francis in Meditation* | thin drifting fog |
