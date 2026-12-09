@@ -127,21 +127,32 @@ for r in rows:
 <figcaption><b>{html.escape(r['title'])}</b><span>{html.escape(r['artist'])} · {r['year'] or '?'}</span>
 <em>{html.escape(r['themes'])}</em><small class="{badge}">{'Hi-res ' + r['resolution'] if r['hires'] else 'Preview 750px'} · {html.escape(r['rights_status'].split(' (')[0])}</small></figcaption></figure>''')
 page = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GESHV1 Visual Library</title><style>
+<title>GESHV1 Visual Library</title>
+<meta name="claude:search" content="A searchable gallery of historical paintings, engravings and classical sculpture for short videos about discipline and calm. Filter by category chips, a shortlist toggle or a search box; each card shows title, artist, year, themes, resolution and rights status. Dark museum-catalogue look with serif type.">
+<style>
+/* VOICE: quiet, museum-serious
+   IDEA: a printed museum collection catalogue at night
+   PICTURE: the artworks themselves, in a dense grid
+   COLOUR and TYPE: near-black, aged ivory, bronze accent, muted crimson for warnings; Georgia serif
+   LAYOUT: header with search and chips, then an auto-fill grid that stacks to one or two columns on phones */
+:root{{color-scheme:dark}}
 :root{{--bg:#0a0a0a;--ink:#ede6d6;--mut:#8d867a;--line:#2b2b2b;--bronze:#8c6b3f;--crimson:#8e1b1b}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif}}
 header{{padding:28px 18px 10px;max-width:1300px;margin:auto}}h1{{font-weight:400;letter-spacing:.04em;margin:0 0 4px;font-size:28px}}
 p.sub{{color:var(--mut);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:13px}}
-.bar{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}input{{flex:1 1 240px;background:#141414;border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:6px;font:inherit}}
-button{{background:#141414;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font:12px system-ui,sans-serif;cursor:pointer}}
-button.on{{color:var(--ink);border-color:var(--bronze)}}main{{max-width:1300px;margin:auto;padding:10px 18px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}}
+.bar{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}input{{flex:1 1 240px;background:#141414;border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:6px;font:16px Georgia,serif}}
+button{{background:#141414;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 13px;min-height:44px;font:13px system-ui,sans-serif;cursor:pointer}}
+button:focus-visible,input:focus-visible{{outline:2px solid var(--bronze);outline-offset:2px}}
+*{{min-width:0}}body{{overflow-x:clip}}
+button.on{{color:var(--ink);border-color:var(--bronze)}}main{{max-width:1300px;margin:auto;padding:10px 18px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:18px}}
 .card{{margin:0;background:#111;border:1px solid var(--line);border-radius:8px;overflow:hidden}}.card img{{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:brightness(.92)}}
 figcaption{{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}}figcaption span{{color:var(--mut);font:12px system-ui,sans-serif}}
 figcaption em{{color:#b9b0a1;font-size:13px}}small{{font:11px system-ui,sans-serif;color:var(--bronze)}}small.lo{{color:#b04a4a}}
+@media(max-width:600px){{.chips{{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}.chips button{{flex:none}}}}
 .count{{color:var(--mut);font:12px system-ui,sans-serif;margin-left:6px}}</style></head><body>
 <header><h1>GESHV1 · Visual Library</h1><p class="sub">Historical art for videos about self-mastery. Tap an image for its source file. Bronze = verified hi-res; red = 750px preview, rights unverified.</p>
 <div class="bar"><input id="q" placeholder="Search: storm, solitude, skull, Friedrich, courage…"><button id="short">★ Shortlist</button><span class="count" id="n"></span></div>
-<div class="bar" style="margin-top:8px"><button data-c="" class="on">All</button>{cats_html}</div></header>
+<div class="bar chips" style="margin-top:8px"><button data-c="" class="on">All</button>{cats_html}</div></header>
 <main id="g">{''.join(cards)}</main><script>
 let c="",s=false;const q=document.getElementById("q"),n=document.getElementById("n"),cards=[...document.querySelectorAll(".card")];
 function f(){{const t=q.value.toLowerCase().trim();let k=0;cards.forEach(e=>{{const ok=(!c||e.dataset.c===c)&&(!s||e.dataset.short==="1")&&(!t||e.dataset.s.includes(t));e.style.display=ok?"":"none";k+=ok}});n.textContent=k+" works"}}
