@@ -13,13 +13,14 @@ import motion as M
 Image.MAX_IMAGE_PIXELS = None
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 W, H, FPS, DUR = 1440, 1080, 30, 32.0
-IVORY, CRIMSON, PILL = (243, 238, 227), (222, 58, 50), (150, 30, 30)
-FONT = "fonts/Fraunces.ttf"
+IVORY, CRIMSON, PILL = (232, 221, 201), (183, 71, 50), (122, 38, 28)      # #E8DDC9 warm ivory, #B74732 deep muted red
+FONT = "fonts/Fraunces.ttf"                       # 3D/legacy only
+CAP_FONT = "fonts/PlayfairDisplay-var.ttf"       # captions: Playfair Display Bold (OFL)
 VW = json.load(open("vo_words.json"))
 def ws(i): return VW[i]["start"]
 
 def font(size):
-    f = ImageFont.truetype(FONT, size); f.set_variation_by_axes([144, 900, 0, 1]); return f
+    f = ImageFont.truetype(CAP_FONT, size); f.set_variation_by_name("Bold"); return f
 def clamp(u): return min(max(u, 0.0), 1.0)
 def ease_io(u): return 0.5 - 0.5 * math.cos(math.pi * clamp(u))
 def ease_out(u): return 1 - (1 - clamp(u)) ** 3
@@ -29,7 +30,7 @@ def ease_in(u): return clamp(u) ** 2.2
 # inn: ("cut", flash) | ("fade", secs) | ("dissolve", secs)   out: ("cut",) | ("fade", secs)
 S = [
  # HOOK, frame 0: Caravaggio's Medusa, extreme close on the scream; snaps out. The question is already on screen.
- dict(img="hook_medusa", box=(.10, .18, .90, .78), t0=0.0, t1=1.13, z=(2.05, 1.22), f=((.50, .47), (.50, .47)), ease="out",
+ dict(img="hook_medusa", box=(.10, .18, .90, .78), t0=0.0, t1=1.13, z=(2.05, 1.22), f=((.50, .60), (.50, .56)), ease="out",
       inn=("cut", "r"), shake=0.0, chroma=0.0, snap=True),
  # "in your head?" — Rubens: the thoughts as snakes growing out of the head; the replay stutter on "head?"
  dict(img="head_snakes", box=(0, 0, 1, 1), t0=1.13, t1=1.82, z=(1.30, 1.75), f=((.58, .36), (.60, .34)), ease="out",
@@ -198,8 +199,8 @@ def shot_frame(sh, t, i):
 # word = (text, voice index, style); style k = crimson, K = big crimson.  y: block centre.  end: when the group leaves
 BLACK_Y, PIC_Y = 560, 800
 G = [
- dict(lines=[[("have", 0), ("you", 1), ("won", 2)], [("every", 3), ("argument", 4, "k")]], end=1.13, instant=True, size=116),
- dict(lines=[[("in", 5), ("your", 6), ("head?", 7, "K")]], end=1.80, hard=True),
+ dict(lines=[[("Have", 0), ("you", 1), ("won", 2)], [("every", 3), ("argument", 4, "k", 176)]], end=1.13, instant_n=3, size=132, y=870),
+ dict(lines=[[("in", 5), ("your", 6), ("head?", 7, "K")]], end=1.80, hard=True, size=132, y=880),
  dict(lines=[[("and", 8), ("missed", 9), ("every", 10), ("chance", 11)], [("you", 12), ("didn't", 13), ("take?", 14, "k")]], end=4.20),
  dict(lines=[[("that's", 15), ("the", 16)], [("overthinker.", 17, "k")]], y=880, size=118, end=6.55),
  dict(lines=[[("he", 19), ("waits", 20), ("for", 21), ("a", 22), ("certainty", 23)], [("that", 24), ("never", 25), ("comes,", 26, "k")]], end=9.10),
@@ -213,10 +214,13 @@ G = [
  dict(lines=[[("don't", 48), ("wait", 49), ("to", 50), ("be", 51), ("sure.", 52)]], end=22.05),
  dict(lines=[[("move", 53, "K"), ("anyway.", 54)]], end=22.90),
  dict(lines=[[("are", 55), ("you", 56), ("the", 57)], [("overthinker?", 58, "k")]], y=BLACK_Y, size=146, end=24.70),
- dict(lines=[[("comment", 60)], [("yes", 61), ("or", 62), ("no.", 63, "k")]], y=BLACK_Y, size=124, end=27.45),
+ dict(lines=[[("Comment", 60, "", 76)], [("YES", 61, "B", 212), ("OR", 62, "k", 124), ("NO?", 63, "B", 212)]], y=BLACK_Y, size=120, space=0.30, gap=34, end=27.45, rule=True),
  dict(lines=[[("free", 64), ("2-minute", 65), ("quiz", 67)]], y=600, size=104, end=28.48),
  dict(lines=[[("in", 68), ("bio.", 69)]], y=600, size=92, pill=True, end=31.95, hard=True),
 ]
+SENT = {15, 19, 27, 32, 35, 38, 39, 45, 47, 48, 53, 55, 64}       # sentence starts: editorial sentence case
+for g in G:
+    g["lines"] = [[(w[0][0].upper() + w[0][1:],) + tuple(w[1:]) if w[1] in SENT else w for w in l] for l in g["lines"]]
 for g in G:
     g["start"] = 0.0 if g.get("instant") else ws([w for l in g["lines"] for w in l][0][1]) - 0.07
     g.setdefault("y", PIC_Y); g["black"] = g["y"] != PIC_Y and not any(s["t0"] <= g["start"] + 0.1 < s["t1"] for s in S)
@@ -229,9 +233,8 @@ def word_sprite(text, size, color):
         f = font(size); l, tp, r, b = f.getbbox(text, anchor="ls"); pad = int(size * 0.45)
         w, h = r - l + 2 * pad, b - tp + 2 * pad
         m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).text((pad - l, pad - tp), text, font=f, fill=255, anchor="ls")
-        sh = np.minimum(1, np.asarray(m.filter(ImageFilter.MaxFilter(2 * int(size * 0.04) + 1)).filter(ImageFilter.GaussianBlur(size * 0.16)), np.float32) / 255 * 1.1) * 0.9
-        sh2 = np.asarray(m.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255
-        sh2 = np.maximum(np.roll(sh2, 4, axis=0) * 0.9, np.asarray(m.filter(ImageFilter.MaxFilter(2 * int(size * 0.03) + 1)).filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255 * 0.85)
+        sh = np.minimum(1, np.asarray(m.filter(ImageFilter.GaussianBlur(size * 0.20)), np.float32) / 255 * 1.7) * 0.80   # soft wide shadow
+        sh2 = np.roll(np.asarray(m.filter(ImageFilter.GaussianBlur(max(2, size * 0.025))), np.float32) / 255, int(size * 0.035), axis=0) * 0.75  # close drop shadow
         ta = np.asarray(m, np.float32) / 255
         alpha = 1 - (1 - ta) * (1 - np.maximum(sh, sh2))
         rgb = np.zeros((h, w, 3), np.float32) + np.array(color, np.float32) / 255 * (ta / np.maximum(alpha, 1e-4))[..., None]
@@ -260,17 +263,17 @@ def layout(g):
         items = []
         for wd in line:
             st = wd[2] if len(wd) > 2 else ""
-            size = int(base * 1.55) if st == "K" else base
-            spr, pad, bl, adv = word_sprite(wd[0], size, CRIMSON if st else IVORY)
+            size = wd[3] if len(wd) > 3 else (int(base * 1.55) if st == "K" else base)
+            spr, pad, bl, adv = word_sprite(wd[0], size, CRIMSON if st in ("k", "K") else IVORY)
             items.append((wd, spr, pad, bl, adv, size))
-        space = base * 0.26
+        space = base * g.get("space", 0.26)
         out.append((items, sum(i[4] for i in items) + space * (len(items) - 1), space)); lh.append(max(i[5] for i in items))
-    top = g["y"] - sum(lh) / 2; res = []
+    top = g["y"] - (sum(lh) + g.get("gap", 0) * (len(lh) - 1)) / 2; res = []
     for (items, lw, space), hh in zip(out, lh):
         x = (W - lw) / 2; base_y = top + hh * 0.78
         for wd, spr, pad, bl, adv, size in items:
             res.append((wd, spr, x - pad, base_y - bl)); x += adv + space
-        top += hh
+        top += hh + g.get("gap", 0)
     g["lay"] = res; return res
 
 def pill(a, g, t, fade):
@@ -307,18 +310,25 @@ def captions(a, t):
         fade = 1.0 if g.get("hard") else 1 - ease_io((t - (g["end"] - 0.16)) / 0.16)
         drift = 1 + 0.035 * clamp((t - g["start"]) / max(0.5, g["end"] - g["start"])) if g["black"] else 1.0
         if g.get("pill"): a = pill(a, g, t, fade)
+        if g.get("rule"):                                                # thin red rule draws out under the CTA
+            yb = g["y"] + 178
+            p = ease_out((t - ws(61)) / 0.6)
+            if p > 0:
+                half = 300 * p; ry = int(yb)
+                a[ry:ry + 4, int(W / 2 - half):int(W / 2 + half)] = a[ry:ry + 4, int(W / 2 - half):int(W / 2 + half)] * (1 - fade) + np.array(CRIMSON, np.float32) / 255 * fade
         cy = g["y"]
         for wd, spr, x, y in layout(g):
-            age = 1.0 if g.get("instant") else t - (ws(wd[1]) - 0.07)      # hook text is readable on frame 0
+            inst = wd[1] < g.get("instant_n", 99 if g.get("instant") else 0)
+            age = 1.0 if inst else t - (ws(wd[1]) - 0.07)                    # hook words readable on frame 0
             if age < 0: continue
-            big = len(wd) > 2 and wd[2] == "K"
-            k = ease_out(age / (0.16 if big else 0.2))
-            sc = (1 + 0.35 * (1 - k)) if big else 1.0
+            big = len(wd) > 2 and wd[2] in ("K", "k", "B")
+            k = ease_out(age / (0.22 if big else 0.26))
+            sc = (1 + (0.30 if big else 0.06) * (1 - k))                      # key words zoom in; others settle
             h, w = spr.shape[:2]; mx, my = x + w / 2, y + h / 2         # drift: scale the block about its centre
             mx = W / 2 + (mx - W / 2) * drift; my = cy + (my - cy) * drift
-            rise = 0 if big else 14 * (1 - k)
+            rise = 0 if big else 8 * (1 - k)
             out_blur = 0 if g.get("hard") else 6 * (1 - fade)
-            a = paste(a, spr, mx - w / 2, my - h / 2 + rise, alpha=min(1, age / 0.08) * fade,
+            a = paste(a, spr, mx - w / 2, my - h / 2 + rise, alpha=min(1, age / 0.14) * fade,
                       scale=sc * drift if abs(sc * drift - 1) > 0.003 else 1.0, blur=max(0 if big else 5 * (1 - k), out_blur))
     return type_list(a, t)
 
