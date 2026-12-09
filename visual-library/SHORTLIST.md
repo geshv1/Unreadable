@@ -21,7 +21,7 @@ The images to reach for first. All have a vertical-ready version in `vertical/`.
 | **I Lock My Door Upon Myself** | Fernand Khnopff · 1891 | Key image for 'unreadable'. | 500x249 | UNVERIFIED reproduction rights |
 | **Carceri d'invenzione (plate; number unverified)** | Giovanni Battista Piranesi · 1761 | Pan up the staircases: overthinking. | 3411x4547 | verified: CC0 |
 | **Abdiel and Satan** | Gustave Dore · 1868 | Abdiel refuses to join the rebellion: principle when it costs you. | 466x600 | UNVERIFIED reproduction rights |
-| **Self-Portrait with Death as a Fiddler** | Arnold Böcklin · 1872 | Death at your shoulder: use time well. | 484x600 | UNVERIFIED reproduction rights |
+| **Self-Portrait with Death as a Fiddler** | Arnold Böcklin · 1872 | Death at your shoulder: use time well. | 3543x4389 | verified: Public Domain Mark |
 | **Still Life. Skull and Writing Quill** | Pieter Claesz · 1628 | Skull + quill + overturned glass: classic vanitas. | 750x492 | UNVERIFIED reproduction rights |
 | **The Monk by the Sea** | Caspar David Friedrich · 1810 | The calm man before chaos. | 2699x1722 | verified: Public Domain Mark |
 | **Woman at a Window** | Caspar David Friedrich · 1822 | Seen from behind at the window. | 412x600 | UNVERIFIED reproduction rights |
