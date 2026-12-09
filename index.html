@@ -109,6 +109,7 @@ main{flex:1}
 #home .quizsec #qintro > :nth-child(n+4){animation-delay:.7s}
 #home .art{max-width:400px;margin:24px auto 0}
 #home .art img{width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 9%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 9%,#000 78%,transparent);mask-composite:intersect}
+#home .quizsec .under-art{margin:2px 0 18px}
 #home .quote{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.3;color:var(--soft);max-width:320px;margin:-6px auto 0;text-wrap:balance}
 #home .quizsec .btn{margin-top:30px}
 #home .note{margin-top:16px;font-size:13.5px;color:var(--muted)}
@@ -564,9 +565,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   <div class="wrap">
 
     <div id="qintro">
-      <div class="eyebrow"><b>Free</b> · 2 minutes</div>
       <h2>Who are you when <span class="r">no one's watching?</span></h2>
       <div class="art"><img src="mirror-king.jpg" width="1080" height="1350" alt="A pawn stands in front of a mirror. Its reflection is a king."></div>
+      <div class="eyebrow under-art"><b>Free</b> · 2 minutes</div>
       <p class="quote">The only person who can really break you is <span class="r">you.</span></p>
       <button class="btn" id="start" type="button">Start quiz <span aria-hidden="true">→</span></button>
       <p class="note">10 questions · Answers stay on your phone</p>
