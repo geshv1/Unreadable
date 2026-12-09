@@ -14,7 +14,7 @@ BRIGHT = (0.45, 0.55)   # per-painting brightness range; brighter paintings are 
 SAT = 0.75              # slight desaturation (stone / ivory palette)
 SS = 3                  # supersampling for smooth zoompan
 INSET = 0.015           # shave scan edges
-GRAIN = 6               # film grain strength (paintings only; black stays pure black)
+GRAIN = 3               # film grain strength (paintings only; black stays pure black)
 X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 EASE = {"linear": "on/{N}", "out": "(1-pow(1-on/{N},3))", "inout": "(0.5-0.5*cos(PI*on/{N}))"}
 
