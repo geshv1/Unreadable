@@ -204,9 +204,9 @@ G = [
  dict(lines=[[("and", 8), ("missed", 9), ("every", 10), ("chance", 11)], [("you", 12), ("didn't", 13), ("take?", 14, "k")]], end=4.20),
  dict(lines=[[("that's", 15), ("the", 16)], [("overthinker.", 17, "k")]], y=880, size=118, end=6.55),
  dict(lines=[[("he", 19), ("waits", 20), ("for", 21), ("a", 22), ("certainty", 23)], [("that", 24), ("never", 25), ("comes,", 26, "k")]], end=9.10),
- dict(lines=[[("so", 27), ("one", 28), ("question", 29)], [("stops", 30), ("him.", 31, "k")]], y=850, size=110, end=11.60),
+ dict(lines=[[("so", 27), ("one", 28), ("question", 29)], [("stops", 30), ("him.", 31, "k")]], y=900, size=110, end=11.60),
  dict(lines=[[("are", 32), ("you", 33), ("sure?", 34, "k")]], end=13.07, hard=True),
- dict(lines=[[("that's", 35), ("his", 36), ("button.", 37, "k")]], y=850, size=118, end=14.83),
+ dict(lines=[[("that's", 35), ("his", 36), ("button.", 37, "k")]], y=900, size=118, end=14.83),
  dict(lines=[[("doubt.", 38, "K")]], end=15.95, hard=True),
  dict(lines=[[("the", 39), ("ring", 40, "k")], [("taught", 41), ("me", 42), ("the", 43), ("fix.", 44)]], end=17.96),
  dict(lines=[[("stop", 45), ("replaying.", 46, "k")]], end=18.94, hard=True),
@@ -338,6 +338,7 @@ VIG = 1 - 0.55 * np.clip(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H *
 LOWER = 1 - 0.38 * np.clip((yy - 430) / 380, 0, 1)
 SHADE = (VIG * LOWER)[..., None]
 rng = np.random.default_rng(7)
+CLOCK_WIN = (1 - 0.55 * np.clip((xx - 820) / 500, 0, 1) * np.clip((yy - 640) / 300, 0, 1))[..., None]   # grade down the table's hot reflection
 GRAIN = [np.asarray(Image.fromarray(((rng.normal(0, 1, (H // 2, W // 2)) * 40) + 128).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)[..., None] * (3.4 / 255 / 40) - 128 * (3.4 / 255 / 40) for _ in range(10)]
 
 TICKS = []
@@ -366,7 +367,7 @@ def clock_layer(a, t):
         im = Image.fromarray((p * 255).astype(np.uint8))
         cw, ch = W / z, H / z; x0, y0 = (W - cw) / 2, (H - ch) * 0.42
         im = im.transform((W, H), Image.EXTENT, (x0, y0, x0 + cw, y0 + ch), Image.BICUBIC)
-        a = np.asarray(im, np.float32) / 255 * k
+        a = np.asarray(im, np.float32) / 255 * k * SHADE * CLOCK_WIN
     return a
 
 def frame(t, i=0):
