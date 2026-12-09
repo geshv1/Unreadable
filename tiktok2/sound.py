@@ -41,22 +41,34 @@ def thump():
     return np.sin(2 * np.pi * (48 + 20 * np.exp(-tt / 0.03)) * tt) * env(0.003, 0.09, n)
 
 sfx = np.zeros(N)
-# low drone bed: in under the images, gone for the black question, back for the ending
+PICS = [(3.59, 6.62), (7.93, 11.10), (12.58, 14.66), (15.75, 20.60), (24.62, 25.85)]   # when paintings are on screen (render.py)
+def riser(length=0.5):                 # swell that ends exactly on a hard cut
+    n = int(length * SR); x = bp(rng.normal(0, 1, n), 600, 7000) * np.linspace(0, 1, n) ** 2.5
+    return x * 0.3
+# drone: low on black, swells under paintings, pulled out for the black question, low again for the last line
 drone = (np.sin(2 * np.pi * 55 * t) * 0.5 + np.sin(2 * np.pi * 82.41 * t) * 0.3 + np.sin(2 * np.pi * 110.3 * t) * 0.15)
 drone *= 0.75 + 0.25 * np.sin(2 * np.pi * 0.23 * t)
 drone += lp(rng.normal(0, 1, N), 300) * 0.4
-gate = np.clip((t - 1.9) / 0.4, 0, 1) * (t < 20.70) + np.clip((t - 22.05) / 0.6, 0, 1) * (t >= 22.05)
-gate *= np.clip((DUR - t) / 0.8, 0, 1)
-sfx += drone * gate * 0.05
+on = np.zeros(N)
+for a0, a1 in PICS: on[(t >= a0) & (t < a1)] = 1
+on = np.convolve(on, np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")          # smooth swells
+level = 0.45 + 0.55 * on
+level *= np.clip((t - 0.3) / 1.0, 0, 1)                                              # in from silence
+level[(t >= 20.60) & (t < 22.05)] = 0                                                # silence for "so which one are you?"
+level *= np.where(t >= 22.05, np.clip((t - 22.05) / 0.5, 0, 1), 1)
+level *= np.clip((DUR - t) / 1.2, 0, 1)
+sfx += drone * level * 0.05
 
-for at, s in [(ws(4), .8), (ws(8), 1.0), (ws(16), 1.0), (ws(30), 1.0), (ws(33), .8), (ws(43), 1.0), (ws(49), 1.1), (24.70, .6)]:
+for at, s in [(ws(4), .7), (3.59, 1.0), (7.93, 1.0), (ws(23), .6), (13.69, 1.0), (15.75, .8), (ws(43), 1.0), (ws(49), 1.1), (ws(65), .6)]:
     place(sfx, boom(s), at - 0.01, 0.55)
-for cut in [2.30, 4.42, 6.62, 11.55, 14.70, 16.48, 18.18, 22.05, 24.70]:
-    place(sfx, whoosh(), cut - 0.40, 0.8)
-k = 0; tt0 = 6.62                       # the overthinker's clock... stops on "stops."
+for cut in [3.59, 7.93, 15.75]:                       # hard reveals: swell into the cut
+    place(sfx, riser(), cut - 0.5, 0.9)
+for cut in [4.42, 12.58, 18.18, 24.62]:               # fades / dissolves: soft whoosh
+    place(sfx, whoosh(), cut - 0.30, 0.7)
+k = 0; tt0 = 6.62                                      # the overthinker's clock... stops on "stops."
 while tt0 < ws(23) + 0.05:
     place(sfx, tick(k % 2 == 0), tt0, 0.55); tt0 += 0.5; k += 1
-for at in [ws(45) - 0.05, ws(48) - 0.05]:  # heartbeat under "So which one are you?"
+for at in [ws(45) - 0.05, ws(48) - 0.05]:              # heartbeat under "So which one are you?"
     place(sfx, thump(), at, 0.9); place(sfx, thump(), at + 0.22, 0.6)
 
 mix = voice[:, None] + np.stack([sfx * 0.9, sfx], 1).astype(np.float32) * 0.2  # sfx slightly wider (R louder on whoosh only by a hair)

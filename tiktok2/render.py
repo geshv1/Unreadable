@@ -1,6 +1,7 @@
-"""Render the 4:3 TikTok edit "Which one are you?" (1440x1080, 30 fps).
+"""Render the 4:3 TikTok edit "Which one are you?" (1440x1080, 30 fps), v2: ~50% black / 50% paintings.
 
-usage: python render.py [preview t1,t2,...]   (preview writes stills to checks/ instead of a video)
+Rhythm: every set-up / question sits on black; every answer is revealed as a painting on the spoken word.
+usage: python render.py [preview t1,t2,...]
 Needs: vo_words.json (word timings of voiceover.mp3), images/, fonts/Fraunces.ttf, audio_mix.wav (from sound.py)
 """
 import json, math, os, subprocess, sys
@@ -9,152 +10,174 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 Image.MAX_IMAGE_PIXELS = None
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 W, H, FPS, DUR = 1440, 1080, 30, 27.9
-IVORY, CRIMSON = (243, 238, 227), (222, 58, 50)
+IVORY, CRIMSON, PILL = (243, 238, 227), (222, 58, 50), (150, 30, 30)
 FONT = "fonts/Fraunces.ttf"
 VW = json.load(open("vo_words.json"))
+def ws(i): return VW[i]["start"]
 
 def font(size):
     f = ImageFont.truetype(FONT, size); f.set_variation_by_axes([144, 900, 0, 1]); return f
-def ease_io(u): return 0.5 - 0.5 * math.cos(math.pi * min(max(u, 0), 1))
-def ease_out(u): u = min(max(u, 0), 1); return 1 - (1 - u) ** 3
-def ease_in(u): u = min(max(u, 0), 1); return u ** 2.2
+def clamp(u): return min(max(u, 0.0), 1.0)
+def ease_io(u): return 0.5 - 0.5 * math.cos(math.pi * clamp(u))
+def ease_out(u): return 1 - (1 - clamp(u)) ** 3
+def ease_in(u): return clamp(u) ** 2.2
 
-# ---------------- shots ----------------
-# img, crop box (x0,y0,x1,y1 normalised), t0, t1, zoom from/to, focal from/to, easing, extras
+# ---------------- shots (paintings). Anything not covered is black. ----------------
+# inn: ("cut", flash) | ("fade", secs) | ("dissolve", secs)   out: ("cut",) | ("fade", secs)
 S = [
- dict(img="guilt_bound", box=(0, .06, 1, .94), t0=2.30, t1=3.60, z=(1.05, 1.16), f=((.34, .55), (.30, .56)), fade_in=.16),
- dict(img="guilt_bound", box=(0, .06, 1, .94), t0=3.60, t1=4.42, z=(1.80, 1.92), f=((.21, .58), (.21, .58)), flash=(3.62, "w"), ease="out"),
- dict(img="guilt_folds", box=(.15, .17, .85, .82), t0=4.42, t1=6.62, z=(1.0, 1.14), f=((.55, .50), (.63, .62)), ease="out", sink=5.62),
- dict(img="over_stairs", box=(.03, .25, .97, .78), t0=6.62, t1=7.95, z=(1.02, 1.16), f=((.5, .35), (.5, .65))),
- dict(img="over_doubt", box=(0, 0, 1, 1), t0=7.95, t1=8.75, z=(1.45, 1.55), f=((.47, .40), (.47, .40)), flash=(7.98, "w"), ease="out"),
- dict(img="over_sure", box=(0, 0, 1, .91), t0=8.75, t1=11.55, z=(1.05, 1.26), f=((.47, .42), (.47, .36)), freeze=10.58),
- dict(img="hot_volcano", box=(0, 0, 1, 1), t0=11.55, t1=12.60, z=(1.04, 1.18), f=((.35, .55), (.30, .60)), rumble=3, ease="in"),
- dict(img="hot_fight", box=(0, 0, 1, 1), t0=12.60, t1=14.70, z=(1.08, 1.20), f=((.50, .45), (.52, .48)), punch=(13.74, 1.28), shake=13.74, flash=(13.76, "r")),
- dict(img="dream_moon", box=(0, 0, 1, 1), t0=14.70, t1=15.78, z=(1.0, 1.09), f=((.42, .40), (.40, .32)), glow=True),
- dict(img="dream_hype", box=(0, .05, 1, .73), t0=15.78, t1=16.48, z=(1.22, 1.04), f=((.6, .35), (.5, .45)), flash=(15.80, "w"), ease="out", glow=True),
- dict(img="dream_wave", box=(0, 0, 1, 1), t0=16.48, t1=18.18, z=(1.0, 1.28), f=((.50, .55), (.43, .74)), ease="in", shake=17.22),
- dict(img="crowd_bull", box=(0, 0, 1, 1), t0=18.18, t1=19.14, z=(1.0, 1.10), f=((.5, .5), (.52, .55))),
- dict(img="crowd_bull", box=(0, 0, 1, 1), t0=19.14, t1=20.70, z=(1.85, 2.10), f=((.53, .58), (.55, .62)), shake=19.96, flash=(19.98, "r"), ease="out"),
- dict(img="end_wanderer", box=(0, .17, 1, .755), t0=24.70, t1=DUR, z=(1.0, 1.12), f=((.5, .45), (.5, .40)), fade_out=(27.15, 27.75)),
+ # "Guilt." — cut in on the word
+ dict(img="guilt_bound", box=(0, .06, 1, .94), t0=3.59, t1=4.42, z=(1.70, 1.82), f=((.22, .58), (.21, .58)), ease="out",
+      inn=("cut", "w"), blur_in=.18),
+ # "One sigh and he folds." — slow dissolve, he sinks
+ dict(img="guilt_folds", box=(.15, .17, .85, .82), t0=4.42, t1=6.62, z=(1.0, 1.14), f=((.55, .50), (.63, .62)), ease="out",
+      inn=("dissolve", .35), out=("fade", .30), sink=5.62),
+ # "Doubt."
+ dict(img="over_doubt", box=(0, 0, 1, 1), t0=7.93, t1=8.78, z=(1.42, 1.54), f=((.47, .40), (.47, .40)), ease="out", inn=("cut", "w"), blur_in=.18),
+ # "One," — the maze in his head
+ dict(img="over_stairs", box=(.03, .25, .97, .78), t0=8.78, t1=9.34, z=(1.10, 1.22), f=((.5, .40), (.5, .55))),
+ # "are you sure? And he stops." — freeze, colour drains, hard cut to black
+ dict(img="over_sure", box=(0, 0, 1, .91), t0=9.34, t1=11.10, z=(1.08, 1.22), f=((.47, .40), (.47, .36)), freeze=10.62),
+ # "One comment…" — the volcano builds
+ dict(img="hot_volcano", box=(0, 0, 1, 1), t0=12.58, t1=13.69, z=(1.04, 1.20), f=((.35, .55), (.30, .60)), ease="in",
+      inn=("fade", .14), rumble=(2, 6), leak=(12.58, .6, (255, 120, 50))),
+ # "…and he bites." — snap
+ dict(img="hot_fight", box=(0, 0, 1, 1), t0=13.69, t1=14.66, z=(1.30, 1.40), f=((.52, .47), (.52, .48)), ease="out",
+      inn=("cut", "r"), shake=13.69, chroma=13.69, out=("fade", .26)),
+ # "Hype." — blinding, then pull back
+ dict(img="dream_hype", box=(0, .05, 1, .73), t0=15.75, t1=16.48, z=(1.24, 1.04), f=((.6, .35), (.5, .45)), ease="out",
+      inn=("cut", "w"), glow=True, leak=(15.75, .7, (255, 200, 140))),
+ # "Every shortcut gets him." — the wave
+ dict(img="dream_wave", box=(0, 0, 1, 1), t0=16.48, t1=18.18, z=(1.0, 1.30), f=((.50, .55), (.43, .74)), ease="in", shake=17.22),
+ # "People see it," — the crowd watches
+ dict(img="crowd_bull", box=(0, 0, 1, 1), t0=18.18, t1=19.14, z=(1.0, 1.10), f=((.5, .5), (.52, .55)), inn=("dissolve", .25)),
+ # "then they press it." — the bull, provoked; hard cut to black after "it."
+ dict(img="crowd_bull", box=(0, 0, 1, 1), t0=19.14, t1=20.60, z=(1.85, 2.08), f=((.53, .58), (.55, .62)), ease="out",
+      shake=19.96, chroma=19.96, flash=(19.98, "r")),
+ # "Find your button" — the one who looked; fades away on "before someone else does."
+ dict(img="end_wanderer", box=(0, .17, 1, .755), t0=24.62, t1=25.85, z=(1.0, 1.07), f=((.5, .45), (.5, .42)),
+      inn=("fade", .35), blur_in=.45, out=("fade", .45), leak=(24.62, 1.1, (255, 190, 130))),
 ]
-GRID = dict(t0=22.05, t1=24.70, tiles=[("guilt_folds", (.15, .17, .85, .82), (.66, .62), "the nice guy"),
-                                        ("over_sure", (0, 0, 1, .91), (.47, .36), "the overthinker"),
-                                        ("hot_fight", (0, 0, 1, 1), (.52, .47), "the hothead"),
-                                        ("dream_moon", (0, 0, 1, 1), (.42, .40), "the dreamer")])
+for k, s in enumerate(S):
+    s.setdefault("inn", ("cut", None)); s.setdefault("out", ("cut",)); s["prev"] = S[k - 1] if k and abs(S[k - 1]["t1"] - s["t0"]) < 1e-6 else None
 
 def grade(im, glow=False):
     a = np.asarray(im.convert("RGB"), np.float32) / 255
     l = a @ np.array([.299, .587, .114], np.float32)
-    a = l[..., None] + (a - l[..., None]) * 0.78                                  # desaturate a little
-    a = np.clip((a - 0.5) * 1.10 + 0.5, 0, 1)                                     # contrast
-    a *= np.array([1.04, 0.99, 0.92], np.float32)                                 # warm: bronze / ivory
+    a = l[..., None] + (a - l[..., None]) * 0.78
+    a = np.clip((a - 0.5) * 1.12 + 0.5, 0, 1)
+    a *= np.array([1.04, 0.99, 0.92], np.float32)
     m = float((a @ np.array([.299, .587, .114], np.float32)).mean())
-    a *= np.clip(0.34 / max(m, 1e-3), 0.55, 1.15)                                  # same exposure for every shot
-    if glow:                                                                      # dreamy bloom
+    a *= np.clip(0.34 / max(m, 1e-3), 0.55, 1.15)
+    if glow:
         b = np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(25)), np.float32) / 255
         a = 1 - (1 - a) * (1 - b * 0.35)
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 
 CACHE = {}
-def source(name, box, zmax, size=(W, H)):
-    key = (name, box, zmax, size)
+def source(sh):
+    zmax = max(sh["z"]) * 1.03
+    key = (sh["img"], sh["box"], zmax)
     if key not in CACHE:
-        im = Image.open(f"images/{name}.jpg").convert("RGB")
-        x0, y0, x1, y1 = box; im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
-        s = max(size[0] * zmax / im.width, size[1] * zmax / im.height)
+        im = Image.open(f"images/{sh['img']}.jpg").convert("RGB")
+        x0, y0, x1, y1 = sh["box"]; im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
+        s = max(W * zmax / im.width, H * zmax / im.height)
         if s < 1: im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-        CACHE[key] = (grade(im, glow=any(sh.get("glow") for sh in S if sh["img"] == name)), size)
-    return CACHE[key][0]
+        CACHE[key] = grade(im, sh.get("glow", False))
+    return CACHE[key]
 
-def view(src, z, fx, fy, size=(W, H), dx=0, dy=0):
-    """crop a window showing 1/z of the cover area, centred on focal point, then resize with filtering"""
-    cs = min(src.width / size[0], src.height / size[1])       # source px per output px at zoom 1
-    w, h = size[0] * cs / z, size[1] * cs / z
+def view(src, z, fx, fy, dx=0.0, dy=0.0):
+    cs = min(src.width / W, src.height / H)
+    w, h = W * cs / z, H * cs / z
     cx = min(max(fx * src.width + dx * cs / z, w / 2), src.width - w / 2)
     cy = min(max(fy * src.height + dy * cs / z, h / 2), src.height - h / 2)
-    return src.resize(size, Image.BICUBIC, box=(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), reducing_gap=2.0)
+    return src.resize((W, H), Image.BICUBIC, box=(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), reducing_gap=2.0)
 
-def shake_at(t, t0, amp=16):
+R = np.random.default_rng(11); WEAVE = R.normal(0, 0.45, (int(DUR * FPS) + 10, 2)); FLICK = 1 + R.normal(0, 0.012, int(DUR * FPS) + 10)
+def shake_at(t, t0, amp=18):
     a = t - t0
-    if a < 0 or a > 0.35: return 0, 0
-    k = amp * (1 - a / 0.35) ** 2
+    if a < 0 or a > 0.4: return 0, 0
+    k = amp * (1 - a / 0.4) ** 2
     return k * math.sin(a * 97), k * math.cos(a * 71)
 
-def shot_frame(sh, t):
+def raw_shot(sh, t, i):
     z0, z1 = sh["z"]; (fx0, fy0), (fx1, fy1) = sh["f"]
     tm = min(t, sh["freeze"]) if "freeze" in sh else t
-    u = (tm - sh["t0"]) / (sh["t1"] - sh["t0"])
-    e = {"out": ease_out, "in": ease_in}.get(sh.get("ease"), ease_io)(u)
+    e = {"out": ease_out, "in": ease_in}.get(sh.get("ease"), ease_io)((tm - sh["t0"]) / (sh["t1"] - sh["t0"]))
     z = z0 + (z1 - z0) * e; fx = fx0 + (fx1 - fx0) * e; fy = fy0 + (fy1 - fy0) * e
-    if "punch" in sh and t >= sh["punch"][0]:
-        z *= 1 + (sh["punch"][1] - 1) * ease_out((t - sh["punch"][0]) / 0.10)
-    dx = dy = 0
-    if "shake" in sh: dx, dy = shake_at(t, sh["shake"])
-    if sh.get("rumble"): dx += sh["rumble"] * math.sin(t * 53); dy += sh["rumble"] * math.cos(t * 61)
+    dx, dy = WEAVE[i]                                                    # film gate weave
+    if "freeze" in sh and t > sh["freeze"]: dx = dy = 0
+    if "shake" in sh: sx, sy = shake_at(t, sh["shake"]); dx += sx; dy += sy
+    if "rumble" in sh:
+        amp = sh["rumble"][0] + (sh["rumble"][1] - sh["rumble"][0]) * clamp((t - sh["t0"]) / (sh["t1"] - sh["t0"]))
+        dx += amp * math.sin(t * 53); dy += amp * math.cos(t * 61)
     if "sink" in sh and t > sh["sink"]: dy -= 40 * ease_out((t - sh["sink"]) / 0.8)
-    zmax = max(z0, z1) * (sh["punch"][1] if "punch" in sh else 1) * 1.02
-    a = np.asarray(view(source(sh["img"], sh["box"], zmax), z, fx, fy, dx=dx, dy=dy), np.float32) / 255
-    if "freeze" in sh and t > sh["freeze"]:                 # "And he stops." -> motion stops, colour drains
+    im = view(source(sh), z, fx, fy, dx, dy)
+    if "blur_in" in sh and t - sh["t0"] < sh["blur_in"]:               # focus pull
+        im = im.filter(ImageFilter.GaussianBlur(14 * (1 - ease_out((t - sh["t0"]) / sh["blur_in"]))))
+    a = np.asarray(im, np.float32) / 255
+    if "freeze" in sh and t > sh["freeze"]:
         k = ease_out((t - sh["freeze"]) / 0.45)
         l = (a @ np.array([.299, .587, .114], np.float32))[..., None]
-        a = (a * (1 - k) + l * k) * (1 - 0.18 * k)
-    if "fade_in" in sh: a *= min(1, (t - sh["t0"]) / sh["fade_in"])
-    if "fade_out" in sh: a *= 1 - ease_io((t - sh["fade_out"][0]) / (sh["fade_out"][1] - sh["fade_out"][0]))
-    if "flash" in sh and t >= sh["flash"][0]:
-        k = max(0, 1 - (t - sh["flash"][0]) / 0.17) ** 1.5 * (0.55 if sh["flash"][1] == "w" else 0.45)
-        c = np.array([1, .97, .9] if sh["flash"][1] == "w" else [c / 255 for c in CRIMSON], np.float32)
-        a = a * (1 - k) + c * k
-    return a
+        a = (a * (1 - k) + l * k) * (1 - 0.2 * k)
+    return a * FLICK[i]
 
-TW, TH, GAP = 560, 300, 22
-def grid_frame(t):
-    g = GRID; a = np.zeros((H, W, 3), np.float32)
-    x0 = (W - 2 * TW - GAP) // 2; y0 = 52
-    for i, (name, box, (fx, fy), label) in enumerate(g["tiles"]):
-        ts = g["t0"] + i * 0.09; age = t - ts
-        if age < 0: continue
-        z = 1.25 + 0.10 * ease_io((t - g["t0"]) / (g["t1"] - g["t0"]))
-        tile = np.asarray(view(source(name, box, 1.45, (TW, TH)), z, fx, fy, size=(TW, TH)), np.float32) / 255
-        k = ease_out(age / 0.22); tile = tile * k
-        x = x0 + (i % 2) * (TW + GAP); y = y0 + (i // 2) * (TH + GAP) + int(24 * (1 - k))
-        a[y:y + TH, x:x + TW] = tile
-        if age > 0.05: a = paste(a, label_sprite(label), x + 20, y + TH - 62, min(1, (age - 0.05) / 0.15))
-    if t > 23.04:                                            # "quiz." accent: thin crimson frame around the grid
-        k = min(1, (t - 23.04) / 0.2)
-        c = np.array(CRIMSON, np.float32) / 255
-        for (yy, xx, hh, ww) in [(y0 - 8, x0 - 8, 3, 2 * TW + GAP + 16), (y0 + 2 * TH + GAP + 5, x0 - 8, 3, 2 * TW + GAP + 16),
-                                 (y0 - 8, x0 - 8, 2 * TH + GAP + 16, 3), (y0 - 8, x0 + 2 * TW + GAP + 5, 2 * TH + GAP + 16, 3)]:
-            a[yy:yy + hh, xx:xx + ww] = a[yy:yy + hh, xx:xx + ww] * (1 - k) + c * k
+def leak(a, t, t0, dur, color):
+    """warm light leak drifting across the frame"""
+    u = (t - t0) / dur
+    if not 0 <= u <= 1: return a
+    gy, gx = np.mgrid[0:135, 0:180].astype(np.float32)
+    cx, cy = 180 * (-0.1 + 0.9 * u), 135 * 0.35
+    m = np.exp(-(((gx - cx) / 70) ** 2 + ((gy - cy) / 60) ** 2))
+    m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)[..., None] / 255
+    k = math.sin(math.pi * u) * 0.55
+    return 1 - (1 - a) * (1 - m * k * np.array(color, np.float32) / 255)
+
+def shot_frame(sh, t, i):
+    a = raw_shot(sh, t, i)
+    kind = sh["inn"][0]; age = t - sh["t0"]
+    if kind == "fade": a *= ease_io(age / sh["inn"][1])
+    if kind == "dissolve" and sh["prev"] is not None and age < sh["inn"][1]:
+        k = ease_io(age / sh["inn"][1]); a = raw_shot(sh["prev"], t, i) * (1 - k) + a * k
+    if sh["out"][0] == "fade": a *= 1 - ease_io((t - (sh["t1"] - sh["out"][1])) / sh["out"][1])
+    fl = sh.get("flash") or ((sh["t0"] + 0.02, sh["inn"][1]) if kind == "cut" and sh["inn"][1] else None)
+    if fl and t >= fl[0]:
+        k = max(0, 1 - (t - fl[0]) / 0.2) ** 1.5 * (0.6 if fl[1] == "w" else 0.45)
+        c = np.array([1, .97, .9] if fl[1] == "w" else [x / 255 for x in CRIMSON], np.float32)
+        a = a * (1 - k) + c * k
+    if "chroma" in sh and 0 <= t - sh["chroma"] < 0.3:                  # colour-split shudder on the hit
+        d = int(round(9 * (1 - (t - sh["chroma"]) / 0.3)))
+        if d: a = np.dstack([np.roll(a[..., 0], d, 1), a[..., 1], np.roll(a[..., 2], -d, 1)])
+    if "leak" in sh: a = leak(a, t, *sh["leak"])
     return a
 
 # ---------------- captions ----------------
-# (display word, voice word index, style) ; style k = crimson keyword, K = big crimson keyword
+# word = (text, voice index, style); style k = crimson, K = big crimson.  y: block centre.  end: when the group leaves
+BLACK_Y, PIC_Y = 560, 800
 G = [
- dict(lines=[[("every", 0), ("man", 1)], [("has", 2), ("a", 3), ("button.", 4, "k")]], y=540, size=118),
- dict(lines=[[("the", 5), ("nice", 6), ("guy?", 7)]]),
- dict(lines=[[("guilt.", 8, "K")]]),
- dict(lines=[[("one", 9), ("sigh", 10)], [("and", 11), ("he", 12), ("folds.", 13, "k")]]),
- dict(lines=[[("the", 14), ("overthinker?", 15)]]),
- dict(lines=[[("doubt.", 16, "K")]]),
- dict(lines=[[("one,", 17)], [("are", 18), ("you", 19), ("sure?", 20)]]),
- dict(lines=[[("and", 21), ("he", 22), ("stops.", 23, "k")]]),
- dict(lines=[[("the", 24), ("hothead?", 25)]]),
- dict(lines=[[("one", 26), ("comment", 27)], [("and", 28), ("he", 29), ("bites.", 30, "k")]]),
- dict(lines=[[("the", 31), ("dreamer?", 32)]]),
- dict(lines=[[("hype.", 33, "K")]]),
- dict(lines=[[("every", 34), ("shortcut", 35)], [("gets", 36), ("him.", 37, "k")]]),
- dict(lines=[[("people", 38), ("see", 39), ("it,", 40)], [("then", 41), ("they", 42), ("press", 43, "k"), ("it.", 44)]], end=20.70),
- dict(lines=[[("so", 45), ("which", 46), ("one", 47)], [("are", 48), ("you?", 49, "k")]], y=540, size=140),
- dict(lines=[[("take", 50), ("the", 51), ("free", 52)], [("2-minute", 53), ("quiz.", 55)]], y=850, size=92),
- dict(lines=[[("link", 56), ("in", 57), ("bio.", 58)]], y=845, size=86, pill=True),
- dict(lines=[[("find", 59), ("your", 60), ("button", 61, "k")], [("before", 62), ("someone", 63)], [("else", 64), ("does.", 65)]], y=780, size=104, end=27.6),
+ dict(lines=[[("every", 0), ("man", 1)], [("has", 2), ("a", 3), ("button.", 4, "k")]], y=BLACK_Y, size=124, end=2.22),
+ dict(lines=[[("the", 5), ("nice", 6), ("guy?", 7)]], y=BLACK_Y, size=124, end=3.60),
+ dict(lines=[[("guilt.", 8, "K")]], end=4.40),
+ dict(lines=[[("one", 9), ("sigh", 10)], [("and", 11), ("he", 12), ("folds.", 13, "k")]], end=6.48),
+ dict(lines=[[("the", 14), ("overthinker?", 15)]], y=BLACK_Y, size=124, end=7.94),
+ dict(lines=[[("doubt.", 16, "K")]], end=8.76),
+ dict(lines=[[("one,", 17)], [("are", 18), ("you", 19), ("sure?", 20)]], end=10.24),
+ dict(lines=[[("and", 21), ("he", 22), ("stops.", 23, "k")]], end=11.10, hard=True),
+ dict(lines=[[("the", 24), ("hothead?", 25)]], y=BLACK_Y, size=124, end=12.56),
+ dict(lines=[[("one", 26), ("comment", 27)], [("and", 28), ("he", 29), ("bites.", 30, "k")]], end=14.58),
+ dict(lines=[[("the", 31), ("dreamer?", 32)]], y=BLACK_Y, size=124, end=15.76),
+ dict(lines=[[("hype.", 33, "K")]], end=16.46),
+ dict(lines=[[("every", 34), ("shortcut", 35)], [("gets", 36), ("him.", 37, "k")]], end=18.14),
+ dict(lines=[[("people", 38), ("see", 39), ("it,", 40)], [("then", 41), ("they", 42), ("press", 43, "k"), ("it.", 44)]], end=20.60, hard=True),
+ dict(lines=[[("so", 45), ("which", 46), ("one", 47)], [("are", 48), ("you?", 49, "k")]], y=BLACK_Y, size=146, end=22.02),
+ dict(lines=[[("take", 50), ("the", 51), ("free", 52)], [("2-minute", 53), ("quiz.", 55)]], y=600, size=104, end=23.74),
+ dict(lines=[[("link", 56), ("in", 57), ("bio.", 58)]], y=600, size=92, pill=True, end=24.58),
+ dict(lines=[[("find", 59), ("your", 60), ("button", 61, "k")]], y=PIC_Y + 20, size=116, end=25.50),
+ dict(lines=[[("before", 62), ("someone", 63)], [("else", 64), ("does.", 65)]], y=BLACK_Y, size=124, end=27.45),
 ]
-for i, g in enumerate(G):
-    ws = [w for l in g["lines"] for w in l]
-    g["start"] = VW[ws[0][1]]["start"] - 0.07
-    last = VW[ws[-1][1]]["end"]
-    nxt = VW[G[i + 1]["lines"][0][0][1]]["start"] - 0.07 if i + 1 < len(G) else DUR
-    g.setdefault("end", nxt if nxt - last < 0.75 else last + 0.45)
+for g in G:
+    g["start"] = ws([w for l in g["lines"] for w in l][0][1]) - 0.07
+    g.setdefault("y", PIC_Y); g["black"] = g["y"] != PIC_Y and not any(s["t0"] <= g["start"] + 0.1 < s["t1"] for s in S)
+for g, nxt in zip(G, G[1:]): g["end"] = min(g["end"], nxt["start"])     # one caption at a time, handed over cleanly
 
 SPR = {}
 def word_sprite(text, size, color):
@@ -169,18 +192,18 @@ def word_sprite(text, size, color):
         ta = np.asarray(m, np.float32) / 255
         alpha = 1 - (1 - ta) * (1 - np.maximum(sh, sh2))
         rgb = np.zeros((h, w, 3), np.float32) + np.array(color, np.float32) / 255 * (ta / np.maximum(alpha, 1e-4))[..., None]
-        SPR[key] = (np.dstack([rgb, alpha]), pad, -l, pad - tp, r - l, f)
+        SPR[key] = (np.dstack([rgb, alpha]), pad, pad - tp, r - l)
     return SPR[key]
 
-def label_sprite(text):
-    return word_sprite(text, 40, IVORY)[0]
-
-def paste(a, spr, x, y, alpha=1.0, scale=1.0):
-    if scale != 1.0:
-        h, w = spr.shape[:2]; nw, nh = max(1, int(w * scale)), max(1, int(h * scale))
-        im = Image.fromarray((spr * 255).astype(np.uint8), "RGBA").resize((nw, nh), Image.BICUBIC)
-        spr = np.asarray(im, np.float32) / 255; x -= (nw - w) // 2; y -= (nh - h) // 2
-    h, w = spr.shape[:2]; x, y = int(x), int(y)
+def paste(a, spr, x, y, alpha=1.0, scale=1.0, blur=0.0):
+    if scale != 1.0 or blur > 0.3:
+        h, w = spr.shape[:2]; im = Image.fromarray((spr * 255).astype(np.uint8), "RGBA")
+        if scale != 1.0:
+            nw, nh = max(1, int(w * scale)), max(1, int(h * scale)); im = im.resize((nw, nh), Image.BICUBIC)
+            x -= (nw - w) / 2; y -= (nh - h) / 2
+        if blur > 0.3: im = im.filter(ImageFilter.GaussianBlur(blur))
+        spr = np.asarray(im, np.float32) / 255
+    h, w = spr.shape[:2]; x, y = int(round(x)), int(round(y))
     x0, y0, x1, y1 = max(x, 0), max(y, 0), min(x + w, W), min(y + h, H)
     if x1 <= x0 or y1 <= y0: return a
     s = spr[y0 - y:y1 - y, x0 - x:x1 - x]; k = s[..., 3:4] * alpha
@@ -195,65 +218,95 @@ def layout(g):
         for wd in line:
             st = wd[2] if len(wd) > 2 else ""
             size = int(base * 1.55) if st == "K" else base
-            spr, pad, ox, bl, adv, f = word_sprite(wd[0], size, CRIMSON if st else IVORY)
+            spr, pad, bl, adv = word_sprite(wd[0], size, CRIMSON if st else IVORY)
             items.append((wd, spr, pad, bl, adv, size))
         space = base * 0.26
-        lw = sum(i[4] for i in items) + space * (len(items) - 1)
-        lh.append(max(i[5] for i in items) * 1.0); out.append((items, lw, space))
-    total = sum(lh); top = g.get("y", 800) - total / 2; res = []
+        out.append((items, sum(i[4] for i in items) + space * (len(items) - 1), space)); lh.append(max(i[5] for i in items))
+    top = g["y"] - sum(lh) / 2; res = []
     for (items, lw, space), hh in zip(out, lh):
-        x = (W - lw) / 2; base_y = top + hh * 0.78           # shared baseline for the whole line
+        x = (W - lw) / 2; base_y = top + hh * 0.78
         for wd, spr, pad, bl, adv, size in items:
-            res.append((wd, spr, x - pad, base_y - bl))
-            x += adv + space
+            res.append((wd, spr, x - pad, base_y - bl)); x += adv + space
         top += hh
     g["lay"] = res; return res
 
-def pill(a, g, t):
-    ws = [w for l in g["lines"] for w in l]
-    age = t - g["start"]; k = ease_out(age / 0.18)
-    lay = layout(g)
-    xs = [x + spr.shape[1] * 0.25 for _, spr, x, y in lay]; xe = [x + spr.shape[1] * 0.75 for _, spr, x, y in lay]
-    x0, x1 = min(x for _, spr, x, y in lay) + 18, max(x + spr.shape[1] for _, spr, x, y in lay) - 18
-    yc = g["y"]; hh = 120; c = np.array((150, 30, 30), np.float32) / 255
-    w = (x1 - x0) * (0.85 + 0.15 * k); cx = (x0 + x1) / 2
+def pill(a, g, t, fade):
+    lay = layout(g); k = ease_out((t - g["start"]) / 0.2) * fade
+    x0 = min(x for _, spr, x, y in lay) + 30; x1 = max(x + spr.shape[1] for _, spr, x, y in lay) - 30
+    yc, hh = g["y"], 118; w = (x1 - x0) * (0.8 + 0.2 * k); cx = (x0 + x1) / 2
     m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rounded_rectangle((cx - w / 2, yc - hh / 2, cx + w / 2, yc + hh / 2), radius=22, fill=255)
     mk = np.asarray(m, np.float32)[..., None] / 255 * k
-    a = a * (1 - mk) + c * mk
-    sub = word_sprite("geshv1.com", 44, IVORY)[0]
-    return paste(a, sub, (W - sub.shape[1]) / 2, yc + hh / 2 + 6, alpha=k)
+    a = a * (1 - mk) + np.array(PILL, np.float32) / 255 * mk
+    sub = word_sprite("geshv1.com", 46, IVORY)[0]
+    return paste(a, sub, (W - sub.shape[1]) / 2, yc + hh / 2 + 10, alpha=k)
+
+TYPES = ["the nice guy", "the overthinker", "the hothead", "the dreamer"]
+def type_list(a, t):
+    """quiz card on black: the four results, two per line, one after another"""
+    if not 22.05 <= t < 24.58: return a
+    fade = 1 - ease_io((t - 24.40) / 0.18)
+    dot = word_sprite("·", 58, CRIMSON); gap = 70
+    for row, (names, yb) in enumerate([(TYPES[:2], 300), (TYPES[2:], 385)]):
+        items = [word_sprite(n, 58, IVORY) for n in names]
+        x = (W - (items[0][3] + items[1][3] + gap)) / 2
+        for j, (spr, pad, bl, adv) in enumerate(items):
+            k = row * 2 + j; age = t - (22.05 + 0.16 * k); kk = ease_out(age / 0.3)
+            if age > 0:
+                a = paste(a, spr, x - pad, yb - bl - 10 * (1 - kk), alpha=kk * fade * 0.92, blur=4 * (1 - kk))
+                if j == 0: a = paste(a, dot[0], x + adv + gap / 2 - dot[1] - dot[3] / 2, yb - dot[2], alpha=kk * fade)
+            x += adv + gap
+    return a
 
 def captions(a, t):
     for g in G:
         if not (g["start"] <= t < g["end"]): continue
-        out = 1 - ease_io((t - (g["end"] - 0.12)) / 0.12) if t > g["end"] - 0.12 and g is not G[-1] else 1
-        if g is G[-1] and t > 27.15: out = 1 - ease_io((t - 27.15) / 0.45)
-        if g.get("pill"): a = pill(a, g, t)
+        fade = 1.0 if g.get("hard") else 1 - ease_io((t - (g["end"] - 0.16)) / 0.16)
+        drift = 1 + 0.035 * clamp((t - g["start"]) / max(0.5, g["end"] - g["start"])) if g["black"] else 1.0
+        if g.get("pill"): a = pill(a, g, t, fade)
+        cy = g["y"]
         for wd, spr, x, y in layout(g):
-            age = t - (VW[wd[1]]["start"] - 0.07)
+            age = t - (ws(wd[1]) - 0.07)
             if age < 0: continue
-            k = ease_out(age / 0.14); big = len(wd) > 2 and wd[2] == "K"
-            sc = 1 + (0.35 if big else 0.14) * (1 - k)
-            a = paste(a, spr, x, y, alpha=min(1, age / 0.06) * out, scale=sc if sc > 1.003 else 1.0)
-    return a
+            big = len(wd) > 2 and wd[2] == "K"
+            k = ease_out(age / (0.16 if big else 0.2))
+            sc = (1 + 0.35 * (1 - k)) if big else 1.0
+            h, w = spr.shape[:2]; mx, my = x + w / 2, y + h / 2         # drift: scale the block about its centre
+            mx = W / 2 + (mx - W / 2) * drift; my = cy + (my - cy) * drift
+            rise = 0 if big else 14 * (1 - k)
+            out_blur = 0 if g.get("hard") else 6 * (1 - fade)
+            a = paste(a, spr, mx - w / 2, my - h / 2 + rise, alpha=min(1, age / 0.08) * fade,
+                      scale=sc * drift if abs(sc * drift - 1) > 0.003 else 1.0, blur=max(0 if big else 5 * (1 - k), out_blur))
+    return type_list(a, t)
 
 # ---------------- finishing ----------------
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = 1 - 0.55 * np.clip(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.66)) ** 2, 0, 1) ** 1.4
-LOWER = 1 - 0.38 * np.clip((yy - 430) / 380, 0, 1)                    # darker where the captions sit
+LOWER = 1 - 0.38 * np.clip((yy - 430) / 380, 0, 1)
 SHADE = (VIG * LOWER)[..., None]
-rng = np.random.default_rng(7); GRAIN = [np.asarray(Image.fromarray(((rng.normal(0, 1, (H // 2, W // 2)) * 40) + 128).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)[..., None] * (3.4 / 255 / 40) - 128 * (3.4 / 255 / 40) for _ in range(10)]
+rng = np.random.default_rng(7)
+GRAIN = [np.asarray(Image.fromarray(((rng.normal(0, 1, (H // 2, W // 2)) * 40) + 128).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)[..., None] * (3.4 / 255 / 40) - 128 * (3.4 / 255 / 40) for _ in range(10)]
 
 def frame(t, i=0):
     sh = next((s for s in S if s["t0"] <= t < s["t1"]), None)
-    if sh is not None: a = shot_frame(sh, t) * SHADE
-    elif GRID["t0"] <= t < GRID["t1"]: a = grid_frame(t) * VIG[..., None]
-    else: a = np.zeros((H, W, 3), np.float32)
+    a = shot_frame(sh, t, i) * SHADE if sh is not None else np.zeros((H, W, 3), np.float32)
     a = captions(a, t)
-    if a.max() > 0: a = a + GRAIN[i % len(GRAIN)]
+    if sh is not None: a = a + GRAIN[i % len(GRAIN)]
     return (np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)
 
+def picture_share():
+    """fraction of the running time showing a painting (fades count by their opacity)"""
+    n = int(round(DUR * FPS)); pic = 0.0
+    for i in range(n):
+        t = i / FPS; sh = next((s for s in S if s["t0"] <= t < s["t1"]), None)
+        if sh is None: continue
+        v = 1.0
+        if sh["inn"][0] == "fade": v = min(v, ease_io((t - sh["t0"]) / sh["inn"][1]))
+        if sh["out"][0] == "fade": v = min(v, 1 - ease_io((t - (sh["t1"] - sh["out"][1])) / sh["out"][1]))
+        pic += v
+    return pic / n
+
 if __name__ == "__main__":
+    print(f"pictures {picture_share() * 100:.1f}% / black {100 - picture_share() * 100:.1f}%")
     if len(sys.argv) > 2 and sys.argv[1] == "preview":
         os.makedirs("checks", exist_ok=True)
         for t in map(float, sys.argv[2].split(",")):
@@ -261,11 +314,11 @@ if __name__ == "__main__":
         sys.exit()
     n = int(round(DUR * FPS))
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-i", "audio_mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "14M", "-bufsize", "28M", "-tune", "film", "-profile:v", "high",
-           "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-           "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{DUR}", "-movflags", "+faststart", "final_tiktok_4x3.mp4"]
+           "-i", "audio_mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "14M",
+           "-bufsize", "28M", "-tune", "film", "-profile:v", "high", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709",
+           "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{DUR}", "-movflags", "+faststart", "final_tiktok_4x3.mp4"]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(n):
         p.stdin.write(frame(i / FPS, i).tobytes())
-        if i % 60 == 0: print(f"{i}/{n}", flush=True)
+        if i % 120 == 0: print(f"{i}/{n}", flush=True)
     p.stdin.close(); p.wait(); print("done", p.returncode)
