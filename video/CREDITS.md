@@ -51,7 +51,12 @@ The voiceover is the user's own file (`strongman.mp3`). It is used as supplied, 
 
 1398×1080, 24 fps, 38.6 s. The captions are the user's own CapCut export, used as a text layer. Font, positions and timing are untouched.
 
-- **Highlights:** eight words are swapped to Instrument Serif Italic in the site's red (#c4323f): loud, reads, react, snap, body, stand, everything, calm.
+- **Highlights:** 17 words (about 1 in 5), in four styles that stay within the edit's look:
+  - geshv1 italic in red (feelings): loud, react, snap, stand, everything, calm, unreadable
+  - geshv1 italic in bone (the mind): reads, mind, read
+  - the edit's own bold type in red (actions): strong, push, poke, don't
+  - a red block (site --red #8c1322) behind the white bold (hard truths): before, body, weakness, up
+- **Pictures:** kept low, at about 30% brightness with a soft vignette, so the captions and voice lead. The shadow under the captions is soft and only appears over pictures.
 - **Ending:** the CapCut export stopped at 35.0 s, before the last line. "become *unreadable*" was added from the original voiceover. "become" is built from the edit's own letters.
 - **Backgrounds:** each one fades in and out through black and runs on the line it illustrates. Black stays on the lines about restraint (none of them are loud · he doesn't react · he doesn't give it to them · don't be one of them / read them / stay calm / back it up).
 

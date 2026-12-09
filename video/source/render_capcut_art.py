@@ -37,15 +37,23 @@ def word_boxes(m):
     return out
 
 # highlight words: (text to draw, reference frame, index in reading order)
-HL_SPEC = [('loud', 115, 2), ('reads', 163, 2), ('react', 292, 0), ('snap', 376, 2),
-           ('body', 460, 2), ('stand', 564, 1), ('everything', 614, 0), ('calm', 806, 1)]
+# styles: it_red = geshv1 italic, red (feelings) · it_bone = geshv1 italic, bone (the mind)
+#         tint = the user's bold, in red (actions) · mark = red block behind the user's white bold (hard truths)
+HL_SPEC = [('strong', 14, 1, 'tint'), ('loud', 115, 2, 'it_red'), ('reads', 163, 2, 'it_bone'),
+           ('before', 216, 2, 'mark'), ('react', 292, 0, 'it_red'), ('push', 314, 1, 'tint'),
+           ('poke', 336, 0, 'tint'), ('snap', 376, 2, 'it_red'), ('body', 460, 2, 'mark'),
+           ('mind', 489, 0, 'it_bone'), ('stand', 564, 1, 'it_red'), ('everything', 614, 0, 'it_red'),
+           ('weakness', 672, 1, 'mark'), ("don't", 741, 0, 'tint'), ('read', 770, 2, 'it_bone'),
+           ('calm', 806, 1, 'it_red'), ('up', 830, 1, 'mark')]
+BONE = (240, 232, 218)
+MARK = (140, 19, 34)            # site --red #8c1322
 
 def same(a, b, tol=7):
     return all(abs(a[k] - b[k]) <= tol for k in range(4))
 
 def build_highlights():
     hl = []
-    for text, ref, k in HL_SPEC:
+    for text, ref, k, style in HL_SPEC:
         box = word_boxes(matte(ref))[k]
         frames = {}
         for direction in (-1, 1):
@@ -56,7 +64,7 @@ def build_highlights():
                 if not hit: break
                 frames[f] = hit[0]
                 f += direction
-        hl.append(dict(text=text, box=box, frames=frames))
+        hl.append(dict(text=text, box=box, frames=frames, style=style, first=min(frames)))
     return hl
 
 @functools.lru_cache(None)
@@ -100,7 +108,7 @@ def build_become():
 BGS = [
     (0.20, 3.46, 'david1.jpg',   (520, 260, 1500), (640, 300, 1300), 'mono'),
     (6.18, 10.38, 'thinker.jpg', (300, 950, 2600), (420, 1020, 2380), 'mono'),
-    (12.74, 16.06, 'laocoon.jpg', (150, 80, 2000), (330, 150, 1700), 'mono'),
+    (12.74, 16.06, 'wave.jpg', (70, 190, 2300), (330, 330, 1850), 'colour'),
     (18.66, 24.26, 'perseus.jpg', (330, 380, 2200), (230, 430, 1950), 'mono'),
     (24.36, 30.46, 'ugolino.jpg', (520, 680, 2000), (650, 760, 1760), 'mono'),
     (34.92, 38.10, 'wanderer.jpg', (0, 520, 2327), (230, 560, 1860), 'colour'),
@@ -136,7 +144,7 @@ def background(t):
             k = w / W
             fr = im.transform((W, H), Image.AFFINE, (k, 0, x, 0, k, y), resample=Image.BICUBIC)
             a = np.asarray(fr).astype(np.float32) / 255.0
-            a = a * 0.46 * VIG[..., None]                    # dark enough that white type always reads
+            a = a * 0.30 * VIG[..., None]                    # dark enough that white type always reads
             fade = min(ease((t - t0) / FADE), ease((t1 - t) / FADE))
             return a * fade
     return np.zeros((H, W, 3), np.float32)
@@ -163,24 +171,40 @@ def render(fi):
     bg = background(t)
     white = np.zeros((H, W), np.float32)
     red = np.zeros((H, W), np.float32)
+    bone = np.zeros((H, W), np.float32)
+    mark = np.zeros((H, W), np.float32)
     src_f = fi + 1                                  # mt/ is 1-based
     if src_f <= N_SRC:
         white = matte(src_f).copy()
         for h in HL:
             if src_f in h['frames']:
                 x0, y0, x1, y1 = h['frames'][src_f]
-                white[max(0, y0 - 3):y1 + 4, max(0, x0 - 3):x1 + 4] = 0
-                g = italic_word(h['text'], y1 - y0 + 1, x1 - x0 + 1)
-                gx = x0 + ((x1 - x0 + 1) - g.shape[1]) // 2
-                paste_alpha(red, g, gx, y0)
+                st = h['style']
+                ys, xs = slice(max(0, y0 - 3), y1 + 4), slice(max(0, x0 - 3), x1 + 4)
+                if st.startswith('it_'):
+                    white[ys, xs] = 0
+                    g = italic_word(h['text'], y1 - y0 + 1, x1 - x0 + 1)
+                    gx = x0 + ((x1 - x0 + 1) - g.shape[1]) // 2
+                    paste_alpha(red if st == 'it_red' else bone, g, gx, y0)
+                elif st == 'tint':
+                    red[ys, xs] = np.maximum(red[ys, xs], white[ys, xs]); white[ys, xs] = 0
+                elif st == 'mark':
+                    # block wipes in left to right over 4 frames, then holds
+                    k = min(1.0, (src_f - h['first'] + 1) / 4)
+                    px, py = 12, 8
+                    bx0, bx1 = max(0, x0 - px), min(W, x1 + px + 1)
+                    by0, by1 = max(0, y0 - py), min(H, y1 + py + 1)
+                    mark[by0:by1, bx0:bx0 + max(1, int((bx1 - bx0) * ease(k)))] = 1.0
     else:
         tail(t, white, red)
-    ink = np.maximum(white, red)
-    if bg.max() > 0.01:   # soft shadow under the type, only where there is a picture
-        sh = ndi.gaussian_filter(ink, 14) * 0.85
-        bg = bg * (1 - np.clip(sh * 1.6, 0, 0.8))[..., None]
-    out = bg * (1 - white[..., None]) + white[..., None] * 1.0
+    ink = np.maximum(np.maximum(white, red), np.maximum(bone, mark))
+    if bg.max() > 0.01:   # low, soft shadow under the type, only where there is a picture
+        sh = ndi.gaussian_filter(ink, 12)
+        bg = bg * (1 - np.clip(sh * 0.9, 0, 0.45))[..., None]
+    out = bg * (1 - mark[..., None]) + mark[..., None] * (np.array(MARK) / 255.0)
+    out = out * (1 - white[..., None]) + white[..., None] * 1.0
     out = out * (1 - red[..., None]) + red[..., None] * (np.array(RED) / 255.0)
+    out = out * (1 - bone[..., None]) + bone[..., None] * (np.array(BONE) / 255.0)
     # fade the whole picture out at the very end
     if t > DUR - 0.7:
         out *= ease((DUR - t) / 0.7)
