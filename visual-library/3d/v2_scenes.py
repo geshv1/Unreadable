@@ -47,7 +47,7 @@ if mode == "chess":
     ivory = turned("ivory", (0.66, 0.58, 0.46), rough=0.34, coat=0.6, grain=0.05)
     black = turned("lacquer", (0.010, 0.009, 0.009), rough=0.22, coat=1.0, grain=0.02)
 
-    def head(cz, r, n=10):
+    def head(cz, r, n=36):
         return [(r * math.sin(math.pi * k / n), cz - r * math.cos(math.pi * k / n)) for k in range(n + 1)]
     pawn_prof = smooth_profile([(0.0, 0.0), (0.0165, 0.0), (0.0168, 0.0025), (0.0158, 0.0052), (0.0132, 0.0068), (0.0118, 0.0088),
                                 (0.0085, 0.020), (0.0068, 0.028), (0.0098, 0.0298), (0.0100, 0.0318), (0.0062, 0.0334), (0.0056, 0.0352)], 5)

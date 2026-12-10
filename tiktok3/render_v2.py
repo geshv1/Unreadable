@@ -17,7 +17,7 @@ usage: python render_v2.py [preview t1,t2,...]
 import json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0, HERE)
 import render as R
 
 R.VW = json.load(open("vo2_words.json")); VW = R.VW; ws = R.ws
@@ -141,10 +141,10 @@ B, BIG, Y = 84, 98, 885
 G = [
  dict(lines=[[("He's", 0), ("not", 1), ("lazy.", 2)]], instant_n=3, size=104, y=870),
  dict(lines=[[("He's", 3), ("careful.", 4, "k", 118)]], size=104, y=870),
- dict(lines=[[("He checks the plan", 5)], [("one more time…", 9)]], size=B),
- dict(lines=[[("then once more.", 12)]], size=B),
- dict(lines=[[("And while he's still deciding,", 15)]], size=B),
- dict(lines=[[("someone else has already", 20)], [("moved.", 24, "k", BIG)]], size=B),
+ dict(lines=[[("He checks the plan", 5)], [("one more time…", 9)]], size=B, y=190),
+ dict(lines=[[("then once more.", 12)]], size=B, y=190),
+ dict(lines=[[("And while he's still deciding,", 15)]], size=B, y=190),
+ dict(lines=[[("someone else has already", 20)], [("moved.", 24, "k", BIG)]], size=B, y=190),
  dict(lines=[[("That's what it costs him.", 25)]], size=B),
  dict(lines=[[("Not effort.", 30)]], size=B),
  dict(lines=[[("Timing.", 32, "k", 108)]], size=B),
