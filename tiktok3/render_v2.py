@@ -86,7 +86,7 @@ def door_frame(sh, t, i):
     if not DOOR:
         DOOR["amb"] = np.load("render3d/door_amb.npy").astype(np.float32); DOOR["sun"] = np.load("render3d/door_sun.npy").astype(np.float32)
     k = 1 - 0.96 * ease_io((t - ws(38)) / (we(41) + 0.5 - ws(38)))
-    x = (DOOR["amb"] + DOOR["sun"] * k) * 1.55
+    x = (DOOR["amb"] + DOOR["sun"] * k) * 2.4
     x = x / (1 + x); x = np.clip(x, 0, 1) ** (1 / 2.2)
     x = x * np.array([1.04, 1.0, 0.93], np.float32)
     im = Image.fromarray((np.clip(x, 0, 1) * 255).astype(np.uint8))
@@ -148,8 +148,8 @@ G = [
  dict(lines=[[("That's what it costs him.", 25)]], size=B),
  dict(lines=[[("Not effort.", 30)]], size=B),
  dict(lines=[[("Timing.", 32, "k", 108)]], size=B),
- dict(lines=[[("The chance never", 33)], [("leaves loudly.", 36)]], size=B),
- dict(lines=[[("It just stops", 38)], [("waiting.", 41, "k", BIG)]], size=B),
+ dict(lines=[[("The chance never", 33)], [("leaves loudly.", 36)]], size=76, y=985),
+ dict(lines=[[("It just stops", 38)], [("waiting.", 41, "k", 88)]], size=76, y=985),
  dict(lines=[[("I know him well.", 42)]], size=B),
  dict(lines=[[("Every time I got serious", 46)], [("about something,", 51)]], size=B),
  dict(lines=[[("I", 53), ("missed", 54, "k"), ("my moment", 55)], [("exactly like that.", 57)]], size=B),
