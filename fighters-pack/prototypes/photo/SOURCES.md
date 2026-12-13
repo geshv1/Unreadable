@@ -9,7 +9,7 @@ Commons marks each one 'Public domain'. Check the Library of Congress record bef
   - Page: https://commons.wikimedia.org/wiki/File:Boxing_LCCN2016878085.jpg
 - P02: NO CAPTION LOC hec.11631.jpg
   - Licence: Public domain
-  - Date: between 1916 and 1919<div style="display
+  - Date: between 1916 and 1919
   - Page: https://commons.wikimedia.org/wiki/File:NO_CAPTION_LOC_hec.11631.jpg
 - P03: Allen Bergman LCCN2016862876.jpg
   - Licence: Public domain
