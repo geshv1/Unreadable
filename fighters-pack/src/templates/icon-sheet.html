@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="icons.js"></script>
+<style>
+.r circle,.r rect{fill:#A71920;stroke:none}
+.head{position:absolute;left:var(--m);right:var(--m);top:7vh}
+.head .label{font-size:2.05vw;margin-bottom:3vw}
+h1{font-size:11vw}
+.grid{position:absolute;left:var(--m);right:var(--m);top:22vh;display:grid;grid-template-columns:repeat(4,1fr);row-gap:6.5vw;justify-items:center}
+.i{display:flex;flex-direction:column;align-items:center;gap:2vw}
+.i svg{width:17.5vw;height:17.5vw;border-radius:22.4%;overflow:hidden}
+.i span{font-size:2.6vw;color:var(--g2);letter-spacing:.01em}
+.note{position:absolute;left:var(--m);right:var(--m);bottom:16vh;font-size:2.3vw;line-height:1.5;color:var(--g1)}
+.code{bottom:11vh;font-size:1.7vw}
+</style></head><body>
+<div class="bg" style="background-image:url(../bg/bg-dim-iphone.png)"></div>
+<div class="head"><div class="label">App icons — sample 16 / 100</div><h1 class="serif">Dark <em>icons</em>.</h1></div>
+<div class="grid" id="g"></div>
+<div class="note">Generic symbols, no brand logos. Name each one after any app you like when you set it up.</div>
+<div class="code">FP—I00</div>
+<script>document.getElementById('g').innerHTML=ICONS.map(i=>`<div class="i">${tile(i,200)}<span>${i[1]}</span></div>`).join('')</script>
+</body></html>

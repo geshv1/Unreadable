@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.ghost{position:absolute;right:-6vw;top:34vh;font-family:"Cormorant";font-weight:600;font-size:88vw;line-height:.8;color:#101010;letter-spacing:-.04em;font-feature-settings:"lnum" 1}
+.top{position:absolute;left:var(--m);right:var(--m);top:56vh;display:flex;justify-content:space-between;font-size:2.05vw}
+.grid{position:absolute;left:var(--m);right:var(--m);top:61vh;display:grid;grid-template-columns:repeat(4,1fr);row-gap:5.2vw}
+.c{border-top:.24vw solid var(--k2);padding-top:2.4vw;font-family:"Cormorant";font-weight:600;font-size:7.4vw;line-height:1;color:var(--k2);font-feature-settings:"lnum" 1}
+.c.d{color:var(--g1)} .c.n{color:var(--w);border-top-color:transparent;position:relative}
+.c.n::after{content:"";position:absolute;left:0;right:3vw;top:-.36vw;height:.48vw;background:var(--red)}
+.code{bottom:15vh;font-size:1.7vw}
+</style></head><body>
+<div class="bg" id="bg"></div>
+<div class="ghost">07</div>
+<div class="top label"><span>Scorecard</span><span>R 07 / 12</span></div>
+<div class="grid" id="g"></div>
+<div class="code">FP—W02</div>
+<script>
+document.getElementById('bg').style.backgroundImage=`url(../bg/${location.hash.slice(1)||'bg-dim-iphone.png'})`;
+let h='';for(let i=1;i<=12;i++){h+=`<div class="c ${i<7?'d':i==7?'n':''}">${String(i).padStart(2,'0')}</div>`}
+document.getElementById('g').innerHTML=h;
+</script></body></html>

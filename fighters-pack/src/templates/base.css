@@ -1,0 +1,13 @@
+@font-face{font-family:"Cormorant";font-weight:500;font-style:normal;src:url(../fonts/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:"Cormorant";font-weight:600;font-style:normal;src:url(../fonts/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:"Cormorant";font-weight:500;font-style:italic;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:"Cormorant";font-weight:600;font-style:italic;src:url(../fonts/cormorant-garamond-latin-600-italic.woff2)}
+:root{--k0:#090909;--k1:#141414;--k2:#252525;--g1:#777777;--g2:#D0D0D0;--w:#F5F5F5;--red:#A71920;--m:8vw}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden;background:var(--k0);color:var(--w);
+  font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;}
+.serif{font-family:"Cormorant",serif;font-feature-settings:"lnum" 1,"pnum" 1;font-weight:500;letter-spacing:-0.01em;line-height:.95}
+.serif em{font-style:italic;color:var(--red);font-weight:500}
+.label{font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--g1)}
+.code{position:absolute;left:var(--m);font-weight:500;letter-spacing:.12em;color:var(--g1)}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}

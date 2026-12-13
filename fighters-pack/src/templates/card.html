@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{background:var(--k0)}
+.page{position:absolute;left:var(--m);right:var(--m);top:5vh}
+.top{display:flex;justify-content:space-between;font-size:2.4vw}
+h1{font-size:11.6vw;margin:3.4vw 0 3.6vw}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:.24vw solid var(--k2);border-bottom:.24vw solid var(--k2);padding:2.8vw 0}
+.meta div{font-size:4vw;font-weight:500;color:var(--w)} .meta small{display:block;font-size:2.4vw;margin-bottom:.8vw}
+.bar{display:flex;gap:.6vw;height:1.8vw;margin:4vw 0 1.4vw}
+.bar i{display:block;background:var(--g2)} .bar i.rest{background:var(--k2)}
+.barlab{display:flex;justify-content:space-between;font-size:2.4vw;color:var(--g1);margin-bottom:2vw}
+.row{display:grid;grid-template-columns:13vw 1fr auto;align-items:baseline;padding:2.4vw 0;border-bottom:.24vw solid var(--k1)}
+.row .n{font-family:"Cormorant";font-weight:600;font-size:7vw;line-height:1;font-feature-settings:"lnum" 1}
+.row b{font-weight:600;font-size:3.9vw;display:block} .row p{font-size:3.3vw;color:var(--g2);margin-top:.8vw;line-height:1.35}
+.row .t{font-size:3.9vw;font-weight:600;font-feature-settings:"tnum" 1}
+.rest{display:flex;justify-content:space-between;padding:1.3vw 0 1.3vw 13vw;font-size:3vw;color:var(--g1);border-bottom:.24vw solid var(--k1)}
+.rest span:last-child{color:var(--g2);font-weight:600}
+.box{margin-top:3.6vw;display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.box .label{font-size:2.4vw;margin-bottom:1.6vw} .box p{font-size:3.2vw;line-height:1.4;color:var(--g2)}
+.safe{margin-top:3.4vw;padding-top:2.6vw;border-top:.24vw solid var(--k2);font-size:3vw;line-height:1.5;color:var(--g2)}
+.safe .label{font-size:2.4vw;margin-bottom:1.4vw}
+.foot{position:absolute;left:var(--m);right:var(--m);bottom:2.6vh;display:flex;justify-content:space-between;font-size:2.2vw}
+</style></head><body>
+<div class="page">
+ <div class="top label"><span>Training card 07</span><span>Boxing</span></div>
+ <h1 class="serif">15-Min <em>Shadowboxing</em></h1>
+ <div class="meta label"><div><small>Level</small>All levels</div><div><small>Duration</small>15:00</div><div><small>Equipment</small>None</div></div>
+ <div class="bar" id="bar"></div>
+ <div class="barlab"><span>0:00</span><span>4 rounds × 3:00 · rest 1:00</span><span>15:00</span></div>
+ <div class="row"><span class="n">01</span><div><b>Stance &amp; jab</b><p>Jab, step, reset. Hands home every time.</p></div><span class="t">3:00</span></div>
+ <div class="rest"><span>Rest — walk, breathe through the nose</span><span>1:00</span></div>
+ <div class="row"><span class="n">02</span><div><b>Jab – cross</b><p>Turn the back foot. Back to guard.</p></div><span class="t">3:00</span></div>
+ <div class="rest"><span>Rest</span><span>1:00</span></div>
+ <div class="row"><span class="n">03</span><div><b>Slip &amp; counter</b><p>Slip left, slip right, answer with 2.</p></div><span class="t">3:00</span></div>
+ <div class="rest"><span>Rest</span><span>1:00</span></div>
+ <div class="row"><span class="n">04</span><div><b>Free round</b><p>Move, mix it up, stay relaxed.</p></div><span class="t">3:00</span></div>
+ <div class="box">
+  <div><div class="label">Beginner</div><p>4 × 2:00 rounds<br>Rest 1:00 · 11 min total</p></div>
+  <div><div class="label">Progression</div><p>Week 2+: last 30 s of each round faster. Same form.</p></div>
+ </div>
+ <div class="safe"><div class="label">Before &amp; during</div>Warm up first (card 01). Hands back to the chin. Don't lock the elbows. Stop if anything hurts.</div>
+</div>
+<div class="foot label"><span>FP—T07</span><span>geshv1</span></div>
+<script>
+const seg=[3,1,3,1,3,1,3];document.getElementById('bar').innerHTML=seg.map((s,i)=>`<i class="${i%2?'rest':''}" style="flex:${s}"></i>`).join('');
+</script></body></html>
