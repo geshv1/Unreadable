@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+.band{position:absolute;left:0;right:0;top:35vh;height:auto}
+.band img{width:100%;display:block}
+.t{position:absolute;left:var(--m);right:var(--m);text-align:center}
+h1{font-size:8.4vw;line-height:1.05}
+.src{position:absolute;left:0;right:0;text-align:center;bottom:13vh;font-size:1.5vw;letter-spacing:.14em;color:#5a5a5a;text-transform:uppercase}
+</style></head><body>
+<div class="band"><img id="im"></div><div class="t" id="t"><h1 class="serif" id="h"></h1></div><div class="src" id="c"></div>
+<script>
+const o=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const im=document.getElementById('im');im.src=o.img;document.getElementById('h').innerHTML=o.text;document.getElementById('c').textContent=o.code||'';
+im.onload=()=>{const b=im.getBoundingClientRect();document.getElementById('t').style.top=(b.bottom+innerWidth*.09)+'px'};
+</script></body></html>
