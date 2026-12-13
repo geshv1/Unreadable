@@ -64,7 +64,7 @@ def ropes(w, h, path, seed=3):
     a += grain(h, w, 3.0, seed)
     save(a, path)
 
-if __name__ == "__main__":
+if __name__ == "__main__" and len(sys.argv) == 2:
     out = sys.argv[1]
     plain(1320, 2868, f"{out}/bg-overhead-iphone.png")
     plain(1440, 3200, f"{out}/bg-overhead-android.png")
@@ -72,3 +72,28 @@ if __name__ == "__main__":
     plain(1080, 1350, f"{out}/bg-overhead-4x5.png", peak=16, seed=5)
     ropes(1320, 2868, f"{out}/bg-ropes-iphone.png")
     ropes(1440, 3200, f"{out}/bg-ropes-android.png")
+
+def spotlight(w, h, path, seed=6):
+    """A pool of light on ring canvas, seen from standing height."""
+    y, x = np.mgrid[0:h, 0:w].astype(float)
+    d2 = ((x / w - 0.5) / 0.40) ** 2 + ((y / h - 0.68) / 0.075) ** 2
+    pool = np.exp(-(d2 ** 2.2) * 1.3) + 0.25 * np.exp(-d2 * 0.6)   # defined edge + soft spill
+    rng = np.random.default_rng(seed)
+    weave = rng.normal(0, 1, (h // 3 + 1, w // 3 + 1))
+    weave = np.asarray(Image.fromarray(((weave - weave.min()) / np.ptp(weave) * 255).astype(np.uint8))
+                       .resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.2)), float) / 255 - 0.5
+    fibers = np.sin(x * 0.9 + np.sin(y * 0.05) * 2) * 0.5 * np.sin(y * 0.7)
+    tex = (weave * 0.8 + fibers * 0.25)
+    L = 9 + pool * (44 + 30 * tex) + np.exp(-((y / h + 0.1) / 0.5) ** 2) * 5
+    save(np.repeat(L[:, :, None], 3, 2) + grain(h, w, 2.6, seed), path)
+
+def beam(w, h, path, seed=8):
+    """Narrow overhead beam for typography inside the light."""
+    y, x = np.mgrid[0:h, 0:w].astype(float)
+    spread = 0.08 + 0.42 * (y / h)
+    b = np.exp(-((x / w - 0.5) / spread) ** 2 * 2) * np.exp(-(y / h) * 1.2)
+    save(np.repeat((9 + 34 * b)[:, :, None], 3, 2) + grain(h, w, 3.0, seed), path)
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "more":
+    spotlight(1320, 2868, f"{sys.argv[1]}/bg-spot-iphone.png")
+    beam(1320, 2868, f"{sys.argv[1]}/bg-beam-iphone.png")
