@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+svg{position:absolute;inset:0}
+.cap{position:absolute;left:0;right:0;bottom:17vh;text-align:center;font-family:"Cormorant";font-weight:500;font-size:6.2vw;color:var(--g2);letter-spacing:.01em}
+.cap i{font-style:italic}
+</style></head><body>
+<svg viewBox="0 0 1320 2868" width="1320" height="2868" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070707"/><stop offset=".5" stop-color="#121212"/><stop offset=".56" stop-color="#1c1c1c"/><stop offset=".6" stop-color="#0d0d0d"/><stop offset="1" stop-color="#050505"/></linearGradient>
+ <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a1a"/><stop offset="1" stop-color="#060606"/></linearGradient>
+ <radialGradient id="lamp"><stop offset="0" stop-color="#e6e6e6" stop-opacity=".9"/><stop offset=".15" stop-color="#cfcfcf" stop-opacity=".35"/><stop offset="1" stop-color="#cfcfcf" stop-opacity="0"/></radialGradient>
+ <radialGradient id="red"><stop offset="0" stop-color="#ff6a6a"/><stop offset=".12" stop-color="#d42a30" stop-opacity=".95"/><stop offset=".35" stop-color="#A71920" stop-opacity=".35"/><stop offset="1" stop-color="#A71920" stop-opacity="0"/></radialGradient>
+ <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A71920" stop-opacity=".55"/><stop offset="1" stop-color="#A71920" stop-opacity="0"/></linearGradient>
+ <linearGradient id="lrefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdbdbd" stop-opacity=".22"/><stop offset="1" stop-color="#bdbdbd" stop-opacity="0"/></linearGradient>
+ <filter id="b4"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="b14"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="b30"><feGaussianBlur stdDeviation="30"/></filter>
+ <filter id="wet"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.08" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="40"/><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="1320" height="2868" fill="url(#sky)"/>
+<!-- far haze glow at street end -->
+<ellipse cx="640" cy="1560" rx="520" ry="160" fill="#2a2a2a" filter="url(#b30)" opacity=".8"/>
+<!-- buildings left/right, converging to vanishing point (640,1560) -->
+<path d="M0 520 L560 1420 L560 1600 L0 2050 Z" fill="#0b0b0b"/>
+<path d="M1320 380 L730 1400 L730 1600 L1320 2120 Z" fill="#0a0a0a"/>
+<g id="win" fill="#9a9a9a">
+ <rect x="150" y="900" width="38" height="70" opacity=".55" transform="skewY(30)" />
+</g>
+<!-- road -->
+<path d="M560 1600 L730 1600 L1320 2120 L1320 2868 L0 2868 L0 2050 Z" fill="url(#road)"/>
+<!-- crosswalk stripes, foreground -->
+<g fill="#2b2b2b" opacity=".9">
+ <path d="M300 2230 L1020 2230 L1060 2268 L260 2268Z"/><path d="M230 2300 L1090 2300 L1140 2346 L180 2346Z"/><path d="M150 2390 L1170 2390 L1230 2446 L90 2446Z"/>
+</g>
+<!-- street lamps -->
+<g><line x1="470" y1="1530" x2="470" y2="1290" stroke="#050505" stroke-width="6"/><circle cx="470" cy="1290" r="120" fill="url(#lamp)"/>
+<line x1="840" y1="1520" x2="840" y2="1220" stroke="#050505" stroke-width="7"/><circle cx="840" cy="1220" r="170" fill="url(#lamp)"/></g>
+<!-- lamp reflections on wet road -->
+<rect x="440" y="1600" width="60" height="520" fill="url(#lrefl)" filter="url(#wet)"/>
+<rect x="800" y="1600" width="80" height="700" fill="url(#lrefl)" filter="url(#wet)"/>
+<!-- traffic light reflection -->
+<rect x="985" y="1900" width="120" height="900" fill="url(#refl)" filter="url(#wet)"/>
+<!-- figure crossing -->
+<g fill="#040404" transform="translate(604 1452) scale(1.05)">
+ <circle cx="20" cy="12" r="11"/>
+ <path d="M8 26 Q20 20 33 26 L36 78 L30 80 L31 128 L40 150 L32 152 L22 112 L14 152 L5 150 L12 120 L10 80 L4 78 Z"/>
+</g>
+<ellipse cx="625" cy="1612" rx="34" ry="6" fill="#000" opacity=".6" filter="url(#b4)"/>
+<rect x="612" y="1615" width="26" height="70" fill="#000" opacity=".25" filter="url(#b4)"/>
+<!-- traffic light, foreground right -->
+<rect x="1080" y="1000" width="16" height="1100" fill="#040404"/>
+<rect x="1010" y="1000" width="90" height="250" rx="10" fill="#060606"/>
+<circle cx="1055" cy="1050" r="200" fill="url(#red)"/>
+<circle cx="1055" cy="1050" r="26" fill="#ff7b7b" opacity=".9" filter="url(#b4)"/>
+<circle cx="1055" cy="1125" r="22" fill="#141414"/><circle cx="1055" cy="1195" r="22" fill="#141414"/>
+<!-- rain -->
+<g id="rain" stroke="#bdbdbd" stroke-linecap="round"></g>
+</svg>
+<div class="cap">Alone is not <i>lonely</i>.</div>
+<script>
+// windows: scattered faint rectangles in the facades, mostly dark
+const NS='http://www.w3.org/2000/svg';let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const svg=document.querySelector('svg'),g=document.getElementById('win');g.innerHTML='';
+function facade(x0,x1,topA,topB,botA,botB,lit){for(let c=0;c<9;c++){const t=c/9,t2=(c+.55)/9;
+  const xa=x0+(x1-x0)*t,xb=x0+(x1-x0)*t2;const ta=topA+(topB-topA)*t,ba=botA+(botB-botA)*t;
+  for(let r=0;r<10;r++){const y=ta+(ba-ta)*(r+.25)/10,hgt=(ba-ta)/10*.55;
+   const p=document.createElementNS(NS,'rect');p.setAttribute('x',xa);p.setAttribute('y',y);p.setAttribute('width',Math.abs(xb-xa));p.setAttribute('height',hgt);
+   const on=R()<lit;p.setAttribute('fill',on?'#b8b8b8':'#121212');p.setAttribute('opacity',on?(.25+R()*.3):.9);g.appendChild(p)}}}
+facade(30,540,600,1440,2000,1590,.05);facade(1290,750,470,1420,2080,1590,.04);
+const rain=document.getElementById('rain');for(let i=0;i<700;i++){const x=R()*1500-100,y=R()*2868,l=30+R()*70;
+ const ln=document.createElementNS(NS,'line');ln.setAttribute('x1',x);ln.setAttribute('y1',y);ln.setAttribute('x2',x-l*.18);ln.setAttribute('y2',y+l);
+ ln.setAttribute('stroke-width',(.8+R()*1.6).toFixed(1));ln.setAttribute('opacity',(.04+R()*.14).toFixed(2));rain.appendChild(ln)}
+</script></body></html>
