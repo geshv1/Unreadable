@@ -9,13 +9,14 @@ a.add_argument("--zoom", type=float, default=1.0)
 a.add_argument("--w", type=int, default=1320); a.add_argument("--h", type=int, default=2868)
 a.add_argument("--black", type=float, default=.06); a.add_argument("--white", type=float, default=.97)
 a.add_argument("--gamma", type=float, default=1.12); a.add_argument("--grain", type=float, default=5.0)
-a.add_argument("--vignette", type=float, default=.45); a.add_argument("--trim", type=float, default=.04); a.add_argument("--flip", action="store_true")
+a.add_argument("--vignette", type=float, default=.45); a.add_argument("--trim", type=float, default=.04); a.add_argument("--trimb", type=float, default=None, help="bottom trim, if different"); a.add_argument("--flip", action="store_true")
 a.add_argument("--despeckle", type=float, default=0.0, help="dust/scratch removal strength, e.g. 0.12")
 a.add_argument("--mask", action="append", default=[], help="x0,y0,x1,y1 fractions of the output to retouch (handwriting, scratches)")
 o = a.parse_args()
 im = Image.open(o.src); im = ImageOps.exif_transpose(im).convert("RGB")
 if o.flip: im = ImageOps.mirror(im)
-W0, H0 = im.size; t = o.trim; im = im.crop((int(W0 * t), int(H0 * t), int(W0 * (1 - t)), int(H0 * (1 - t))))  # drop glass-plate edges
+W0, H0 = im.size; t = o.trim; tb = t if o.trimb is None else o.trimb
+im = im.crop((int(W0 * t), int(H0 * t), int(W0 * (1 - t)), int(H0 * (1 - tb))))  # drop glass-plate edges
 W, H = im.size; tr = o.w / o.h
 cw = min(W, H * tr) / o.zoom; ch = cw / tr
 cx = np.clip(o.fx * W, cw / 2, W - cw / 2); cy = np.clip(o.fy * H, ch / 2, H - ch / 2)
