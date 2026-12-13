@@ -10,6 +10,8 @@ a.add_argument("--w", type=int, default=1320); a.add_argument("--h", type=int, d
 a.add_argument("--black", type=float, default=.06); a.add_argument("--white", type=float, default=.97)
 a.add_argument("--gamma", type=float, default=1.12); a.add_argument("--grain", type=float, default=5.0)
 a.add_argument("--vignette", type=float, default=.45); a.add_argument("--trim", type=float, default=.04); a.add_argument("--flip", action="store_true")
+a.add_argument("--despeckle", type=float, default=0.0, help="dust/scratch removal strength, e.g. 0.12")
+a.add_argument("--mask", action="append", default=[], help="x0,y0,x1,y1 fractions of the output to retouch (handwriting, scratches)")
 o = a.parse_args()
 im = Image.open(o.src); im = ImageOps.exif_transpose(im).convert("RGB")
 if o.flip: im = ImageOps.mirror(im)
@@ -21,6 +23,23 @@ im = im.crop((int(cx - cw / 2), int(cy - ch / 2), int(cx + cw / 2), int(cy + ch 
 g = np.asarray(im, float) / 255
 L = g[..., 0] * .35 + g[..., 1] * .5 + g[..., 2] * .15        # slight red-filter B&W, like an orange/red lens filter
 # auto-levels from percentiles (old prints are often flat and faded), then the house curve
+if o.despeckle or o.mask:
+    import cv2
+    L8 = (L * 255).clip(0, 255).astype(np.uint8)
+    m = np.zeros_like(L8)
+    if o.despeckle:
+        med = cv2.medianBlur(L8, 9).astype(float)
+        diff = np.abs(L8.astype(float) - med) / 255
+        cand = (diff > o.despeckle).astype(np.uint8)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(cand, 8)
+        keep = np.zeros(n, bool); keep[1:] = st[1:, cv2.CC_STAT_AREA] < 220   # dust and specks only, not real detail
+        m[keep[lab]] = 255
+        m = cv2.dilate(m, np.ones((5, 5), np.uint8))
+    for r in o.mask:
+        x0, y0, x1, y1 = [float(v) for v in r.split(',')]
+        m[int(y0 * o.h):int(y1 * o.h), int(x0 * o.w):int(x1 * o.w)] = 255
+    L = cv2.inpaint(L8, m, 7, cv2.INPAINT_TELEA).astype(float) / 255
+    print("retouched px:", int((m > 0).sum()))
 lo, hi = np.percentile(L, 1.5), np.percentile(L, 99.6)
 L = np.clip((L - lo) / max(hi - lo, 1e-3), 0, 1)
 L = np.clip((L - o.black) / (o.white - o.black), 0, 1) ** o.gamma
