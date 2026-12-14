@@ -1,7 +1,8 @@
-/* Keeps Word Lab's own files on the phone so the app opens without internet.
-   Calls to Google's AI are never cached. Bump VERSION when any app file changes. */
-var VERSION = "wordlab-v2";
-var FILES = ["./", "index.html", "style.css", "beats.js", "app.js", "manifest.webmanifest",
+/* Keeps GESH STUDIO's own files on the phone so the app opens without internet.
+   Calls to Google's AI are never cached. The dictionary files (data/*.json) are kept
+   once fetched, so the offline dictionary works without internet. Bump VERSION when any app file changes. */
+var VERSION = "gesh-v3";
+var FILES = ["./", "index.html", "style.css", "lexicon.js", "ai.js", "beats.js", "app.js", "data/CREDITS.md", "manifest.webmanifest",
              "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", function (e) {

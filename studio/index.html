@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Word Lab</title>
-<meta name="theme-color" content="#121216">
+<title>GESH STUDIO</title>
+<meta name="theme-color" content="#0b0b0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Word Lab">
+<meta name="apple-mobile-web-app-title" content="GESH STUDIO">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -18,47 +18,49 @@
 <div id="app">
 
   <header class="top">
-    <h1>Word Lab</h1>
+    <h1 class="logo">GESH <span>STUDIO</span></h1>
     <button id="btn-settings" class="icon-btn" aria-label="Settings">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
     </button>
   </header>
 
-  <!-- SEARCH VIEW -->
-  <main id="view-search" class="view">
+  <!-- WORDS -->
+  <main id="view-words" class="view">
     <form id="search-form" class="search" autocomplete="off">
-      <textarea id="q" rows="1" maxlength="300" placeholder="Type a word or a few words… / Напиши дума…" enterkeyhint="search"></textarea>
+      <textarea id="q" rows="1" maxlength="300" placeholder="Type a word or a phrase… / Напиши дума…" enterkeyhint="search"></textarea>
       <button id="btn-go" type="submit" class="go">Go</button>
     </form>
 
-    <div class="lang-row">
-      <span class="lang-label">Answer in</span>
+    <div class="mode-row">
+      <div class="seg" id="mode-seg" role="radiogroup" aria-label="Mode">
+        <button type="button" data-mode="online" role="radio">Online</button>
+        <button type="button" data-mode="offline" role="radio">Offline</button>
+      </div>
       <div class="seg" id="lang-seg" role="radiogroup" aria-label="Answer language">
         <button type="button" data-lang="auto" role="radio">Auto</button>
         <button type="button" data-lang="bg" role="radio">БГ</button>
         <button type="button" data-lang="en" role="radio">EN</button>
       </div>
     </div>
+    <div id="mode-note" class="mode-note"></div>
 
     <div id="recent" class="recent"></div>
-    <div id="status" class="status" hidden></div>
     <div id="result"></div>
   </main>
 
-  <!-- BEATS VIEW -->
+  <!-- BEATS -->
   <main id="view-beats" class="view" hidden>
-    <h2 class="view-title">Beats</h2>
-
     <div class="field-label">Style</div>
     <div class="chips opts" id="style-chips"></div>
     <div class="field-label">Mood</div>
     <div class="chips opts" id="mood-chips"></div>
 
     <div class="field-label tempo-label">Tempo <b id="bpm-val"></b> BPM</div>
-    <input id="bpm" type="range" min="60" max="170" step="1">
+    <input id="bpm" type="range" min="60" max="170" step="1" aria-label="Tempo">
 
     <div class="beat-main">
       <button id="btn-play" class="play" aria-label="Play">&#9654;</button>
+      <button id="btn-stop" class="stop" aria-label="Stop">&#9632;</button>
       <button id="btn-gen" class="primary">New beat</button>
     </div>
     <div id="beat-info" class="beat-info"></div>
@@ -69,7 +71,7 @@
 
     <div class="actions">
       <button id="btn-save-beat" class="ghost">&#9734; Save beat</button>
-      <button id="btn-wav" class="ghost">Download</button>
+      <button id="btn-wav" class="ghost">Export audio</button>
     </div>
 
     <section class="card">
@@ -79,59 +81,53 @@
         <a id="find-sc" class="find" target="_blank" rel="noopener">SoundCloud</a>
         <a id="find-px" class="find" target="_blank" rel="noopener">Pixabay</a>
       </div>
-      <p class="sub">Free beats on YouTube and SoundCloud usually ask you to credit the producer ("prod. by &hellip;"), and many need a paid licence if you release the song. Read each beat's description. Pixabay music is free to use. Beats made here are yours.</p>
+      <p class="sub">Free beats online usually ask you to credit the producer, and many need a paid licence if you release the song. Read each beat's description. Beats made here are yours.</p>
     </section>
-
-    <h3 class="list-title">My beats</h3>
-    <div id="beat-list"></div>
-    <p class="small muted">No sound? Turn the volume up. Beats are made in the phone, work without internet and have no limit.</p>
+    <p class="small muted">Beats are made in the phone: no internet, no limit. No sound? Turn the volume up.</p>
   </main>
 
-  <!-- SAVED VIEW -->
+  <!-- SAVED -->
   <main id="view-saved" class="view" hidden>
-    <h2 class="view-title">Saved</h2>
     <div id="saved-list"></div>
   </main>
 
   <nav class="tabs">
-    <button data-tab="search" class="active">Words</button>
+    <button data-tab="words" class="active">Words</button>
     <button data-tab="beats">Beats</button>
     <button data-tab="saved">Saved <span id="saved-count"></span></button>
   </nav>
 
-  <!-- SETTINGS SHEET -->
+  <!-- SETTINGS -->
   <div id="settings" class="sheet" hidden>
     <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
       <div class="sheet-head">
         <h2 id="settings-title">Settings</h2>
-        <button id="btn-close-settings" class="icon-btn" aria-label="Close">✕</button>
+        <button id="btn-close-settings" class="icon-btn" aria-label="Close">&#10005;</button>
       </div>
 
-      <p class="lead">Word Lab uses Google's free AI (Gemini). It needs your own free key. You set it up once.</p>
-      <ol class="steps">
-        <li>Open <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a> and sign in with your Google account.</li>
-        <li>Tap <b>Create API key</b>. No card needed.</li>
-        <li>Copy the key and paste it below.</li>
-      </ol>
+      <h3 class="set-title">Offline dictionary</h3>
+      <p class="small">Meanings, synonyms, related words and rhymes work without internet, with no key and no limit.</p>
+      <div class="row"><button id="btn-dict" class="ghost wide">Download for offline use</button></div>
+      <div id="dict-status" class="key-status"></div>
 
-      <label for="key" class="field-label">Your Gemini key</label>
-      <input id="key" class="key-input" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste key here">
+      <h3 class="set-title">Online AI (optional, free)</h3>
+      <p class="small">Adds vibe, examples, phrases, translation and more. Uses Google's free AI (Gemini) with your own free key.</p>
+      <ol class="steps">
+        <li>Open <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a> and sign in.</li>
+        <li>Tap <b>Create API key</b> and copy it.</li>
+        <li>Paste it below.</li>
+      </ol>
+      <input id="key" class="key-input" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste Gemini key">
       <div class="row">
         <button id="btn-save-key" class="primary">Save key</button>
         <button id="btn-show-key" class="ghost">Show</button>
       </div>
       <div id="key-status" class="key-status"></div>
 
-      <p class="small">Your key stays on this phone and is only sent to Google. On the free plan Google may use what you type to improve its AI, so don't type anything private. Free limits: a few searches a minute and a daily cap.</p>
-
       <details class="backup" id="backup">
-        <summary>Backup AI (optional, free)</summary>
-        <p class="small">When Google's free limits run out, Word Lab tries Google's other free models first. If you also add a free Groq key, it uses Groq after that, about 1,000 more searches a day.</p>
-        <ol class="steps small-steps">
-          <li>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> and sign in.</li>
-          <li>Tap <b>Create API Key</b>, copy it and paste it below.</li>
-        </ol>
-        <input id="groq-key" class="key-input" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste Groq key (optional)">
+        <summary>Backup AI: Groq (optional)</summary>
+        <p class="small">Used when Google's free limits run out. Get a free key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> (Create API Key).</p>
+        <input id="groq-key" class="key-input" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste Groq key">
         <div class="row">
           <button id="btn-save-groq" class="primary">Save Groq key</button>
           <button id="btn-delete-groq" class="ghost danger">Delete</button>
@@ -139,16 +135,20 @@
         <div id="groq-status" class="key-status"></div>
       </details>
 
+      <p class="small">Keys stay on this phone and are sent only to Google or Groq. Anyone with access to this phone could read them, so use free keys only. On free plans the provider may use what you type to improve its AI: don't type private things.</p>
+
       <div class="row danger-row">
-        <button id="btn-delete-key" class="ghost danger">Delete key</button>
+        <button id="btn-delete-key" class="ghost danger">Delete Google key</button>
         <button id="btn-clear-recent" class="ghost">Clear recent</button>
       </div>
-      <p class="small muted">Install: in Safari tap Share → <b>Add to Home Screen</b>.</p>
+      <p class="small muted">Install: in Safari tap Share → <b>Add to Home Screen</b>. Word data: WordNet (Princeton), CMU Pronouncing Dictionary, bgOffice thesaurus, FrequencyWords. <a href="data/CREDITS.md" target="_blank" rel="noopener">Credits</a></p>
     </div>
   </div>
 
   <div id="toast" class="toast" hidden></div>
 </div>
+<script src="lexicon.js"></script>
+<script src="ai.js"></script>
 <script src="beats.js"></script>
 <script src="app.js"></script>
 </body>

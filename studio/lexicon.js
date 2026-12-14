@@ -1,7 +1,7 @@
 /* GESH STUDIO offline dictionary: meanings, synonyms, related words and rhymes from the files in data/.
    No internet after the first load, no key, no limit. See data/CREDITS.md for the sources.
 
-   Lexicon.lookup(text, lang) -> Promise<{ lang, word, found, meanings: [{pos, text}], synonyms: [],
+   Lexicon.lookup(text, lang, max) -> Promise<{ lang, word, found, meanings: [{pos, text}], synonyms: [],
                                            related: [], rhymes: [], nearRhymes: [], rhymeNote }>
    lang is "en" or "bg". For several words, rhymes use the last word. */
 (function (root) {
@@ -52,7 +52,7 @@
     for (i = 0; i < f.length; i++) if (d.ri[f[i]] != null) return f[i];
     return null;
   }
-  function enLookup(d, text) {
+  function enLookup(d, text, max) {
     var ws = words(text), phrase = ws.join(" "), last = ws[ws.length - 1] || "";
     var head = d.w[phrase] ? phrase : (ws.length === 1 ? enBase(d, last) : (enBase(d, last) || null));
     var res = { lang: "en", word: head || phrase, found: !!(head && d.w[head]), meanings: [], synonyms: [], related: [], rhymes: [], nearRhymes: [], rhymeNote: "" };
@@ -64,24 +64,24 @@
         syn = syn.concat(s[2]);
         s[3].forEach(function (j) { rel = rel.concat(d.ss[j][2]); });
       });
-      res.synonyms = uniq(syn, [head], 20);
-      res.related = uniq(rel, [head].concat(res.synonyms), 20);
+      res.synonyms = uniq(syn, [head], max);
+      res.related = uniq(rel, [head].concat(res.synonyms), max);
     }
     // rhymes on the last word
     var rw = d.ri[last] != null ? last : enBase(d, last);
     if (rw && d.ri[rw] != null) {
       var g = d.ri[rw];
-      res.rhymes = uniq(d.rg[g], [rw, last], 30);
+      res.rhymes = uniq(d.rg[g], [rw, last], max + 10);
       var key = d.rk[g].split(" "), vowel = key[0], end = key[key.length - 1], near = [];
-      for (var k = 0; k < d.rk.length && near.length < 40; k++) {
+      for (var k = 0; k < d.rk.length && near.length < max * 2; k++) {
         if (k === g) continue;
         var o = d.rk[k].split(" ");
         if (o[0] === vowel && o[o.length - 1] === end) near = near.concat(d.rg[k].slice(0, 4));
       }
-      res.nearRhymes = uniq(near, [rw, last].concat(res.rhymes), 15);
+      res.nearRhymes = uniq(near, [rw, last].concat(res.rhymes), max);
       res.rhymeNote = "by sound";
     } else if (last.length > 2) {
-      res.rhymes = byEnding(Object.keys(d.ri), last, /[aeiouy]/, 25);
+      res.rhymes = byEnding(Object.keys(d.ri), last, /[aeiouy]/, max + 5);
       res.rhymeNote = res.rhymes.length ? "by spelling (word not in the sound dictionary)" : "";
     }
     return res;
@@ -96,7 +96,7 @@
     });
     return f;
   }
-  function bgLookup(d, text) {
+  function bgLookup(d, text, max) {
     var ws = words(text), phrase = ws.join(" "), last = ws[ws.length - 1] || "";
     var head = null, f = ws.length === 1 ? bgForms(last) : [phrase].concat(bgForms(last));
     for (var i = 0; i < f.length; i++) if (d.th[f[i]]) { head = f[i]; break; }
@@ -107,14 +107,14 @@
         res.meanings.push({ pos: sense[0], text: sense[1].slice(0, 6).join(", ") });
         syn = syn.concat(sense[1]);
       });
-      res.synonyms = uniq(syn, [head], 20);
+      res.synonyms = uniq(syn, [head], max);
       res.synonyms.slice(0, 8).forEach(function (s) {
         (d.th[s] || []).forEach(function (sense) { second = second.concat(sense[1]); });
       });
-      res.related = uniq(second, [head].concat(res.synonyms), 20);
+      res.related = uniq(second, [head].concat(res.synonyms), max);
     }
     if (last.length > 1) {
-      res.rhymes = byEnding(d.words, last, BG_V, 30, head);
+      res.rhymes = byEnding(d.words, last, BG_V, max + 10, head);
       res.rhymeNote = "by ending";
     }
     return res;
@@ -149,9 +149,11 @@
     return [].concat.apply([], tiers).concat(compounds).slice(0, max);
   }
 
-  function lookup(text, lang) {
+  // max: how many items per list (default 20); "More" asks again with a bigger max
+  function lookup(text, lang, max) {
     lang = lang === "bg" ? "bg" : "en";
-    return load(lang).then(function (d) { return lang === "bg" ? bgLookup(d, text) : enLookup(d, text); });
+    max = max || 20;
+    return load(lang).then(function (d) { return lang === "bg" ? bgLookup(d, text, max) : enLookup(d, text, max); });
   }
 
   var api = {

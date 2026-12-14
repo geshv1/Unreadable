@@ -461,7 +461,7 @@
     var clip = shaper(ctx, .2); // soft limiter so loud parts round off instead of crackling
     comp.connect(master); master.connect(clip); clip.connect(dest);
     var groups = {};
-    ["drums", "bass", "chords", "melody"].forEach(function (k) {
+    ["drums", "perc", "bass", "chords", "melody"].forEach(function (k) {
       var g = ctx.createGain(); g.gain.value = mutes && mutes[k] ? 0 : 1; g.connect(bus); groups[k] = g;
     });
     return { master: master, groups: groups };
@@ -512,7 +512,7 @@
     if (this.playing) return;
     this._rebuild();
     this.playing = true;
-    this.step = 0;
+    this.step = this.resumeAt || 0; this.resumeAt = 0;
     this.next = this.ctx.currentTime + .08;
     var self = this;
     this.timer = setInterval(function () { self._tick(); }, 25);
@@ -531,14 +531,20 @@
       this.step = (st + 1) % 64;
     }
   };
+  // pause keeps the position; play() continues from there. stop() goes back to the start.
+  Player.prototype.pause = function () {
+    if (!this.playing) return;
+    var at = this.step; this.stop(); this.resumeAt = at;
+  };
   Player.prototype.stop = function () {
+    this.resumeAt = 0;
     if (!this.playing) return;
     clearInterval(this.timer); this.timer = null; this.playing = false;
     if (this.graph) { var m = this.graph.master; m.gain.setTargetAtTime(0, this.ctx.currentTime, .03); this.graph = null; setTimeout(function () { m.disconnect(); }, 500); }
   };
   Player.prototype.setMute = function (part, muted) {
     this.mutes[part] = muted;
-    if (this.graph) this.graph.groups[part].gain.setTargetAtTime(muted ? 0 : 1, this.ctx.currentTime, .02);
+    if (this.graph && this.graph.groups[part]) this.graph.groups[part].gain.setTargetAtTime(muted ? 0 : 1, this.ctx.currentTime, .02);
   };
   Player.prototype.setBpm = function (bpm) { if (this.pattern) this.pattern.bpm = bpm; };
 
