@@ -1,9 +1,9 @@
-/* Word Lab beat maker. Everything is made in the phone with the Web Audio API: no samples, no AI service,
+/* GESH STUDIO beat maker. Everything is made in the phone with the Web Audio API: no samples, no AI service,
    no internet, no limits. A beat is fully described by { style, mood, bpm, seed }, so saving one costs a
    few bytes and it plays back exactly the same.
 
    BeatEngine.generate(opts) -> pattern (4 bars of 16 steps, a list of note events)
-   new BeatEngine.Player()   -> play / stop / mute parts live
+   new BeatEngine.Player()   -> play / pause / stop / mute parts live
    BeatEngine.renderWav(...) -> a WAV file of the beat (two loops) */
 (function () {
   "use strict";
@@ -106,6 +106,10 @@
       ev.push(e);
     }
     var fx = { lp: 0, chord: "pad", lead: "bell", bass: "808", drive: hard ? .7 : .3, bright: M.bright };
+    // a second random stream for the newer layers (kit sound, percussion, fills, chord rhythm),
+    // so beats saved before these existed keep their main pattern
+    var r2 = rng(seed * 40503 + 977);
+    fx.kit = { kf: .85 + r2() * .3, kd: .8 + r2() * .5, st: .8 + r2() * .45, hh: 6000 + Math.round(r2() * 3500), hd: .7 + r2() * .7 };
 
     // hi-hats on a grid with occasional rolls
     function hats(bar, rate, vel, rolls) {
@@ -139,7 +143,7 @@
       fx.lead = sound;
     }
 
-    var b, o, kicks, k;
+    var b, o, kicks, k, splitChords = chance(r2, .35);
     if (style === "trap") {
       var kTpl = pick(r, [[0, 10], [0, 7, 10], [0, 3, 10, 14], [0, 6, 10], [0, 10, 11]]);
       var rate = pick(r, [1, 2, 2]);
@@ -162,7 +166,8 @@
         add(o + 8, "clap", .9); add(o + 8, "snare", .6);
         hats(b, rate, .5, hard ? .3 : .18);
         if (b === 3 && chance(r, .6)) add(o + 14, "ohat", .45);
-        add(o, "chord", .55, { n: chords[b], d: 16 });
+        if (splitChords) { add(o, "chord", .55, { n: chords[b], d: 7 }); add(o + 8, "chord", .45, { n: chords[b], d: 8 }); }
+        else add(o, "chord", .55, { n: chords[b], d: 16 });
       }
       fx.chord = "pad";
       melody(.35, 2, 72, pick(r, ["bell", "bell", "pluck"]));
@@ -185,7 +190,10 @@
         });
       }
       fx.chord = "pad"; fx.bright = Math.min(fx.bright, .3);
-      for (b = 0; b < 4; b++) add(b * 16, "chord", .35, { n: chords[b], d: 16 });
+      for (b = 0; b < 4; b++) {
+        if (splitChords) { add(b * 16, "chord", .35, { n: chords[b], d: 6 }); add(b * 16 + 6, "chord", .3, { n: chords[b], d: 10 }); }
+        else add(b * 16, "chord", .35, { n: chords[b], d: 16 });
+      }
       melody(.22, 2, 60, "piano");
     } else if (style === "boombap" || style === "lofi") {
       var lofi = style === "lofi";
@@ -246,16 +254,48 @@
       melody(.65, 1, 72, "reed");
     }
 
+    percussion(style, r2, add, hard);
+    // a short fill at the end of the 4-bar loop
+    if (chance(r2, .65)) {
+      var fill = pick(r2, ["roll", "toms", "stop"]), fs;
+      if (fill === "roll") for (fs = 60; fs < 64; fs += .5) add(fs, "snare", .25 + (fs - 60) * .12);
+      else if (fill === "toms") [60, 61, 62, 63].forEach(function (s2, idx) { add(s2, "conga", .7, { n: 3 - idx }); });
+      else ev = ev.filter(function (e) { return !(e.s >= 62 && (e.i === "kick" || e.i === "bass")); });
+    }
     ev.sort(function (a, z) { return a.s - z.s; });
     return {
       style: style, mood: mood, bpm: bpm, seed: seed, swing: S.swing, fx: fx, events: ev,
       key: NOTE_NAMES[root] + " " + SCALE_NAMES[scaleName]
     };
   }
+  // the "Perc" part: shaker, tambourine, congas, cowbell (each style its own pattern)
+  function percussion(style, r, add, hard) {
+    var b, o, s;
+    for (b = 0; b < 4; b++) {
+      o = b * 16;
+      if (style === "trap" || style === "drill") {
+        if (chance(r, .5)) for (s = 2; s < 16; s += 4) add(o + s, "shk", .35);
+        if (chance(r, hard ? .6 : .35)) add(o + pick(r, [3, 7, 11, 13]), "conga", .55, { n: between(r, 0, 3) });
+      } else if (style === "boombap" || style === "lofi") {
+        for (s = 0; s < 16; s += 1) if (s % 2 || chance(r, .3)) add(o + s, "shk", (style === "lofi" ? .2 : .28) * (s % 4 === 2 ? 1.3 : 1));
+        if (style === "boombap" && chance(r, .5)) add(o + 12, "tamb", .4);
+      } else if (style === "reggaeton") {
+        [2, 7, 10, 15].forEach(function (x, i) { add(o + x, "conga", .5, { n: i % 2 ? 1 : 2 }); });
+        for (s = 0; s < 16; s += 2) add(o + s + 1, "shk", .25);
+      } else if (style === "house") {
+        for (s = 0; s < 16; s++) add(o + s, "shk", s % 4 === 2 ? .38 : .18);
+        if (chance(r, .55)) [3, 6, 11].forEach(function (x) { add(o + x, "cow", .3); });
+        else [5, 13].forEach(function (x) { add(o + x, "conga", .45, { n: 1 }); });
+      } else { // popfolk
+        [4, 12].forEach(function (x) { add(o + x, "tamb", .5); });
+        for (s = 1; s < 16; s += 2) if (chance(r, .5)) add(o + s, "shk", .22);
+      }
+    }
+  }
   function uniqSort(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }).sort(function (p, q) { return p - q; }); }
 
   // ---------- sounds ----------
-  var GROUP = { kick: "drums", snare: "drums", clap: "drums", hat: "drums", ohat: "drums", rim: "drums", dum: "drums", tek: "drums", crackle: "drums", bass: "bass", chord: "chords", lead: "melody" };
+  var GROUP = { kick: "drums", snare: "drums", clap: "drums", hat: "drums", ohat: "drums", rim: "drums", dum: "drums", tek: "drums", crackle: "drums", shk: "perc", tamb: "perc", conga: "perc", cow: "perc", bass: "bass", chord: "chords", lead: "melody" };
   var noiseCache = typeof WeakMap !== "undefined" ? new WeakMap() : null;
   function noise(ctx) {
     var b = noiseCache && noiseCache.get(ctx);
@@ -266,6 +306,8 @@
     if (noiseCache) noiseCache.set(ctx, b);
     return b;
   }
+  var KIT0 = { kf: 1, kd: 1, st: 1, hh: 7500, hd: 1 };
+  function kit(P) { return P.fx.kit || KIT0; }
   function mtof(n) { return 440 * Math.pow(2, (n - 69) / 12); }
   function env(g, t, peak, attack, decay) {
     g.gain.setValueAtTime(0.0001, t);
@@ -298,9 +340,10 @@
     switch (e.i) {
       case "kick": {
         g = ctx.createGain(); g.connect(out);
-        o = osc(ctx, "sine", P.style === "house" ? 140 : 160, t, t + .6);
-        o.frequency.exponentialRampToValueAtTime(46, t + .11);
-        o.connect(g); env(g, t, v * 1.1, .004, P.style === "trap" || P.style === "drill" ? .35 : .45);
+        var K = kit(P);
+        o = osc(ctx, "sine", (P.style === "house" ? 140 : 160) * K.kf, t, t + .6);
+        o.frequency.exponentialRampToValueAtTime(46 * K.kf, t + .11);
+        o.connect(g); env(g, t, v * 1.1, .004, (P.style === "trap" || P.style === "drill" ? .35 : .45) * K.kd);
         break;
       }
       case "bass": {
@@ -332,10 +375,10 @@
       }
       case "snare": {
         g = ctx.createGain(); g.connect(out);
-        var hp = filt(ctx, "highpass", 1300); hp.connect(g);
+        var st = kit(P).st, hp = filt(ctx, "highpass", 1300 * st); hp.connect(g);
         noiseSrc(ctx, t, .25).connect(hp); env(g, t, v * .6, .002, .18);
         var gt = ctx.createGain(); gt.connect(out);
-        o = osc(ctx, "triangle", 210, t, t + .15); o.frequency.exponentialRampToValueAtTime(150, t + .08);
+        o = osc(ctx, "triangle", 210 * st, t, t + .15); o.frequency.exponentialRampToValueAtTime(150 * st, t + .08);
         o.connect(gt); env(gt, t, v * .35, .002, .09);
         break;
       }
@@ -350,9 +393,38 @@
       }
       case "hat": case "ohat": {
         g = ctx.createGain(); g.connect(out);
-        var h1 = filt(ctx, "highpass", 7500); h1.connect(g);
+        var KH = kit(P), h1 = filt(ctx, "highpass", KH.hh); h1.connect(g);
         var open = e.i === "ohat";
-        noiseSrc(ctx, t, open ? .4 : .08).connect(h1); env(g, t, v * .32, .001, open ? .28 : .04);
+        noiseSrc(ctx, t, open ? .4 : .08).connect(h1); env(g, t, v * .32, .001, (open ? .28 : .04) * KH.hd);
+        break;
+      }
+      case "shk": {
+        g = ctx.createGain(); g.connect(out);
+        var bs = filt(ctx, "bandpass", 6500, 1.2); bs.connect(g);
+        noiseSrc(ctx, t, .07).connect(bs);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * .45, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .06);
+        break;
+      }
+      case "tamb": {
+        g = ctx.createGain(); g.connect(out);
+        var bt = filt(ctx, "highpass", 5000); bt.connect(g);
+        noiseSrc(ctx, t, .2).connect(bt);
+        [3200, 4700].forEach(function (fj) { osc(ctx, "square", fj, t, t + .12).connect(bt); });
+        env(g, t, v * .33, .001, .15);
+        break;
+      }
+      case "conga": {
+        g = ctx.createGain(); g.connect(out);
+        var cf = [180, 230, 290, 360][e.n || 0];
+        o = osc(ctx, "sine", cf * 1.25, t, t + .3); o.frequency.exponentialRampToValueAtTime(cf, t + .03);
+        o.connect(g); env(g, t, v * .75, .002, .2);
+        break;
+      }
+      case "cow": {
+        g = ctx.createGain(); g.connect(out);
+        var bc = filt(ctx, "bandpass", 1100, 2); bc.connect(g);
+        osc(ctx, "square", 540, t, t + .2).connect(bc); osc(ctx, "square", 800, t, t + .2).connect(bc);
+        env(g, t, v * .42, .001, .14);
         break;
       }
       case "rim": {
