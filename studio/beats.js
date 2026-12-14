@@ -34,29 +34,45 @@
   var NOTE_NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
   var SCALE_NAMES = { minor: "minor", dorian: "dorian", harmonic: "harmonic minor", phrygian: "phrygian", hijaz: "hijaz", major: "major" };
 
+  var MODERN = ["sad", "dark", "happy", "aggressive"];
   var STYLES = {
-    trap:      { label: "Trap",      bpm: [136, 156], swing: 0,   find: "trap type beat" },
-    drill:     { label: "Drill",     bpm: [140, 146], swing: 0,   find: "drill type beat" },
-    boombap:   { label: "Boom bap",  bpm: [86, 94],   swing: .16, find: "boom bap type beat" },
-    lofi:      { label: "Lo-fi",     bpm: [72, 86],   swing: .22, find: "lofi hip hop beat" },
-    reggaeton: { label: "Reggaeton", bpm: [88, 98],   swing: 0,   find: "reggaeton type beat" },
-    house:     { label: "House",     bpm: [120, 126], swing: 0,   find: "house instrumental" },
-    popfolk:   { label: "Pop-folk",  bpm: [100, 120], swing: 0,   find: "поп фолк инструментал кючек" }
+    trap:      { label: "Trap",       bpm: [136, 156], swing: 0,   moods: MODERN, find: "trap type beat" },
+    drill:     { label: "Drill",      bpm: [140, 146], swing: 0,   moods: MODERN, find: "drill type beat" },
+    ukdrill:   { label: "UK Drill",   bpm: [140, 144], swing: 0,   moods: ["dark", "sad", "aggressive"], find: "uk drill type beat" },
+    boombap:   { label: "Boom bap",   bpm: [86, 94],   swing: .16, moods: MODERN.concat(["soulful", "jazzy"]), find: "boom bap type beat" },
+    oldschool: { label: "Old School", bpm: [88, 100],  swing: .14, moods: ["soulful", "funky", "dark", "jazzy", "aggressive", "relaxed", "street"], find: "old school hip hop instrumental" },
+    gfunk:     { label: "G-Funk",     bpm: [86, 98],   swing: .06, moods: ["classic", "smooth", "funky", "westdark", "gangsta", "cruising", "energetic"], find: "g funk instrumental" },
+    lofi:      { label: "Lo-fi",      bpm: [72, 86],   swing: .22, moods: ["sad", "dark", "happy", "jazzy", "relaxed"], find: "lofi hip hop beat" },
+    reggaeton: { label: "Reggaeton",  bpm: [88, 98],   swing: 0,   moods: MODERN, find: "reggaeton type beat" },
+    house:     { label: "House",      bpm: [120, 126], swing: 0,   moods: MODERN, find: "house instrumental" },
+    popfolk:   { label: "Pop-folk",   bpm: [100, 120], swing: 0,   moods: MODERN, find: "поп фолк инструментал кючек" }
   };
   var MOODS = {
     sad:        { label: "Sad",        scales: ["minor", "dorian"],                  progs: [[0, 5, 2, 6], [0, 3, 5, 4], [0, 5, 3, 4]], bright: .35, bpm: -6, find: "sad" },
     dark:       { label: "Dark",       scales: ["phrygian", "harmonic", "minor"],    progs: [[0, 1, 0, 5], [0, 5, 4, 0], [0, 3, 1, 0]], bright: .25, bpm: 0,  find: "dark" },
     happy:      { label: "Happy",      scales: ["major"],                            progs: [[0, 4, 5, 3], [0, 5, 3, 4], [0, 3, 4, 4]], bright: .8,  bpm: 4,  find: "happy" },
-    aggressive: { label: "Aggressive", scales: ["phrygian", "harmonic", "minor"],    progs: [[0, 0, 1, 0], [0, 5, 1, 4], [0, 6, 5, 4]], bright: .6,  bpm: 6,  find: "hard aggressive" }
+    aggressive: { label: "Aggressive", scales: ["phrygian", "harmonic", "minor"],    progs: [[0, 0, 1, 0], [0, 5, 1, 4], [0, 6, 5, 4]], bright: .6,  bpm: 6,  find: "hard aggressive" },
+    soulful:    { label: "Soulful",    scales: ["dorian", "minor"],  progs: [[0, 3, 6, 2], [0, 5, 1, 4], [1, 4, 0, 0]], bright: .5,  bpm: -2, find: "soulful" },
+    funky:      { label: "Funky",      scales: ["dorian", "minor"],  progs: [[0, 3, 0, 3], [0, 0, 3, 4], [0, 6, 3, 0]], bright: .65, bpm: 4,  find: "funky" },
+    jazzy:      { label: "Jazzy",      scales: ["dorian", "major"],  progs: [[1, 4, 0, 5], [0, 5, 1, 4], [3, 2, 1, 0]], bright: .45, bpm: -4, find: "jazzy" },
+    relaxed:    { label: "Relaxed",    scales: ["major", "dorian"],  progs: [[0, 5, 3, 4], [0, 3, 0, 4], [3, 4, 0, 5]], bright: .5,  bpm: -6, find: "chill" },
+    street:     { label: "Street",     scales: ["minor", "harmonic"], progs: [[0, 0, 5, 4], [0, 5, 0, 6], [0, 3, 4, 0]], bright: .4, bpm: 0,  find: "street" },
+    classic:    { label: "Classic West Coast", scales: ["dorian"],   progs: [[0, 3, 0, 3], [0, 3, 4, 3], [0, 6, 3, 0]], bright: .6, bpm: 0, find: "west coast" },
+    smooth:     { label: "Smooth",     scales: ["dorian", "major"],  progs: [[0, 3, 6, 2], [1, 4, 0, 5], [0, 5, 3, 4]], bright: .5,  bpm: -4, find: "smooth" },
+    westdark:   { label: "Dark West Coast", scales: ["minor", "phrygian"], progs: [[0, 5, 6, 0], [0, 3, 5, 4], [0, 1, 0, 6]], bright: .3, bpm: -2, find: "dark west coast" },
+    gangsta:    { label: "Gangsta",    scales: ["minor", "harmonic"], progs: [[0, 3, 4, 0], [0, 5, 4, 3], [0, 0, 5, 4]], bright: .45, bpm: 0, find: "gangsta" },
+    cruising:   { label: "Cruising",   scales: ["dorian", "major"],  progs: [[0, 3, 0, 3], [0, 4, 3, 0], [0, 5, 3, 4]], bright: .6,  bpm: -4, find: "cruising" },
+    energetic:  { label: "Energetic",  scales: ["dorian", "minor"],  progs: [[0, 3, 4, 3], [0, 6, 5, 6], [0, 3, 6, 4]], bright: .75, bpm: 8,  find: "bounce" }
   };
 
   function degNote(scale, root, deg, base) {
     var o = Math.floor(deg / 7), i = ((deg % 7) + 7) % 7;
     return base + root + scale[i] + 12 * o;
   }
-  function chordNotes(scale, root, deg, seventh) {
+  function chordNotes(scale, root, deg, seventh, ninth) {
     var degs = [deg, deg + 2, deg + 4];
     if (seventh) degs.push(deg + 6);
+    if (ninth) degs.push(deg + 8);
     return degs.map(function (d) {
       var n = degNote(scale, root, d, 48);
       while (n < 52) n += 12;
@@ -79,7 +95,7 @@
   // ---------- pattern generation ----------
   function generate(opts) {
     var style = STYLES[opts.style] ? opts.style : "trap";
-    var mood = MOODS[opts.mood] ? opts.mood : "dark";
+    var mood = STYLES[style].moods.indexOf(opts.mood) >= 0 ? opts.mood : STYLES[style].moods[0];
     var seed = (opts.seed >>> 0) || 1;
     var r = rng(seed * 2654435761 + style.length * 97 + mood.length);
     var S = STYLES[style], M = MOODS[mood];
@@ -94,8 +110,10 @@
     }
     var scale = SCALES[scaleName];
     var root = between(r, 0, 11);
-    var seventh = style === "lofi" || style === "boombap" || style === "house" || (style === "trap" && chance(r, .3));
-    var chords = prog.map(function (d) { return chordNotes(scale, root, d, seventh); });
+    var classic = style === "oldschool" || style === "gfunk";
+    var seventh = classic || style === "lofi" || style === "boombap" || style === "house" || (style === "trap" && chance(r, .3));
+    var ninth = classic && (mood === "jazzy" || mood === "smooth" || mood === "soulful" || chance(r, .3));
+    var chords = prog.map(function (d) { return chordNotes(scale, root, d, seventh, ninth); });
     var bassRoots = prog.map(function (d) { return bassNote(scale, root, d); });
     var hard = mood === "aggressive";
 
@@ -141,6 +159,28 @@
         });
       }
       fx.lead = sound;
+    }
+    // small human timing push/pull (in steps) for the classic styles
+    function hum() { return Math.round((r() - .5) * 120) / 1000; }
+    // G-Funk lead: long high notes that slide into each other
+    function slideLead(low, density) {
+      var deg = pick(r, [4, 2, 7]), motif = [], st = 0;
+      while (st < 32) {
+        var len = pick(r, [2, 3, 4, 4, 6, 8]);
+        if (chance(r, density)) {
+          var step = pick(r, [-2, -1, 1, 2, -3, 3]);
+          deg = deg + step < 0 || deg + step > 11 ? deg - step : deg + step; // bounce off the edges, never repeat
+          motif.push({ s: st, n: degNote(scale, root, deg, low), d: Math.min(len, 32 - st) });
+        }
+        st += len;
+      }
+      if (motif.length < 5) motif = [0, 6, 12, 20, 26].map(function (x, i) { return { s: x, n: degNote(scale, root, [4, 2, 3, 1, 0][i], low), d: 6 }; });
+      var prevN = null;
+      for (var rep = 0; rep < 2; rep++) motif.forEach(function (m) {
+        add(rep * 32 + m.s, "lead", .7, { n: m.n, d: m.d, from: prevN != null && prevN !== m.n && chance(r, .88) ? prevN : null });
+        prevN = m.n;
+      });
+      fx.lead = "whistle";
     }
 
     var b, o, kicks, k, splitChords = chance(r2, .35);
@@ -216,6 +256,75 @@
       fx.bass = "sub"; fx.chord = "keys";
       if (lofi) fx.lp = 3200;
       if (chance(r, lofi ? .7 : .5)) melody(lofi ? .3 : .25, 2, 72, "keys");
+    } else if (style === "oldschool") {
+      var osK = pick(r, [[0, 7, 10], [0, 3, 10, 11], [0, 6, 10], [0, 7, 9, 10], [0, 10, 13]]);
+      for (b = 0; b < 4; b++) {
+        o = b * 16;
+        kicks = osK.slice();
+        if (b === 3 && chance(r, .5)) kicks.push(pick(r, [14, 15]));
+        if (b % 2 === 1 && chance(r, .4)) kicks.push(pick(r, [2, 5]));
+        kicks = uniqSort(kicks);
+        kicks.forEach(function (s) { add(o + s, "kick", s % 4 === 0 ? .95 : .8, { j: hum() }); });
+        [4, 12].forEach(function (s) { add(o + s, "snare", hard ? .95 : .85, { j: hum() }); });
+        if (chance(r, .35)) add(o + pick(r, [7, 15]), "snare", .22, { j: hum() });
+        for (var oh = 0; oh < 16; oh += 2) add(o + oh, "hat", (oh % 4 === 0 ? .42 : .3) * (.85 + r() * .3), { j: hum() });
+        if (chance(r, .45)) add(o + pick(r, [6, 14]), "ohat", .32);
+        kicks.forEach(function (s, idx) {
+          var nx = idx + 1 < kicks.length ? kicks[idx + 1] : 16;
+          var n = bassRoots[b] + (idx > 0 && chance(r, .35) ? pick(r, [12, 7, 10, 5]) : 0);
+          add(o + s, "bass", .85, { n: n, d: Math.max(1, Math.min(4, nx - s)), j: hum() });
+        });
+        if (chance(r, .5)) add(o + 15, "bass", .6, { n: bassRoots[(b + 1) % 4] - 1, d: 1 });
+        for (k = 0; k < 5; k++) add(o + r() * 16, "crackle", .25 + r() * .4);
+      }
+      var chop = pick(r, [[[0, 16]], [[0, 6], [6, 4], [10, 6]], [[0, 3], [3, 3], [8, 4], [12, 4]], [[0, 8], [10, 6]]]);
+      for (b = 0; b < 4; b++) chop.forEach(function (c) { add(b * 16 + c[0], "chord", .55, { n: chords[b], d: c[1] }); });
+      var soft = mood === "jazzy" || mood === "soulful" || mood === "relaxed";
+      fx.chord = soft ? pick(r, ["rhodes", "rhodes", "keys"]) : mood === "funky" ? pick(r, ["gtr", "rhodes"]) : pick(r, ["keys", "rhodes", "gtr"]);
+      fx.bass = "ebass"; fx.lp = 6500 + Math.round(r() * 1500); fx.sat = .45;
+      var osLead = soft ? pick(r, ["horn", "rhodes", "piano"]) : mood === "funky" ? pick(r, ["horn", "gtr"]) : pick(r, ["piano", "horn", "gtr"]);
+      melody(osLead === "horn" ? .22 : .28, 2, osLead === "horn" ? 66 : 72, osLead);
+    } else if (style === "gfunk") {
+      var gK = pick(r, [[0, 3, 10], [0, 7, 8, 10], [0, 10, 11], [0, 3, 7, 10], [0, 6, 10, 13]]);
+      var gbPat = pick(r, [[0, 3, 6, 10], [0, 6, 8, 11, 14], [0, 3, 10, 12], [0, 4, 7, 10, 13]]);
+      var prevB = null;
+      for (b = 0; b < 4; b++) {
+        o = b * 16;
+        kicks = gK.slice();
+        if (b === 3 && chance(r, .5)) kicks.push(14);
+        uniqSort(kicks).forEach(function (s) { add(o + s, "kick", .95, { j: hum() }); });
+        [4, 12].forEach(function (s) { add(o + s, "snare", .85); add(o + s, "clap", .55); });
+        for (var gx = 0; gx < 16; gx++) if (gx % 2 === 0 || chance(r, .55)) add(o + gx, "hat", gx % 4 === 2 ? .42 : gx % 2 ? .18 : .3, { j: hum() });
+        if (chance(r, .6)) add(o + pick(r, [6, 14]), "ohat", .35);
+        gbPat.forEach(function (s, idx) {
+          var nx = idx + 1 < gbPat.length ? gbPat[idx + 1] : 16;
+          var n = bassRoots[b] + (idx === 0 ? 0 : pick(r, [0, 0, 7, 12, 10, 3, 5]));
+          add(o + s, "bass", .85, { n: n, d: Math.max(1, nx - s), g: prevB != null && prevB !== n && chance(r, .5) ? prevB : null });
+          prevB = n;
+        });
+        add(o, "chord", .45, { n: chords[b], d: 16 });
+        pick(r, [[2, 6, 10, 14], [3, 7, 11], [6, 14]]).forEach(function (s) { add(o + s, "chord", .4, { n: chords[b], d: 1, snd: "rhodes" }); });
+      }
+      fx.chord = "pad"; fx.bass = "synbass"; fx.bright = Math.max(fx.bright, .45);
+      slideLead(mood === "westdark" ? 79 : 84, .85);
+    } else if (style === "ukdrill") {
+      var prevU = null;
+      for (b = 0; b < 4; b++) {
+        o = b * 16;
+        pick(r, [[0, 3], [0, 10], [0, 3, 10], [0, 7], [0, 6, 11]]).forEach(function (s) { add(o + s, "kick", .9); });
+        add(o + 8, "snare", .9); add(o + 8, "clap", .45);
+        if (chance(r, .6)) add(o + pick(r, [13, 14]), "snare", .6);
+        for (k = 0; k < 12; k++) if (chance(r, .66) || k % 3 === 0) add(o + k * 16 / 12, "hat", k % 3 === 0 ? .55 : .36);
+        uniqSort([0].concat(pick(r, [[3, 10], [6, 11], [5, 12], [7, 14]]))).forEach(function (s, idx, arr) {
+          var n = bassRoots[b] + (idx === 0 ? 0 : pick(r, [3, -2, 5, 7, 12, -5]));
+          var nx = idx + 1 < arr.length ? arr[idx + 1] : 16;
+          add(o + s, "bass", .9, { n: n, d: nx - s, g: prevU != null && prevU !== n && chance(r, .9) ? prevU : null });
+          prevU = n;
+        });
+        add(o, "chord", .35, { n: chords[b], d: 16 });
+      }
+      fx.chord = "pad"; fx.bright = Math.min(fx.bright, .3); fx.drive = Math.max(fx.drive, .5);
+      melody(.25, 2, 72, pick(r, ["bell", "piano"]));
     } else if (style === "reggaeton") {
       for (b = 0; b < 4; b++) {
         o = b * 16;
@@ -273,12 +382,16 @@
     var b, o, s;
     for (b = 0; b < 4; b++) {
       o = b * 16;
-      if (style === "trap" || style === "drill") {
+      if (style === "trap" || style === "drill" || style === "ukdrill") {
         if (chance(r, .5)) for (s = 2; s < 16; s += 4) add(o + s, "shk", .35);
         if (chance(r, hard ? .6 : .35)) add(o + pick(r, [3, 7, 11, 13]), "conga", .55, { n: between(r, 0, 3) });
-      } else if (style === "boombap" || style === "lofi") {
+      } else if (style === "gfunk") {
+        for (s = 0; s < 16; s += 2) add(o + s, "shk", s % 4 === 2 ? .3 : .2);
+        if (chance(r, .5)) [4, 12].forEach(function (x) { add(o + x, "tamb", .35); });
+        if (chance(r, .3)) add(o + pick(r, [7, 15]), "conga", .45, { n: 2 });
+      } else if (style === "boombap" || style === "lofi" || style === "oldschool") {
         for (s = 0; s < 16; s += 1) if (s % 2 || chance(r, .3)) add(o + s, "shk", (style === "lofi" ? .2 : .28) * (s % 4 === 2 ? 1.3 : 1));
-        if (style === "boombap" && chance(r, .5)) add(o + 12, "tamb", .4);
+        if (style !== "lofi" && chance(r, .5)) add(o + 12, "tamb", .4);
       } else if (style === "reggaeton") {
         [2, 7, 10, 15].forEach(function (x, i) { add(o + x, "conga", .5, { n: i % 2 ? 1 : 2 }); });
         for (s = 0; s < 16; s += 2) add(o + s + 1, "shk", .25);
@@ -334,6 +447,36 @@
     var w = ctx.createWaveShaper(); w.curve = curves[key]; return w;
   }
 
+  // ---- classic instruments (used as chords and as melody) ----
+  // electric piano: FM, a sine "tine" whose brightness fades as the note rings
+  function rhodesNote(ctx, out, fq, t, dur, v) {
+    var g = ctx.createGain(); g.connect(out);
+    var mod = osc(ctx, "sine", fq, t, t + dur + .6), mg = ctx.createGain();
+    mg.gain.setValueAtTime(fq * 1.8, t); mg.gain.exponentialRampToValueAtTime(fq * .12, t + .45);
+    mod.connect(mg);
+    var car = osc(ctx, "sine", fq, t, t + dur + .6); mg.connect(car.frequency); car.connect(g);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .006);
+    g.gain.exponentialRampToValueAtTime(v * .45, t + .6);
+    g.gain.setValueAtTime(v * .45, t + Math.max(dur, .61)); g.gain.exponentialRampToValueAtTime(.0001, t + Math.max(dur, .61) + .35);
+  }
+  // brass section stab: two detuned saws, a soft swell and a filter that opens
+  function hornNote(ctx, out, fq, t, dur, v) {
+    var g = ctx.createGain(), lp = filt(ctx, "lowpass", 900, 1.2); lp.connect(g); g.connect(out);
+    lp.frequency.setValueAtTime(700, t); lp.frequency.linearRampToValueAtTime(2600, t + .06); lp.frequency.exponentialRampToValueAtTime(1400, t + dur + .1);
+    [-6, 6].forEach(function (c) { var o = osc(ctx, "sawtooth", fq, t, t + dur + .2); o.detune.value = c; o.connect(lp); });
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .04);
+    g.gain.setValueAtTime(v * .8, t + dur); g.gain.exponentialRampToValueAtTime(.0001, t + dur + .12);
+  }
+  // clean electric guitar pick
+  function gtrNote(ctx, out, fq, t, dur, v) {
+    var g = ctx.createGain(), lp = filt(ctx, "lowpass", 3000, 1.5), hp = filt(ctx, "highpass", 180);
+    lp.connect(hp); hp.connect(g); g.connect(out);
+    lp.frequency.setValueAtTime(3600, t); lp.frequency.exponentialRampToValueAtTime(900, t + .3);
+    osc(ctx, "sawtooth", fq, t, t + dur + .4).connect(lp); osc(ctx, "triangle", fq * 2, t, t + dur + .4).connect(lp);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .003);
+    g.gain.exponentialRampToValueAtTime(v * .3, t + .25); g.gain.exponentialRampToValueAtTime(.0001, t + Math.min(dur, .9) + .3);
+  }
+
   // play one event at time t (seconds); sd = seconds per step
   function voice(ctx, out, e, t, sd, P) {
     var v = e.v, g, o, n, f;
@@ -359,6 +502,26 @@
           g.gain.exponentialRampToValueAtTime(v * .75, t + .006);
           g.gain.setValueAtTime(v * .75, t + dur * .6);
           g.gain.exponentialRampToValueAtTime(.0001, t + dur + .2);
+        } else if (P.fx.bass === "ebass") { // fingered electric bass
+          var lpe = filt(ctx, "lowpass", 900, 2); lpe.connect(g); g.connect(out);
+          lpe.frequency.setValueAtTime(1500, t); lpe.frequency.exponentialRampToValueAtTime(360, t + .14);
+          osc(ctx, "sawtooth", f, t, t + dur + .2).connect(lpe);
+          osc(ctx, "sine", f, t, t + dur + .2).connect(g);
+          g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * .5, t + .005);
+          g.gain.exponentialRampToValueAtTime(v * .3, t + dur * .8); g.gain.exponentialRampToValueAtTime(.0001, t + dur + .08);
+        } else if (P.fx.bass === "synbass") { // G-Funk synth bass: resonant, smooth, slides
+          var lps = filt(ctx, "lowpass", 600, 7); lps.connect(g); g.connect(out);
+          lps.frequency.setValueAtTime(1700, t); lps.frequency.exponentialRampToValueAtTime(480, t + .25);
+          var f0 = e.g != null ? mtof(e.g) : f;
+          ["sawtooth", "square"].forEach(function (type, i) {
+            var ob = osc(ctx, type, f0, t, t + dur + .2); ob.detune.value = i ? -6 : 6;
+            if (e.g != null) ob.frequency.exponentialRampToValueAtTime(f, t + .09);
+            ob.connect(lps);
+          });
+          var sub = osc(ctx, "sine", f0, t, t + dur + .2); if (e.g != null) sub.frequency.exponentialRampToValueAtTime(f, t + .09);
+          var sg = ctx.createGain(); sg.gain.value = .8; sub.connect(sg); sg.connect(g);
+          g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * .36, t + .012);
+          g.gain.setValueAtTime(v * .36, t + dur * .9); g.gain.exponentialRampToValueAtTime(.0001, t + dur + .1);
         } else if (P.fx.bass === "house") {
           var lp = filt(ctx, "lowpass", 300, 6); lp.connect(g); g.connect(out);
           lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(1400, t + .02); lp.frequency.exponentialRampToValueAtTime(320, t + .18);
@@ -457,16 +620,20 @@
       case "chord": {
         var cd = Math.max(.12, e.d * sd);
         var cut = 500 + P.fx.bright * 3000;
+        var csnd = e.snd || P.fx.chord;
         e.n.forEach(function (note, idx) {
-          var tt = t + (P.fx.chord === "keys" ? idx * .012 : 0);
-          var gg = ctx.createGain(); gg.connect(out);
+          var tt = t + (csnd === "keys" || csnd === "rhodes" ? idx * .012 : csnd === "gtr" ? idx * .018 : 0);
           var fq = mtof(note);
-          if (P.fx.chord === "pad") {
+          if (csnd === "rhodes") return rhodesNote(ctx, out, fq, tt, cd, v * .07);
+          if (csnd === "horn") return hornNote(ctx, out, fq, tt, Math.min(cd, .5), v * .035);
+          if (csnd === "gtr") return gtrNote(ctx, out, fq, tt, cd, v * .045);
+          var gg = ctx.createGain(); gg.connect(out);
+          if (csnd === "pad") {
             var lpP = filt(ctx, "lowpass", cut * .6); lpP.connect(gg);
             [-7, 7].forEach(function (c) { var oo = osc(ctx, "sawtooth", fq, tt, tt + cd + .6); oo.detune.value = c; oo.connect(lpP); });
             gg.gain.setValueAtTime(.0001, tt); gg.gain.exponentialRampToValueAtTime(v * .05, tt + .25);
             gg.gain.setValueAtTime(v * .05, tt + cd); gg.gain.exponentialRampToValueAtTime(.0001, tt + cd + .5);
-          } else if (P.fx.chord === "keys") {
+          } else if (csnd === "keys") {
             var lpK = filt(ctx, "lowpass", Math.min(cut, 2400)); lpK.connect(gg);
             osc(ctx, "sine", fq, tt, tt + cd + .5).connect(lpK);
             osc(ctx, "triangle", fq, tt, tt + cd + .5).connect(lpK);
@@ -474,7 +641,7 @@
             gg.gain.setValueAtTime(.0001, tt); gg.gain.exponentialRampToValueAtTime(v * .1, tt + .008);
             gg.gain.exponentialRampToValueAtTime(v * .05, tt + .5);
             gg.gain.setValueAtTime(v * .05, tt + Math.max(cd, .51)); gg.gain.exponentialRampToValueAtTime(.0001, tt + Math.max(cd, .51) + .35);
-          } else if (P.fx.chord === "stab") {
+          } else if (csnd === "stab") {
             var lpS = filt(ctx, "lowpass", 900 + P.fx.bright * 2500, 2); lpS.connect(gg);
             osc(ctx, "sawtooth", fq, tt, tt + cd + .3).connect(lpS);
             osc(ctx, "square", fq * 1.003, tt, tt + cd + .3).connect(lpS);
@@ -493,7 +660,20 @@
         f = mtof(e.n);
         var ld = Math.max(.1, e.d * sd);
         g = ctx.createGain(); g.connect(out);
-        if (P.fx.lead === "bell") {
+        if (P.fx.lead === "whistle") { // G-Funk lead: high, smooth, slides from the last note, slow vibrato
+          var lpw = filt(ctx, "lowpass", 4200); lpw.connect(g);
+          var from = e.from != null ? mtof(e.from) : f;
+          var ow = osc(ctx, "sine", from, t, t + ld + .25), ow2 = osc(ctx, "triangle", from, t, t + ld + .25);
+          [ow, ow2].forEach(function (x) { if (e.from != null) x.frequency.exponentialRampToValueAtTime(f, t + .13); x.connect(lpw); });
+          var vib = osc(ctx, "sine", 5.3, t, t + ld + .25), vg = ctx.createGain();
+          vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(14, t + .35);
+          vib.connect(vg); vg.connect(ow.detune); vg.connect(ow2.detune);
+          g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v * .085, t + .04);
+          g.gain.setValueAtTime(v * .085, t + ld); g.gain.exponentialRampToValueAtTime(.0001, t + ld + .18);
+        } else if (P.fx.lead === "rhodes") { g.disconnect(); rhodesNote(ctx, out, f, t, ld, v * .12);
+        } else if (P.fx.lead === "horn") { g.disconnect(); hornNote(ctx, out, f, t, Math.min(ld, .6), v * .06);
+        } else if (P.fx.lead === "gtr") { g.disconnect(); gtrNote(ctx, out, f, t, ld, v * .08);
+        } else if (P.fx.lead === "bell") {
           osc(ctx, "sine", f, t, t + 1.4).connect(g);
           var gb = ctx.createGain(); gb.gain.value = .35; gb.connect(g); osc(ctx, "sine", f * 2.76, t, t + .5).connect(gb);
           env(g, t, v * .14, .002, 1.1);
@@ -525,12 +705,12 @@
 
   // mixer: one gain per part (for muting) -> optional low-pass -> compressor -> out
   function buildGraph(ctx, dest, P, mutes) {
-    var master = ctx.createGain(); master.gain.value = .3;
+    var master = ctx.createGain(); master.gain.value = P.fx.sat ? .22 : .3; // more drive in, less level out
     var comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -18; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .15;
     var bus = ctx.createGain();
     if (P.fx.lp) { var lp = filt(ctx, "lowpass", P.fx.lp, .5); bus.connect(lp); lp.connect(comp); } else bus.connect(comp);
-    var clip = shaper(ctx, .2); // soft limiter so loud parts round off instead of crackling
+    var clip = shaper(ctx, P.fx.sat || .2); // soft limiter so loud parts round off instead of crackling
     comp.connect(master); master.connect(clip); clip.connect(dest);
     var groups = {};
     ["drums", "perc", "bass", "chords", "melody"].forEach(function (k) {
@@ -595,7 +775,7 @@
     while (this.next < ctx.currentTime + .15) {
       var sd = 60 / P.bpm / 4, self = this, t0 = this.next, st = this.step;
       this.byStep[st].forEach(function (e) {
-        var t = t0 + (e.s - st) * sd + stepOffset(e, P, sd);
+        var t = t0 + (e.s - st + (e.j || 0)) * sd + stepOffset(e, P, sd);
         try { voice(ctx, self.graph.groups[GROUP[e.i]], e, t, sd, P); } catch (err) {}
       });
       if (this.onStep) this.onStep(st);
@@ -629,7 +809,7 @@
     var graph = buildGraph(ctx, ctx.destination, P, mutes);
     for (var l = 0; l < loops; l++) {
       P.events.forEach(function (e) {
-        var t = .05 + (l * 64 + e.s) * sd + stepOffset(e, P, sd);
+        var t = .05 + (l * 64 + e.s + (e.j || 0)) * sd + stepOffset(e, P, sd);
         voice(ctx, graph.groups[GROUP[e.i]], e, t, sd, P);
       });
     }
