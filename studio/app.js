@@ -504,7 +504,7 @@
   }
   function downloadDict() {
     var st = $("#dict-status"); st.className = "key-status"; st.textContent = "Downloading…";
-    Promise.all([Lexicon.preload("en"), Lexicon.preload("bg")]).then(function (r) {
+    Promise.all([Lexicon.warm("en"), Lexicon.warm("bg")]).then(function (r) {
       if (r.every(Boolean)) setTimeout(dictStatus, 600);
       else { st.className = "key-status bad"; st.textContent = "Couldn't download. Check the internet and try again."; }
     });
@@ -549,7 +549,7 @@
     document.querySelectorAll("#mode-seg button").forEach(function (b) {
       b.onclick = function () {
         state.mode = b.dataset.mode; store(LS.mode, state.mode); renderModeNote();
-        if (state.mode === "offline" && netUp()) { Lexicon.preload("en"); Lexicon.preload("bg"); }
+        if (state.mode === "offline" && netUp()) { Lexicon.warm("en"); Lexicon.warm("bg"); }
         var cur = state.current;
         if (cur && state.mode === "online" && !cur.ai && cur.aiState !== "loading" && !cur.savedAt) search(cur.q); else draw();
       };
@@ -572,7 +572,7 @@
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
     if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(function () {});
     // put the dictionary on the phone early so it works offline later
-    if (netUp()) setTimeout(function () { Lexicon.preload("bg"); Lexicon.preload("en"); }, 2500);
+    if (netUp()) setTimeout(function () { Lexicon.warm("bg").then(function () { return Lexicon.warm("en"); }); }, 2500);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

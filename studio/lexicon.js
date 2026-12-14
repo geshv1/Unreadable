@@ -158,6 +158,11 @@
 
   var api = {
     lookup: lookup,
+    // make sure the file is saved on the phone (through the service worker) without loading it into memory
+    warm: function (lang) {
+      if (data[lang]) return Promise.resolve(true);
+      return fetch(BASE + lang + ".json?v=1").then(function (r) { return r.ok ? r.blob().then(function () { return true; }) : false; }, function () { return false; });
+    },
     preload: function (lang) { return load(lang).then(function () { return true; }, function () { return false; }); },
     _setData: function (lang, d) { data[lang] = d; }
   };

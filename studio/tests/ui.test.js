@@ -6,7 +6,9 @@ const http = require('http'), fs = require('fs'), path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.md': 'text/markdown' };
+let dataHits = 0;
 const server = http.createServer((req, res) => {
+  if (/\/data\/\w+\.json/.test(req.url)) dataHits++;
   let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
@@ -45,6 +47,11 @@ function shown(page, q, re) {
     await page.waitForFunction(() => /works offline/.test(document.querySelector('#dict-status').textContent), null, { timeout: 30000 });
     ok('dictionary saved on the phone: ' + await page.textContent('#dict-status'));
     await page.click('#btn-close-settings');
+    const hits = dataHits;
+    await page.reload(); await page.fill('#q', 'dream'); await page.click('#btn-go');
+    await shown(page, 'dream', /Rhymes/); await page.waitForTimeout(3000);
+    assert.equal(dataHits, hits, 'dictionary downloaded again');
+    ok('next launch uses the saved dictionary (no new download)');
     await ctx.setOffline(true);
     await page.reload();
     assert.match(await page.textContent('#mode-note'), /No internet right now/);
