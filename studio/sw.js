@@ -1,7 +1,7 @@
 /* Keeps Word Lab's own files on the phone so the app opens without internet.
    Calls to Google's AI are never cached. Bump VERSION when any app file changes. */
-var VERSION = "wordlab-v1";
-var FILES = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest",
+var VERSION = "wordlab-v2";
+var FILES = ["./", "index.html", "style.css", "beats.js", "app.js", "manifest.webmanifest",
              "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", function (e) {

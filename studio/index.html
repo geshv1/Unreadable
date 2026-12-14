@@ -45,6 +45,48 @@
     <div id="result"></div>
   </main>
 
+  <!-- BEATS VIEW -->
+  <main id="view-beats" class="view" hidden>
+    <h2 class="view-title">Beats</h2>
+
+    <div class="field-label">Style</div>
+    <div class="chips opts" id="style-chips"></div>
+    <div class="field-label">Mood</div>
+    <div class="chips opts" id="mood-chips"></div>
+
+    <div class="field-label tempo-label">Tempo <b id="bpm-val"></b> BPM</div>
+    <input id="bpm" type="range" min="60" max="170" step="1">
+
+    <div class="beat-main">
+      <button id="btn-play" class="play" aria-label="Play">&#9654;</button>
+      <button id="btn-gen" class="primary">New beat</button>
+    </div>
+    <div id="beat-info" class="beat-info"></div>
+    <div id="beat-steps" class="beat-steps" aria-hidden="true"></div>
+
+    <div class="field-label">Parts <span class="hint">tap to turn on/off</span></div>
+    <div class="chips opts" id="part-chips"></div>
+
+    <div class="actions">
+      <button id="btn-save-beat" class="ghost">&#9734; Save beat</button>
+      <button id="btn-wav" class="ghost">Download</button>
+    </div>
+
+    <section class="card">
+      <h3>Find beats <span class="hint" id="find-for"></span></h3>
+      <div class="find-row">
+        <a id="find-yt" class="find" target="_blank" rel="noopener">YouTube</a>
+        <a id="find-sc" class="find" target="_blank" rel="noopener">SoundCloud</a>
+        <a id="find-px" class="find" target="_blank" rel="noopener">Pixabay</a>
+      </div>
+      <p class="sub">Free beats on YouTube and SoundCloud usually ask you to credit the producer ("prod. by &hellip;"), and many need a paid licence if you release the song. Read each beat's description. Pixabay music is free to use. Beats made here are yours.</p>
+    </section>
+
+    <h3 class="list-title">My beats</h3>
+    <div id="beat-list"></div>
+    <p class="small muted">No sound? Turn the volume up. Beats are made in the phone, work without internet and have no limit.</p>
+  </main>
+
   <!-- SAVED VIEW -->
   <main id="view-saved" class="view" hidden>
     <h2 class="view-title">Saved</h2>
@@ -52,7 +94,8 @@
   </main>
 
   <nav class="tabs">
-    <button data-tab="search" class="active">Search</button>
+    <button data-tab="search" class="active">Words</button>
+    <button data-tab="beats">Beats</button>
     <button data-tab="saved">Saved <span id="saved-count"></span></button>
   </nav>
 
@@ -72,7 +115,7 @@
       </ol>
 
       <label for="key" class="field-label">Your Gemini key</label>
-      <input id="key" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste key here">
+      <input id="key" class="key-input" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste key here">
       <div class="row">
         <button id="btn-save-key" class="primary">Save key</button>
         <button id="btn-show-key" class="ghost">Show</button>
@@ -80,6 +123,21 @@
       <div id="key-status" class="key-status"></div>
 
       <p class="small">Your key stays on this phone and is only sent to Google. On the free plan Google may use what you type to improve its AI, so don't type anything private. Free limits: a few searches a minute and a daily cap.</p>
+
+      <details class="backup" id="backup">
+        <summary>Backup AI (optional, free)</summary>
+        <p class="small">When Google's free limits run out, Word Lab tries Google's other free models first. If you also add a free Groq key, it uses Groq after that, about 1,000 more searches a day.</p>
+        <ol class="steps small-steps">
+          <li>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> and sign in.</li>
+          <li>Tap <b>Create API Key</b>, copy it and paste it below.</li>
+        </ol>
+        <input id="groq-key" class="key-input" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste Groq key (optional)">
+        <div class="row">
+          <button id="btn-save-groq" class="primary">Save Groq key</button>
+          <button id="btn-delete-groq" class="ghost danger">Delete</button>
+        </div>
+        <div id="groq-status" class="key-status"></div>
+      </details>
 
       <div class="row danger-row">
         <button id="btn-delete-key" class="ghost danger">Delete key</button>
@@ -91,6 +149,7 @@
 
   <div id="toast" class="toast" hidden></div>
 </div>
+<script src="beats.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
