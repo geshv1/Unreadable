@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Workout timer</title>
-<meta name="claude:search" content="An interval workout timer for the gym or home: quick Intervals, Tabata, EMOM, AMRAP, countdown and stopwatch modes, plus custom workouts built from blocks, rounds, timed or rep-based exercises and rests. The running timer fills the screen in red for work, blue for rest and yellow for get-ready, with beeps, spoken cues and a history of finished sessions. Similar to a HIIT, boxing round or circuit training clock.">
+<meta name="claude:search" content="A workout timer with a calisthenics set and reps log. Run Intervals, Tabata, EMOM, AMRAP, countdown, stopwatch or custom workouts that fill the screen red for work and blue for rest, with beeps and spoken cues. Log bodyweight exercises by searching a library of drawn exercise figures that show the muscles worked, then record reps, intensity and how close each set went to failure. Like a HIIT clock plus a strength training journal.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,6 +169,65 @@ padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-righ
 #toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:12px;z-index:50;box-shadow:0 6px 20px rgb(0 0 0/.25);max-width:calc(100vw - 32px)}
 #toast.on{display:flex}
 #toast button{min-height:40px;padding:0 14px;border-radius:10px;background:var(--work);color:#fff;font-weight:700}
+/* calisthenics log */
+.jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-6px 0 16px;font-weight:700}
+.jump a{color:inherit;opacity:.9;text-underline-offset:4px}
+.fig{display:block;width:100%;height:100%;color:var(--ink)}
+.fig .hl{color:var(--work)}
+#log{background:var(--bg)}
+.lhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.dnav{display:flex;align-items:center;gap:4px}
+.dnav b{min-width:150px;text-align:center;font-size:18px}
+.dnav button{width:44px;height:44px;border-radius:12px;background:var(--panel);display:grid;place-items:center}
+.dnav button:disabled{opacity:.35;cursor:default}
+#lsum{font-size:18px;margin-bottom:16px}
+#lsum b{font-size:28px;font-stretch:70%}
+.lents{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.lent{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:10px 14px;align-items:start;background:var(--panel);border-radius:18px;padding:12px}
+.lent .lf{height:84px;background:var(--bg);border-radius:12px;padding:6px}
+.lent b{font-size:19px;font-stretch:80%;display:block;line-height:1.2}
+.lent .meta{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.chipl{display:flex;flex-wrap:wrap;gap:6px}
+.chipl span{font-size:13px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--bg)}
+.chipl span.f0{background:var(--work);color:#fff}
+.wk{margin-top:28px}
+.wk h3{font-size:20px;font-stretch:80%;margin:0 0 10px}
+.wrow{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:10px;align-items:center;margin-bottom:6px;font-size:15px}
+.wrow .tr{height:16px;background:var(--panel);border-radius:8px;overflow:hidden}
+.wrow .tr i{display:block;height:100%;background:var(--work);border-radius:8px}
+.wrow span:last-child{text-align:end;font-weight:700}
+#xs{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:20;display:none}
+#xs.on{display:block}
+#xq{font-size:18px}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px 0 16px}
+.cats button,.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:var(--panel);font-weight:700;font-size:15px}
+.cats button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips button.fail[aria-pressed=true]{background:var(--work);color:#fff}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.xcard{text-align:start;background:var(--panel);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.xcard .xf{height:110px;background:var(--bg);border-radius:12px;padding:8px;margin-bottom:6px}
+.xcard b{font-size:18px;font-stretch:80%;line-height:1.15}
+.xcard .xm{font-size:14px;line-height:1.35}
+.xcard .xm em{font-style:normal;font-weight:700}
+.xcard .xs{font-size:13px;color:var(--mute);line-height:1.35}
+.xhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
+@media(max-width:640px){.xhero{grid-template-columns:minmax(0,1fr)}}
+.xhero .xf{height:clamp(220px,34vw,280px);background:var(--panel);border-radius:20px;padding:14px}
+.xhero h2{margin:6px 0 8px}
+.xhero p{margin:6px 0}
+.mus{font-size:17px}
+.mus b{color:var(--work)}
+.prev{background:var(--panel);border-radius:14px;padding:10px 14px;font-size:15px;margin-top:10px}
+.setr{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:10px}
+.setr .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.setr .top b{font-size:20px;font-stretch:80%}
+.setr .lbl{font-size:14px;color:var(--mute);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.setr .step button{background:var(--panel)}
+.setr .step input{font-size:24px;width:88px}
+.unit{font-weight:700;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px}
+.two label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -177,6 +236,7 @@ padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-righ
 <section id="quick" class="band">
   <div class="wrap">
     <h1>Workout timer</h1>
+    <nav class="jump" aria-label="Sections"><a href="#log">Calisthenics log</a><a href="#workouts">My workouts</a><a href="#history">History</a></nav>
     <div class="tabs" id="tabs" role="group" aria-label="Timer type"></div>
     <div class="qgrid">
       <div>
@@ -192,7 +252,20 @@ padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-righ
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="log">
+  <div class="wrap">
+    <div class="lhead">
+      <h2 style="margin:0">Calisthenics sets &amp; reps</h2>
+      <button class="btn pri" id="ladd">Add exercise</button>
+    </div>
+    <div class="dnav" style="margin-bottom:12px"><button id="lprev" aria-label="Previous day"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="ldate">Today</b><button id="lnext" aria-label="Next day"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div id="lsum"></div>
+    <div class="lents" id="lents"></div>
+    <div class="wk"><h3>Last 7 days, sets by area</h3><div id="lweek"></div></div>
+  </div>
+</section>
+
+<section class="band" id="workouts">
   <div class="wrap">
     <div class="row" style="justify-content:space-between;margin-bottom:14px">
       <h2 style="margin:0">My workouts</h2>
@@ -205,7 +278,7 @@ padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-righ
   </div>
 </section>
 
-<section class="band" style="background:var(--panel)">
+<section class="band" id="history" style="background:var(--panel)">
   <div class="wrap">
     <h2>History</h2>
     <div class="stats" id="stats"></div>
@@ -219,7 +292,7 @@ padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-righ
   <div class="wrap">
     <h2>Settings</h2>
     <div class="sets" id="setts"></div>
-    <footer style="margin-top:22px" id="foot">Tip: beeps on iPhone need the ring/silent switch off and volume up. Your workouts save automatically.</footer>
+    <footer style="margin-top:22px" id="foot">Tip: beeps on iPhone need the ring/silent switch off and volume up. Your workouts and logged sets save automatically.</footer>
   </div>
 </section>
 
@@ -235,6 +308,33 @@ padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-righ
     <div class="row" style="margin-top:16px;justify-content:space-between">
       <button class="btn" id="edaddb">Add block</button>
       <button class="btn" id="eddel" style="color:var(--work)">Delete workout</button>
+    </div>
+  </div></div>
+</div>
+
+<div id="xs" role="dialog" aria-label="Log an exercise">
+  <div class="edtop"><div class="row">
+    <button class="btn sm" id="xback">Close</button>
+    <span class="mute small" id="xday"></span>
+    <button class="btn pri sm" id="xsave" style="visibility:hidden">Save</button>
+  </div></div>
+  <div class="band" style="padding-top:18px"><div class="wrap">
+    <div id="xpick">
+      <input class="inp" id="xq" type="search" placeholder="Search exercise or muscle, e.g. pull-up, triceps" aria-label="Search exercises" autocomplete="off">
+      <div class="cats" id="xcats"></div>
+      <div class="xgrid" id="xres"></div>
+    </div>
+    <div id="xform" style="display:none">
+      <div class="xhero"><div class="xf" id="xfig"></div><div id="xinfo"></div></div>
+      <div id="xprev"></div>
+      <h2 style="margin-top:24px">Sets</h2>
+      <div id="xsets"></div>
+      <div class="row" style="margin-top:4px"><button class="btn" id="xaddset">Add set</button><span class="mute small">Rest timer:</span><span class="row" id="xrest" style="gap:6px"></span></div>
+      <div class="two">
+        <label>Weight or assistance (optional)<input class="inp" id="xload" placeholder="e.g. +10 kg vest, green band"></label>
+        <label>Note (optional)<input class="inp" id="xnote" placeholder="How it felt, form cues"></label>
+      </div>
+      <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn pri" id="xsave2">Save exercise</button><button class="btn" id="xdel" style="color:var(--work)">Delete</button></div>
     </div>
   </div></div>
 </div>
@@ -358,7 +458,7 @@ function quickWorkout(){
 }
 
 /* ---------- storage (cloud db when available, local cache always) ---------- */
-function saveLocal(){L.set('workouts',W);L.set('history',H)}
+function saveLocal(){L.set('workouts',W);L.set('history',H);L.set('log',X)}
 async function put(list,o){
  if(!DB){o._local=1;return}
  try{const c={...o};delete c._local;await DB.doc(BASE+'/lists/'+list+'/'+o.id).set(c)}catch(e){console.warn('save failed',e);o._local=1;saveLocal()}
@@ -374,7 +474,7 @@ function sub(list,get,set){
   if(!cache&&first){first=false;
    for(const o of get())if(o._local&&!arr.some(x=>x.id==o.id)){arr.push(o);put(list,o)}
   }
-  set(arr);saveLocal();renderLists();
+  set(arr);saveLocal();renderLists();renderLog();
  },e=>console.warn('db',e));
 }
 async function connect(){
@@ -387,6 +487,7 @@ async function connect(){
   DB=db;BASE='data/users/'+id;
   sub('workouts',()=>W,v=>W=v);
   sub('history',()=>H,v=>H=v);
+  sub('log',()=>X,v=>X=v);
  }catch(e){console.warn('db unavailable',e)}
 }
 
@@ -656,6 +757,7 @@ function finish(complete){
  if(!R)return;
  cancelAnimationFrame(raf);clearInterval(iv);wake(false);
  R.done=true;R.complete=complete;
+ if(R.w.nolog){tone(784,.18,.5);tone(1318,.45,.5,.2);buzz([200,100,300]);say('Rest over. Next set.');closeRun();toast('Rest over: next set');return}
  if(complete){tone(784,.18,.5);tone(988,.18,.5,.2);tone(1318,.5,.5,.4);buzz([200,100,200,100,400]);say('Workout complete. Nice work.')}
  const dur=Math.round(R.tot/1000),doneSegs=Math.min(R.segs.length,Math.max(0,complete?R.segs.length:R.i));
  R.entry={id:uid(),name:R.w.name||'Workout',at:Date.now(),dur,complete,rounds:R.count||0,laps:R.laps.length||0};
@@ -677,7 +779,7 @@ function saveEntry(){
 function closeRun(){
  if(R&&R.saved){const n=$('#dnote').value.trim();if(n!==(R.entry.note||'')){R.entry.note=n;saveLocal();put('history',R.entry);renderHist()}}
  cancelAnimationFrame(raf);clearInterval(iv);wake(false);try{speechSynthesis.cancel()}catch(e){}
- R=null;$('#run').classList.remove('on');document.body.style.overflow='';
+ R=null;$('#run').classList.remove('on');document.body.style.overflow=document.querySelector('#ed.on,#xs.on')?'hidden':'';
 }
 $('#rplay').addEventListener('click',()=>pause(!R.paused));
 $('#rskip').addEventListener('click',()=>{if(R&&!R.done)go(R.i+1)});
@@ -702,7 +804,191 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- boot ---------- */
-renderQuick();renderLists();renderSet();
+/* ---------- calisthenics: exercise drawings ---------- */
+function fig(p,label){
+ const rad=a=>a*Math.PI/180,mv=(o,a,l)=>[o[0]+l*Math.cos(rad(a)),o[1]+l*Math.sin(rad(a))];
+ const a2=p.a2??p.a,b2=p.b2??p.b,c2=p.c2??p.c,d2=p.d2??p.d;
+ const H=[0,0],S=mv(H,p.t,44),Hd=mv(S,p.h??p.t,14);
+ const J={H,S,Hd,E1:mv(S,p.a,22),E2:mv(S,a2,22),K1:mv(H,p.c,34),K2:mv(H,c2,34)};
+ J.W1=mv(J.E1,p.b,20);J.W2=mv(J.E2,b2,20);J.F1=mv(J.K1,p.d,34);J.F2=mv(J.K2,d2,34);
+ const pts=Object.values(J),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);
+ let x0=Math.min(...xs)-12,x1=Math.max(...xs)+12,y0=Math.min(...ys)-12,low=Math.max(...ys)+5.5;
+ const hl=' '+(p.hl||'')+' ',pr=p.pr||[],key={w:'W1',w2:'W2',f:'F1',f2:'F2'};
+ let fy=null,back='';
+ const boxes=[];
+ for(const it of pr){const [k,arg,off]=it.split(':');
+  if(k=='box'){const j=J[key[arg]];boxes.push([j[0]+(+off||0)-18,j[1]+4.5])}}
+ if(pr.includes('floor')||boxes.length)fy=Math.max(low,...boxes.map(b=>b[1]+14));
+ if(pr.includes('air'))fy=low+22;
+ let rail=null;
+ if(pr.includes('pbar')){const w=J.W1;rail=[w[0]-34,w[0]+34,w[1]+4];fy=Math.max(fy??0,low+8,rail[2]+54)}
+ if(fy!==null){x0=Math.min(x0,...boxes.map(b=>b[0]-4));x1=Math.max(x1,...boxes.map(b=>b[0]+40))}
+ const wall=pr.find(x=>x.startsWith('wall'));
+ let wx=null;if(wall){wx=Math.min(...xs)-11;x0=Math.min(x0,wx-8)}
+ if(rail){x0=Math.min(x0,rail[0]-4);x1=Math.max(x1,rail[1]+4)}
+ for(const it of pr){const [k]=it.split(':');
+  if(k=='bar'||k=='rack'){const w=J.W1;back+=`<circle cx="${w[0]}" cy="${w[1]}" r="5.5" fill="currentColor" opacity=".55"/>`;
+   if(k=='bar'){y0=Math.min(y0,w[1]-12);back+=`<line x1="${w[0]}" y1="${w[1]}" x2="${w[0]}" y2="${y0}" stroke="currentColor" stroke-width="3" opacity=".35"/>`}
+   else back+=`<line x1="${w[0]}" y1="${w[1]}" x2="${w[0]}" y2="${fy}" stroke="currentColor" stroke-width="3" opacity=".35"/>`}
+  if(k=='pad'){const f=J.F1;back+=`<rect x="${f[0]-9}" y="${f[1]-14}" width="18" height="8" rx="4" fill="currentColor" opacity=".45"/>`}}
+ const y1=(fy??low)+8;
+ if(wx!==null)back+=`<rect x="${wx-6}" y="${y0}" width="6" height="${(fy??low)-y0}" fill="currentColor" opacity=".3"/>`;
+ if(rail)back+=`<g stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".45"><line x1="${rail[0]}" y1="${rail[2]}" x2="${rail[1]}" y2="${rail[2]}"/><line x1="${rail[0]+4}" y1="${rail[2]}" x2="${rail[0]+4}" y2="${fy}"/><line x1="${rail[1]-4}" y1="${rail[2]}" x2="${rail[1]-4}" y2="${fy}"/></g>`;
+ for(const b of boxes)back+=`<rect x="${b[0]}" y="${b[1]}" width="36" height="${fy-b[1]}" rx="3" fill="currentColor" opacity=".22"/>`;
+ if(fy!==null)back+=`<rect x="${x0}" y="${fy}" width="${x1-x0}" height="4" fill="currentColor" opacity=".35"/>`;
+ const seg=(A,B,w,k,far)=>`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke-width="${w}" class="${hl.includes(' '+k+' ')?'hl':''}"${far?' opacity=".42"':''}/>`;
+ const g=`<g stroke="currentColor" stroke-linecap="round" fill="none">
+ ${seg(S,J.E2,8,'ua',1)}${seg(J.E2,J.W2,7,'fa',1)}${seg(H,J.K2,11,'th',1)}${seg(J.K2,J.F2,9,'sh',1)}
+ ${seg(H,S,14,'tr')}</g>${hl.includes(' hp ')?`<circle cx="${H[0]}" cy="${H[1]}" r="7.5" fill="var(--work)"/>`:''}
+ <circle cx="${Hd[0].toFixed(1)}" cy="${Hd[1].toFixed(1)}" r="8.5" fill="currentColor"/>
+ <g stroke="currentColor" stroke-linecap="round" fill="none">${seg(H,J.K1,11,'th')}${seg(J.K1,J.F1,9,'sh')}${seg(S,J.E1,8,'ua')}${seg(J.E1,J.W1,7,'fa')}</g>`;
+ return `<svg class="fig" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1-x0).toFixed(1)} ${(y1-y0).toFixed(1)}" role="img" aria-label="${esc(label||'')}">${back}${g}</svg>`;
+}
+
+/* ---------- calisthenics: exercise library ---------- */
+const PU={t:-22,a:90,b:90,c:158,d:158,pr:['floor']};
+const HANG={t:-90,a:-90,b:-90,c:90,d:90,pr:['bar']};
+const EX=[
+ ['pushup','Push-up','Push',0,{...PU,hl:'ua tr'},'Chest, triceps, front shoulders','Core, serratus (side of ribs)','A horizontal press: the chest and the back of the arms push you up, while the core keeps the body in one straight line.','Hands under the shoulders, body in one line, lower until the chest is a fist from the floor.','press up pushup chest'],
+ ['incline','Incline push-up','Push',0,{t:-38,a:90,b:90,c:142,d:142,hl:'ua tr',pr:['box:w','floor']},'Chest (lower part), triceps, front shoulders','Core','Hands raised on a bench or step, so you press less of your weight. The way to build up to full push-ups.','The higher the hands, the easier it gets. Keep the hips in line.','push up bench elevated beginner'],
+ ['decline','Decline push-up','Push',0,{t:-8,a:90,b:90,c:172,d:172,hl:'ua tr',pr:['box:f','floor']},'Upper chest, front shoulders, triceps','Core, serratus','Feet raised moves more of your weight onto the hands and shifts work toward the upper chest and shoulders.','Keep the hips from sagging; the higher the feet, the harder.','push up feet elevated'],
+ ['diamond','Diamond push-up','Push',0,{t:-22,a:100,b:95,c:158,d:158,hl:'ua fa',pr:['floor']},'Triceps, inner chest','Front shoulders, core','Hands together under the chest, thumbs and index fingers making a diamond: the triceps do much more of the work.','Elbows travel back along the ribs, not out to the sides.','close grip triangle push up triceps'],
+ ['archer','Archer push-up','Push',0,{...PU,a2:70,b2:70,hl:'ua tr'},'Chest, triceps, front shoulders (one side at a time)','Core, obliques','One arm bends and takes most of your weight while the other stays straight out to the side. A step toward the one-arm push-up.','Wide hands; shift over to one hand and keep the other arm locked.','one arm push up unilateral'],
+ ['pike','Pike push-up','Push',0,{t:50,a:55,b:55,c:95,d:95,hl:'ua',pr:['floor']},'Shoulders (front and side deltoids), triceps','Upper chest, upper back (traps)','Hips high in an upside-down V, so you press overhead. The bodyweight version of a shoulder press and the step before handstand push-ups.','Head goes forward of the hands, making a triangle with them.','shoulder press overhead deltoid'],
+ ['pseudo','Pseudo planche push-up','Skills',0,{t:-18,a:125,b:125,c:162,d:162,hl:'ua tr',pr:['floor']},'Front shoulders, chest','Biceps, forearms, core, serratus','Hands turned out by the hips and shoulders leaning ahead of them. Very heavy on the front shoulders; a planche lead-up.','Lean forward until the shoulders are past the hands, then push.','planche lean ppp'],
+ ['dip','Dip (parallel bars)','Push',0,{t:-82,a:92,b:92,c:95,d:150,hl:'ua tr',pr:['pbar']},'Lower chest, triceps, front shoulders','Core, shoulder blades','A vertical press between two bars, one of the best bodyweight builders for chest and triceps.','Lean forward for more chest, stay upright for more triceps. Lower until the shoulders are just below the elbows.','dips bars ring dip chest triceps'],
+ ['benchdip','Bench dip','Push',0,{t:-80,a:160,b:90,c:15,d:15,hl:'ua',pr:['box:w:-8','floor']},'Triceps','Front shoulders, chest','Hands on a bench behind you, lowering and pressing the body up. An easier route to full dips.','Keep the back close to the bench and stop when the upper arms are level with the floor.','chair dip triceps'],
+ ['pullup','Pull-up','Pull',0,{t:-90,a:-60,b:-100,c:95,d:95,hl:'tr ua',pr:['bar']},'Lats (wide back muscles), biceps','Mid back, rear shoulders, forearms (grip), core','The main bodyweight back builder: an overhand vertical pull from a dead hang to chin over the bar.','Start from straight arms, pull the elbows down to the ribs, no swinging.','pullup pull up lats back chin'],
+ ['chinup','Chin-up','Pull',0,{t:-88,a:-50,b:-105,c:100,d:140,hl:'ua tr',pr:['bar']},'Biceps, lats','Mid back, forearms, core','Like a pull-up but with palms facing you, which brings the biceps in more. Usually a bit easier.','Shoulder-width underhand grip, chest up toward the bar.','chin up underhand biceps'],
+ ['hang','Dead hang','Pull',1,{...HANG,hl:'fa tr'},'Forearms (grip)','Lats, shoulders, upper back','Simply hanging from the bar builds grip and lets the shoulders stretch. Good for grip strength and pull-up prep.','Relax the body, hold with the whole hand. Try active hang: pull the shoulders down slightly.','grip hang bar forearms'],
+ ['row','Australian row (inverted row)','Pull',0,{t:-20,a:-88,b:-88,c:160,d:160,hl:'tr ua',pr:['rack','floor']},'Mid back (rhomboids, traps), lats','Biceps, rear shoulders, core','A horizontal pull with the body under a low bar or rings. Easier than a pull-up and balances out push-ups.','Body straight like a plank; pull the chest to the bar. Walk the feet in to make it easier.','inverted row ring row body row back'],
+ ['muscleup','Muscle-up','Skills',0,{t:-80,a:95,b:95,c:100,d:100,hl:'ua tr',pr:['bar']},'Lats, chest, triceps','Biceps, shoulders, core, forearms','An explosive pull-up that turns over the bar into a dip, finishing with straight arms above it.','Pull high and to the hips, lean the chest over the bar, then press out.','muscle up bar ring'],
+ ['hlr','Hanging leg raise','Core',0,{...HANG,c:0,d:0,hl:'tr th'},'Lower abs, hip flexors','Obliques, forearms (grip)','Lifting straight legs while hanging. One of the hardest and most effective ab exercises.','Raise the legs to at least level with the hips without swinging; lower slowly.','leg raise hanging abs core toes to bar'],
+ ['hkr','Hanging knee raise','Core',0,{...HANG,c:-10,d:90,hl:'tr th'},'Lower abs, hip flexors','Forearms (grip)','Bring the knees up to the chest while hanging: the easier version of the hanging leg raise.','Curl the hips up at the top, not just the knees.','knee raise hanging abs'],
+ ['lsit','L-sit','Core',1,{t:-90,a:90,b:90,c:0,d:0,hl:'tr th ua',pr:['pbar']},'Abs, hip flexors','Triceps, shoulders, quads','Holding the legs straight out in front while supported on straight arms. Builds the core and pressing strength at once.','Push the shoulders down away from the ears and lock the knees. Bend the knees (tuck) to make it easier.','l sit hold parallettes compression'],
+ ['plank','Plank','Core',1,{t:-8,a:90,b:0,c:166.5,d:166.5,hl:'tr',pr:['floor']},'Abs (deep and front), obliques','Shoulders, glutes','A held forearm position that trains the core to keep the spine straight.','Squeeze the glutes and pull the belly in; no sagging or piking.','plank hold forearm core'],
+ ['sideplank','Side plank','Core',1,{t:-11,a:90,b:0,a2:-90,b2:-90,c:169,d:169,hl:'tr',pr:['floor']},'Obliques (side abs)','Glutes (side), shoulders, lower back','Holding on one forearm with the body sideways trains the side of the core.','Stack the feet, lift the hips into a straight line from head to feet.','side plank obliques'],
+ ['hollow','Hollow body hold','Core',1,{t:195,h:195,a:190,b:190,c:-15,d:-15,hl:'tr',pr:['floor']},'Abs (front and deep)','Hip flexors','The gymnastics base position: lower back pressed down, arms and legs lifted. Teaches full-body tension for every skill.','Lower back stays glued to the floor; bend the knees to make it easier.','hollow hold gymnastics core'],
+ ['legraise','Lying leg raise','Core',0,{t:180,h:180,a:0,b:0,c:-75,d:-75,hl:'tr th',pr:['floor']},'Lower abs, hip flexors','Obliques','Lying on the back and lifting straight legs; a floor version of the hanging leg raise.','Keep the lower back on the floor; lower the legs slowly.','leg raise floor abs'],
+ ['vup','V-up','Core',0,{t:-125,h:-125,a:-50,b:-50,c:-50,d:-50,hl:'tr th',pr:['floor']},'Abs, hip flexors','Obliques','Arms and legs come up at the same time to meet over the hips.','Reach for the toes and keep the legs straight.','v up jackknife abs'],
+ ['superman','Superman','Core',0,{t:-10,h:-20,a:-12,b:-12,c:188,d:188,hl:'tr th',pr:['floor']},'Lower back (spinal erectors), glutes','Upper back, hamstrings','Lying face down and lifting arms and legs. Strengthens the back of the body and balances out ab work.','Lift with the back and glutes, look at the floor to keep the neck long.','back extension lower back'],
+ ['squat','Bodyweight squat','Legs',0,{t:-60,a:0,b:0,c:10,d:100,hl:'th hp',pr:['floor']},'Quads (front of thighs), glutes','Hamstrings, inner thighs, calves, core','The basic leg exercise: sitting down and standing back up.','Feet shoulder width, knees follow the toes, heels stay down.','air squat legs quads'],
+ ['pistol','Pistol squat','Legs',0,{t:-55,a:0,b:0,c:5,d:105,c2:-8,d2:-8,hl:'th hp',pr:['floor']},'Quads, glutes (one leg)','Hamstrings, calves, core, balance','A full squat on one leg with the other held out in front. Takes strength, balance and ankle mobility.','Hold onto a doorframe or sit to a box to start.','single leg squat one leg'],
+ ['lunge','Lunge','Legs',0,{t:-90,a:90,b:90,c:0,d:90,c2:110,d2:180,hl:'th hp',pr:['floor']},'Quads, glutes','Hamstrings, inner thighs, calves','Step forward and lower the back knee toward the floor; works each leg on its own.','Front knee over the ankle, torso tall.','lunges walking lunge reverse lunge'],
+ ['bss','Bulgarian split squat','Legs',0,{t:-85,a:90,b:90,c:5,d:90,c2:110,d2:200,hl:'th hp',pr:['box:f2','floor'] },'Quads, glutes (front leg)','Hamstrings, hip flexor stretch (back leg)','A split squat with the back foot raised on a bench: one of the hardest bodyweight leg exercises.','Most weight on the front foot; go down until the back knee nearly touches.','split squat rear foot elevated'],
+ ['jumpsquat','Jump squat','Legs',0,{t:-90,a:-110,b:-110,c:85,d:95,hl:'th sh hp',pr:['air']},'Quads, glutes, calves','Hamstrings, core','Squat down and jump as high as you can. Builds power and conditioning.','Land softly and go straight into the next rep.','jump squats plyometric power'],
+ ['bridge','Glute bridge','Legs',0,{t:155,h:180,a:0,b:0,c:-25,d:95,hl:'hp th',pr:['floor']},'Glutes','Hamstrings, lower back','Lying on the back, push the hips up by squeezing the glutes.','Push through the heels and pause at the top.','hip raise hip thrust glutes'],
+ ['slbridge','Single-leg glute bridge','Legs',0,{t:155,h:180,a:0,b:0,c:-25,d:95,c2:-25,d2:-25,hl:'hp th',pr:['floor']},'Glutes (one side)','Hamstrings, hip stability','A glute bridge on one leg: harder, and it shows if one side is weaker.','Keep the hips level as you lift.','single leg bridge glutes'],
+ ['nordic','Nordic curl','Legs',0,{t:-60,a:60,b:60,c:120,d:180,hl:'th',pr:['floor','pad']},'Hamstrings (back of thighs)','Glutes, calves','Kneeling with the ankles held down, lower the body forward as slowly as you can. Strong protection against hamstring injuries.','Hips stay straight; use the hands to catch yourself and push back up.','nordic hamstring curl'],
+ ['calf','Calf raise','Legs',0,{t:-90,a:90,b:90,c:90,d:90,hl:'sh',pr:['box:f','floor']},'Calves','Ankles, feet','Rising up onto the toes, best with the heels hanging off a step for a full range.','Pause at the top and lower all the way down; one leg at a time is harder.','calves heel raise'],
+ ['wallsit','Wall sit','Legs',1,{t:-90,a:60,b:60,c:0,d:90,hl:'th',pr:['wall','floor']},'Quads','Glutes','Sitting against a wall with the thighs level with the floor, held for time.','Knees above the ankles, back flat on the wall.','wall squat hold quads'],
+ ['handstand','Handstand (wall)','Skills',1,{t:90,h:90,a:90,b:90,c:-90,d:-90,hl:'ua',pr:['wall','floor']},'Shoulders','Upper back (traps), triceps, core, wrists','Holding upside down on straight arms against a wall; builds shoulder strength and balance.','Push the floor away and keep the body straight; warm up the wrists first.','handstand hold wall inversion'],
+ ['hspu','Handstand push-up','Skills',0,{t:90,h:90,a:125,b:60,c:-90,d:-90,hl:'ua',pr:['wall','floor']},'Shoulders (deltoids), triceps','Upper traps, upper chest, core','A full overhead press of your whole bodyweight, upside down against a wall.','Head and hands make a triangle on the floor; master pike push-ups first.','hspu overhead press handstand'],
+ ['tuckfl','Tuck front lever','Skills',1,{t:180,h:180,a:-80,b:-80,c:-150,d:0,hl:'tr',pr:['bar']},'Lats, abs','Rear shoulders, lower back, forearms','Hanging with straight arms and the body level, face up, knees tucked. The first step toward a full front lever.','Arms stay locked; pull the bar toward the hips.','front lever tuck straight arm pull'],
+ ['fl','Front lever','Skills',1,{t:180,h:180,a:-80,b:-80,c:0,d:0,hl:'tr th',pr:['bar']},'Lats, abs','Lower back, glutes, rear shoulders, forearms','Holding the whole body straight and level under the bar on straight arms. An advanced pulling skill.','Squeeze glutes and legs together; progress via tuck, then one leg straight.','front lever advanced'],
+ ['burpee','Burpee','Full body',0,{t:-90,a:-95,b:-95,c:92,d:92,hl:'th ua tr',pr:['air']},'Legs, chest, shoulders','Core, heart and lungs','Squat, jump the feet back to a push-up, jump back in and leap up. Conditioning for the whole body.','Keep a steady pace you can hold for every rep.','burpees conditioning cardio'],
+ ['climber','Mountain climber','Full body',0,{...PU,c:45,d:180,c2:158,d2:158,hl:'tr th'},'Abs, hip flexors','Shoulders, heart and lungs','From the top of a push-up, drive the knees to the chest one after another, fast.','Hips stay low and the shoulders over the hands.','mountain climbers cardio core'],
+].map(([id,n,cat,hold,p,pri,sec,d,tip,aka])=>({id,n,cat,hold:!!hold,p,pri,sec,d,tip,aka}));
+const STAND={t:-90,a:90,b:90,c:90,d:90,pr:['floor']};
+const exById=(id,name)=>EX.find(e=>e.id==id)||{id:'custom',n:name||'Custom exercise',cat:'Other',hold:false,p:STAND,pri:'',sec:'',d:'',tip:'',aka:''};
+const INT=['Easy','Medium','Hard','Max'];
+const RIR=['Failure','1 left','2 left','3 left','4+ left'];
+
+/* ---------- calisthenics: log ---------- */
+let X=L.get('log',[]);
+const pad2=n=>String(n).padStart(2,'0');
+const dk=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const kd=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>dk(new Date());
+let LD=today();
+function dayLabel(k){
+ const t=today(),y=dk(new Date(Date.now()-864e5));
+ const s=kd(k).toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'});
+ return k==t?'Today, '+s:k==y?'Yesterday, '+s:s;
+}
+const unit=(e,v)=>e.hold?fmt(v):v+' rep'+(v==1?'':'s');
+function setChip(e,s){return `<span class="${s.f===0?'f0':''}">${esc(unit(e,s.r))} · ${INT[s.i]??''} · ${RIR[s.f]??''}</span>`}
+function renderLog(){
+ $('#ldate').textContent=dayLabel(LD);$('#lnext').disabled=LD>=today();
+ const list=X.filter(x=>x.day==LD).sort((a,b)=>a.at-b.at);
+ const sets=list.reduce((a,x)=>a+x.sets.length,0),reps=list.reduce((a,x)=>a+(exById(x.ex).hold?0:x.sets.reduce((b,s)=>b+(+s.r||0),0)),0);
+ $('#lsum').innerHTML=list.length?`<b class="num">${list.length}</b> exercise${list.length>1?'s':''} · <b class="num">${sets}</b> sets · <b class="num">${reps}</b> reps`:'';
+ $('#lents').innerHTML=list.length?list.map(x=>{const e=exById(x.ex,x.name),tot=e.hold?fmt(x.sets.reduce((a,s)=>a+(+s.r||0),0))+' total':x.sets.reduce((a,s)=>a+(+s.r||0),0)+' reps';
+  return `<div class="lent"><div class="lf">${fig(e.p,e.n)}</div><div><b>${esc(x.name||e.n)}</b><div class="meta">${x.sets.length} set${x.sets.length==1?'':'s'} · ${tot}${x.load?' · '+esc(x.load):''}${x.note?' · '+esc(x.note):''}</div></div><button class="btn sm" data-ledit="${esc(x.id)}">Edit</button><div class="chipl" style="grid-column:1/-1">${x.sets.map(s=>setChip(e,s)).join('')}</div></div>`}).join('')
+  :`<div class="empty">Nothing logged for this day yet. Tap <b>Add exercise</b>, search for what you did and enter your sets.</div>`;
+ const from=dk(new Date(Date.now()-6*864e5)),cnt={};
+ for(const x of X)if(x.day>=from&&x.day<=today()){const c=exById(x.ex).cat;cnt[c]=(cnt[c]||0)+x.sets.length}
+ const cats=['Push','Pull','Legs','Core','Skills','Full body','Other'],mx=Math.max(1,...Object.values(cnt));
+ $('#lweek').innerHTML=cats.filter(c=>cnt[c]||['Push','Pull','Legs','Core'].includes(c)).map(c=>`<div class="wrow"><span>${c}</span><div class="tr"><i style="width:${(cnt[c]||0)/mx*100}%"></i></div><span>${cnt[c]||0} sets</span></div>`).join('');
+}
+$('#lprev').addEventListener('click',()=>{const d=kd(LD);d.setDate(d.getDate()-1);LD=dk(d);renderLog()});
+$('#lnext').addEventListener('click',()=>{const d=kd(LD);d.setDate(d.getDate()+1);LD=dk(d)>today()?today():dk(d);renderLog()});
+
+/* sheet: search, then log sets */
+let XC='All',F=null;
+function openX(){F=null;$('#xs').classList.add('on');document.body.style.overflow='hidden';$('#xq').value='';showPick();$('#xday').textContent=dayLabel(LD);setTimeout(()=>$('#xq').focus(),50)}
+function closeX(){$('#xs').classList.remove('on');document.body.style.overflow='';F=null}
+function showPick(){$('#xpick').style.display='';$('#xform').style.display='none';$('#xsave').style.visibility='hidden';$('#xback').textContent='Close';renderPick()}
+function renderPick(){
+ $('#xcats').innerHTML=['All','Push','Pull','Legs','Core','Skills','Full body'].map(c=>`<button data-c="${c}" aria-pressed="${c==XC}">${c}</button>`).join('');
+ const q=$('#xq').value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
+ const last={};for(const x of X)last[x.ex]=Math.max(last[x.ex]||0,x.at);
+ let list=EX.filter(e=>(XC=='All'||e.cat==XC)&&words.every(w=>(e.n+' '+e.aka+' '+e.pri+' '+e.sec+' '+e.cat).toLowerCase().includes(w)));
+ const sc=e=>!q?0:(e.n.toLowerCase().startsWith(q)?4:0)+((e.n+' '+e.aka).toLowerCase().includes(q)?2:0)+(e.pri.toLowerCase().includes(q)?1:0);
+ list.sort((a,b)=>sc(b)-sc(a)||(last[b.id]||0)-(last[a.id]||0));
+ let h=list.map(e=>`<button class="xcard" data-pick="${e.id}"><div class="xf">${fig(e.p,e.n)}</div><b>${esc(e.n)}</b><span class="xm"><em>Trains:</em> ${esc(e.pri)}</span><span class="xs">Also: ${esc(e.sec)}</span></button>`).join('');
+ if(q&&!EX.some(e=>e.n.toLowerCase()==q))h+=`<button class="xcard" data-custom="1"><div class="xf">${fig(STAND,'')}</div><b>Log “${esc($('#xq').value.trim())}”</b><span class="xs">as your own exercise</span></button>`;
+ $('#xres').innerHTML=h||'<p class="mute">No match. Try a muscle such as “back” or “abs”.</p>';
+}
+$('#xq').addEventListener('input',renderPick);
+$('#xcats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;XC=b.dataset.c;renderPick()});
+$('#xres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pick)openForm({ex:b.dataset.pick});else openForm({ex:'custom',name:$('#xq').value.trim()})});
+function prevOf(ex,name,skip){return X.filter(x=>x.ex==ex&&(ex!='custom'||x.name==name)&&x.id!=skip).sort((a,b)=>b.at-a.at)}
+function openForm(o){
+ const e=exById(o.ex,o.name);
+ if(!o.id){const p=prevOf(o.ex,o.name)[0];o.sets=p?p.sets.map(s=>({...s})):Array.from({length:3},()=>({r:e.hold?30:10,i:1,f:2}));o.load=p?.load||'';o.note='';o.day=LD}
+ F=clone(o);
+ $('#xpick').style.display='none';$('#xform').style.display='';$('#xsave').style.visibility='';$('#xback').textContent=o.id?'Close':'Back';
+ $('#xfig').innerHTML=fig(e.p,e.n);
+ $('#xinfo').innerHTML=`<span class="tag">${esc(e.cat)}</span><h2>${esc(F.name||e.n)}</h2>${e.pri?`<p class="mus">Trains <b>${esc(e.pri)}</b></p><p class="mute">Also works: ${esc(e.sec)}</p><p>${esc(e.d)}</p><p class="small"><strong>Form:</strong> ${esc(e.tip)}</p>`:'<p class="mute">Your own exercise.</p>'}`;
+ const ps=prevOf(F.ex,F.name,F.id);let best=null;
+ for(const x of ps)for(const s of x.sets)if(!best||+s.r>+best.r)best=s;
+ $('#xprev').innerHTML=ps.length?`<div class="prev"><b>Last time</b> (${esc(dayLabel(ps[0].day))}): ${ps[0].sets.map(s=>esc(unit(e,s.r))).join(', ')}${ps[0].load?' · '+esc(ps[0].load):''}<br><b>Best set:</b> ${esc(unit(e,best.r))}</div>`:'';
+ $('#xload').value=F.load||'';$('#xnote').value=F.note||'';
+ $('#xdel').style.display=F.id?'':'none';
+ $('#xrest').innerHTML=[60,90,120,180].map(s=>`<button class="btn sm" data-rest="${s}">${fmt(s)}</button>`).join('');
+ renderSets();$('#xs').scrollTop=0;
+}
+function renderSets(){
+ const e=exById(F.ex,F.name);
+ $('#xsets').innerHTML=F.sets.map((s,i)=>`<div class="setr" data-i="${i}"><div class="top"><b>Set ${i+1}</b><div class="row" style="gap:8px">${stepper('x_r_'+i,s.r,e.hold,e.hold?'Seconds':'Reps')}<span class="unit">${e.hold?'held':'reps'}</span></div><button class="x" data-xs="del" aria-label="Remove set">${IC.x}</button></div>
+ <div><div class="lbl">Intensity</div><div class="chips">${INT.map((t,v)=>`<button data-f="i" data-v="${v}" aria-pressed="${s.i===v}">${t}</button>`).join('')}</div></div>
+ <div><div class="lbl">How close to failure</div><div class="chips">${RIR.map((t,v)=>`<button class="${v?'':'fail'}" data-f="f" data-v="${v}" aria-pressed="${s.f===v}">${t}</button>`).join('')}</div></div></div>`).join('')||'<p class="mute">No sets yet.</p>';
+}
+$('#xsets').addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const r=b.closest('[data-i]'),i=+r.dataset.i,s=F.sets[i],e=exById(F.ex,F.name);
+ if(b.dataset.d){bump($('#x_r_'+i),+b.dataset.d,e.hold?{d:1,min:1,st:5}:{min:0,st:1},s,'r',()=>{});return}
+ if(b.dataset.xs=='del'){F.sets.splice(i,1);renderSets();return}
+ if(b.dataset.f){s[b.dataset.f]=+b.dataset.v;r.querySelectorAll(`[data-f=${b.dataset.f}]`).forEach(x=>x.setAttribute('aria-pressed',x===b))}
+});
+$('#xsets').addEventListener('change',ev=>{const t=ev.target;if(!t.id?.startsWith('x_r_'))return;const i=+t.id.slice(4),e=exById(F.ex,F.name);let v=e.hold?parse(t.value):parseInt(t.value)||0;v=Math.max(0,v);F.sets[i].r=v;t.value=e.hold?fmt(v):v});
+$('#xaddset').addEventListener('click',()=>{const l=F.sets[F.sets.length-1];F.sets.push(l?{...l}:{r:10,i:1,f:2});renderSets()});
+$('#xrest').addEventListener('click',e=>{const b=e.target.closest('[data-rest]');if(!b)return;start({name:'Rest between sets',noPrep:true,nolog:true,blocks:[{name:'',rounds:1,rest:0,steps:[{n:'Rest',k:'rest',s:+b.dataset.rest}]}]})});
+function saveF(){
+ if(!F)return;
+ document.activeElement?.blur?.();
+ const x={id:F.id||uid(),ex:F.ex,name:F.ex=='custom'?F.name:'',day:F.day||LD,at:F.at||Date.now(),sets:F.sets.map(s=>({r:+s.r||0,i:s.i,f:s.f})),load:$('#xload').value.trim(),note:$('#xnote').value.trim()};
+ if(!x.sets.length){toast('Add at least one set');return}
+ upsert(X,x);saveLocal();put('log',x);closeX();LD=x.day;renderLog();toast('Logged '+(x.name||exById(x.ex).n));
+}
+$('#xsave').addEventListener('click',saveF);$('#xsave2').addEventListener('click',saveF);
+$('#xback').addEventListener('click',()=>{if(F&&!F.id){F=null;showPick()}else closeX()});
+$('#xdel').addEventListener('click',()=>{const old=X.find(x=>x.id==F.id);closeX();if(!old)return;X=X.filter(x=>x!==old);saveLocal();del('log',old.id);renderLog();toast('Removed',()=>{X.push(old);saveLocal();put('log',old);renderLog()})});
+$('#ladd').addEventListener('click',openX);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ledit]');if(!b)return;const x=X.find(y=>y.id==b.dataset.ledit);if(!x)return;$('#xs').classList.add('on');document.body.style.overflow='hidden';$('#xday').textContent=dayLabel(x.day);openForm(clone(x))});
+
+renderQuick();renderLists();renderSet();renderLog();
 connect();
 }
 </script>
