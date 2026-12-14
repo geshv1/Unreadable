@@ -372,10 +372,55 @@
       else ev = ev.filter(function (e) { return !(e.s >= 62 && (e.i === "kick" || e.i === "bass")); });
     }
     ev.sort(function (a, z) { return a.s - z.s; });
-    return {
-      style: style, mood: mood, bpm: bpm, seed: seed, swing: S.swing, fx: fx, events: ev,
+    var out = {
+      style: style, mood: mood, bpm: bpm, seed: seed, swing: S.swing, fx: fx, events: ev, len: 64,
+      form: "loop", sections: [{ name: "Loop", start: 0, bars: 4 }],
       key: NOTE_NAMES[root] + " " + SCALE_NAMES[scaleName]
     };
+    if (opts.form !== "song") return out;
+    // a second, stronger line for the hooks (drawn after the loop, so the loop itself is unchanged)
+    var loopEv = ev, leadSound = fx.lead;
+    ev = [];
+    if (leadSound === "whistle") slideLead(79, .7);
+    else melody(.4, 2, 67, leadSound);
+    fx.lead = leadSound;
+    var hookLead = ev.map(function (e) { e.v *= .75; return e; });
+    out.events = arrange(loopEv, hookLead, r2);
+    out.len = SONG.reduce(function (n, x) { return n + x[1]; }, 0) * 16;
+    out.form = "song";
+    var at = 0;
+    out.sections = SONG.map(function (x) { var sct = { name: x[0], start: at * 16, bars: x[1] }; at += x[1]; return sct; });
+    return out;
+  }
+
+  // ---------- song form ----------
+  var SONG = [["Intro", 4], ["Verse", 8], ["Hook", 8], ["Verse", 8], ["Hook", 8], ["Break", 4], ["Hook", 8], ["Outro", 4]];
+  // builds the whole song from the 4-bar loop: each section keeps only some parts
+  function arrange(loopEv, hookLead, r) {
+    var out = [], leadIdx = 0, thinVerse = {};
+    loopEv.forEach(function (e) { if (e.i === "lead") thinVerse[loopEv.indexOf(e)] = leadIdx++ % 2 === 1; });
+    var breakKeepsDrums = chance(r, .4);
+    function put(e, startBar) { var c = {}; for (var k in e) c[k] = e[k]; c.s = e.s + startBar * 16; out.push(c); }
+    var bar = 0;
+    SONG.forEach(function (sec) {
+      var name = sec[0];
+      for (var rep = 0; rep < sec[1] / 4; rep++, bar += 4) {
+        loopEv.forEach(function (e, idx) {
+          var gr = GROUP[e.i], lastBar = e.s >= 48;
+          if (name === "Intro" && (gr === "bass" || (gr === "drums" && e.i !== "hat" && e.i !== "crackle"))) return;
+          if ((name === "Verse" || name === "Outro") && e.i === "lead" && thinVerse[idx]) return;
+          if (name === "Break" && (breakKeepsDrums ? gr !== "drums" && gr !== "perc" : gr === "drums" || gr === "melody")) return;
+          if (name === "Outro" && lastBar && gr !== "chords") return;
+          put(e, bar);
+        });
+        if (name === "Hook") {
+          hookLead.forEach(function (e) { put(e, bar); });
+          if (rep === 0) put({ s: 0, i: "ohat", v: .5 }, bar);
+        }
+      }
+    });
+    out.sort(function (a, z) { return a.s - z.s; });
+    return out;
   }
   // the "Perc" part: shaker, tambourine, congas, cowbell (each style its own pattern)
   function percussion(style, r, add, hard) {
@@ -714,11 +759,25 @@
     comp.connect(master); master.connect(clip); clip.connect(dest);
     var groups = {};
     ["drums", "perc", "bass", "chords", "melody"].forEach(function (k) {
-      var g = ctx.createGain(); g.gain.value = mutes && mutes[k] ? 0 : 1; g.connect(bus); groups[k] = g;
+      var g = ctx.createGain(); g.gain.value = level(mutes, null, k); g.connect(bus); groups[k] = g;
     });
     return { master: master, groups: groups };
   }
 
+  // part volume: mute flags (true) win, then a 0..1 volume, else full
+  function level(mix, vol, k) {
+    var m = mix && mix[k];
+    if (m === true) return 0;
+    if (typeof m === "number") return m;
+    return vol && typeof vol[k] === "number" ? vol[k] : 1;
+  }
+  // every note gets its own little output, unplugged once the note has died away,
+  // so finished notes stop costing processing time (matters over a 3-minute song)
+  function note(ctx, groupOut, e, t, sd, P) {
+    var n = ctx.createGain(); n.connect(groupOut);
+    voice(ctx, n, e, t, sd, P);
+    return { node: n, end: t + Math.max(1, e.d || 1) * sd + 2 };
+  }
   function stepOffset(e, P, sd) {
     var whole = Math.abs(e.s - Math.round(e.s)) < 1e-6;
     return whole && Math.round(e.s) % 2 === 1 ? P.swing * sd : 0;
@@ -726,7 +785,7 @@
 
   // ---------- live player ----------
   function Player() {
-    this.ctx = null; this.timer = null; this.pattern = null; this.mutes = {}; this.playing = false;
+    this.ctx = null; this.timer = null; this.pattern = null; this.mutes = {}; this.vol = {}; this.playing = false;
   }
   Player.prototype._ensure = function () {
     if (!this.ctx) {
@@ -742,18 +801,20 @@
     if (wasPlaying && this.graph) {
       // swap smoothly on the next step
       this.pattern = p; this._index();
-      var self = this; Object.keys(this.graph.groups).forEach(function (k) { self.graph.groups[k].gain.value = self.mutes[k] ? 0 : 1; });
+      var self = this; Object.keys(this.graph.groups).forEach(function (k) { self.graph.groups[k].gain.value = level(self.mutes, self.vol, k); });
+      this.step = this.step % (p.len || 64); this._section = null;
       if (p.fx.lp !== this.graphLp) this._rebuild();
     } else { this.pattern = p; this._index(); }
   };
   Player.prototype._index = function () {
-    var by = []; for (var i = 0; i < 64; i++) by.push([]);
-    this.pattern.events.forEach(function (e) { by[Math.floor(e.s) % 64].push(e); });
+    var L = this.pattern.len || 64, by = []; for (var i = 0; i < L; i++) by.push([]);
+    this.pattern.events.forEach(function (e) { by[Math.floor(e.s) % L].push(e); });
     this.byStep = by;
   };
   Player.prototype._rebuild = function () {
     var old = this.graph;
-    this.graph = buildGraph(this.ctx, this.ctx.destination, this.pattern, this.mutes);
+    var mix = {}, self = this; ["drums", "perc", "bass", "chords", "melody"].forEach(function (k) { mix[k] = level(self.mutes, self.vol, k); });
+    this.graph = buildGraph(this.ctx, this.ctx.destination, this.pattern, mix);
     this.graphLp = this.pattern.fx.lp;
     if (old) { var m = old.master, c = this.ctx; m.gain.setTargetAtTime(0, c.currentTime, .05); setTimeout(function () { m.disconnect(); }, 600); }
   };
@@ -763,7 +824,7 @@
     this._ensure();
     if (this.playing) return;
     this._rebuild();
-    this.playing = true;
+    this.playing = true; this._section = null;
     this.step = this.resumeAt || 0; this.resumeAt = 0;
     this.next = this.ctx.currentTime + .08;
     var self = this;
@@ -771,16 +832,19 @@
     this._tick();
   };
   Player.prototype._tick = function () {
-    var ctx = this.ctx, P = this.pattern;
+    var ctx = this.ctx, P = this.pattern, now = ctx.currentTime;
+    this._live = (this._live || []).filter(function (x) { if (x.end < now) { x.node.disconnect(); return false; } return true; });
     while (this.next < ctx.currentTime + .15) {
       var sd = 60 / P.bpm / 4, self = this, t0 = this.next, st = this.step;
       this.byStep[st].forEach(function (e) {
         var t = t0 + (e.s - st + (e.j || 0)) * sd + stepOffset(e, P, sd);
-        try { voice(ctx, self.graph.groups[GROUP[e.i]], e, t, sd, P); } catch (err) {}
+        try { self._live.push(note(ctx, self.graph.groups[GROUP[e.i]], e, t, sd, P)); } catch (err) {}
       });
       if (this.onStep) this.onStep(st);
+      var secName = sectionAt(P, st);
+      if (secName !== this._section) { this._section = secName; if (this.onSection) this.onSection(secName); }
       this.next += sd;
-      this.step = (st + 1) % 64;
+      this.step = (st + 1) % (P.len || 64);
     }
   };
   // pause keeps the position; play() continues from there. stop() goes back to the start.
@@ -791,28 +855,50 @@
   Player.prototype.stop = function () {
     this.resumeAt = 0;
     if (!this.playing) return;
-    clearInterval(this.timer); this.timer = null; this.playing = false;
+    clearInterval(this.timer); this.timer = null; this.playing = false; this._live = [];
     if (this.graph) { var m = this.graph.master; m.gain.setTargetAtTime(0, this.ctx.currentTime, .03); this.graph = null; setTimeout(function () { m.disconnect(); }, 500); }
   };
   Player.prototype.setMute = function (part, muted) {
     this.mutes[part] = muted;
-    if (this.graph && this.graph.groups[part]) this.graph.groups[part].gain.setTargetAtTime(muted ? 0 : 1, this.ctx.currentTime, .02);
+    if (this.graph && this.graph.groups[part]) this.graph.groups[part].gain.setTargetAtTime(level(this.mutes, this.vol, part), this.ctx.currentTime, .02);
   };
+  Player.prototype.setVolume = function (part, v) {
+    this.vol[part] = Math.max(0, Math.min(1, v));
+    if (this.graph && this.graph.groups[part]) this.graph.groups[part].gain.setTargetAtTime(level(this.mutes, this.vol, part), this.ctx.currentTime, .03);
+  };
+  function sectionAt(P, st) {
+    var secs = P.sections || [], name = secs.length ? secs[0].name : "";
+    for (var i = 0; i < secs.length; i++) if (st >= secs[i].start) name = secs[i].name;
+    return name;
+  }
   Player.prototype.setBpm = function (bpm) { if (this.pattern) this.pattern.bpm = bpm; };
 
   // ---------- WAV export ----------
   function renderWav(P, mutes, loops) {
-    loops = loops || 2;
-    var sr = 44100, sd = 60 / P.bpm / 4, len = loops * 64 * sd + 1.5;
+    var L = P.len || 64;
+    loops = loops || (L > 64 ? 1 : 2);
+    var sr = 44100, sd = 60 / P.bpm / 4, len = loops * L * sd + 1.5;
     var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     var ctx = new OAC(2, Math.ceil(len * sr), sr);
     var graph = buildGraph(ctx, ctx.destination, P, mutes);
+    var todo = [];
     for (var l = 0; l < loops; l++) {
-      P.events.forEach(function (e) {
-        var t = .05 + (l * 64 + e.s + (e.j || 0)) * sd + stepOffset(e, P, sd);
-        voice(ctx, graph.groups[GROUP[e.i]], e, t, sd, P);
-      });
+      P.events.forEach(function (e) { todo.push({ e: e, t: .05 + (l * L + e.s + (e.j || 0)) * sd + stepOffset(e, P, sd) }); });
     }
+    todo.sort(function (a, b) { return a.t - b.t; });
+    // Add the notes a few seconds ahead of the render, slice by slice. Creating every note of a 3-minute song at
+    // the start keeps all their filters running for the whole song and makes exporting many times slower.
+    var next = 0, SLICE = 1, live = [];
+    function unplug(now) { live = live.filter(function (x) { if (x.end < now) { x.node.disconnect(); return false; } return true; }); }
+    function addUntil(until) {
+      while (next < todo.length && todo[next].t < until) { var x = todo[next++]; live.push(note(ctx, graph.groups[GROUP[x.e.i]], x.e, x.t, sd, P)); }
+    }
+    if (typeof ctx.suspend === "function" && len > SLICE * 3) {
+      addUntil(SLICE * 2);
+      for (var w = SLICE; w < len - SLICE; w += SLICE) (function (w) {
+        ctx.suspend(w).then(function () { unplug(w); addUntil(w + SLICE * 2); ctx.resume(); });
+      })(w);
+    } else addUntil(Infinity);
     var p = ctx.startRendering();
     if (!p || !p.then) p = new Promise(function (res) { ctx.oncomplete = function (ev) { res(ev.renderedBuffer); }; });
     return p.then(function (buf) { return { blob: toWav(buf), buffer: buf }; });
@@ -833,7 +919,7 @@
   }
 
   window.BeatEngine = {
-    STYLES: STYLES, MOODS: MOODS, generate: generate, defaultBpm: defaultBpm,
+    STYLES: STYLES, MOODS: MOODS, generate: generate, defaultBpm: defaultBpm, PARTS: ["drums", "perc", "bass", "chords", "melody"],
     Player: Player, renderWav: renderWav
   };
 })();
