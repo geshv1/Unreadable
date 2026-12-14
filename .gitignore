@@ -7,3 +7,4 @@ edgebot/data/*
 !edgebot/data/.gitkeep
 edgebot/reports/*
 !edgebot/reports/.gitkeep
+.superpowers/

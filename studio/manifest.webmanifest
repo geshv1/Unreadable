@@ -1,12 +1,12 @@
 {
-  "name": "Word Lab",
-  "short_name": "Word Lab",
-  "description": "Words, phrases, meanings and vibes in Bulgarian and English.",
+  "name": "GESH STUDIO",
+  "short_name": "GESH",
+  "description": "Words, rhymes, meanings and beats in Bulgarian and English. Works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#121216",
-  "theme_color": "#121216",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
