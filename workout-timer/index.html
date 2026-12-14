@@ -52,7 +52,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
 .empty{padding:24px 0;color:var(--mute);text-align:center}
 .week{margin-top:32px}
 .week h2{margin-bottom:8px}
-.wr{display:grid;grid-template-columns:56px minmax(0,1fr) 64px;gap:8px;align-items:center;min-height:32px;font-size:var(--s1)}
+.wr{display:grid;grid-template-columns:80px minmax(0,1fr) 72px;gap:8px;align-items:center;min-height:32px;font-size:var(--s1)}
 .wr .tr{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
 .wr .tr i{display:block;height:100%;background:var(--ink)}
 .wr span:last-child{text-align:end}
@@ -61,8 +61,8 @@ nav.tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
 #sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .bar .wrap{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center;min-height:52px}
-.bar h2{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .stat{text-align:end;font-size:var(--s1);color:var(--mute);padding-right:4px}
+.bar h2{text-align:center;line-height:1.25;padding:8px 0;overflow-wrap:anywhere}
+.bar .stat{text-align:end;font-size:var(--s1);line-height:1.25;color:var(--mute);padding-right:4px}
 .bar .txt{justify-self:start;padding-left:0}
 .sheetbody{padding-top:16px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
 #q{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;padding:8px 12px;font-size:var(--s2)}
@@ -78,17 +78,18 @@ nav.tabs button[aria-selected=true]{color:var(--ink);font-weight:600}
 section.blk{padding:16px 0;border-bottom:1px solid var(--line)}
 section.blk h3{margin-bottom:8px}
 section.blk p{margin:0 0 8px}
-.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 8px}
+.kv{display:grid;grid-template-columns:minmax(80px,max-content) minmax(0,1fr);gap:4px 16px}
 .set{padding:16px 0;border-top:1px solid var(--line);display:grid;gap:8px}
 .set:first-of-type{border-top:0;padding-top:0}
-.sh{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;align-items:center;gap:8px}
+.sh{display:grid;grid-template-columns:max-content minmax(0,1fr) 44px;align-items:center;gap:8px}
+.sh b,.nw{white-space:nowrap}
 .step{display:grid;grid-template-columns:44px 72px 44px auto;align-items:center}
 .step button{height:44px;border:1px solid var(--line);border-radius:8px;font-size:20px}
 .step input{height:44px;border:0;background:transparent;text-align:center;font-size:var(--s2);font-weight:600;font-variant-numeric:tabular-nums;width:100%}
 .step input:focus{outline:none;border-bottom:2px solid var(--acc)}
 .step span{padding-left:8px;font-size:var(--s1);color:var(--mute)}
 .seg{display:grid;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{min-height:40px;font-size:var(--s1);border-left:1px solid var(--line)}
+.seg button{min-height:44px;padding:0 4px;font-size:var(--s1);line-height:1.2;border-left:1px solid var(--line)}
 .seg button:first-child{border-left:0}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 .extra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -108,6 +109,9 @@ section.blk p{margin:0 0 8px}
 .mist li{margin:0 0 8px}
 .mist span{display:block;font-size:var(--s1);color:var(--mute)}
 #rm{margin-top:24px;color:var(--mute)}
+.langsw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:32px}
+.langsw .seg{grid-template-columns:1fr 1fr}
+.langsw .seg button{padding:0 12px}
 #rm.arm{color:var(--ink);border-color:var(--ink)}
 
 /* rest bar */
@@ -148,33 +152,35 @@ padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-righ
 <main id="vlog" class="pad">
   <div class="wrap">
     <div class="dhead">
-      <button class="ico" id="dprev" aria-label="Previous day"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="ico" id="dprev" data-ta="prevDay" aria-label="Previous day"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <h1 id="dt" class="num">Today</h1>
-      <button class="ico" id="dnext" aria-label="Next day"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="ico" id="dnext" data-ta="nextDay" aria-label="Next day"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <div class="dsub"><span class="sm num" id="dd"></span><button class="txt" id="dtoday" hidden>Today</button></div>
+    <div class="dsub"><span class="sm num" id="dd"></span><button class="txt" id="dtoday" data-t="today" hidden>Today</button></div>
     <p class="sm num" id="sum"></p>
-    <button class="btn pri wide" id="add">Add exercise</button>
+    <button class="btn pri wide" id="add" data-t="addEx">Add exercise</button>
     <ul class="list" id="ents"></ul>
     <div class="week">
-      <h2>Last 7 days</h2>
+      <h2 data-t="last7">Last 7 days</h2>
       <div id="week"></div>
     </div>
+    <div class="langsw"><span class="sm" data-t="language">Language</span><div class="seg" role="group" data-ta="language" aria-label="Language"><button data-lang="en" lang="en" aria-pressed="true">English</button><button data-lang="bg" lang="bg" aria-pressed="false">Български</button></div></div>
   </div>
 </main>
 
 <main id="vtimer" class="pad" hidden>
   <div class="wrap">
-    <div class="dhead"><span></span><h1>Interval timer</h1><span></span></div>
+    <div class="dhead"><span></span><h1 data-t="timerTitle">Interval timer</h1><span></span></div>
     <div class="tcfg" id="tcfg"></div>
     <p class="sm num" id="ttot"></p>
-    <button class="btn pri wide" id="tgo">Start</button>
+    <button class="btn pri wide" id="tgo" data-t="start">Start</button>
+    <div class="langsw"><span class="sm" data-t="language">Language</span><div class="seg" role="group" data-ta="language" aria-label="Language"><button data-lang="en" lang="en" aria-pressed="true">English</button><button data-lang="bg" lang="bg" aria-pressed="false">Български</button></div></div>
   </div>
 </main>
 
-<nav class="tabs" role="tablist" aria-label="Sections">
-  <button role="tab" id="tab-log" aria-selected="true">Log</button>
-  <button role="tab" id="tab-timer" aria-selected="false">Timer</button>
+<nav class="tabs" role="tablist" data-ta="sections" aria-label="Sections">
+  <button role="tab" id="tab-log" aria-selected="true" data-t="tabLog">Log</button>
+  <button role="tab" id="tab-timer" aria-selected="false" data-t="tabTimer">Timer</button>
 </nav>
 
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle" hidden>
@@ -185,7 +191,7 @@ padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-righ
   </div></div>
   <div class="sheetbody pad"><div class="wrap">
     <div id="pick">
-      <input id="q" type="search" placeholder="Exercise or muscle" aria-label="Search exercises" autocomplete="off" autocapitalize="none">
+      <input id="q" type="search" placeholder="Exercise or muscle" aria-label="Search exercises" data-tp="searchPh" data-ta="searchLbl" autocomplete="off" autocapitalize="none">
       <ul class="list" id="res"></ul>
     </div>
     <div id="det" hidden></div>
@@ -194,7 +200,7 @@ padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-righ
 
 <div id="rest" hidden>
   <div class="rp"><i id="rpf"></i></div>
-  <div class="wrap pad"><div class="rl"><span id="rlab">Rest</span><b class="num" id="rtime">0:00</b></div><button class="ico" id="rx" aria-label="Stop rest timer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="wrap pad"><div class="rl"><span id="rlab">Rest</span><b class="num" id="rtime">0:00</b></div><button class="ico" id="rx" data-ta="stopRest" aria-label="Stop rest timer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 </div>
 
 <div id="run" data-k="work" hidden>
@@ -222,55 +228,130 @@ const dayOf=t=>{const p={};for(const x of DKF.formatToParts(new Date(t)))p[x.typ
 const today=()=>dayOf(Date.now());
 const isDay=k=>typeof k=='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k);
 const addDays=(k,n)=>{const [y,m,d]=k.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)};
-const LBL=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'});
-const fmtDay=k=>{const [y,m,d]=k.split('-').map(Number);return LBL.format(new Date(Date.UTC(y,m-1,d)))};
-const relDay=k=>{const t=today();return k==t?'Today':k==addDays(t,-1)?'Yesterday':fmtDay(k)};
+const fmtDay=k=>{const [y,m,d]=k.split('-').map(Number);return D().day(new Date(Date.UTC(y,m-1,d)))};
+const relDay=k=>{const t=today();return k==t?tr('today'):k==addDays(t,-1)?tr('yesterday'):fmtDay(k)};
 
-/* ---------- exercise library: id, name, area, hold, primary muscle keys, primary, secondary, training note, extra search words ---------- */
+/* ---------- exercise library: id, area, hold, primary muscle keys (all text lives in I18N) ---------- */
 const EX=[
-['pushup','Push-up','Push',0,'chest triceps shoulders','Chest, triceps, front shoulders','Core, serratus','A horizontal press that builds the chest and triceps while the core holds the body straight.','press up pushup'],
-['incline','Incline push-up','Push',0,'chest triceps shoulders','Chest, triceps, front shoulders','Core','An easier push-up with the hands raised, used to build up to full push-ups.','bench elevated beginner'],
-['decline','Decline push-up','Push',0,'chest shoulders triceps','Upper chest, front shoulders, triceps','Core, serratus','A harder push-up with the feet raised that shifts more load to the upper chest and shoulders.','feet elevated'],
-['diamond','Diamond push-up','Push',0,'triceps chest','Triceps, inner chest','Front shoulders, core','A close-hand push-up that puts most of the work on the triceps.','close grip triangle'],
-['archer','Archer push-up','Push',0,'chest triceps shoulders','Chest, triceps, front shoulders (one side)','Core, obliques','A wide push-up where one arm does most of the work, building toward the one-arm push-up.','one arm unilateral'],
-['pike','Pike push-up','Push',0,'shoulders triceps','Shoulders, triceps','Upper chest, upper back','An overhead press with the hips high that builds the shoulders toward handstand push-ups.','shoulder press overhead'],
-['pseudo','Pseudo planche push-up','Push',0,'shoulders chest','Front shoulders, chest','Biceps, forearms, core','A push-up with the hands by the hips and a forward lean that heavily loads the front shoulders.','planche lean'],
-['dip','Dip','Push',0,'chest triceps shoulders','Lower chest, triceps, front shoulders','Core','A vertical press between parallel bars that builds the chest and triceps.','dips parallel bars ring dip'],
-['benchdip','Bench dip','Push',0,'triceps','Triceps','Front shoulders, chest','A dip with the hands on a bench behind you that mainly trains the triceps.','chair dip'],
-['handstand','Wall handstand','Push',1,'shoulders','Shoulders','Upper back, triceps, core, wrists','An upside-down hold on straight arms that builds shoulder strength and balance.','handstand hold inversion'],
-['hspu','Handstand push-up','Push',0,'shoulders triceps','Shoulders, triceps','Upper back, upper chest, core','A full bodyweight overhead press done upside down against a wall.','hspu'],
-['pullup','Pull-up','Pull',0,'lats biceps','Lats, biceps','Mid back, rear shoulders, forearms','An overhand vertical pull and the main bodyweight builder for the back.','pull up'],
-['chinup','Chin-up','Pull',0,'biceps lats','Biceps, lats','Mid back, forearms','An underhand vertical pull that works the biceps more than a pull-up.','chin up underhand'],
-['hang','Dead hang','Pull',1,'forearms','Forearms (grip)','Lats, shoulders','A straight-arm hang from a bar that builds grip strength.','grip hang bar'],
-['row','Inverted row','Pull',0,'midback lats','Mid back, lats','Biceps, rear shoulders, core','A horizontal pull under a low bar that strengthens the mid back.','australian row body row ring row'],
-['muscleup','Muscle-up','Pull',0,'lats chest triceps','Lats, chest, triceps','Biceps, shoulders, core','An explosive pull-up that turns over the bar into a dip.','muscle up'],
-['tuckfl','Tuck front lever','Pull',1,'lats abs','Lats, abs','Rear shoulders, lower back, forearms','A straight-arm hold under the bar with the knees tucked, the first front lever step.','front lever tuck'],
-['fl','Front lever','Pull',1,'lats abs','Lats, abs','Lower back, glutes, rear shoulders','A straight-body horizontal hold under the bar, an advanced straight-arm pulling skill.','front lever'],
-['squat','Bodyweight squat','Legs',0,'quads glutes','Quads, glutes','Hamstrings, adductors, calves, core','The basic leg exercise: sitting down and standing up under control.','air squat'],
-['pistol','Pistol squat','Legs',0,'quads glutes','Quads, glutes (one leg)','Hamstrings, calves, core','A full single-leg squat that takes strength, balance and ankle mobility.','single leg squat'],
-['lunge','Lunge','Legs',0,'quads glutes','Quads, glutes','Hamstrings, adductors, calves','A step-and-lower movement that trains each leg on its own.','lunges reverse walking'],
-['bss','Bulgarian split squat','Legs',0,'quads glutes','Quads, glutes (front leg)','Hamstrings, adductors','A split squat with the back foot raised that heavily loads the front leg.','split squat rear foot elevated'],
-['jumpsquat','Jump squat','Legs',0,'quads glutes calves','Quads, glutes, calves','Hamstrings, core','A squat into a maximal jump that builds leg power.','plyometric'],
-['bridge','Glute bridge','Legs',0,'glutes','Glutes','Hamstrings, lower back','Lifting the hips from the floor by squeezing the glutes.','hip raise hip thrust'],
-['slbridge','Single-leg glute bridge','Legs',0,'glutes','Glutes (one side)','Hamstrings','A one-leg glute bridge that trains each side separately.','single leg bridge'],
-['nordic','Nordic curl','Legs',0,'hams','Hamstrings','Glutes, calves','A slow forward lowering from kneeling that strongly trains the hamstrings.','nordic hamstring curl'],
-['calf','Calf raise','Legs',0,'calves','Calves','Feet, ankles','Rising onto the toes through a full range to strengthen the calves.','heel raise'],
-['wallsit','Wall sit','Legs',1,'quads','Quads','Glutes','A seated hold against a wall that builds quad endurance.','wall squat'],
-['burpee','Burpee','Legs',0,'quads glutes chest shoulders','Quads, glutes, chest, shoulders','Core','A squat, plank and jump in one movement for whole-body conditioning.','conditioning cardio'],
-['hlr','Hanging leg raise','Core',0,'abs hipflex','Lower abs, hip flexors','Obliques, forearms','Raising straight legs while hanging, one of the most demanding ab exercises.','toes to bar'],
-['hkr','Hanging knee raise','Core',0,'abs hipflex','Lower abs, hip flexors','Forearms','Raising the knees while hanging, the easier version of the hanging leg raise.','knee raise'],
-['lsit','L-sit','Core',1,'abs hipflex','Abs, hip flexors','Triceps, shoulders, quads','A straight-arm hold with the legs out in front that builds core and pressing strength.','l sit parallettes'],
-['plank','Plank','Core',1,'abs obliques','Abs, obliques','Shoulders, glutes','A forearm hold that trains the core to keep the spine straight.','forearm plank'],
-['sideplank','Side plank','Core',1,'obliques','Obliques','Glutes, shoulders, lower back','A sideways forearm hold that trains the side of the core.','side bridge'],
-['hollow','Hollow body hold','Core',1,'abs','Abs','Hip flexors','A lying hold with the lower back pressed down that teaches full-body tension.','hollow hold gymnastics'],
-['legraise','Lying leg raise','Core',0,'abs hipflex','Lower abs, hip flexors','Obliques','Lifting straight legs while lying on your back, a floor version of the hanging leg raise.','leg raise floor'],
-['vup','V-up','Core',0,'abs hipflex','Abs, hip flexors','Obliques','Lifting the legs and torso together to meet over the hips.','jackknife'],
-['superman','Superman','Core',0,'lowback glutes','Lower back, glutes','Upper back, hamstrings','Lifting the arms and legs while face down to strengthen the back of the body.','back extension'],
-['climber','Mountain climber','Core',0,'abs hipflex','Abs, hip flexors','Shoulders','Driving the knees to the chest from a plank for core work and conditioning.','cardio']
-].map(([id,n,area,hold,m,pri,sec,note,aka])=>({id,n,area,hold:!!hold,m:m.split(' '),pri,sec,note,aka}));
+['pushup','Push',0,'chest triceps shoulders'],
+['incline','Push',0,'chest triceps shoulders'],
+['decline','Push',0,'chest shoulders triceps'],
+['diamond','Push',0,'triceps chest'],
+['archer','Push',0,'chest triceps shoulders'],
+['pike','Push',0,'shoulders triceps'],
+['pseudo','Push',0,'shoulders chest'],
+['dip','Push',0,'chest triceps shoulders'],
+['benchdip','Push',0,'triceps'],
+['handstand','Push',1,'shoulders'],
+['hspu','Push',0,'shoulders triceps'],
+['pullup','Pull',0,'lats biceps'],
+['chinup','Pull',0,'biceps lats'],
+['hang','Pull',1,'forearms'],
+['row','Pull',0,'midback lats'],
+['muscleup','Pull',0,'lats chest triceps'],
+['tuckfl','Pull',1,'lats abs'],
+['fl','Pull',1,'lats abs'],
+['squat','Legs',0,'quads glutes'],
+['pistol','Legs',0,'quads glutes'],
+['lunge','Legs',0,'quads glutes'],
+['bss','Legs',0,'quads glutes'],
+['jumpsquat','Legs',0,'quads glutes calves'],
+['bridge','Legs',0,'glutes'],
+['slbridge','Legs',0,'glutes'],
+['nordic','Legs',0,'hams'],
+['calf','Legs',0,'calves'],
+['wallsit','Legs',1,'quads'],
+['burpee','Legs',0,'quads glutes chest shoulders'],
+['hlr','Core',0,'abs hipflex'],
+['hkr','Core',0,'abs hipflex'],
+['lsit','Core',1,'abs hipflex'],
+['plank','Core',1,'abs obliques'],
+['sideplank','Core',1,'obliques'],
+['hollow','Core',1,'abs'],
+['legraise','Core',0,'abs hipflex'],
+['vup','Core',0,'abs hipflex'],
+['superman','Core',0,'lowback glutes'],
+['climber','Core',0,'abs hipflex']
+].map(([id,area,hold,m])=>({id,area,hold:!!hold,m:m.split(' ')}));
 
-/* ---------- form guide: steps, signs of good form, [mistake, fix] ---------- */
-const FORM={
+/* ---------- translations: every user-facing string, one table per language ---------- */
+const I18N={
+en:{loc:'en-GB',
+ day:(f=>dt=>f.format(dt))(new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'})),
+ ui:{
+  title:'Calisthenics log',today:'Today',yesterday:'Yesterday',prevDay:'Previous day',nextDay:'Next day',
+  addEx:'Add exercise',last7:'Last 7 days',empty:'No sets yet. Tap Add exercise.',
+  summary:(e,s,r,h)=>`${e} exercise${e==1?'':'s'} · ${s} set${s==1?'':'s'} · ${r} rep${r==1?'':'s'}${h?` · ${h} s held`:''}`,
+  nSets:n=>`${n} set${n==1?'':'s'}`,noSets:'No sets',
+  tabLog:'Log',tabTimer:'Timer',sections:'Sections',language:'Language',
+  close:'Close',back:'Back',done:'Done',
+  searchPh:'Exercise or muscle',searchLbl:'Search exercises',noMatch:'No match.',custom:'Custom exercise',
+  mapLbl:'Front and back muscle map',front:'Front',rear:'Back',photo:'Photo',
+  primary:'Primary',secondary:'Secondary',
+  history:'History',lastTime:'Last time',bestSet:'Best set',noneYet:'None yet',
+  rule:'Best set: sets without a band rank above band-assisted sets; then the highest (75 kg + added kg) × (1 + reps ÷ 30), or (75 kg + added kg) × seconds for holds.',
+  sets:'Sets',addSet:'Add set',noSetsYet:'No sets yet. Tap Add set.',
+  setN:n=>`Set ${n}`,less:'Less',more:'More',removeSet:n=>`Remove set ${n}`,
+  repsLbl:'Reps',secsLbl:'Seconds',repsUnit:'reps',secsUnit:'seconds',
+  intensity:'Intensity',rir:'Reps in reserve',addedW:'Added weight',kg:'kg',kgAria:n=>`Added weight in kg, set ${n}`,
+  band:'Band',bandAria:n=>`Band assisted, set ${n}`,
+  restH:'Rest',min:n=>`${n} min`,
+  formGuide:'Form guide',goodForm:'Signs of good form',mistakes:'Common mistakes',fix:'Fix:',
+  removeEx:'Remove exercise',tapAgain:'Tap again to remove',
+  saving:'Saving…',saved:'Saved',savedLocal:'Saved on this iPhone',notSaved:'Not saved to account',notRemoved:'Not removed from account',check:'Check values',
+  rest:'Rest',restDone:'Rest done',stopRest:'Stop rest timer',
+  timerTitle:'Interval timer',work:'Work',rounds:'Rounds',start:'Start',
+  total:t=>`Total ${t}`,totalRounds:(t,n)=>`Total ${t} · ${n} round${n==1?'':'s'}`,nRounds:n=>`${n} round${n==1?'':'s'}`,
+  roundOf:(r,n)=>`Round ${r} of ${n}`,next:(k,t)=>`Next: ${k=='work'?'Work':'Rest'} ${t}`,lastInt:'Last interval',left:t=>`${t} left`,
+  finished:'Finished',startAgain:'Start again',restart:'Restart',pause:'Pause',resume:'Resume',stop:'Stop',
+  num:v=>String(v),
+  setTxt:(r,hold,kg,band)=>`${r}${hold?' s':''}${kg?' +'+kg+' kg':''}${band?' band':''}`,repsTail:' reps'
+ },
+ int:['Easy','Moderate','Hard','Max'],rir:['Failure','1','2','3','4+'],
+ area:{Push:'Push',Pull:'Pull',Legs:'Legs',Core:'Core'},
+ mus:{chest:'chest pecs',shoulders:'shoulders front delts deltoids',biceps:'biceps arms',triceps:'triceps arms',forearms:'forearms grip',abs:'abs core abdominals',obliques:'obliques core sides',hipflex:'hip flexors',quads:'quads quadriceps thighs',lats:'lats latissimus back',midback:'mid back upper back rhomboids traps',lowback:'lower back erectors',glutes:'glutes',hams:'hamstrings',calves:'calves'},
+ ex:{
+pushup:['Push-up','Chest, triceps, front shoulders','Core, serratus','A horizontal press that builds the chest and triceps while the core holds the body straight.','press up pushup'],
+incline:['Incline push-up','Chest, triceps, front shoulders','Core','An easier push-up with the hands raised, used to build up to full push-ups.','bench elevated beginner'],
+decline:['Decline push-up','Upper chest, front shoulders, triceps','Core, serratus','A harder push-up with the feet raised that shifts more load to the upper chest and shoulders.','feet elevated'],
+diamond:['Diamond push-up','Triceps, inner chest','Front shoulders, core','A close-hand push-up that puts most of the work on the triceps.','close grip triangle'],
+archer:['Archer push-up','Chest, triceps, front shoulders (one side)','Core, obliques','A wide push-up where one arm does most of the work, building toward the one-arm push-up.','one arm unilateral'],
+pike:['Pike push-up','Shoulders, triceps','Upper chest, upper back','An overhead press with the hips high that builds the shoulders toward handstand push-ups.','shoulder press overhead'],
+pseudo:['Pseudo planche push-up','Front shoulders, chest','Biceps, forearms, core','A push-up with the hands by the hips and a forward lean that heavily loads the front shoulders.','planche lean'],
+dip:['Dip','Lower chest, triceps, front shoulders','Core','A vertical press between parallel bars that builds the chest and triceps.','dips parallel bars ring dip'],
+benchdip:['Bench dip','Triceps','Front shoulders, chest','A dip with the hands on a bench behind you that mainly trains the triceps.','chair dip'],
+handstand:['Wall handstand','Shoulders','Upper back, triceps, core, wrists','An upside-down hold on straight arms that builds shoulder strength and balance.','handstand hold inversion'],
+hspu:['Handstand push-up','Shoulders, triceps','Upper back, upper chest, core','A full bodyweight overhead press done upside down against a wall.','hspu'],
+pullup:['Pull-up','Lats, biceps','Mid back, rear shoulders, forearms','An overhand vertical pull and the main bodyweight builder for the back.','pull up'],
+chinup:['Chin-up','Biceps, lats','Mid back, forearms','An underhand vertical pull that works the biceps more than a pull-up.','chin up underhand'],
+hang:['Dead hang','Forearms (grip)','Lats, shoulders','A straight-arm hang from a bar that builds grip strength.','grip hang bar'],
+row:['Inverted row','Mid back, lats','Biceps, rear shoulders, core','A horizontal pull under a low bar that strengthens the mid back.','australian row body row ring row'],
+muscleup:['Muscle-up','Lats, chest, triceps','Biceps, shoulders, core','An explosive pull-up that turns over the bar into a dip.','muscle up'],
+tuckfl:['Tuck front lever','Lats, abs','Rear shoulders, lower back, forearms','A straight-arm hold under the bar with the knees tucked, the first front lever step.','front lever tuck'],
+fl:['Front lever','Lats, abs','Lower back, glutes, rear shoulders','A straight-body horizontal hold under the bar, an advanced straight-arm pulling skill.','front lever'],
+squat:['Bodyweight squat','Quads, glutes','Hamstrings, adductors, calves, core','The basic leg exercise: sitting down and standing up under control.','air squat'],
+pistol:['Pistol squat','Quads, glutes (one leg)','Hamstrings, calves, core','A full single-leg squat that takes strength, balance and ankle mobility.','single leg squat'],
+lunge:['Lunge','Quads, glutes','Hamstrings, adductors, calves','A step-and-lower movement that trains each leg on its own.','lunges reverse walking'],
+bss:['Bulgarian split squat','Quads, glutes (front leg)','Hamstrings, adductors','A split squat with the back foot raised that heavily loads the front leg.','split squat rear foot elevated'],
+jumpsquat:['Jump squat','Quads, glutes, calves','Hamstrings, core','A squat into a maximal jump that builds leg power.','plyometric'],
+bridge:['Glute bridge','Glutes','Hamstrings, lower back','Lifting the hips from the floor by squeezing the glutes.','hip raise hip thrust'],
+slbridge:['Single-leg glute bridge','Glutes (one side)','Hamstrings','A one-leg glute bridge that trains each side separately.','single leg bridge'],
+nordic:['Nordic curl','Hamstrings','Glutes, calves','A slow forward lowering from kneeling that strongly trains the hamstrings.','nordic hamstring curl'],
+calf:['Calf raise','Calves','Feet, ankles','Rising onto the toes through a full range to strengthen the calves.','heel raise'],
+wallsit:['Wall sit','Quads','Glutes','A seated hold against a wall that builds quad endurance.','wall squat'],
+burpee:['Burpee','Quads, glutes, chest, shoulders','Core','A squat, plank and jump in one movement for whole-body conditioning.','conditioning cardio'],
+hlr:['Hanging leg raise','Lower abs, hip flexors','Obliques, forearms','Raising straight legs while hanging, one of the most demanding ab exercises.','toes to bar'],
+hkr:['Hanging knee raise','Lower abs, hip flexors','Forearms','Raising the knees while hanging, the easier version of the hanging leg raise.','knee raise'],
+lsit:['L-sit','Abs, hip flexors','Triceps, shoulders, quads','A straight-arm hold with the legs out in front that builds core and pressing strength.','l sit parallettes'],
+plank:['Plank','Abs, obliques','Shoulders, glutes','A forearm hold that trains the core to keep the spine straight.','forearm plank'],
+sideplank:['Side plank','Obliques','Glutes, shoulders, lower back','A sideways forearm hold that trains the side of the core.','side bridge'],
+hollow:['Hollow body hold','Abs','Hip flexors','A lying hold with the lower back pressed down that teaches full-body tension.','hollow hold gymnastics'],
+legraise:['Lying leg raise','Lower abs, hip flexors','Obliques','Lifting straight legs while lying on your back, a floor version of the hanging leg raise.','leg raise floor'],
+vup:['V-up','Abs, hip flexors','Obliques','Lifting the legs and torso together to meet over the hips.','jackknife'],
+superman:['Superman','Lower back, glutes','Upper back, hamstrings','Lifting the arms and legs while face down to strengthen the back of the body.','back extension'],
+climber:['Mountain climber','Abs, hip flexors','Shoulders','Driving the knees to the chest from a plank for core work and conditioning.','cardio']
+},
+ form:{
 pushup:{s:['Place your hands slightly wider than your shoulders, fingers forward.','Squeeze your glutes and brace your abs so your body is straight from head to heels.','Lower until your chest is about a fist from the floor, elbows at roughly 45° from your body.','Push the floor away until your arms are straight.'],r:['Your body moves as one piece.','Seen from above, your arms and body form an arrow, not a T.','Chest low at the bottom, arms straight at the top.'],w:[['Hips sag and the lower back arches.','Squeeze your glutes and tighten your abs.'],['Elbows flare straight out to the sides.','Tuck them in to about 45°.'],['The head drops first.','Lead with your chest and keep your neck in line.'],['Reps stop halfway down.','Use an incline push-up instead of cutting the range.']]},
 incline:{s:['Place your hands shoulder-width apart on a bench, table edge or step.','Walk your feet back until your body is a straight plank.','Lower your chest to the edge with your elbows at about 45°.','Press back up to straight arms.'],r:['Straight line from head to heels.','Chest reaches or nearly reaches the edge.','The surface gets lower as you get stronger.'],w:[['Hips pike up or sag.','Brace as you would in a plank.'],['Hands sit far in front of the shoulders.','Keep them under your chest.'],['The same height for months.','Go lower once you can do 15 good reps.']]},
 decline:{s:['Put your feet on a bench and your hands on the floor, slightly wider than your shoulders.','Brace so your body is straight from heels to head.','Lower your chest toward the floor between your hands.','Press back up to straight arms.'],r:['Hips stay in line with shoulders and heels.','Lowering takes 2–3 seconds.','Neck neutral, eyes just ahead of your hands.'],w:[['Hips sag, especially with the feet high.','Squeeze your glutes throughout.'],['The neck cranes toward the floor.','Lead with your chest.'],['Elbows flare wide.','Keep them at about 45°.']]},
@@ -310,13 +391,132 @@ legraise:{s:['Lie on your back with your hands under your hips or by your sides.
 vup:{s:['Lie flat with your arms overhead and legs straight.','Lift your legs and upper body at the same time.','Reach your hands to your toes at the top.','Lower both under control.'],r:['Arms and legs rise together.','Legs stay straight.','Controlled lowering.'],w:[['Jerking up.','Move smoothly from the core.'],['Knees bend.','Use tuck-ups until you can keep them straight.'],['Crashing back down.','Lower slowly.']]},
 superman:{s:['Lie face down with your arms stretched out in front.','Lift your arms, chest and legs a few centimetres off the floor.','Squeeze your glutes and upper back and hold for 2–3 seconds.','Lower slowly.'],r:['A small, controlled lift.','Neck long, eyes on the floor.','Glutes squeezed.'],w:[['Lifting too high.','Keep the lift small.'],['Throwing the head back.','Look at the floor.'],['Rushed reps.','Hold each rep for 2–3 seconds.']]},
 climber:{s:['Start in a high plank with your hands under your shoulders.','Drive one knee toward your chest.','Switch legs quickly.','Keep your hips low and level.'],r:['Shoulders over the hands.','Hips level, not bouncing.','Knees come well toward the chest.'],w:[['Hips pike up.','Lower them in line with your shoulders.'],['Shoulders drift behind the hands.','Keep them stacked over the hands.'],['Short steps.','Bring the knees all the way in.']]}
-};
-
-
-const MUSW={chest:'chest pecs',shoulders:'shoulders front delts deltoids',biceps:'biceps arms',triceps:'triceps arms',forearms:'forearms grip',abs:'abs core abdominals',obliques:'obliques core sides',hipflex:'hip flexors',quads:'quads quadriceps thighs',lats:'lats latissimus back',midback:'mid back upper back rhomboids traps',lowback:'lower back erectors',glutes:'glutes',hams:'hamstrings',calves:'calves'};
-const INT=['Easy','Moderate','Hard','Max'];
-const RIR=['Failure','1','2','3','4+'];
-const exById=(id,name)=>EX.find(e=>e.id==id)||{id,n:name||'Custom exercise',area:'',hold:false,m:[],pri:'',sec:'',note:'',aka:'',custom:true};
+}
+},
+bg:{loc:'bg-BG',
+ // fixed Bulgarian abbreviations (пн, 14 дек.), the same on every browser
+ day:dt=>['нд','пн','вт','ср','чт','пт','сб'][dt.getUTCDay()]+', '+dt.getUTCDate()+' '+['ян.','февр.','март','апр.','май','юни','юли','авг.','септ.','окт.','ноем.','дек.'][dt.getUTCMonth()],
+ ui:{
+  title:'Дневник за калистеника',today:'Днес',yesterday:'Вчера',prevDay:'Предишен ден',nextDay:'Следващ ден',
+  addEx:'Добави упражнение',last7:'Последните 7 дни',empty:'Още няма серии. Натисни „Добави упражнение“.',
+  summary:(e,s,r,h)=>`${e} ${e==1?'упражнение':'упражнения'} · ${s} ${s==1?'серия':'серии'} · ${r} ${r==1?'повторение':'повторения'}${h?` · ${h} сек. задържане`:''}`,
+  nSets:n=>`${n} ${n==1?'серия':'серии'}`,noSets:'Без серии',
+  tabLog:'Дневник',tabTimer:'Таймер',sections:'Раздели',language:'Език',
+  close:'Затвори',back:'Назад',done:'Готово',
+  searchPh:'Упражнение или мускул',searchLbl:'Търсене на упражнения',noMatch:'Няма намерени упражнения.',custom:'Собствено упражнение',
+  mapLbl:'Мускулна карта отпред и отзад',front:'Отпред',rear:'Отзад',photo:'Снимка',
+  primary:'Основни',secondary:'Помощни',
+  history:'История',lastTime:'Последно',bestSet:'Най-добра серия',noneYet:'Още няма',
+  rule:'Най-добра серия: сериите без ластик се нареждат преди тези с ластик; след това печели най-високата стойност на (75 кг + доп. тежест) × (1 + повторения ÷ 30), а при задържанията – на (75 кг + доп. тежест) × секунди.',
+  sets:'Серии',addSet:'Добави серия',noSetsYet:'Още няма серии. Натисни „Добави серия“.',
+  setN:n=>`Серия ${n}`,less:'По-малко',more:'Повече',removeSet:n=>`Премахни серия ${n}`,
+  repsLbl:'Повторения',secsLbl:'Секунди',repsUnit:'повт.',secsUnit:'сек.',
+  intensity:'Интензивност',rir:'Повторения в резерв',addedW:'Доп. тежест',kg:'кг',kgAria:n=>`Допълнителна тежест в килограми, серия ${n}`,
+  band:'Ластик',bandAria:n=>`С ластик, серия ${n}`,
+  restH:'Почивка',min:n=>`${n} мин`,
+  formGuide:'Техника на изпълнение',goodForm:'Признаци на добра техника',mistakes:'Чести грешки',fix:'Поправка:',
+  removeEx:'Премахни упражнението',tapAgain:'Натисни пак, за да премахнеш',
+  saving:'Запазване…',saved:'Запазено',savedLocal:'Запазено на този iPhone',notSaved:'Не е запазено в акаунта',notRemoved:'Не е премахнато от акаунта',check:'Провери стойностите',
+  rest:'Почивка',restDone:'Почивката свърши',stopRest:'Спри таймера за почивка',
+  timerTitle:'Интервален таймер',work:'Работа',rounds:'Рундове',start:'Старт',
+  total:t=>`Общо ${t}`,totalRounds:(t,n)=>`Общо ${t} · ${n} ${n==1?'рунд':'рунда'}`,nRounds:n=>`${n} ${n==1?'рунд':'рунда'}`,
+  roundOf:(r,n)=>`Рунд ${r} от ${n}`,next:(k,t)=>`Следва: ${k=='work'?'работа':'почивка'} ${t}`,lastInt:'Последен интервал',left:t=>`остават ${t}`,
+  finished:'Край',startAgain:'Започни пак',restart:'Отначало',pause:'Пауза',resume:'Продължи',stop:'Стоп',
+  num:v=>String(v).replace('.',','),
+  setTxt:(r,hold,kg,band)=>`${r}${hold?' сек.':''}${kg?' +'+String(kg).replace('.',',')+' кг':''}${band?' с ластик':''}`,repsTail:' повт.'
+ },
+ int:['Леко','Умерено','Тежко','Макс.'],rir:['Отказ','1','2','3','4+'],
+ area:{Push:'Бутащи',Pull:'Дърпащи',Legs:'Крака',Core:'Корем'},
+ mus:{chest:'гърди гръдни',shoulders:'рамене предни рамене делтоиди',biceps:'бицепс ръце',triceps:'трицепс ръце',forearms:'предмишници хват',abs:'коремни мускули корем преса',obliques:'коси коремни мускули корем страни',hipflex:'флексори на бедрото',quads:'квадрицепс предно бедро бедра',lats:'широк гръбен мускул гръб',midback:'среден гръб горен гръб ромбовидни трапец',lowback:'долен гръб кръст',glutes:'седалищни мускули глутеус седалище',hams:'задно бедро',calves:'прасци'},
+ ex:{
+pushup:['Лицеви опори','Гърди, трицепс, предни рамене','Корем, назъбени мускули','Хоризонтално избутване, което развива гърдите и трицепса, докато коремът държи тялото изпънато.','лицева опора лицеви'],
+incline:['Лицеви опори с ръце на пейка','Гърди, трицепс, предни рамене','Корем','По-лесен вариант на лицевите опори с повдигнати ръце, с който се стига до пълни лицеви опори.','наклонени лесни начинаещи пейка'],
+decline:['Лицеви опори с крака на пейка','Горна част на гърдите, предни рамене, трицепс','Корем, назъбени мускули','По-труден вариант с повдигнати крака, който натоварва повече горната част на гърдите и раменете.','повдигнати крака'],
+diamond:['Диамантени лицеви опори','Трицепс, вътрешна част на гърдите','Предни рамене, корем','Лицеви опори с тесен хват, при които основната работа пада върху трицепса.','тесен хват ромб триъгълник'],
+archer:['Лицеви опори „стрелец“','Гърди, трицепс, предни рамене (едната страна)','Корем, коси коремни мускули','Лицеви опори с широк хват, при които едната ръка поема основната работа – стъпка към лицевите опори на една ръка.','стрелец на една ръка едностранни'],
+pike:['Лицеви опори „пайк“','Рамене, трицепс','Горна част на гърдите, горен гръб','Избутване над главата с високо вдигнат таз, което развива раменете към лицевите опори в стойка на ръце.','пайк рамене над главата'],
+pseudo:['Псевдо планш лицеви опори','Предни рамене, гърди','Бицепс, предмишници, корем','Лицеви опори с ръце до кръста и наклон напред, които силно натоварват предните рамене.','планш наклон'],
+dip:['Кофички','Долна част на гърдите, трицепс, предни рамене','Корем','Вертикално избутване на успоредка, което развива гърдите и трицепса.','успоредка успоредки халки'],
+benchdip:['Кофички на пейка','Трицепс','Предни рамене, гърди','Кофички с ръце на пейка зад теб, които тренират основно трицепса.','стол обратни кофички'],
+handstand:['Стойка на ръце до стена','Рамене','Горен гръб, трицепс, корем, китки','Задържане с главата надолу на изпънати ръце, което развива сила в раменете и баланс.','стойка задържане'],
+hspu:['Лицеви опори в стойка на ръце','Рамене, трицепс','Горен гръб, горна част на гърдите, корем','Пълно избутване на собственото тегло над главата, изпълнено с главата надолу до стена.','стойка на ръце избутване'],
+pullup:['Набиране','Широк гръбен мускул, бицепс','Среден гръб, задни рамене, предмишници','Вертикално набиране с прав хват – основното упражнение със собствено тегло за гърба.','набирания лост прав хват'],
+chinup:['Набиране с обратен хват','Бицепс, широк гръбен мускул','Среден гръб, предмишници','Вертикално набиране с обратен хват, което натоварва бицепса повече от обикновеното набиране.','обратен хват'],
+hang:['Вис на лост','Предмишници (хват)','Широк гръбен мускул, рамене','Вис на лост с изпънати ръце, който развива силата на хвата.','висене хват'],
+row:['Австралийско набиране','Среден гръб, широк гръбен мускул','Бицепс, задни рамене, корем','Хоризонтално набиране под нисък лост, което укрепва средата на гърба.','австралийски набирания гребане обърнато гребане халки'],
+muscleup:['Мъсъл-ъп','Широк гръбен мускул, гърди, трицепс','Бицепс, рамене, корем','Взривно набиране, което преминава над лоста в кофичка.','мъсъл ъп излаз на сила'],
+tuckfl:['Свит фронт левър','Широк гръбен мускул, коремни мускули','Задни рамене, долен гръб, предмишници','Задържане под лоста с изпънати ръце и свити колене – първата стъпка към фронт левъра.','фронт левър свит'],
+fl:['Фронт левър','Широк гръбен мускул, коремни мускули','Долен гръб, седалищни мускули, задни рамене','Хоризонтално задържане под лоста с изпънато тяло – напреднало умение за дърпане с изпънати ръце.','фронт левър'],
+squat:['Клек със собствено тегло','Квадрицепс, седалищни мускули','Задно бедро, адуктори, прасци, корем','Основното упражнение за крака: сядаш и ставаш под контрол.','клекове клякане'],
+pistol:['Клек „пистолет“','Квадрицепс, седалищни мускули (един крак)','Задно бедро, прасци, корем','Пълен клек на един крак, който изисква сила, баланс и подвижност в глезена.','клек на един крак пистолет'],
+lunge:['Напади','Квадрицепс, седалищни мускули','Задно бедро, адуктори, прасци','Крачка и спускане, при които всеки крак работи поотделно.','напад крачки'],
+bss:['Български клек','Квадрицепс, седалищни мускули (преден крак)','Задно бедро, адуктори','Клек с повдигнат заден крак, който силно натоварва предния крак.','сплит клек'],
+jumpsquat:['Клек с отскок','Квадрицепс, седалищни мускули, прасци','Задно бедро, корем','Клек, последван от максимален скок, който развива взривна сила в краката.','скок плиометрия'],
+bridge:['Глутеус мост','Седалищни мускули','Задно бедро, долен гръб','Повдигане на таза от пода чрез стискане на седалищните мускули.','седалищен мост повдигане на таза хип тръст'],
+slbridge:['Глутеус мост на един крак','Седалищни мускули (едната страна)','Задно бедро','Глутеус мост на един крак, който тренира всяка страна поотделно.','седалищен мост'],
+nordic:['Нордически сгъвания','Задно бедро','Седалищни мускули, прасци','Бавно спускане напред от колене, което силно тренира задното бедро.','нордик'],
+calf:['Повдигане на пръсти','Прасци','Ходила, глезени','Повдигане на пръсти в пълна амплитуда за укрепване на прасците.','прасци'],
+wallsit:['Стол до стена','Квадрицепс','Седалищни мускули','Задържане в седнало положение до стена, което развива издръжливостта на квадрицепса.','клек до стена'],
+burpee:['Бърпи','Квадрицепс, седалищни мускули, гърди, рамене','Корем','Клек, планк и скок в едно движение за кондиция на цялото тяло.','бърпита кондиция кардио'],
+hlr:['Повдигане на крака от вис','Долни коремни мускули, флексори на бедрото','Коси коремни мускули, предмишници','Повдигане на изпънати крака от вис – едно от най-трудните упражнения за корем.','вис лост пръсти до лоста'],
+hkr:['Повдигане на колене от вис','Долни коремни мускули, флексори на бедрото','Предмишници','Повдигане на колене от вис – по-лесният вариант на повдигането на крака.','колене вис'],
+lsit:['L-седеж','Коремни мускули, флексори на бедрото','Трицепс, рамене, квадрицепс','Задържане на изпънати ръце с крака, изпънати напред, което развива корема и силата за избутване.','л седеж ел седеж паралетки'],
+plank:['Планк','Коремни мускули, коси коремни мускули','Рамене, седалищни мускули','Задържане на лакти, което учи корема да държи гръбнака изправен.','лицева опора на лакти'],
+sideplank:['Страничен планк','Коси коремни мускули','Седалищни мускули, рамене, долен гръб','Странично задържане на лакът, което тренира страничната част на корема.','страничен мост'],
+hollow:['Холоу задържане','Коремни мускули','Флексори на бедрото','Задържане по гръб с притиснат към пода кръст, което учи на напрежение в цялото тяло.','холоу лодка гимнастика'],
+legraise:['Повдигане на крака от лег','Долни коремни мускули, флексори на бедрото','Коси коремни мускули','Повдигане на изпънати крака от лег по гръб – вариантът на пода на повдигането на крака от вис.','повдигане на крака под'],
+vup:['Джобно ножче','Коремни мускули, флексори на бедрото','Коси коремни мускули','Едновременно вдигане на краката и тялото, които се срещат над таза.','v-ап ви ап'],
+superman:['Супермен','Долен гръб, седалищни мускули','Горен гръб, задно бедро','Вдигане на ръцете и краката от лег по корем за укрепване на задната част на тялото.','гръбни хиперекстензия'],
+climber:['Катерач','Коремни мускули, флексори на бедрото','Рамене','Изтегляне на коленете към гърдите от планк за корем и кондиция.','планински катерач кардио']
+},
+ form:{
+pushup:{s:['Постави ръцете малко по-широко от раменете, пръстите сочат напред.','Стегни седалищните и коремните мускули, така че тялото да е права линия от главата до петите.','Спусни се, докато гърдите стигнат на около юмрук от пода, с лакти на около 45° от тялото.','Отблъсни пода, докато ръцете се изпънат.'],r:['Тялото се движи като едно цяло.','Погледнати отгоре, ръцете и тялото образуват стрелка, а не буквата Т.','Долу гърдите са ниско, горе ръцете са изпънати.'],w:[['Тазът провисва и кръстът се извива.','Стегни седалищните и коремните мускули.'],['Лактите се разперват настрани.','Прибери ги на около 45°.'],['Главата слиза първа.','Води с гърдите и дръж врата в линия с тялото.'],['Повторенията спират по средата.','Вместо да скъсяваш амплитудата, прави лицеви опори с ръце на пейка.']]},
+incline:{s:['Постави ръцете на ширината на раменете върху пейка, ръб на маса или стъпало.','Отстъпи назад с краката, докато тялото застане в права опора.','Спусни гърдите към ръба с лакти на около 45°.','Избутай се обратно до изпънати ръце.'],r:['Права линия от главата до петите.','Гърдите докосват или почти докосват ръба.','С напредъка опората става все по-ниска.'],w:[['Тазът се вдига или провисва.','Стегни тялото като в планк.'],['Ръцете са далеч пред раменете.','Дръж ги под гърдите.'],['Една и съща височина с месеци.','Слез по-ниско, щом направиш 15 чисти повторения.']]},
+decline:{s:['Качи краката на пейка, а ръцете постави на пода малко по-широко от раменете.','Стегни тялото в права линия от петите до главата.','Спусни гърдите към пода между ръцете.','Избутай се обратно до изпънати ръце.'],r:['Тазът остава в линия с раменете и петите.','Спускането трае 2–3 секунди.','Вратът е неутрален, погледът е малко пред ръцете.'],w:[['Тазът провисва, особено при високо вдигнати крака.','Стискай седалищните мускули през цялото време.'],['Вратът се протяга към пода.','Води с гърдите.'],['Лактите се разперват широко.','Дръж ги на около 45°.']]},
+diamond:{s:['Събери ръцете под гърдите, така че палците и показалците да образуват ромб.','Постави стъпалата на ширината на таза, тялото е изпънато.','Спусни гърдите към ръцете, като лактите се движат назад покрай ребрата.','Избутай се до изпънати ръце.'],r:['Лактите минават плътно покрай ребрата.','Ръцете са под гърдите, а не под лицето.','Усещаш натоварването основно в трицепса.'],w:[['Лактите се разперват.','Дръж ги близо до тялото.'],['Ръцете са под лицето.','Премести ги надолу, под гърдите.'],['Болят те китките.','Раздалечи леко ръцете.']]},
+archer:{s:['Застани в лицева опора с много широко поставени ръце, пръстите леко навън.','Прехвърли тежестта към едната страна, като свиваш този лакът, а другата ръка остава изпъната.','Спусни гърдите към ръката, която се свива.','Избутай се обратно и повтори към другата страна.'],r:['Изпънатата ръка остава заключена.','Тазът е успореден на пода и не се завърта.','Спускането е бавно и контролирано.'],w:[['Изпънатата ръка се свива.','Дръж я заключена – тя само помага.'],['Тазът се завърта към работещата страна.','Задръж стегнат планк.'],['Твърде дълбоко твърде рано.','Започни с частична амплитуда.']]},
+pike:{s:['От лицева опора придърпай краката напред, така че тазът да е високо, като обърнато V.','Ръцете са на ширината на раменете и изпънати.','Свий лактите и спусни темето към точка малко пред ръцете.','Избутай се обратно до изпънати ръце.'],r:['Тазът остава високо над раменете.','В долната позиция главата и ръцете образуват триъгълник.','Лактите вървят назад на около 45°.'],w:[['Тазът пада по време на повторението.','Дръж го високо, иначе упражнението става обикновена лицева опора.'],['Лактите се разперват настрани.','Насочи ги назад на около 45°.'],['Стъпалата са далеч от ръцете.','Приближи ги или ги качи на кутия.']]},
+pseudo:{s:['Започни от лицева опора с ръце до кръста, пръстите сочат навън или назад.','Наклони се напред, докато раменете минат доста пред ръцете.','Запази наклона, докато се спускаш и избутваш.','Горе избутай горната част на гърба нагоре, така че лопатките да се раздалечат.'],r:['Раменете са пред ръцете през цялото повторение.','Тялото е стегнато, седалищните мускули са стиснати.','Китките са загрети предварително.'],w:[['Наклонът изчезва в долната позиция.','Наклони се по-малко, но го запази постоянен.'],['Тазът провисва.','Стегни по-силно корема и седалищните мускули.'],['Болят те китките.','Загрей ги и използвай паралетки.']]},
+dip:{s:['Хвани успоредката и се изтласкай до изпънати ръце, раменете са натиснати надолу.','Наклони се леко напред и свий лактите, за да се спуснеш.','Спри, когато мишниците станат приблизително успоредни на пода.','Избутай се обратно до напълно изпънати ръце.'],r:['Раменете остават далеч от ушите.','Спускането е бавно.','Горе ръцете са заключени.'],w:[['Спускаш се твърде дълбоко и раменете се завъртат напред.','Спри, когато мишниците са успоредни на пода.'],['Раменете се повдигат към ушите.','Натисни ги надолу преди всяко повторение.'],['Залюляваш краката, за да се качиш.','Прави бавни негативни повторения или използвай ластик.']]},
+benchdip:{s:['Седни на ръба на пейка с ръце до таза, пръстите сочат напред.','Плъзни таза напред от пейката; със свити колене е по-лесно.','Свий лактите право назад, докато мишниците станат успоредни на пода.','Избутай се обратно до изпънати ръце.'],r:['Гърбът остава близо до пейката.','Лактите сочат назад.','Раменете остават долу.'],w:[['Тазът се отдалечава от пейката.','Гърбът трябва почти да докосва пейката.'],['Спускаш се твърде дълбоко.','Спри, когато мишниците са успоредни на пода.'],['Лактите се разперват.','Насочи ги право назад.']]},
+handstand:{s:['Загрей китките, после постави ръцете на ширината на раменете с разперени пръсти, на около една длан от стената.','Засили се с крак с гръб към стената или изкачи стъпалата по стената с лице към нея.','Заключи ръцете и отблъсни пода, раменете са до ушите.','Стисни седалищните мускули и краката, прибери ребрата и гледай между ръцете.'],r:['Права линия от ръцете до пръстите на краката.','Ръцете са заключени, раменете са избутани нагоре.','Краката са събрани и стегнати.'],w:[['Гърбът се извива като банан.','Прибери ребрата и стисни седалищните мускули.'],['Лактите се свиват.','Заключи ги и натискай пода.'],['Потъваш в раменете.','Избутай се високо през раменете.']]},
+hspu:{s:['Засили се до стойка на ръце до стената, със сгъната постелка под главата.','Спусни се бавно, като главата отива към точка малко пред ръцете.','Дръж лактите на около 45°.','Избутай се обратно до заключени ръце.'],r:['Спускането е контролирано.','Главата и ръцете образуват триъгълник.','Тялото остава изпънато.'],w:[['Лактите се разперват широко.','Дръж ги на около 45°.'],['Пропадаш върху главата.','Спускай се бавно, с постелка отдолу.'],['Гърбът се извива силно.','Първо изгради сила с лицеви опори „пайк“.']]},
+pullup:{s:['Хвани лоста с прав хват, малко по-широко от раменете.','Започни от вис с изпънати ръце.','Свали лопатките надолу, после изтегли лактите към ребрата, докато брадичката мине над лоста.','Спусни се бавно до изпънати ръце.'],r:['Долу ръцете са изпънати, горе брадичката е над лоста.','Без люлеене.','Гърдите се издигат към лоста.'],w:[['Ръцете никога не се изпъват долу.','Спускай се докрай при всяко повторение.'],['Ритане или люлеене.','Прави бавни негативни повторения или набирания с ластик.'],['Протягаш врата, за да минеш над лоста.','Издърпай се по-високо с гърба.']]},
+chinup:{s:['Хвани лоста с обратен хват на ширината на раменете.','Увисни с изпънати ръце.','Издърпай гърдите към лоста, докато брадичката мине над него, като лактите се движат надолу.','Спусни се бавно до изпънати ръце.'],r:['Горе брадичката е над лоста.','Лактите завършват близо до тялото.','Тялото остава неподвижно.'],w:[['Непълна амплитуда долу.','Връщай се до изпънати ръце при всяко повторение.'],['Издърпваш се с рязко движение.','Издърпвай се плавно и равномерно.'],['Ръцете са твърде близо една до друга.','Дръж ги на ширината на раменете.']]},
+hang:{s:['Хвани лоста с цялата длан, като палците го обхващат.','Увисни с изпънати ръце и остави тялото да се успокои.','За активен вис свали леко раменете надолу.','Дишай бавно и задръж.'],r:['Без люлеене.','Хват с цялата длан.','Спокойно дишане.'],w:[['Тялото се люлее.','Започни от неподвижно положение и дръж краката събрани.'],['Държиш се с върховете на пръстите.','Обхвани лоста с цялата длан и палеца.'],['Пускаш се внезапно.','Стъпи на кутия или се приземи със свити колене.']]},
+row:{s:['Нагласи лост или халки на височината на кръста и легни отдолу.','Хвани малко по-широко от раменете; петите са на пода, тялото е изпънато.','Издърпай гърдите към лоста, като събираш лопатките.','Спусни се до изпънати ръце.'],r:['Права линия от петите до главата.','Гърдите стигат до лоста.','Горе лопатките се събират.'],w:[['Тазът провисва.','Стисни седалищните мускули.'],['Протягаш брадичката.','Издърпай гърдите до лоста.'],['Повторенията са съкратени.','По-добре свий коленете или вдигни лоста по-високо.']]},
+muscleup:{s:['Увисни на лоста; на халки помага „фалшивият хват“.','Издърпай се взривно към долната част на гърдите.','Горе наклони гърдите над лоста и бързо прехвърли двата лакътя отгоре.','Избутай се до изпънати ръце, както в горната позиция на кофичка.'],r:['Високо и бързо дърпане, което довежда лоста до таза.','Двата лакътя минават едновременно.','Вече можеш около 10 чисти набирания и 10 кофички.'],w:[['Единият лакът минава преди другия.','Тренирай високи набирания, докато двете ръце започнат да минават заедно.'],['Дърпаш се право нагоре, близо до лоста.','Дърпай леко встрани от лоста и около него.'],['Опитваш без базова сила.','Изгради чисти набирания, кофички и бавно спускане от горната позиция.']]},
+tuckfl:{s:['Увисни на лоста с прав хват и изпънати ръце.','С изпънати ръце натисни лоста към таза, така че тялото да се наклони назад.','Прибери коленете плътно към гърдите, като гърбът е успореден на пода.','Задръж, като държиш раменете свалени надолу.'],r:['Ръцете остават изпънати.','Гърбът е успореден на пода.','Раменете са далеч от ушите.'],w:[['Ръцете се свиват.','Заключи лактите и натисни лоста надолу.'],['Тазът виси под нивото на раменете.','Натискай по-силно лоста към таза.'],['Раменете се повдигат.','Свали ги надолу, преди да се вдигнеш.']]},
+fl:{s:['Започни от свит фронт левър с изпънати ръце.','Изпъни краката, докато тялото стане право и хоризонтално.','Стисни седалищните мускули, събери краката и изпъни пръстите.','Задръж, като натискаш лоста към таза.'],r:['Тялото е право и хоризонтално.','Ръцете са заключени.','Стигнал си дотук постепенно: свит, напреднал свит, с един крак, с разтворени крака.'],w:[['Тазът се сгъва или провисва.','Стегни едновременно седалищните и коремните мускули.'],['Ръцете се свиват.','Заключи лактите.'],['Опитваш пълния левър твърде рано.','Първо овладей напредналия свит вариант.']]},
+squat:{s:['Застани с крака на ширината на раменете, пръстите леко навън.','Изнеси таза назад и надолу, като коленете следват пръстите на краката.','Слез, докато бедрата станат поне успоредни на пода; петите са на пода, гърдите са изправени.','Изправи се, като натискаш с цялото стъпало.'],r:['Коленете вървят над пръстите на краката.','Петите остават на пода.','Гърбът е неутрален.'],w:[['Коленете падат навътре.','Избутай ги навън над пръстите.'],['Петите се вдигат.','Разшири леко стойката или работи върху подвижността на глезена.'],['Гърдите падат напред.','Дръж гърдите изправени и гледай напред.']]},
+pistol:{s:['Застани на един крак, а другият е изпънат напред.','Протегни ръцете напред за баланс.','Слез бавно, докато задното бедро опре в прасеца.','Изправи се с цялото стъпало, без свободният крак да докосва пода.'],r:['Петата остава на пода.','Коленето върви над пръстите.','Без отскок в долната позиция.'],w:[['Петата се вдига.','Сложи малък диск под нея или дръж лека тежест пред себе си.'],['Коленето пада навътре.','Избутай го навън над пръстите.'],['Пропадаш в долната позиция.','Хвани се за каса на врата или клякай до кутия.']]},
+lunge:{s:['Изправи се и направи дълга крачка напред.','Спусни се, докато двете колена се свият на около 90°, а задното коляно е точно над пода.','Предното коляно остава над глезена, тялото е изправено.','Върни се, като натискаш с петата на предния крак.'],r:['Предният пищял е почти вертикален.','Тялото е изправено.','Задното коляно стига близо до пода, без да се удря.'],w:[['Предното коляно пада навътре.','Дръж го в линия с пръстите.'],['Крачката е твърде къса и петата се вдига.','Направи по-дълга крачка.'],['Силен наклон напред.','Дръж гърдите изправени.']]},
+bss:{s:['Застани пред пейка и опри горната част на задното стъпало върху нея.','Постави предния крак достатъчно напред, така че пищялът да остане почти вертикален.','Спусни се право надолу, докато задното коляно почти докосне пода.','Изправи се, като натискаш с предния крак.'],r:['Повечето тежест е на предния крак.','Тялото е изправено или леко наклонено напред.','Повторенията са стабилни и балансирани.'],w:[['Предният крак е твърде близо до пейката.','Премести го по-напред.'],['Избутваш се със задния крак.','Задното стъпало само опира в пейката.'],['Предното коляно пада навътре.','Дръж го над пръстите; за баланс се хвани за стена.']]},
+jumpsquat:{s:['Клекни, докато бедрата станат почти успоредни на пода.','Скочи възможно най-високо, като замахваш с ръце нагоре.','Приземи се меко – първо на предната част на стъпалото, после на петите, със свити колене.','Продължи направо със следващото повторение.'],r:['Тихи приземявания.','При приземяване коленете са в линия с пръстите.','Всеки скок е висок.'],w:[['Приземяваш се на изпънати крака.','Свий коленете, за да омекотиш приземяването.'],['Коленете падат навътре при приземяване.','Избутай ги навън над пръстите.'],['С умората скоковете стават ниски.','Спри серията, когато височината спадне.']]},
+bridge:{s:['Легни по гръб със свити колене; стъпалата са на пода, на ширината на таза и близо до седалището.','Стегни корема.','Натисни с петите и вдигни таза, докато коленете, тазът и раменете образуват права линия.','Стисни седалищните мускули за 1–2 секунди, после се спусни.'],r:['Права линия от коленете до раменете.','Усещаш го в седалищните мускули.','Петите натискат пода.'],w:[['Кръстът се извива в горната позиция.','Дръж ребрата долу и спри при правата линия.'],['Натискаш с пръстите на краката.','Натискай с петите.'],['Задното бедро се схваща.','Приближи стъпалата към тялото.']]},
+slbridge:{s:['Легни по гръб с едното коляно свито, а другия крак изпънат.','Натисни с петата на свития крак и вдигни таза.','Вдигни го, докато е хоризонтален и в линия с раменете.','Задръж за момент, спусни се, завърши серията и смени крака.'],r:['Тазът остава хоризонтален.','Вдигането идва от работещия седалищен мускул.','Еднакъв брой повторения от двете страни.'],w:[['Тазът се накланя или завърта.','Дръж двете тазови кости на една височина.'],['Кръстът се извива.','Дръж ребрата долу.'],['Бързаш с повторенията.','Задържай горе при всяко повторение.']]},
+nordic:{s:['Застани на колене върху подложка, като глезените са фиксирани.','Дръж права линия от коленете до главата и стисни седалищните мускули.','Спусни тялото напред възможно най-бавно.','Поеми се с ръце, оттласни се леко и се издърпай обратно със задното бедро.'],r:['Тазобедрените стави остават изпънати.','Спускането е възможно най-бавно.','Малък обем: 2–3 серии по 3–5 повторения.'],w:[['Сгъваш се в тазобедрените стави.','Стисни седалищните мускули, за да останат изпънати.'],['Задържаш за кратко и после падаш.','Контролирай цялата амплитуда, която можеш.'],['Твърде много повторения в началото.','Започни с малко, за да избегнеш силна мускулна треска.']]},
+calf:{s:['Застани с предната част на ходилата на стъпало на стълба, петите висят свободно.','Хвани се за стена или парапет за баланс.','Повдигни се възможно най-високо и задръж.','Спусни се бавно, докато петите слязат под нивото на стъпалото.'],r:['Горе си високо, долу прасецът е разтегнат.','Бавно и равномерно темпо.','Коленете са изпънати, но не заключени.'],w:[['Подскачаш.','Задържай горе и долу.'],['Половин повторения.','Използвай пълната амплитуда.'],['Тежестта отива към външния ръб на ходилата.','Дръж тежестта над палеца на крака.']]},
+wallsit:{s:['Застани с гръб, плътно опрян в стена.','Изнеси стъпалата на около 60 см напред, на ширината на раменете.','Плъзни се надолу, докато бедрата станат успоредни на пода и коленете се свият на 90°.','Задръж, без да подпираш ръцете на краката.'],r:['Коленете са над глезените.','Гърбът е плътно до стената.','Бедрата са успоредни на пода.'],w:[['Седиш твърде високо.','Плъзни се надолу, докато бедрата станат успоредни на пода.'],['Коленете минават пред пръстите или падат навътре.','Изнеси стъпалата по-напред и дръж коленете над глезените.'],['Ръцете натискат бедрата.','Отпусни ги встрани от тялото.']]},
+burpee:{s:['От изправено положение клекни и постави ръцете на пода.','Скочи с краката назад в планк.','Скочи с краката обратно до ръцете.','Отскочи нагоре с ръце над главата и се приземи меко.'],r:['Стабилен планк без провисване.','Меки приземявания.','Темпо, което можеш да поддържаш.'],w:[['Тазът провисва в планка.','Стегни корема, преди да скочиш с краката назад.'],['Тежки приземявания.','Приземявай се на свити колене.'],['Гърбът се извива, когато ръцете слизат на пода.','Свий повече коленете.']]},
+hlr:{s:['Увисни с изпънати ръце и активни рамене.','Стегни корема и леко наклони таза назад.','Вдигни изпънатите крака поне до височината на таза.','Спусни ги бавно, без люлеене.'],r:['Без люлеене между повторенията.','Горе тазът се подвива.','Спускането трае 2–3 секунди.'],w:[['Използваш инерция.','Спри в неподвижен вис преди всяко повторение.'],['Краката се вдигат, но тазът не се подвива.','Завърти таза нагоре в горната позиция.'],['Краката падат бързо.','Контролирай спускането.']]},
+hkr:{s:['Увисни с изпънати ръце и активни рамене.','Изтегли коленете нагоре към гърдите.','Горе подвий таза.','Спусни се бавно до неподвижен вис.'],r:['Коленете се издигат над нивото на таза.','Горе тазът се подвива.','Между повторенията тялото е неподвижно.'],w:[['Люлееш се, за да вдигнеш коленете.','Първо спри в неподвижен вис.'],['Спираш на височината на таза.','Подвий и таза нагоре.'],['Пускаш краката.','Спускай ги контролирано.']]},
+lsit:{s:['Постави ръцете на паралетки, успоредка или на пода до таза.','Натисни силно надолу, за да вдигнеш таза, като раменете са далеч от ушите.','Вдигни изпънатите крака напред до височината на таза, коленете са заключени.','Задръж и дишай равномерно.'],r:['Ръцете са изпънати, раменете са ниско.','Краката са изпънати и на нивото на таза.','Дишането е равномерно.'],w:[['Раменете се повдигат.','Натискай надолу през дланите.'],['Лактите се свиват.','Заключи ги.'],['Краката падат под нивото на таза.','Свий коленете, докато успееш да задържиш краката хоризонтално.']]},
+plank:{s:['Постави предмишниците на пода, лактите са под раменете.','Изнеси краката назад, така че тялото да е изпънато.','Стисни седалищните мускули, стегни корема и отблъсни пода.','Дишай и задръж.'],r:['Права линия от главата до петите.','Седалищните и коремните мускули работят.','Добро задържане е 20–60 секунди.'],w:[['Тазът провисва.','Стисни седалищните мускули и леко подвий таза.'],['Тазът е вдигнат високо.','Свали го в линия с раменете.'],['Задържаш дъха си.','Дишай равномерно през цялото време.']]},
+sideplank:{s:['Легни на една страна с лакът под рамото и стъпала едно върху друго.','Вдигни таза, докато тялото стане право.','Дръж таза стабилен, без да се превърташ напред или назад.','Задръж, после смени страната.'],r:['Права линия от главата до стъпалата.','Лакътят е под рамото.','Еднакво време от двете страни.'],w:[['Тазът пада.','Вдигни го обратно в линия.'],['Превърташ се напред или назад.','Дръж раменете и таза в една равнина.'],['Лакътят е далеч от рамото.','Постави го точно под рамото.']]},
+hollow:{s:['Легни по гръб и притисни кръста към пода.','Вдигни раменете и изпънатите крака на няколко сантиметра от пода, ръцете са над главата.','Дръж кръста долу, а тялото – в плитка форма на банан.','Задръж и дишай.'],r:['Няма разстояние под кръста.','Ръцете са до ушите, краката са събрани.','Дишането е равномерно.'],w:[['Кръстът се отлепя.','Вдигни краката по-високо или свий коленете.'],['Напрягаш врата.','Прибери леко брадичката.'],['Задържаш дъха си.','Дишай на къси, равномерни вдишвания.']]},
+legraise:{s:['Легни по гръб с ръце под таза или до тялото.','Вдигни изпънатите крака, докато сочат към тавана.','Спусни ги бавно до точно над пода.','Дръж кръста прилепен към пода през цялото време.'],r:['Кръстът остава долу.','Спускането трае 2–3 секунди.','Краката остават изпънати.'],w:[['Кръстът се извива, докато краката слизат.','Спри спускането по-високо.'],['Краката падат бързо.','Контролирай спускането.'],['Замахваш с краката нагоре.','Започвай всяко повторение от неподвижно положение.']]},
+vup:{s:['Легни по гръб с ръце над главата и изпънати крака.','Вдигни едновременно краката и горната част на тялото.','Горе докосни пръстите на краката с ръце.','Спусни се обратно контролирано.'],r:['Ръцете и краката се вдигат заедно.','Краката остават изпънати.','Спускането е контролирано.'],w:[['Дърпаш се с рязко движение.','Движи се плавно, със силата на корема.'],['Коленете се свиват.','Прави вариант със свити колене, докато успееш да ги държиш изпънати.'],['Тупваш обратно на пода.','Спускай се бавно.']]},
+superman:{s:['Легни по корем с ръце, изпънати напред.','Вдигни ръцете, гърдите и краката на няколко сантиметра от пода.','Стисни седалищните мускули и горната част на гърба и задръж 2–3 секунди.','Спусни се бавно.'],r:['Малко, контролирано повдигане.','Вратът е удължен, погледът е към пода.','Седалищните мускули са стиснати.'],w:[['Вдигаш твърде високо.','Дръж повдигането малко.'],['Отмяташ главата назад.','Гледай към пода.'],['Бързаш с повторенията.','Задържай всяко повторение 2–3 секунди.']]},
+climber:{s:['Започни от лицева опора с ръце под раменете.','Изтегли едното коляно към гърдите.','Смени краката бързо.','Дръж таза нисък и хоризонтален.'],r:['Раменете са над ръцете.','Тазът е хоризонтален и не подскача.','Коленете стигат близо до гърдите.'],w:[['Тазът се вдига нагоре.','Свали го в линия с раменете.'],['Раменете остават зад ръцете.','Дръж ги точно над ръцете.'],['Къси крачки.','Изтегляй коленете докрай.']]}
+}
+}};
+let LANG=L.get('lang','en');if(!I18N[LANG])LANG='en';
+const D=()=>I18N[LANG];
+function tr(k,...a){const v=D().ui[k]??I18N.en.ui[k];return typeof v=='function'?v(...a):v}
+const exText=id=>{const a=D().ex[id]||I18N.en.ex[id];return{n:a[0],pri:a[1],sec:a[2],note:a[3],aka:a[4]}};
+const formOf=id=>D().form[id]||I18N.en.form[id];
+const exById=(id,name)=>{const b=EX.find(e=>e.id==id);return b?{...b,...exText(id)}:{id,n:name||tr('custom'),area:'',hold:false,m:[],pri:'',sec:'',note:'',aka:'',custom:true}};
 
 /* ---------- photos (Wikimedia Commons, added only when downloaded and checked) ---------- */
 const PHOTO={};
@@ -354,7 +554,7 @@ const BACK=[
 function anat(m){
  const hl=new Set(m||[]);if(hl.has('midback'))hl.add('traps');
  const draw=(parts,dx)=>`<g transform="translate(${dx} 4)">${SIL}${parts.map(([k,...els])=>els.map(e=>e.replace(/^<(\w+)/,`<$1 class="${hl.has(k)?'h':'p'}"`)).join('')).join('')}</g>`;
- return `<svg class="anat" viewBox="0 0 200 206" role="img" aria-label="Front and back muscle map">${draw(FRONT,50)}${draw(BACK,150)}</svg><div class="anlbl sm"><span>Front</span><span>Back</span></div>`;
+ return `<svg class="anat" viewBox="0 0 200 206" role="img" aria-label="${esc(tr('mapLbl'))}">${draw(FRONT,50)}${draw(BACK,150)}</svg><div class="anlbl sm"><span>${esc(tr('front'))}</span><span>${esc(tr('rear'))}</span></div>`;
 }
 
 /* ---------- storage: Claude account (db) with this-device cache; legacy records are converted on read ---------- */
@@ -380,14 +580,15 @@ function norm(x){
 const entries=()=>X.map(norm).filter(Boolean);
 function saveLocal(){L.set('log',X)}
 let saving=0;
-function status(t){$('#sstat').textContent=t}
+let ST='';
+function status(k){ST=k;$('#sstat').textContent=k?tr(k):''}
 async function push(o){
- if(!DB){o._local=1;saveLocal();status('Saved on this iPhone');return}
+ if(!DB){o._local=1;saveLocal();status('savedLocal');return}
  saving++;
- try{const c={...o};delete c._local;await DB.doc(BASE+'/lists/log/'+o.id).set(c);delete o._local;saveLocal();if(!--saving)status('Saved')}
- catch(e){saving--;o._local=1;saveLocal();status('Not saved to account');setTimeout(()=>{const cur=X.find(x=>x&&x.id==o.id);if(cur&&cur._local)push(cur)},8000)}
+ try{const c={...o};delete c._local;await DB.doc(BASE+'/lists/log/'+o.id).set(c);delete o._local;saveLocal();if(!--saving)status('saved')}
+ catch(e){saving--;o._local=1;saveLocal();status('notSaved');setTimeout(()=>{const cur=X.find(x=>x&&x.id==o.id);if(cur&&cur._local)push(cur)},8000)}
 }
-async function drop(id){if(DB)try{await DB.doc(BASE+'/lists/log/'+id).delete()}catch(e){status('Not removed from account')}}
+async function drop(id){if(DB)try{await DB.doc(BASE+'/lists/log/'+id).delete()}catch(e){status('notRemoved')}}
 function connect(){
  (async()=>{
   for(let t=0;t<40&&!window.claude?.use;t++)await new Promise(r=>setTimeout(r,250));
@@ -408,7 +609,6 @@ function connect(){
 }
 
 /* ---------- best set: no band beats band; then (75 kg + added kg) × (1 + reps ÷ 30), or × seconds for holds ---------- */
-const RULE='Best set: sets without a band rank above band-assisted sets; then the highest (75 kg + added kg) × (1 + reps ÷ 30), or (75 kg + added kg) × seconds for holds.';
 const score=(s,hold)=>(75+(s.kg||0))*(hold?s.r:1+s.r/30);
 function better(a,b,hold){ // true if a beats b
  if(!b)return true;
@@ -416,7 +616,7 @@ function better(a,b,hold){ // true if a beats b
  const d=score(a,hold)-score(b,hold);if(Math.abs(d)>1e-9)return d>0;
  return a._at<b._at;
 }
-const setTxt=(e,s)=>`${s.r}${e.hold?' s':''}${s.kg?' +'+s.kg+' kg':''}${s.band?' band':''}`;
+const setTxt=(e,s)=>D().ui.setTxt(s.r,e.hold,s.kg,s.band);
 
 /* ---------- audio ---------- */
 let AC=null;
@@ -443,14 +643,14 @@ function renderLog(){
  const all=entries(),list=all.filter(x=>x.day==LD).sort((a,b)=>a.at-b.at);
  let sets=0,reps=0,secs=0;
  for(const x of list){const e=exById(x.ex,x.name);sets+=x.sets.length;for(const s of x.sets)e.hold?secs+=s.r:reps+=s.r}
- $('#sum').textContent=list.length?`${list.length} exercise${list.length>1?'s':''} · ${sets} set${sets==1?'':'s'} · ${reps} rep${reps==1?'':'s'}${secs?' · '+secs+' s held':''}`:'';
+ $('#sum').innerHTML=list.length?tr('summary',list.length,sets,reps,secs).split(' · ').map(x=>`<span class="nw">${esc(x)}</span>`).join(' · '):'';
  $('#ents').innerHTML=list.length?list.map(x=>{const e=exById(x.ex,x.name);
-  return `<li><button data-open="${esc(x.id)}"><span>${esc(x.name&&e.custom?x.name:e.n)}</span><span class="sets num">${x.sets.length?esc(x.sets.map(s=>setTxt(e,s)).join(', '))+(e.hold?'':' reps'):'No sets'}</span></button></li>`}).join('')
-  :'<li class="empty">No sets yet. Tap Add exercise.</li>';
+  return `<li><button data-open="${esc(x.id)}"><span>${esc(x.name&&e.custom?x.name:e.n)}</span><span class="sets num">${x.sets.length?x.sets.map((s,i)=>`<span class="nw">${esc(setTxt(e,s)+(i==x.sets.length-1&&!e.hold?tr('repsTail'):''))}</span>`).join(', '):esc(tr('noSets'))}</span></button></li>`}).join('')
+  :`<li class="empty">${esc(tr('empty'))}</li>`;
  const from=addDays(t,-6),cnt={Push:0,Pull:0,Legs:0,Core:0};
  for(const x of all)if(x.day>=from&&x.day<=t){const a=exById(x.ex).area;if(a in cnt)cnt[a]+=x.sets.length}
  const mx=Math.max(1,...Object.values(cnt));
- $('#week').innerHTML=Object.entries(cnt).map(([k,v])=>`<div class="wr"><span>${k}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div><span class="num">${v} set${v==1?'':'s'}</span></div>`).join('');
+ $('#week').innerHTML=Object.entries(cnt).map(([k,v])=>`<div class="wr"><span>${esc(D().area[k])}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div><span class="num">${esc(tr('nSets',v))}</span></div>`).join('');
 }
 $('#dprev').addEventListener('click',()=>{LD=addDays(LD,-1);renderLog()});
 $('#dnext').addEventListener('click',()=>{LD=addDays(LD,1);renderLog()});
@@ -462,14 +662,18 @@ $('#add').addEventListener('click',()=>{openSheet();showPick()});
 let F=null;
 function openSheet(){$('#sheet').hidden=false;document.body.classList.add('sheet-open');document.body.style.overflow='hidden';$('#sheet').scrollTop=0;status('')}
 function closeSheet(){flush();$('#sheet').hidden=true;document.body.classList.remove('sheet-open');document.body.style.overflow='';F=null;renderLog()}
-function showPick(){F=null;$('#pick').hidden=false;$('#det').hidden=true;$('#stitle').textContent='Add exercise';$('#sback').textContent='Close';status('');$('#q').value='';renderPick();setTimeout(()=>$('#q').focus(),60)}
+function setBack(k){const b=$('#sback');b.dataset.k=k;b.textContent=tr(k)}
+function showPick(){F=null;$('#pick').hidden=false;$('#det').hidden=true;$('#stitle').textContent=tr('addEx');setBack('close');status('');$('#q').value='';renderPick();setTimeout(()=>$('#q').focus(),60)}
 function renderPick(){
- const q=$('#q').value.trim().toLowerCase(),w=q.split(/\s+/).filter(Boolean);
+ const low=s=>s.toLocaleLowerCase(D().loc);
+ const q=low($('#q').value.trim()),w=q.split(/\s+/).filter(Boolean);
  const last={};for(const x of entries())last[x.ex]=Math.max(last[x.ex]||0,x.at);
- const hay=e=>(e.n+' '+e.aka+' '+e.pri+' '+e.m.map(k=>MUSW[k]).join(' ')+' '+e.sec+' '+e.area).toLowerCase();
- const sc=e=>!q?0:(e.n.toLowerCase().startsWith(q)?8:0)+((e.n+' '+e.aka).toLowerCase().includes(q)?4:0)+((e.pri+' '+e.m.map(k=>MUSW[k]).join(' ')).toLowerCase().includes(q)?2:0);
- const list=EX.filter(e=>w.every(x=>hay(e).includes(x))).sort((a,b)=>sc(b)-sc(a)||(last[b.id]||0)-(last[a.id]||0)||a.n.localeCompare(b.n));
- $('#res').innerHTML=list.length?list.map(e=>`<li><button data-pick="${e.id}"><span>${esc(e.n)}</span><span class="sm">${esc(e.pri)}</span></button></li>`).join(''):'<li class="empty">No match.</li>';
+ const mus=e=>e.m.map(k=>D().mus[k]).join(' ');
+ // current language first; in Bulgarian the English name is still found as a fallback
+ const hay=e=>low(e.n+' '+e.aka+' '+e.pri+' '+mus(e)+' '+e.sec+' '+D().area[e.area]+(LANG=='en'?'':' '+I18N.en.ex[e.id][0]));
+ const sc=e=>!q?0:(low(e.n).startsWith(q)?8:0)+(low(e.n+' '+e.aka).includes(q)?4:0)+(low(e.pri+' '+mus(e)).includes(q)?2:0);
+ const list=EX.map(b=>exById(b.id)).filter(e=>w.every(x=>hay(e).includes(x))).sort((a,b)=>sc(b)-sc(a)||(last[b.id]||0)-(last[a.id]||0)||a.n.localeCompare(b.n,D().loc));
+ $('#res').innerHTML=list.length?list.map(e=>`<li><button data-pick="${e.id}"><span>${esc(e.n)}</span><span class="sm">${esc(e.pri)}</span></button></li>`).join(''):`<li class="empty">${esc(tr('noMatch'))}</li>`;
 }
 $('#q').addEventListener('input',renderPick);
 $('#res').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;openDetail({id:uid(),ex:b.dataset.pick,name:'',day:LD,at:Date.now(),sets:[],isNew:true})});
@@ -478,7 +682,7 @@ $('#sback').addEventListener('click',()=>{if(F&&F.isNew&&!F.sets.length&&!$('#de
 /* ---------- sheet: exercise detail and set entry ---------- */
 function media(e){
  const p=PHOTO[e.id];
- if(p)return `<div class="media"><img class="ph" src="${esc(p.f)}" alt="${esc(e.n)}" data-ex="${e.id}"><p class="credit sm">Photo: ${esc(p.by)}, <a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.lic)}</a>, Wikimedia Commons</p></div>`;
+ if(p)return `<div class="media"><img class="ph" src="${esc(p.f)}" alt="${esc(e.n)}" data-ex="${e.id}"><p class="credit sm">${esc(tr('photo'))}: ${esc(p.by)}, <a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.lic)}</a>, Wikimedia Commons</p></div>`;
  return e.custom?'':`<div class="media" id="anatbox">${anat(e.m)}</div>`;
 }
 document.addEventListener('error',ev=>{const t=ev.target;if(t.matches&&t.matches('img.ph')){const e=exById(t.dataset.ex);const box=t.closest('.media');if(box){box.innerHTML=anat(e.m)}}},true);
@@ -487,37 +691,39 @@ function histHTML(e){
  const p=prev.find(x=>x.sets.length);
  let best=null,bday='';
  for(const x of entries().filter(x=>x.ex==F.ex&&(!e.custom||x.name==F.name)))for(const s of(x.id==F.id?F.sets:x.sets)){if(!(s.r>=1))continue;const c={...s,_at:x.at};if(better(c,best,e.hold)){best=c;bday=x.day}}
- return `<section class="blk"><h3>History</h3><div class="kv sm num"><span>Last time</span><span style="color:var(--ink)">${p?esc(fmtDay(p.day)+': '+p.sets.map(s=>setTxt(e,s)).join(', ')+(e.hold?'':' reps')):'None yet'}</span>
- <span>Best set</span><span style="color:var(--ink)">${best?esc(setTxt(e,best)+(e.hold?'':' reps')+' · '+fmtDay(bday)):'None yet'}</span></div><p class="sm" style="margin-top:8px">${esc(RULE)}</p></section>`;
+ const tail=e.hold?'':tr('repsTail');
+ return `<section class="blk"><h3>${esc(tr('history'))}</h3><div class="kv sm num"><span>${esc(tr('lastTime'))}</span><span style="color:var(--ink)">${esc(p?fmtDay(p.day)+': '+p.sets.map(s=>setTxt(e,s)).join(', ')+tail:tr('noneYet'))}</span>
+ <span>${esc(tr('bestSet'))}</span><span style="color:var(--ink)">${esc(best?setTxt(e,best)+tail+' · '+fmtDay(bday):tr('noneYet'))}</span></div><p class="sm" style="margin-top:8px">${esc(tr('rule'))}</p></section>`;
 }
 function guide(e){
- const g=FORM[e.id];if(!g)return'';
- return `<section class="blk guide"><h3>Form guide</h3><ol>${g.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
- <section class="blk guide"><h3>Signs of good form</h3><ul>${g.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
- <section class="blk guide"><h3>Common mistakes</h3><ul class="mist">${g.w.map(([a,b])=>`<li>${esc(a)}<span>Fix: ${esc(b)}</span></li>`).join('')}</ul></section>`;
+ const g=formOf(e.id);if(!g)return'';
+ return `<section class="blk guide"><h3>${esc(tr('formGuide'))}</h3><ol>${g.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
+ <section class="blk guide"><h3>${esc(tr('goodForm'))}</h3><ul>${g.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
+ <section class="blk guide"><h3>${esc(tr('mistakes'))}</h3><ul class="mist">${g.w.map(([a,b])=>`<li>${esc(a)}<span>${esc(tr('fix'))} ${esc(b)}</span></li>`).join('')}</ul></section>`;
 }
 function openDetail(x){
  F=clone(x);F.isNew=!!x.isNew;
  const e=exById(F.ex,F.name);
  $('#pick').hidden=true;$('#det').hidden=false;
- $('#stitle').textContent=e.custom&&F.name?F.name:e.n;$('#sback').textContent=F.isNew?'Back':'Done';
+ $('#stitle').textContent=e.custom&&F.name?F.name:e.n;setBack(F.isNew?'back':'done');
  $('#det').innerHTML=`${media(e)}
- ${e.custom?'':`<section class="blk"><p>${esc(e.note)}</p><div class="kv sm"><span>Primary</span><span>${esc(e.pri)}</span><span>Secondary</span><span>${esc(e.sec)}</span></div>${PHOTO[e.id]?`<div style="margin-top:16px">${anat(e.m)}</div>`:''}</section>`}
+ ${e.custom?'':`<section class="blk"><p>${esc(e.note)}</p><div class="kv sm"><span>${esc(tr('primary'))}</span><span>${esc(e.pri)}</span><span>${esc(tr('secondary'))}</span><span>${esc(e.sec)}</span></div>${PHOTO[e.id]?`<div style="margin-top:16px">${anat(e.m)}</div>`:''}</section>`}
  <div id="hist">${histHTML(e)}</div>
- <section class="blk"><h3>Sets</h3><div id="sets"></div><button class="btn wide" id="addset" style="margin-top:8px">Add set</button></section>
- <section class="blk"><h3>Rest</h3><div class="rests"><button class="btn" data-rest="60">1 min</button><button class="btn" data-rest="120">2 min</button><button class="btn" data-rest="180">3 min</button></div></section>
+ <section class="blk"><h3>${esc(tr('sets'))}</h3><div id="sets"></div><button class="btn wide" id="addset" style="margin-top:8px">${esc(tr('addSet'))}</button></section>
+ <section class="blk"><h3>${esc(tr('restH'))}</h3><div class="rests">${[1,2,3].map(n=>`<button class="btn" data-rest="${n*60}">${esc(tr('min',n))}</button>`).join('')}</div></section>
  ${guide(e)}
- ${F.isNew?'':'<button class="btn wide" id="rm">Remove exercise</button>'}`;
+ ${F.isNew?'':rmBtn()}`;
  renderSets();$('#sheet').scrollTop=0;
 }
+const rmBtn=()=>`<button class="btn wide" id="rm">${esc(tr('removeEx'))}</button>`;
 function renderSets(){
- const e=exById(F.ex,F.name);
+ const e=exById(F.ex,F.name),num=D().ui.num;
  $('#sets').innerHTML=F.sets.length?F.sets.map((s,i)=>`<div class="set" data-i="${i}">
-  <div class="sh"><b>Set ${i+1}</b><div class="step"><button data-d="-1" aria-label="Less">−</button><input id="r${i}" inputmode="numeric" pattern="[0-9]*" value="${s.r}" aria-label="${e.hold?'Seconds':'Reps'}, set ${i+1}"><button data-d="1" aria-label="More">+</button><span>${e.hold?'seconds':'reps'}</span></div><button class="ico" data-del aria-label="Remove set ${i+1}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="sm">Intensity</div><div class="seg" style="grid-template-columns:repeat(4,1fr)" role="group" aria-label="Intensity">${INT.map((t,v)=>`<button data-f="i" data-v="${v}" aria-pressed="${s.i===v}">${t}</button>`).join('')}</div>
-  <div class="sm">Reps in reserve</div><div class="seg" style="grid-template-columns:repeat(5,1fr)" role="group" aria-label="Reps in reserve">${RIR.map((t,v)=>`<button data-f="f" data-v="${v}" aria-pressed="${s.f===v}">${t}</button>`).join('')}</div>
-  <div class="extra"><label class="kg">Added weight<input id="k${i}" inputmode="decimal" value="${s.kg==null?'':s.kg}" placeholder="0" aria-label="Added weight in kg, set ${i+1}">kg</label><label class="band">Band<input type="checkbox" id="b${i}" ${s.band?'checked':''} aria-label="Band assisted, set ${i+1}"></label></div>
- </div>`).join(''):'<p class="sm">No sets yet. Tap Add set.</p>';
+  <div class="sh"><b>${esc(tr('setN',i+1))}</b><div class="step"><button data-d="-1" aria-label="${esc(tr('less'))}">−</button><input id="r${i}" inputmode="numeric" pattern="[0-9]*" value="${s.r}" aria-label="${esc(tr(e.hold?'secsLbl':'repsLbl'))}, ${esc(tr('setN',i+1))}"><button data-d="1" aria-label="${esc(tr('more'))}">+</button><span>${esc(tr(e.hold?'secsUnit':'repsUnit'))}</span></div><button class="ico" data-del aria-label="${esc(tr('removeSet',i+1))}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sm">${esc(tr('intensity'))}</div><div class="seg" style="grid-template-columns:repeat(4,1fr)" role="group" aria-label="${esc(tr('intensity'))}">${D().int.map((t,v)=>`<button data-f="i" data-v="${v}" aria-pressed="${s.i===v}">${esc(t)}</button>`).join('')}</div>
+  <div class="sm">${esc(tr('rir'))}</div><div class="seg" style="grid-template-columns:repeat(5,1fr)" role="group" aria-label="${esc(tr('rir'))}">${D().rir.map((t,v)=>`<button data-f="f" data-v="${v}" aria-pressed="${s.f===v}">${esc(t)}</button>`).join('')}</div>
+  <div class="extra"><label class="kg">${esc(tr('addedW'))}<input id="k${i}" inputmode="decimal" value="${s.kg==null?'':num(s.kg)}" placeholder="0" aria-label="${esc(tr('kgAria',i+1))}">${esc(tr('kg'))}</label><label class="band">${esc(tr('band'))}<input type="checkbox" id="b${i}" ${s.band?'checked':''} aria-label="${esc(tr('bandAria',i+1))}"></label></div>
+ </div>`).join(''):`<p class="sm">${esc(tr('noSetsYet'))}</p>`;
 }
 const MAXR=e=>e.hold?3600:999;
 $('#sheet').addEventListener('click',ev=>{
@@ -527,7 +733,7 @@ $('#sheet').addEventListener('click',ev=>{
   F.sets.push(base?{r:Math.min(MAXR(e),Math.max(1,base.r|0)),i:base.i??1,f:base.f??2,kg:base.kg??null,band:!!base.band}:{r:e.hold?30:10,i:1,f:2,kg:null,band:false});
   renderSets();commit();return}
  if(b.dataset.rest){startRest(+b.dataset.rest);return}
- if(b.id=='rm'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='Remove exercise'}},4000);return}
+ if(b.id=='rm'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent=tr('tapAgain');setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent=tr('removeEx')}},4000);return}
   removeEntry(F.id);F=null;closeSheet();return}
  const row=b.closest('.set');if(!row)return;const i=+row.dataset.i,s=F.sets[i],e=exById(F.ex,F.name);
  if(b.dataset.d){const st=e.hold?5:1;s.r=Math.min(MAXR(e),Math.max(1,(s.r|0)+(+b.dataset.d)*st));$('#r'+i).value=s.r;commit();return}
@@ -539,20 +745,20 @@ $('#sheet').addEventListener('change',ev=>{
  if(t.id[0]=='r'){const v=t.value.trim();if(/^\d+$/.test(v)&&+v>=1){s.r=Math.min(MAXR(e),+v);commit()}t.value=s.r}
  else if(t.id[0]=='k'){const v=t.value.trim().replace(',','.');
   if(v===''){s.kg=null;commit()}else if(/^\d+(\.\d+)?$/.test(v)&&+v<=500){s.kg=rd1(+v)||null;commit()}
-  t.value=s.kg==null?'':s.kg}
+  t.value=s.kg==null?'':D().ui.num(s.kg)}
  else if(t.id[0]=='b'){s.band=t.checked;commit()}
 });
 let saveT=null,pending=null;
 function commit(){
  if(!F)return;
  const valid=F.sets.every(s=>Number.isInteger(s.r)&&s.r>=1&&(s.kg==null||(s.kg>=0&&rd1(s.kg)===s.kg)));
- if(!valid){status('Check values');return}
+ if(!valid){status('check');return}
  if(!F.sets.length){if(!F.isNew){removeEntry(F.id);F.isNew=true;$('#rm')?.remove()}status('');$('#hist').innerHTML=histHTML(exById(F.ex,F.name));return}
  const raw=X.find(x=>x&&x.id==F.id)||{};
  const o={...raw,id:F.id,ex:F.ex,name:F.name||'',day:F.day,at:F.at,v:2,sets:F.sets.map(s=>({r:s.r,i:s.i,f:s.f,kg:s.kg??null,band:!!s.band}))};
  const k=X.findIndex(x=>x&&x.id==o.id);if(k<0)X.push(o);else X[k]=o;
- if(F.isNew){F.isNew=false;$('#sback').textContent='Done';if(!$('#rm'))$('#det').insertAdjacentHTML('beforeend','<button class="btn wide" id="rm">Remove exercise</button>')}
- saveLocal();status('Saving…');$('#hist').innerHTML=histHTML(exById(F.ex,F.name));
+ if(F.isNew){F.isNew=false;setBack('done');if(!$('#rm'))$('#det').insertAdjacentHTML('beforeend',rmBtn())}
+ saveLocal();status('saving');$('#hist').innerHTML=histHTML(exById(F.ex,F.name));
  pending=o;clearTimeout(saveT);saveT=setTimeout(flush,600);
 }
 function flush(){clearTimeout(saveT);if(pending){const o=pending;pending=null;push(o)}}
@@ -568,23 +774,23 @@ function restTick(){
  const left=(REST.end-Date.now())/1000;$('#rest').hidden=false;
  if(left<=0){
   if(!REST.fin){REST.fin=true;L.set('rest',null);if(left>-3){tone(880,.2);tone(880,.2,.3);tone(1175,.4,.6);buzz([200,100,200])}
-   $('#rlab').textContent='Rest done';$('#rtime').textContent='';$('#rpf').style.width='100%';setTimeout(()=>{if(REST&&REST.fin)stopRest()},4000)}
+   $('#rlab').textContent=tr('restDone');$('#rtime').textContent='';$('#rpf').style.width='100%';setTimeout(()=>{if(REST&&REST.fin)stopRest()},4000)}
   return}
- $('#rlab').textContent='Rest';$('#rtime').textContent=fmt(Math.ceil(left));$('#rpf').style.width=((1-left/REST.dur)*100)+'%';
+ $('#rlab').textContent=tr('rest');$('#rtime').textContent=fmt(Math.ceil(left));$('#rpf').style.width=((1-left/REST.dur)*100)+'%';
 }
 $('#rx').addEventListener('click',stopRest);
 if(REST){restIv=setInterval(restTick,250);restTick()}
 
 /* ---------- interval timer ---------- */
 const TQ=Object.assign({work:40,rest:20,rounds:8},(()=>{const t=L.get('timer',null);if(t)return t;const q=L.get('quick',{})?.intervals;return q?{work:q.work,rest:q.rest,rounds:q.rounds}:{}})());
-const TF={work:{l:'Work',d:1,min:1,max:5999,st:5},rest:{l:'Rest',d:1,min:1,max:5999,st:5},rounds:{l:'Rounds',d:0,min:1,max:99,st:1}};
+const TF={work:{d:1,min:1,max:5999,st:5},rest:{d:1,min:1,max:5999,st:5},rounds:{d:0,min:1,max:99,st:1}};
 for(const k in TF){const f=TF[k];let v=Math.round(+TQ[k]);if(!(v>=f.min))v=k=='rounds'?8:k=='work'?40:20;TQ[k]=Math.min(f.max,v)}
 function renderCfg(){
- $('#tcfg').innerHTML=Object.entries(TF).map(([k,f])=>`<div class="tr2"><label for="t_${k}">${f.l}</label><div class="step"><button data-t="${k}" data-d="-1" aria-label="Less ${f.l}">−</button><input id="t_${k}" inputmode="${f.d?'text':'numeric'}" value="${f.d?fmt(TQ[k]):TQ[k]}"><button data-t="${k}" data-d="1" aria-label="More ${f.l}">+</button></div></div>`).join('');
+ $('#tcfg').innerHTML=Object.entries(TF).map(([k,f])=>{const l=esc(tr(k));return `<div class="tr2"><label for="t_${k}">${l}</label><div class="step"><button data-t="${k}" data-d="-1" aria-label="${l}, ${esc(tr('less'))}">−</button><input id="t_${k}" inputmode="${f.d?'text':'numeric'}" value="${f.d?fmt(TQ[k]):TQ[k]}"><button data-t="${k}" data-d="1" aria-label="${l}, ${esc(tr('more'))}">+</button></div></div>`}).join('');
  updTot();
 }
 const total=()=>TQ.rounds*TQ.work+(TQ.rounds-1)*TQ.rest;
-function updTot(){$('#ttot').textContent=`Total ${fmt(total())} · ${TQ.rounds} round${TQ.rounds==1?'':'s'}`;L.set('timer',TQ)}
+function updTot(){$('#ttot').textContent=tr('totalRounds',fmt(total()),TQ.rounds);L.set('timer',TQ)}
 $('#tcfg').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;const k=b.dataset.t,f=TF[k];let v=TQ[k]+(+b.dataset.d)*(f.d&&TQ[k]>=120?15:f.st);if(f.d&&+b.dataset.d<0&&TQ[k]>120)v=TQ[k]-15;TQ[k]=Math.min(f.max,Math.max(f.min,v));$('#t_'+k).value=f.d?fmt(TQ[k]):TQ[k];updTot()});
 $('#tcfg').addEventListener('change',e=>{const t=e.target,k=t.id.slice(2),f=TF[k];if(!f)return;const v=f.d?parseDur(t.value):(/^\d+$/.test(t.value.trim())?+t.value.trim():NaN);if(Number.isInteger(v)&&v>=f.min)TQ[k]=Math.min(f.max,v);t.value=f.d?fmt(TQ[k]):TQ[k];updTot()});
 
@@ -598,15 +804,19 @@ function tStart(){
  cancelAnimationFrame(raf);clearInterval(tiv);const loop=()=>{tTick();if(T&&!T.done)raf=requestAnimationFrame(loop)};loop();tiv=setInterval(tTick,250);
 }
 function tEnter(loud){
- const s=T.segs[T.i];$('#run').dataset.k=s.k;$('#rph').textContent=s.k=='work'?'Work':'Rest';
- $('#rround').textContent=`Round ${s.r} of ${TQ.rounds}`;
- const n=T.segs[T.i+1];$('#rnext').textContent=n?`Next: ${n.k=='work'?'Work':'Rest'} ${fmt(n.s)}`:'Last interval';
+ const s=T.segs[T.i];$('#run').dataset.k=s.k;
  if(loud){s.k=='work'?tone(1046,.45):tone(523,.45);buzz(250)}
- T.lw=null;renderCtl();
+ T.lw=null;runLabels();
+}
+function runLabels(){ // every text on the running screen, so a language switch can redraw it
+ $('#rtot').textContent=tr('total',fmt(total()));
+ if(T.done){$('#rph').textContent=tr('finished');$('#rround').textContent=tr('nRounds',TQ.rounds);$('#rnext').textContent='';$('#rleft').textContent=''}
+ else{const s=T.segs[T.i],n=T.segs[T.i+1];$('#rph').textContent=tr(s.k);$('#rround').textContent=tr('roundOf',s.r,TQ.rounds);$('#rnext').textContent=n?tr('next',n.k,fmt(n.s)):tr('lastInt')}
+ renderCtl();
 }
 function renderCtl(){
- $('#rcs').innerHTML=T.done?`<button id="tagain">Start again</button><span></span><button class="pri" id="tclose"><span>Close</span></button>`
- :`<button id="trestart">Restart</button><button class="pri" id="tpause"><span>${T.paused?'Resume':'Pause'}</span></button><button id="tstop">Stop</button>`;
+ $('#rcs').innerHTML=T.done?`<button id="tagain">${esc(tr('startAgain'))}</button><span></span><button class="pri" id="tclose"><span>${esc(tr('close'))}</span></button>`
+ :`<button id="trestart">${esc(tr('restart'))}</button><button class="pri" id="tpause"><span>${esc(tr(T.paused?'resume':'pause'))}</span></button><button id="tstop">${esc(tr('stop'))}</button>`;
 }
 function tTick(){
  if(!T||T.done)return;
@@ -619,13 +829,12 @@ function tTick(){
  T.lw=w;
  $('#rt').textContent=fmt(w);$('#rpi').style.width=Math.min(100,e/s.s*100)+'%';
  let rem=Math.max(0,left);for(let j=T.i+1;j<T.segs.length;j++)rem+=T.segs[j].s;
- $('#rleft').textContent=fmt(Math.ceil(rem-1e-6))+' left';$('#rtot').textContent='Total '+fmt(total());
+ $('#rleft').textContent=tr('left',fmt(Math.ceil(rem-1e-6)));
 }
 function tFinish(loud){
  T.done=true;cancelAnimationFrame(raf);clearInterval(tiv);wake(false);
  if(loud){tone(784,.18);tone(988,.18,.2);tone(1318,.5,.4);buzz([200,100,200,100,400])}
- $('#run').dataset.k='done';$('#rph').textContent='Finished';$('#rt').textContent=fmt(total());
- $('#rround').textContent=`${TQ.rounds} round${TQ.rounds==1?'':'s'}`;$('#rnext').textContent='';$('#rleft').textContent='';$('#rpi').style.width='100%';renderCtl();
+ $('#run').dataset.k='done';$('#rt').textContent=fmt(total());$('#rpi').style.width='100%';runLabels();
 }
 function tPause(p){if(!T||T.done||p===T.paused)return;if(p){T.acc+=Date.now()-T.since;T.paused=true}else{T.since=Date.now();T.paused=false;unlock()}renderCtl();tTick()}
 function tClose(){cancelAnimationFrame(raf);clearInterval(tiv);wake(false);T=null;$('#run').hidden=true;document.body.style.overflow=$('#sheet').hidden?'':'hidden'}
@@ -634,8 +843,27 @@ $('#rcs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  if(b.id=='tpause')tPause(!T.paused);else if(b.id=='trestart'){tClose();tStart()}else if(b.id=='tstop'||b.id=='tclose')tClose();else if(b.id=='tagain'){tClose();tStart()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'){if(T&&!T.done){wake(true);tTick()}restTick();renderLog()}});
 
+/* ---------- language: switching redraws every screen; records and timers are untouched ---------- */
+function setLang(l){
+ if(!I18N[l])return;LANG=l;L.set('lang',l);
+ document.documentElement.lang=l;document.title=tr('title');
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+ document.querySelectorAll('[data-ta]').forEach(el=>el.setAttribute('aria-label',tr(el.dataset.ta)));
+ document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=tr(el.dataset.tp));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==l));
+ renderLog();renderCfg();
+ if(!$('#sheet').hidden){
+  $('#sback').textContent=tr($('#sback').dataset.k||'close');status(ST);
+  if(F&&!$('#det').hidden){const y=$('#sheet').scrollTop,n=F.isNew;openDetail(F);F.isNew=n;$('#sheet').scrollTop=y}
+  else{$('#stitle').textContent=tr('addEx');renderPick()}
+ }
+ if(REST)$('#rlab').textContent=tr(REST.fin?'restDone':'rest');
+ if(T)runLabels();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+
 /* ---------- start ---------- */
-renderLog();renderCfg();connect();
+setLang(LANG);connect();
 }
 </script>
 </body>
