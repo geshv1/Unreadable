@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Lab</title>
+<meta name="theme-color" content="#121216">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Word Lab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="top">
+    <h1>Word Lab</h1>
+    <button id="btn-settings" class="icon-btn" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+    </button>
+  </header>
+
+  <!-- SEARCH VIEW -->
+  <main id="view-search" class="view">
+    <form id="search-form" class="search" autocomplete="off">
+      <textarea id="q" rows="1" maxlength="300" placeholder="Type a word or a few words… / Напиши дума…" enterkeyhint="search"></textarea>
+      <button id="btn-go" type="submit" class="go">Go</button>
+    </form>
+
+    <div class="lang-row">
+      <span class="lang-label">Answer in</span>
+      <div class="seg" id="lang-seg" role="radiogroup" aria-label="Answer language">
+        <button type="button" data-lang="auto" role="radio">Auto</button>
+        <button type="button" data-lang="bg" role="radio">БГ</button>
+        <button type="button" data-lang="en" role="radio">EN</button>
+      </div>
+    </div>
+
+    <div id="recent" class="recent"></div>
+    <div id="status" class="status" hidden></div>
+    <div id="result"></div>
+  </main>
+
+  <!-- SAVED VIEW -->
+  <main id="view-saved" class="view" hidden>
+    <h2 class="view-title">Saved</h2>
+    <div id="saved-list"></div>
+  </main>
+
+  <nav class="tabs">
+    <button data-tab="search" class="active">Search</button>
+    <button data-tab="saved">Saved <span id="saved-count"></span></button>
+  </nav>
+
+  <!-- SETTINGS SHEET -->
+  <div id="settings" class="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="sheet-head">
+        <h2 id="settings-title">Settings</h2>
+        <button id="btn-close-settings" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <p class="lead">Word Lab uses Google's free AI (Gemini). It needs your own free key. You set it up once.</p>
+      <ol class="steps">
+        <li>Open <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a> and sign in with your Google account.</li>
+        <li>Tap <b>Create API key</b>. No card needed.</li>
+        <li>Copy the key and paste it below.</li>
+      </ol>
+
+      <label for="key" class="field-label">Your Gemini key</label>
+      <input id="key" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste key here">
+      <div class="row">
+        <button id="btn-save-key" class="primary">Save key</button>
+        <button id="btn-show-key" class="ghost">Show</button>
+      </div>
+      <div id="key-status" class="key-status"></div>
+
+      <p class="small">Your key stays on this phone and is only sent to Google. On the free plan Google may use what you type to improve its AI, so don't type anything private. Free limits: a few searches a minute and a daily cap.</p>
+
+      <div class="row danger-row">
+        <button id="btn-delete-key" class="ghost danger">Delete key</button>
+        <button id="btn-clear-recent" class="ghost">Clear recent</button>
+      </div>
+      <p class="small muted">Install: in Safari tap Share → <b>Add to Home Screen</b>.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
