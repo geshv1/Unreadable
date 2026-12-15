@@ -36,6 +36,7 @@ r = P('g funk'); assert.equal(r.mood, null, 'the word funk inside g-funk is not 
 r = P('trap 300 bpm'); assert.equal(r.bpm, 170);
 r = P('fast lofi'); assert.equal(r.bpm, BE.STYLES.lofi.bpm[1]);
 assert.equal(P('').style, null); assert.equal(P('').unknown, null);
+assert.equal(P('тъжен бийт за нас').style, null, 'нас is the Bulgarian word "us", not Nas');
 assert.equal(P('140 bpm').style, null, '"40" inside 140 is not the producer 40');
 
 // AI mapping for names the table doesn't know

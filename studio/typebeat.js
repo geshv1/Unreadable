@@ -28,7 +28,7 @@
     [["dj premier", "premier", "premo", "gang starr", "gangstarr"], "oldschool", "street", 92, "DJ Premier"],
     [["pete rock"], "oldschool", "soulful", 94, "Pete Rock"],
     [["j dilla", "dilla", "jay dee"], "oldschool", "jazzy", 88, "J Dilla"],
-    [["nas", "нас"], "oldschool", "street", 92, "Nas"],
+    [["nas"], "oldschool", "street", 92, "Nas"],
     [["mobb deep", "havoc", "prodigy"], "oldschool", "dark", 90, "Mobb Deep"],
     [["wu tang", "wu tang clan", "rza", "ghostface"], "oldschool", "dark", 92, "Wu-Tang / RZA"],
     [["biggie", "notorious big", "notorious b i g", "biggie smalls"], "oldschool", "soulful", 92, "The Notorious B.I.G."],
