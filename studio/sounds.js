@@ -4,7 +4,7 @@
    Files are fetched once; the service worker keeps them, so they work offline afterwards. */
 (function () {
   "use strict";
-  var BASE = "sounds/", idx = null, bufs = {}, custom = {}, loaded = {};
+  var BASE = "sounds/", V = "?v=1", idx = null, bufs = {}, custom = {}, loaded = {};
   var SLOTS = ["kick", "snare", "clap", "hat", "ohat", "rim", "perc", "crash", "shaker", "conga", "tom", "cow", "b808"];
 
   function OAC() { return window.OfflineAudioContext || window.webkitOfflineAudioContext; }
@@ -32,12 +32,12 @@
     return out;
   }
   function index() {
-    if (!idx) idx = fetch(BASE + "index.json").then(function (r) { if (!r.ok) throw new Error("index " + r.status); return r.json(); })
+    if (!idx) idx = fetch(BASE + "index.json" + V).then(function (r) { if (!r.ok) throw new Error("index " + r.status); return r.json(); })
       .catch(function (e) { idx = null; throw e; });
     return idx;
   }
   function file(f) {
-    if (!bufs[f]) bufs[f] = fetch(BASE + f).then(function (r) { if (!r.ok) throw new Error(f + " " + r.status); return r.arrayBuffer(); })
+    if (!bufs[f]) bufs[f] = fetch(BASE + f + V).then(function (r) { if (!r.ok) throw new Error(f + " " + r.status); return r.arrayBuffer(); })
       .then(decode).then(trim).catch(function (e) { delete bufs[f]; throw e; });
     return bufs[f];
   }

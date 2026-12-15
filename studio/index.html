@@ -141,6 +141,29 @@
       <span id="form-hint" class="hint"></span>
     </div>
 
+    <div class="field-label">Sounds <span class="hint">real recorded drum machines and instruments</span></div>
+    <div class="seg sound-seg" id="sound-seg" role="radiogroup" aria-label="Sounds">
+      <button type="button" role="radio" data-kit="808">808</button>
+      <button type="button" role="radio" data-kit="909">909</button>
+      <button type="button" role="radio" data-kit="707">707</button>
+      <button type="button" role="radio" data-kit="mine">My kit</button>
+      <button type="button" role="radio" data-kit="synth">Synth</button>
+    </div>
+    <label class="inst-row" for="inst-sel">Chords &amp; melody
+      <select id="inst-sel">
+        <option value="synth">Style's own sound</option>
+        <option value="piano">Piano</option>
+        <option value="strings">Strings</option>
+        <option value="brass">Brass</option>
+      </select>
+    </label>
+    <div id="sound-note" class="mode-note"></div>
+    <section class="card" id="kit-card" hidden>
+      <h3>My kit <span class="hint">your own sounds, kept on this phone</span></h3>
+      <div id="kit-slots"></div>
+      <p class="sub">Pick short WAV or MP3 one-shots (under 10 seconds). Empty slots use the 808 kit. Your 808 is tuned automatically.</p>
+    </section>
+
     <div class="beat-main">
       <button id="btn-play" class="play" aria-label="Play">&#9654;</button>
       <button id="btn-stop" class="stop" aria-label="Stop">&#9632;</button>
@@ -242,6 +265,7 @@
 <script src="audio.js"></script>
 <script src="samples.js"></script>
 <script src="scan.js"></script>
+<script src="sounds.js"></script>
 <script src="app.js"></script>
 <script src="sampler-ui.js"></script>
 </body>

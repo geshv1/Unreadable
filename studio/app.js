@@ -541,16 +541,108 @@
   // ---------- beats ----------
   var BE = window.BeatEngine;
   var PARTS = [["drums", "Drums"], ["perc", "Perc"], ["bass", "Bass"], ["chords", "Chords"], ["melody", "Melody"]];
-  var beat = Object.assign({ style: "trap", mood: "dark", bpm: 0, seed: 0, mutes: {}, vol: {}, form: "song", root: null, scale: null }, load(LS.beat, {}));
+  var beat = Object.assign({ style: "trap", mood: "dark", bpm: 0, seed: 0, mutes: {}, vol: {}, form: "song", root: null, scale: null, kit: null, inst: "synth" }, load(LS.beat, {}));
   var player = null, pattern = null, layer = null; // layer: the user's sample in the beat {buffer, bars, id, name}
   function parts() { return layer ? PARTS.concat([["sample", "Sample"]]) : PARTS; }
   function newSeed() { return (Math.random() * 4294967295) >>> 0 || 1; }
   function makePattern() {
     pattern = BE.generate({ style: beat.style, mood: beat.mood, bpm: beat.bpm, seed: beat.seed, form: beat.form, root: beat.root, scale: beat.scale });
     if (layer) pattern = BE.withSample(pattern, layer);
+    if (soundsKey === soundKey()) pattern = BE.withSounds(pattern, sounds);
     beat.mood = pattern.mood; // the engine keeps the mood inside the style's own list
     store(LS.beat, beat); renderBeatInfo();
     if (player && player.playing) player.setPattern(pattern);
+  }
+
+  // ---------- real sounds: kit + instrument (sounds.js) ----------
+  var DEFAULT_KIT = { trap: "808", drill: "808", ukdrill: "808", boombap: "808", gfunk: "808", lofi: "808", reggaeton: "808", house: "909", oldschool: "707", popfolk: "707" };
+  var KIT_SLOTS = [["kick", "Kick"], ["snare", "Snare"], ["clap", "Clap"], ["hat", "Hi-hat"], ["ohat", "Open hat"], ["perc", "Perc"], ["b808", "808"]];
+  var sounds = null, soundsKey = "", wantKey = "", myKit = null, kitNames = {}, previewCtx = null;
+  function kitNow() { return beat.kit || DEFAULT_KIT[beat.style] || "808"; }
+  function instNow() { return beat.inst || "synth"; }
+  function soundKey() { return kitNow() + "|" + instNow(); }
+  function applySounds() {
+    if (!pattern) return;
+    pattern = BE.withSounds(pattern, soundsKey === soundKey() ? sounds : null);
+    if (player && player.playing) player.setPattern(pattern);
+  }
+  function loadMyKit() {
+    if (!myKit) myKit = Promise.all(KIT_SLOTS.map(function (sl) {
+      return Samples.get("kit:" + sl[0]).then(function (rec) {
+        if (!rec || !rec.blob) return;
+        return readBytes(rec.blob).then(AudioTools.decode).then(function (buf) { Sounds.custom(sl[0], buf); kitNames[sl[0]] = rec.name; });
+      }).catch(function () {});
+    })).then(renderKitCard);
+    return myKit;
+  }
+  function loadSounds() {
+    var k = kitNow(), ins = instNow(), key = k + "|" + ins;
+    renderSoundControls();
+    if (soundsKey === key) return applySounds();
+    wantKey = key;
+    if (k === "synth" && ins === "synth") { sounds = null; soundsKey = key; $("#sound-note").textContent = ""; return applySounds(); }
+    (k === "mine" ? loadMyKit() : Promise.resolve()).then(function () { return Sounds.load(k, ins); }).then(function (S) {
+      if (wantKey !== key) return;
+      sounds = S; soundsKey = key; $("#sound-note").textContent = ""; applySounds();
+    }, function () {
+      if (wantKey !== key) return;
+      sounds = null; soundsKey = "";
+      $("#sound-note").textContent = netUp() ? "Couldn't load the real sounds. Tap the kit to try again; playing the made-in-phone sounds for now."
+        : "Real sounds need one download with internet (about 2.5 MB). Playing the made-in-phone sounds for now.";
+      applySounds();
+    });
+  }
+  function setKit(k) { beat.kit = k; store(LS.beat, beat); loadSounds(); }
+  function renderSoundControls() {
+    var k = kitNow();
+    document.querySelectorAll("#sound-seg button").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.kit === k ? "true" : "false"); });
+    $("#inst-sel").value = instNow();
+    $("#kit-card").hidden = k !== "mine";
+    if (k === "mine") renderKitCard();
+  }
+  function renderKitCard() {
+    var box = $("#kit-slots"); box.innerHTML = "";
+    KIT_SLOTS.forEach(function (sl) {
+      var row = el("div", "kit-slot"); row.dataset.slot = sl[0];
+      row.appendChild(el("span", "slot-name", sl[1]));
+      row.appendChild(el("span", "slot-file", kitNames[sl[0]] || "808 kit"));
+      var inp = el("input"); inp.type = "file"; inp.accept = "audio/*,.wav,.mp3,.m4a,.aif,.aiff";
+      inp.onchange = function () { kitFile(sl[0], inp.files && inp.files[0]); inp.value = ""; };
+      var pick = el("button", "kit-pick", "Choose"); pick.type = "button"; pick.onclick = function () { inp.click(); };
+      row.appendChild(inp); row.appendChild(pick);
+      if (kitNames[sl[0]]) {
+        var pl = el("button", "kit-play", "▶"); pl.type = "button"; pl.setAttribute("aria-label", "Play " + sl[1]);
+        pl.onclick = function () { previewKit(sl[0]); };
+        var cl = el("button", "kit-clear", "✕"); cl.type = "button"; cl.setAttribute("aria-label", "Remove " + sl[1]);
+        cl.onclick = function () {
+          Samples.del("kit:" + sl[0]).catch(function () {}); Sounds.custom(sl[0], null); delete kitNames[sl[0]];
+          soundsKey = ""; loadSounds(); renderKitCard();
+        };
+        row.appendChild(pl); row.appendChild(cl);
+      }
+      box.appendChild(row);
+    });
+  }
+  function kitFile(slot, file) {
+    if (!file) return;
+    if (file.size > 20 * 1024 * 1024) { toast("That file is too big for a kit sound"); return; }
+    readBytes(file).then(AudioTools.decode).then(function (buf) {
+      if (buf.duration > 10) { toast("Use a short sound (under 10 seconds)"); return; }
+      Sounds.custom(slot, buf); kitNames[slot] = file.name;
+      return Samples.put({ id: "kit:" + slot, name: file.name, blob: file, kit: true }).catch(function () { toast("Couldn't keep it on this phone; it works until you close the app"); });
+    }).then(function () { soundsKey = ""; loadSounds(); renderKitCard(); }, function () { toast("Couldn't open that sound file"); });
+  }
+  function previewKit(slot) {
+    var S = sounds && sounds.kit === "mine" ? sounds : null, b = S && (slot === "b808" ? S.b808 && S.b808.buf : S.drums[slot]);
+    if (!b) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!previewCtx) previewCtx = new AC();
+    if (previewCtx.state !== "running") previewCtx.resume();
+    var src = previewCtx.createBufferSource(); src.buffer = b; src.connect(previewCtx.destination); src.start();
+  }
+  function readBytes(blob) {
+    if (blob.arrayBuffer) return blob.arrayBuffer();
+    return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; r.readAsArrayBuffer(blob); });
   }
   function getPlayer() {
     if (!player) {
@@ -578,7 +670,7 @@
     beat.style = k; if (!layer) beat.root = beat.scale = null; // a sample keeps its key
     if (BE.STYLES[k].moods.indexOf(beat.mood) < 0) beat.mood = BE.STYLES[k].moods[0];
     if (!layer) beat.bpm = BE.defaultBpm(beat.style, beat.mood); // with a sample the tempo stays the sample's
-    beat.seed = newSeed(); makePattern(); renderBeatControls();
+    beat.seed = newSeed(); makePattern(); renderBeatControls(); loadSounds();
   }
   function renderPlay() {
     var on = !!(player && player.playing), b = $("#btn-play");
@@ -632,15 +724,16 @@
     withSmp.then(function (sid) {
       state.lib.unshift({ id: uid(), type: "beat", style: beat.style, mood: beat.mood, bpm: beat.bpm, seed: beat.seed, form: beat.form,
         mutes: Object.assign({}, beat.mutes), vol: Object.assign({}, beat.vol), key: pattern.key, root: beat.root, scale: beat.scale,
-        sampleId: sid || null, sampleBars: layer ? layer.bars : null, t: Date.now() });
+        sampleId: sid || null, sampleBars: layer ? layer.bars : null, kit: beat.kit || null, inst: instNow(), t: Date.now() });
       toast("Beat saved"); saveLib(); renderBeatInfo();
     }, function () { toast("Couldn't save the sample on this phone"); });
   }
   function openBeat(s) {
     beat = { style: BE.STYLES[s.style] ? s.style : "trap", mood: s.mood, bpm: s.bpm, seed: s.seed, form: s.form === "song" ? "song" : "loop",
-             mutes: Object.assign({}, s.mutes || {}), vol: Object.assign({}, s.vol || {}), root: s.root != null ? s.root : null, scale: s.scale || null };
+             mutes: Object.assign({}, s.mutes || {}), vol: Object.assign({}, s.vol || {}), root: s.root != null ? s.root : null, scale: s.scale || null,
+             kit: s.kit || null, inst: s.inst || "synth" };
     layer = null; $("#desc-note").textContent = "";
-    makePattern(); renderBeatControls(); showTab("beats");
+    makePattern(); renderBeatControls(); loadSounds(); showTab("beats");
     if (s.sampleId) Sampler.open(s.sampleId, { use: true, bars: s.sampleBars, keepBeat: true }).catch(function () {
       $("#desc-note").textContent = "This beat's sample was deleted, so it plays without it.";
     });
@@ -705,7 +798,13 @@
     usingSample: function () { return !!layer; }, setSampleId: function (id) { if (layer) layer.id = id; },
     stopBeat: function () { stopBeat(); }, toast: function (m) { toast(m); }, showTab: function (n) { showTab(n); }, shareFile: shareFile,
     addLib: function (entry) { state.lib = state.lib.filter(function (x) { return x.id !== entry.id; }); state.lib.unshift(entry); saveLib(); },
-    inLib: function (id) { return state.lib.some(function (x) { return x.id === id; }); }
+    inLib: function (id) { return state.lib.some(function (x) { return x.id === id; }); },
+    // real sounds: what is chosen, whether it is loaded, what the player is using right now
+    sounds: function () { var k = kitNow(), i = instNow(); return { kit: k, inst: i, loaded: soundsKey === k + "|" + i && (!!sounds || (k === "synth" && i === "synth")) }; },
+    soundsNow: function () { return soundsKey === soundKey() ? sounds : null; },
+    playerSounds: function () { var P = player && player.pattern; return P && P.sounds ? P.sounds.kit : "synth"; },
+    kitSound: function (slot) { return sounds && sounds.drums[slot] || null; },
+    playing: function () { return !!(player && player.playing); }
   };
   // "Dr. Dre type beat", "90s boom bap 92 bpm sad" -> style, mood, tempo; unknown names go to the AI when online
   function describe(text) {
@@ -754,7 +853,9 @@
     if (!beat.seed) beat.seed = newSeed();
     beat.mutes = beat.mutes || {};
     var steps = $("#beat-steps"); for (var i = 0; i < 16; i++) steps.appendChild(el("span", i % 4 === 0 ? "beat" : ""));
-    makePattern(); renderBeatControls(); renderPlay();
+    makePattern(); renderBeatControls(); renderPlay(); loadSounds();
+    document.querySelectorAll("#sound-seg button").forEach(function (b) { b.onclick = function () { setKit(b.dataset.kit); }; });
+    $("#inst-sel").onchange = function () { beat.inst = this.value; store(LS.beat, beat); loadSounds(); };
     $("#btn-play").onclick = playPause;
     $("#btn-stop").onclick = stopBeat;
     $("#act-new").onclick = function () { $("#maker").scrollIntoView({ behavior: "smooth" }); $("#btn-gen").click(); };
