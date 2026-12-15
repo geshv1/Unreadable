@@ -26,6 +26,10 @@
 
   <!-- WORDS -->
   <main id="view-words" class="view">
+    <div class="seg kind-seg" id="kind-seg" role="radiogroup" aria-label="Look at">
+      <button type="button" data-kind="word" role="radio" aria-checked="true">Word</button>
+      <button type="button" data-kind="text" role="radio" aria-checked="false">Text</button>
+    </div>
     <form id="search-form" class="search" autocomplete="off">
       <textarea id="q" rows="1" maxlength="300" placeholder="Type a word or a phrase… / Напиши дума…" enterkeyhint="search"></textarea>
       <button id="btn-go" type="submit" class="go">Go</button>
@@ -44,8 +48,19 @@
     </div>
     <div id="mode-note" class="mode-note"></div>
 
-    <div id="recent" class="recent"></div>
-    <div id="result"></div>
+    <div id="word-pane">
+      <div id="recent" class="recent"></div>
+      <div id="result"></div>
+    </div>
+
+    <div id="text-pane" hidden>
+      <textarea id="long" rows="8" maxlength="5000" placeholder="Paste or type your text, lyrics or a story… / Постави текста си…"></textarea>
+      <div class="long-row">
+        <span id="long-count" class="long-count">0 / 5000</span>
+        <button id="btn-scan" type="button" class="go">Scan</button>
+      </div>
+      <div id="scan-out"></div>
+    </div>
   </main>
 
   <!-- BEATS -->
@@ -226,6 +241,7 @@
 <script src="analyze.js"></script>
 <script src="audio.js"></script>
 <script src="samples.js"></script>
+<script src="scan.js"></script>
 <script src="app.js"></script>
 <script src="sampler-ui.js"></script>
 </body>
