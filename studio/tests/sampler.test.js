@@ -172,6 +172,25 @@ const CANT = "This phone can't open this file. Try MP3, WAV or M4A.";
   await idle(); assert.match(await page.textContent('#smp-msg'), /too big/);
   ok('a 61 MB file is refused: ' + (await page.textContent('#smp-msg')));
 
+  // compressed files decode to many times their size: over 20 MB is refused before decoding
+  const bigMp3 = path.join(tmp, 'long-mix.mp3'); fs.writeFileSync(bigMp3, Buffer.alloc(21 * 1024 * 1024));
+  await choose('#act-import', bigMp3);
+  await idle(); assert.match(await page.textContent('#smp-msg'), /too big/);
+  ok('a 21 MB MP3 is refused before decoding: ' + (await page.textContent('#smp-msg')));
+
+  // pitch/stretch on a long sound would need too much memory: asks to cut first
+  const sr = 44100, secs = 70, n = sr * secs, w = Buffer.alloc(44 + n * 2);
+  w.write('RIFF', 0); w.writeUInt32LE(36 + n * 2, 4); w.write('WAVEfmt ', 8); w.writeUInt32LE(16, 16); w.writeUInt16LE(1, 20); w.writeUInt16LE(1, 22);
+  w.writeUInt32LE(sr, 24); w.writeUInt32LE(sr * 2, 28); w.writeUInt16LE(2, 32); w.writeUInt16LE(16, 34); w.write('data', 36); w.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) w.writeInt16LE(Math.round(8000 * Math.sin(2 * Math.PI * 220 * i / sr)), 44 + i * 2);
+  await choose('#act-import', { name: 'long.wav', mimeType: 'audio/wav', buffer: w });
+  await page.waitForSelector('#sample-card:not([hidden])'); await idle();
+  if (!(await page.isVisible('#e-pitch'))) await page.click('#smp-edit summary');
+  await setRange('#e-pitch', 4); await idle();
+  assert.match(await page.textContent('#smp-msg'), /under 60 seconds/);
+  assert.equal(await page.evaluate(() => Sampler._state().edits.pitch), 0); assert.equal(await page.inputValue('#e-pitch'), '0');
+  ok('pitch on a 70 s sound asks to cut it first: ' + (await page.textContent('#smp-msg')));
+
   // ---- Analyze song: opens the file and analyzes straight away ----
   await choose('#act-analyze', { name: 'ref.wav', mimeType: 'audio/wav', buffer: wav });
   await page.waitForFunction(() => /BPM/.test(document.querySelector('#smp-report').textContent), null, { timeout: 30000 });

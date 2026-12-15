@@ -3,7 +3,8 @@
 (function () {
   "use strict";
   var AT = window.AudioTools, AN = window.Analyze, BE = window.BeatEngine;
-  var MAX_BYTES = 60 * 1024 * 1024;
+  // decoded sound takes ~10x a WAV's size in memory and far more for MP3/M4A: keep phones from running out
+  var MAX_WAV = 60 * 1024 * 1024, MAX_PACKED = 20 * 1024 * 1024, MAX_HEAVY_SEC = 60;
   var CANT = "This phone can't open this file. Try MP3, WAV or M4A.";
   var $ = function (s) { return document.querySelector(s); };
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -34,7 +35,8 @@
   function onFile(file) {
     if (!file) return;
     stopPreview();
-    if (file.size > MAX_BYTES) { msg("This file is too big (over 60 MB). Use a shorter file."); return; }
+    var wav = /\.wav$/i.test(file.name) || /wav/i.test(file.type || "");
+    if (file.size > (wav ? MAX_WAV : MAX_PACKED)) { msg("This file is too big (over " + (wav ? 60 : 20) + " MB). Use a shorter file."); return; }
     st.busy = true; msg("Opening " + file.name + "…");
     var analyze = st.wantAnalyze;
     readBytes(file).then(AT.decode).then(function (buf) {
@@ -58,6 +60,13 @@
 
   // ---------- edits ----------
   function rerender() {
+    // pitch and stretch rework every sample: on a long sound that needs too much memory on a phone
+    var cutSec = (st.edits.end - st.edits.start) * st.orig.duration;
+    if ((st.edits.pitch || st.edits.stretch !== 1) && cutSec > MAX_HEAVY_SEC) {
+      st.edits.pitch = 0; st.edits.stretch = 1; renderEdits();
+      msg("Pitch and Stretch work on sounds under 60 seconds: drag the orange lines to cut it first.");
+      return Promise.resolve();
+    }
     var my = ++st.token; st.busy = true; msg("Working…");
     var job = isPlain(st.edits) ? Promise.resolve(st.orig) : AT.render(st.orig, st.edits, st.analysis && st.analysis.bpm || (window.GeshBeat && GeshBeat.bpm()) || 90);
     return job.then(function (out) {
