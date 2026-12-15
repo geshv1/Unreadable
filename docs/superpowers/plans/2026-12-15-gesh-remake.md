@@ -29,7 +29,7 @@
 
 ### Task 1: Sound library
 **Files:** Create `studio/tools/make-sounds.py`, `studio/sounds/**` (MP3s, `index.json`, `CREDITS.md`); Test `studio/tests/sounds-files.test.js`
-**Produces:** `index.json` = `{kits:{808|909|707:{label, kick, snare, clap, hat, ohat, rim, perc, crash, b808:{file, base}}}, instruments:{piano|strings|cello|pizz|horn|brass:{label, zones:[{file, n}]}}}`; paths relative to `sounds/`. 909/707 `b808` = the 808 kit's long kick.
+**Produces:** `index.json` = `{kits:{808|909|707:{label, kick, snare, clap, hat, ohat, rim, perc, crash, b808:{file, base}}}, instruments:{piano|strings|brass:{label, zones:[{file, n}]}}}`; paths relative to `sounds/`. 909/707 `b808` = the 808 kit's long kick.
 - [ ] Test: every listed file exists; every kit has kick/snare/clap/hat/ohat/b808; each instrument ≥ 4 zones covering MIDI 36–84 within 6 semitones; total size ≤ 6 MB; CREDITS names Fischer, Baker/Rob Roy, hyperreal, VSCO-2-CE, VCSL, CC0.
 - [ ] Fail → write the script (npm pack sources into a temp dir, ffmpeg → mono 44.1 kHz MP3 160k drums / 96k instruments, base note of the 808 measured by pitch) → run → pass → commit.
 

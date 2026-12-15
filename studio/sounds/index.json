@@ -1,0 +1,246 @@
+{
+ "kits": {
+  "808": {
+   "label": "TR-808",
+   "b808": {
+    "file": "kits/808/808.mp3",
+    "base": 31
+   },
+   "kick": "kits/808/kick.mp3",
+   "snare": "kits/808/snare.mp3",
+   "clap": "kits/808/clap.mp3",
+   "hat": "kits/808/hat.mp3",
+   "ohat": "kits/808/ohat.mp3",
+   "rim": "kits/808/rim.mp3",
+   "perc": "kits/808/perc.mp3",
+   "crash": "kits/808/crash.mp3",
+   "shaker": "kits/808/shaker.mp3",
+   "conga": "kits/808/conga.mp3",
+   "tom": "kits/808/tom.mp3"
+  },
+  "909": {
+   "label": "TR-909",
+   "b808": {
+    "file": "kits/808/808.mp3",
+    "base": 31
+   },
+   "kick": "kits/909/kick.mp3",
+   "snare": "kits/909/snare.mp3",
+   "clap": "kits/909/clap.mp3",
+   "hat": "kits/909/hat.mp3",
+   "ohat": "kits/909/ohat.mp3",
+   "rim": "kits/909/rim.mp3",
+   "perc": "kits/909/perc.mp3",
+   "crash": "kits/909/crash.mp3",
+   "tom": "kits/909/tom.mp3"
+  },
+  "707": {
+   "label": "TR-707",
+   "b808": {
+    "file": "kits/808/808.mp3",
+    "base": 31
+   },
+   "kick": "kits/707/kick.mp3",
+   "snare": "kits/707/snare.mp3",
+   "clap": "kits/707/clap.mp3",
+   "hat": "kits/707/hat.mp3",
+   "ohat": "kits/707/ohat.mp3",
+   "rim": "kits/707/rim.mp3",
+   "perc": "kits/707/perc.mp3",
+   "crash": "kits/707/crash.mp3",
+   "cow": "kits/707/cow.mp3",
+   "tom": "kits/707/tom.mp3"
+  }
+ },
+ "instruments": {
+  "piano": {
+   "label": "Piano",
+   "lo": 36,
+   "hi": 88,
+   "zones": [
+    {
+     "n": 37,
+     "file": "inst/piano/37.mp3"
+    },
+    {
+     "n": 41,
+     "file": "inst/piano/41.mp3"
+    },
+    {
+     "n": 45,
+     "file": "inst/piano/45.mp3"
+    },
+    {
+     "n": 49,
+     "file": "inst/piano/49.mp3"
+    },
+    {
+     "n": 53,
+     "file": "inst/piano/53.mp3"
+    },
+    {
+     "n": 57,
+     "file": "inst/piano/57.mp3"
+    },
+    {
+     "n": 61,
+     "file": "inst/piano/61.mp3"
+    },
+    {
+     "n": 65,
+     "file": "inst/piano/65.mp3"
+    },
+    {
+     "n": 69,
+     "file": "inst/piano/69.mp3"
+    },
+    {
+     "n": 73,
+     "file": "inst/piano/73.mp3"
+    },
+    {
+     "n": 77,
+     "file": "inst/piano/77.mp3"
+    },
+    {
+     "n": 81,
+     "file": "inst/piano/81.mp3"
+    },
+    {
+     "n": 85,
+     "file": "inst/piano/85.mp3"
+    }
+   ]
+  },
+  "strings": {
+   "label": "Strings",
+   "lo": 36,
+   "hi": 88,
+   "zones": [
+    {
+     "n": 36,
+     "file": "inst/strings/36.mp3"
+    },
+    {
+     "n": 40,
+     "file": "inst/strings/40.mp3"
+    },
+    {
+     "n": 43,
+     "file": "inst/strings/43.mp3"
+    },
+    {
+     "n": 47,
+     "file": "inst/strings/47.mp3"
+    },
+    {
+     "n": 50,
+     "file": "inst/strings/50.mp3"
+    },
+    {
+     "n": 53,
+     "file": "inst/strings/53.mp3"
+    },
+    {
+     "n": 57,
+     "file": "inst/strings/57.mp3"
+    },
+    {
+     "n": 60,
+     "file": "inst/strings/60.mp3"
+    },
+    {
+     "n": 64,
+     "file": "inst/strings/64.mp3"
+    },
+    {
+     "n": 66,
+     "file": "inst/strings/66.mp3"
+    },
+    {
+     "n": 69,
+     "file": "inst/strings/69.mp3"
+    },
+    {
+     "n": 72,
+     "file": "inst/strings/72.mp3"
+    },
+    {
+     "n": 74,
+     "file": "inst/strings/74.mp3"
+    },
+    {
+     "n": 77,
+     "file": "inst/strings/77.mp3"
+    },
+    {
+     "n": 83,
+     "file": "inst/strings/83.mp3"
+    },
+    {
+     "n": 86,
+     "file": "inst/strings/86.mp3"
+    }
+   ]
+  },
+  "brass": {
+   "label": "Brass",
+   "lo": 34,
+   "hi": 80,
+   "zones": [
+    {
+     "n": 34,
+     "file": "inst/brass/34.mp3"
+    },
+    {
+     "n": 37,
+     "file": "inst/brass/37.mp3"
+    },
+    {
+     "n": 39,
+     "file": "inst/brass/39.mp3"
+    },
+    {
+     "n": 43,
+     "file": "inst/brass/43.mp3"
+    },
+    {
+     "n": 46,
+     "file": "inst/brass/46.mp3"
+    },
+    {
+     "n": 50,
+     "file": "inst/brass/50.mp3"
+    },
+    {
+     "n": 53,
+     "file": "inst/brass/53.mp3"
+    },
+    {
+     "n": 58,
+     "file": "inst/brass/58.mp3"
+    },
+    {
+     "n": 61,
+     "file": "inst/brass/61.mp3"
+    },
+    {
+     "n": 63,
+     "file": "inst/brass/63.mp3"
+    },
+    {
+     "n": 65,
+     "file": "inst/brass/65.mp3"
+    },
+    {
+     "n": 74,
+     "file": "inst/brass/74.mp3"
+    },
+    {
+     "n": 77,
+     "file": "inst/brass/77.mp3"
+    }
+   ]
+  }
+ }
+}
