@@ -110,6 +110,9 @@
     }
     var scale = SCALES[scaleName];
     var root = between(r, 0, 11);
+    // a chosen key (to match a sample); applied after the random draws so other beats stay the same
+    if (opts.root != null && opts.root >= 0 && opts.root < 12) root = Math.floor(opts.root);
+    if (opts.scale && SCALES[opts.scale]) { scaleName = opts.scale; scale = SCALES[scaleName]; }
     var classic = style === "oldschool" || style === "gfunk";
     var seventh = classic || style === "lofi" || style === "boombap" || style === "house" || (style === "trap" && chance(r, .3));
     var ninth = classic && (mood === "jazzy" || mood === "smooth" || mood === "soulful" || chance(r, .3));
@@ -453,7 +456,7 @@
   function uniqSort(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }).sort(function (p, q) { return p - q; }); }
 
   // ---------- sounds ----------
-  var GROUP = { kick: "drums", snare: "drums", clap: "drums", hat: "drums", ohat: "drums", rim: "drums", dum: "drums", tek: "drums", crackle: "drums", shk: "perc", tamb: "perc", conga: "perc", cow: "perc", bass: "bass", chord: "chords", lead: "melody" };
+  var GROUP = { kick: "drums", snare: "drums", clap: "drums", hat: "drums", ohat: "drums", rim: "drums", dum: "drums", tek: "drums", crackle: "drums", shk: "perc", tamb: "perc", conga: "perc", cow: "perc", bass: "bass", chord: "chords", lead: "melody", smp: "sample" };
   var noiseCache = typeof WeakMap !== "undefined" ? new WeakMap() : null;
   function noise(ctx) {
     var b = noiseCache && noiseCache.get(ctx);
@@ -701,6 +704,16 @@
         });
         break;
       }
+      case "smp": { // the user's sample: sped up or slowed down a little so it lasts exactly its bars at this tempo
+        var sb = P.sample && P.sample.buffer; if (!sb) break;
+        var span = e.d * sd, src = ctx.createBufferSource(); src.buffer = sb;
+        src.playbackRate.value = Math.max(.5, Math.min(2, sb.duration / span));
+        g = ctx.createGain(); src.connect(g); g.connect(out);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01);
+        g.gain.setValueAtTime(v, t + span - .012); g.gain.linearRampToValueAtTime(0, t + span);
+        src.start(t); src.stop(t + span + .02);
+        break;
+      }
       case "lead": {
         f = mtof(e.n);
         var ld = Math.max(.1, e.d * sd);
@@ -758,7 +771,7 @@
     var clip = shaper(ctx, P.fx.sat || .2); // soft limiter so loud parts round off instead of crackling
     comp.connect(master); master.connect(clip); clip.connect(dest);
     var groups = {};
-    ["drums", "perc", "bass", "chords", "melody"].forEach(function (k) {
+    ["drums", "perc", "bass", "chords", "melody", "sample"].forEach(function (k) {
       var g = ctx.createGain(); g.gain.value = level(mutes, null, k); g.connect(bus); groups[k] = g;
     });
     return { master: master, groups: groups };
@@ -813,7 +826,7 @@
   };
   Player.prototype._rebuild = function () {
     var old = this.graph;
-    var mix = {}, self = this; ["drums", "perc", "bass", "chords", "melody"].forEach(function (k) { mix[k] = level(self.mutes, self.vol, k); });
+    var mix = {}, self = this; ["drums", "perc", "bass", "chords", "melody", "sample"].forEach(function (k) { mix[k] = level(self.mutes, self.vol, k); });
     this.graph = buildGraph(this.ctx, this.ctx.destination, this.pattern, mix);
     this.graphLp = this.pattern.fx.lp;
     if (old) { var m = old.master, c = this.ctx; m.gain.setTargetAtTime(0, c.currentTime, .05); setTimeout(function () { m.disconnect(); }, 600); }
@@ -918,8 +931,21 @@
     return new Blob([data], { type: "audio/wav" });
   }
 
+  // a copy of the beat with the sample played every `bars` bars (left out of a song's Break, for contrast)
+  function withSample(P, o) {
+    var out = {}, k; for (k in P) out[k] = P[k];
+    var L = P.len || 64, step = o.bars * 16, add = [];
+    for (var s = 0; s < L; s += step) {
+      var brk = (P.sections || []).some(function (x) { return x.name === "Break" && s >= x.start && s < x.start + x.bars * 16; });
+      if (!brk) add.push({ s: s, i: "smp", v: o.gain || 1, d: step });
+    }
+    out.events = P.events.concat(add).sort(function (a, z) { return a.s - z.s; });
+    out.sample = { buffer: o.buffer, bars: o.bars };
+    return out;
+  }
+
   window.BeatEngine = {
     STYLES: STYLES, MOODS: MOODS, generate: generate, defaultBpm: defaultBpm, PARTS: ["drums", "perc", "bass", "chords", "melody"],
-    Player: Player, renderWav: renderWav
+    Player: Player, renderWav: renderWav, withSample: withSample, toWav: toWav
   };
 })();
