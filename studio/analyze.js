@@ -9,6 +9,7 @@
   var MAJ = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
   var MIN = [6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
   var MAX_SEC = 90, MIN_SEC = 2;
+  var TUNE = { bLo: 40, bHi: 260, bW: 2, p: 1, sq: .5, R: 12, thr: 2 }; // bass range (Hz) and how much the bass counts for the key
 
   // ---------- small helpers ----------
   var fftCache = {};
@@ -149,20 +150,45 @@
     var CN = 4096, CH = 1024, cspec = stft(x, CN, CH), chz = fs / CN, cfr = fs / CH;
     var pcOf = new Int8Array(CN / 2 + 1);
     for (k = 0; k <= CN / 2; k++) { var f = k * chz; pcOf[k] = f < 80 || f > 2000 ? -1 : ((Math.round(12 * Math.log(f / 440) / Math.LN2) + 69) % 12 + 12) % 12; }
+    // only peaks that stand out from the noise around them count as notes (drums are noise)
+    function tonal(mm, a, b, add) {
+      var R = TUNE.R, run = 0, lo = Math.max(1, a - R), hi = Math.min(mm.length - 1, b + R), pre = new Float64Array(mm.length + 1);
+      for (var q = 0; q < mm.length; q++) pre[q + 1] = pre[q] + mm[q];
+      for (var kk = Math.max(2, a); kk < Math.min(mm.length - 1, b); kk++) {
+        if (!(mm[kk] > mm[kk - 1] && mm[kk] >= mm[kk + 1])) continue;
+        var l = Math.max(0, kk - R), h = Math.min(mm.length, kk + R + 1), floor = (pre[h] - pre[l]) / (h - l);
+        if (mm[kk] > floor * TUNE.thr) add(kk, Math.pow(mm[kk] - floor, TUNE.p));
+      }
+    }
+    var cLo = Math.ceil(80 / chz), cHi = Math.floor(2000 / chz);
     var chroma = cspec.map(function (mm) {
       var c = new Float64Array(12);
-      for (var kk = 2; kk < mm.length - 1; kk++) if (pcOf[kk] >= 0 && mm[kk] > mm[kk - 1] && mm[kk] >= mm[kk + 1]) c[pcOf[kk]] += mm[kk];
+      tonal(mm, cLo, cHi, function (kk, v) { c[pcOf[kk]] += v; });
       return c;
     });
     var total = new Float64Array(12);
-    chroma.forEach(function (c) { var s2 = 0; for (var j = 0; j < 12; j++) s2 += c[j]; if (s2 > 0) for (j = 0; j < 12; j++) total[j] += Math.sqrt(c[j] / s2); });
+    chroma.forEach(function (c) { var s2 = 0; for (var j = 0; j < 12; j++) s2 += c[j]; if (s2 > 0) for (j = 0; j < 12; j++) total[j] += Math.pow(c[j] / s2, TUNE.sq); });
     var keys = [];
     for (var r0 = 0; r0 < 12; r0++) {
       var rot = []; for (var j = 0; j < 12; j++) rot.push(total[(j + r0) % 12]);
       keys.push({ root: r0, scale: "major", c: pearson(rot, MAJ) }, { root: r0, scale: "minor", c: pearson(rot, MIN) });
     }
-    keys.sort(function (a, b) { return b.c - a.c; });
-    var key = keys[0], keyConf = clamp((key.c - .45) * 1.6, 0, 1) * clamp((key.c - keys[1].c) * 12, .3, 1);
+    // The note profile alone mixes up keys that share notes (C# dorian has the notes of B major). The bass
+    // usually rests on the home note, so it decides the root; the third above the root decides major/minor.
+    var bassC = new Float64Array(12), BN = 16384, bhz = fs / BN;
+    if (x.length >= BN) stft(x, BN, 4096).forEach(function (mm) {
+      tonal(mm, Math.ceil(TUNE.bLo / bhz), Math.floor(TUNE.bHi / bhz), function (kk, v) { bassC[((Math.round(12 * Math.log(kk * bhz / 440) / Math.LN2) + 69) % 12 + 12) % 12] += v; });
+    });
+    var bSum = 0; for (j = 0; j < 12; j++) bSum += bassC[j];
+    var byRoot = [];
+    for (r0 = 0; r0 < 12; r0++) {
+      var ks = Math.max(keys[r0 * 2].c, keys[r0 * 2 + 1].c), bs = bSum > 0 ? bassC[r0] / bSum : 0;
+      byRoot.push({ root: r0, s: ks + TUNE.bW * bs, ks: ks });
+    }
+    byRoot.sort(function (a, b) { return b.s - a.s; });
+    var kr = byRoot[0].root, maj3 = total[(kr + 4) % 12], min3 = total[(kr + 3) % 12];
+    var key = { root: kr, scale: maj3 > min3 ? "major" : "minor", c: byRoot[0].ks };
+    var keyConf = clamp((key.c - .45) * 1.6, 0, 1) * clamp((byRoot[0].s - byRoot[1].s) * 8, .3, 1) * clamp(Math.abs(maj3 - min3) / Math.max(maj3, min3, 1e-9) * 3, .4, 1);
 
     // ---- bars: pick which beat is "1" (kick on 1, snare on 2 and 4, chord changes on 1) ----
     function beatChroma(bi) {
@@ -285,7 +311,7 @@
     return { style: style, mood: mood, why: why, conf: Math.min(.6, r.bpmConf) };
   }
 
-  var api = { run: run, confWord: confWord, NOTES: NOTES, _fft: fft, _downsample: downsample };
+  var api = { run: run, confWord: confWord, NOTES: NOTES, _fft: fft, _downsample: downsample, _tune: TUNE };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.Analyze = api;
 })(this);
