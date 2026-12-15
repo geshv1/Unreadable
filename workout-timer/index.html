@@ -180,6 +180,15 @@ body.sheet-open #rest{bottom:env(safe-area-inset-bottom,0px)}
 #rest .rp{position:absolute;left:0;right:0;top:-1px;height:2px}
 #rest .rp i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s linear}
 #rest:not([hidden]){animation:up .25s var(--ease)}
+body.rcvis #rest{display:none!important}
+#rcard .big{font-size:56px;font-weight:700;text-align:center;letter-spacing:-1px;line-height:1.1;margin:4px 0 0}
+#rcard .rsub{text-align:center;margin:4px 0 0}
+#rcard .rbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:12px 0}
+#rcard .rbar i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s linear}
+#rcard.fin .big{color:var(--acc)}#rcard.fin{animation:pop .3s var(--ease)}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+#rcard .tr2{margin-top:8px}
 
 /* timer tab */
 .modes{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 16px}
@@ -522,7 +531,7 @@ en:{loc:'en-GB',
   repsLbl:'Reps',secsLbl:'Seconds',repsUnit:'reps',secsUnit:'seconds',
   intensity:'Intensity',rir:'Reps in reserve',addedW:'Added weight',kg:'kg',kgAria:n=>`Added weight in kg, set ${n}`,
   band:'Band',bandAria:n=>`Band assisted, set ${n}`,
-  restH:'Rest',min:n=>`${n} min`,
+  restH:'Rest',min:n=>`${n} min`,restBetween:'Rest between sets',restLen:'Rest length',restStart:t=>`Start rest · ${t}`,restAuto:'Start automatically after each set',restNext:n=>`Rest · then set ${n}`,restSkip:'Skip',plus15:'+15 s',minus15:'−15 s',restGo:n=>`Rest done. Go for set ${n}`,
   formGuide:'Form guide',goodForm:'Signs of good form',mistakes:'Common mistakes',fix:'Fix:',
   removeEx:'Remove exercise',tapAgain:'Tap again to remove',
   saving:'Saving…',saved:'Saved',savedLocal:'Saved on this iPhone',notSaved:'Not saved to account',notRemoved:'Not removed from account',check:'Check values',
@@ -667,7 +676,7 @@ bg:{loc:'bg-BG',
   repsLbl:'Повторения',secsLbl:'Секунди',repsUnit:'повт.',secsUnit:'сек.',
   intensity:'Интензивност',rir:'Повторения в резерв',addedW:'Доп. тежест',kg:'кг',kgAria:n=>`Допълнителна тежест в килограми, серия ${n}`,
   band:'Ластик',bandAria:n=>`С ластик, серия ${n}`,
-  restH:'Почивка',min:n=>`${n} мин`,
+  restH:'Почивка',min:n=>`${n} мин`,restBetween:'Почивка между сериите',restLen:'Продължителност на почивката',restStart:t=>`Започни почивка · ${t}`,restAuto:'Пускай автоматично след всяка серия',restNext:n=>`Почивка · после серия ${n}`,restSkip:'Пропусни',plus15:'+15 сек.',minus15:'−15 сек.',restGo:n=>`Почивката свърши. Давай серия ${n}`,
   formGuide:'Техника на изпълнение',goodForm:'Признаци на добра техника',mistakes:'Чести грешки',fix:'Поправка:',
   removeEx:'Премахни упражнението',tapAgain:'Натисни пак, за да премахнеш',
   saving:'Запазване…',saved:'Запазено',savedLocal:'Запазено на този iPhone',notSaved:'Не е запазено в акаунта',notRemoved:'Не е премахнато от акаунта',check:'Провери стойностите',
@@ -1069,10 +1078,10 @@ $('#add').addEventListener('click',()=>{openSheet();showPick()});
 let F=null;
 let sheetT=0;
 function openSheet(){clearTimeout(sheetT);$('#sheet').classList.remove('closing');$('#sheet').hidden=false;document.body.classList.add('sheet-open');document.body.style.overflow='hidden';$('#sheet').scrollTop=0;status('')}
-function closeSheet(){flush();const s=$('#sheet');document.body.classList.remove('sheet-open');document.body.style.overflow='';F=null;renderLog();
+function closeSheet(){flush();rcIO?.disconnect();document.body.classList.remove('rcvis');const s=$('#sheet');document.body.classList.remove('sheet-open');document.body.style.overflow='';F=null;renderLog();
  if(RM())s.hidden=true;else{s.classList.add('closing');clearTimeout(sheetT);sheetT=setTimeout(()=>{s.classList.remove('closing');s.hidden=true},170)}}
 function setBack(k){const b=$('#sback');b.dataset.k=k;b.textContent=tr(k)}
-function showPick(){F=null;$('#pick').hidden=false;$('#det').hidden=true;replay($('#pick'),'enter');$('#stitle').textContent=tr('addEx');$('#stitle').classList.remove('dim');setBack('close');status('');$('#q').value='';renderPick();setTimeout(()=>$('#q').focus(),60)}
+function showPick(){F=null;rcIO?.disconnect();document.body.classList.remove('rcvis');$('#pick').hidden=false;$('#det').hidden=true;replay($('#pick'),'enter');$('#stitle').textContent=tr('addEx');$('#stitle').classList.remove('dim');setBack('close');status('');$('#q').value='';renderPick();setTimeout(()=>$('#q').focus(),60)}
 function renderPick(){
  const low=s=>s.toLocaleLowerCase(D().loc);
  const q=low($('#q').value.trim()),w=q.split(/\s+/).filter(Boolean);
@@ -1130,9 +1139,9 @@ function openDetail(x){
  ${guide(e)}`}
  <div id="hist">${histHTML(e)}</div>
  <section class="blk"><h3>${esc(tr('sets'))}</h3><div id="sets"></div><button class="btn wide" id="addset" style="margin-top:8px">${esc(tr('addSet'))}</button></section>
- <section class="blk"><h3>${esc(tr('restH'))}</h3><div class="rests">${[1,2,3].map(n=>`<button class="btn" data-rest="${n*60}">${esc(tr('min',n))}</button>`).join('')}</div></section>
+ <section class="blk" id="restbox"><h3>${esc(tr('restBetween'))}</h3><div id="rcard"></div></section>
  ${F.isNew?'':rmBtn()}`;
- renderSets();$('#sheet').scrollTop=0;
+ renderSets();renderRestCard();watchRestCard();$('#sheet').scrollTop=0;
  if(keep)document.querySelectorAll('#det details').forEach((d,i)=>d.open=!!keep.open[i]);
  else{replay($('#det'),'enter');
   // an entry already logged opens at its sets; a new one starts with the drawing and the guide
@@ -1159,8 +1168,13 @@ $('#sheet').addEventListener('click',ev=>{
  if(b.id=='addset'){const e=exById(F.ex,F.name),l=F.sets[F.sets.length-1];
   let base=l;if(!base){const p=entries().filter(x=>x.ex==F.ex&&x.id!=F.id&&x.sets.some(s=>s.r>=1)).sort((a,c)=>a.day<c.day?1:a.day>c.day?-1:c.at-a.at)[0];base=p&&p.sets.find(s=>s.r>=1)}
   F.sets.push(base?{r:Math.min(MAXR(e),Math.max(1,base.r|0)),i:base.i??1,f:base.f??2,kg:base.kg??null,band:!!base.band}:{r:e.hold?30:10,i:1,f:2,kg:null,band:false});
-  renderSets();$('#sets .set:last-child')?.classList.add('new');commit();return}
- if(b.dataset.rest){startRest(+b.dataset.rest);return}
+  renderSets();$('#sets .set:last-child')?.classList.add('new');commit();
+  if(RP.auto){startRest(restSecFor(F.ex),F.sets.length+1);$('#restbox')?.scrollIntoView({behavior:RM()?'auto':'smooth',block:'nearest'})}
+  return}
+ if(b.dataset.rsel){const v=+b.dataset.rsel;RP.sec=v;RP.ex[F.ex]=v;L.set('restpref',RP);const c=$('#rcard');if(c&&c.dataset.st=='idle'){c.dataset.st='';renderRestCard()}return}
+ if('rgo' in b.dataset){startRest(restSecFor(F.ex),F.sets.length+1);return}
+ if(b.dataset.radj){adjRest(+b.dataset.radj);return}
+ if('rstop' in b.dataset){stopRest();return}
  if(b.id=='rm'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent=tr('tapAgain');setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent=tr('removeEx')}},4000);return}
   removeEntry(F.id);F=null;closeSheet();return}
  const row=b.closest('.set');if(!row)return;const i=+row.dataset.i,s=F.sets[i],e=exById(F.ex,F.name);
@@ -1169,7 +1183,8 @@ $('#sheet').addEventListener('click',ev=>{
  if(b.dataset.f){s[b.dataset.f]=+b.dataset.v;row.querySelectorAll(`[data-f=${b.dataset.f}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));commit()}
 });
 $('#sheet').addEventListener('change',ev=>{
- const t=ev.target;if(!F||!t.id)return;const i=+t.id.slice(1),s=F.sets[i];if(!s)return;const e=exById(F.ex,F.name);
+ const t=ev.target;if(!F||!t.id)return;
+ if(t.id=='rauto'){RP.auto=t.checked;L.set('restpref',RP);return}const i=+t.id.slice(1),s=F.sets[i];if(!s)return;const e=exById(F.ex,F.name);
  if(t.id[0]=='r'){const v=t.value.trim();if(/^\d+$/.test(v)&&+v>=1){s.r=Math.min(MAXR(e),+v);commit()}t.value=s.r}
  else if(t.id[0]=='k'){const v=t.value.trim().replace(',','.');
   if(v===''){s.kg=null;commit()}else if(/^\d+(\.\d+)?$/.test(v)&&+v<=500){s.kg=rd1(+v)||null;commit()}
@@ -1192,20 +1207,43 @@ function commit(){
 function flush(){clearTimeout(saveT);if(pending){const o=pending;pending=null;push(o)}}
 function removeEntry(id){const o=X.find(x=>x&&x.id==id);if(!o)return;if(pending&&pending.id==id){pending=null;clearTimeout(saveT)}X=X.filter(x=>x!==o);saveLocal();drop(id);renderLog()}
 
-/* ---------- rest timer: slim bar, timestamp based ---------- */
-let REST=L.get('rest',null),restIv=0;
+/* ---------- rest between sets: big card on the exercise + slim bar elsewhere; timestamp based ---------- */
+let REST=L.get('rest',null),restIv=0,rcIO=null;
+let RP=Object.assign({sec:90,auto:true},L.get('restpref',{}));if(!RP.ex||typeof RP.ex!='object')RP.ex={};
+const restSecFor=id=>RP.ex[id]||RP.sec||90;
 if(!REST||!(REST.end>0)||REST.end<Date.now()-5000)REST=null,L.set('rest',null);
-function startRest(sec){unlock();REST={end:Date.now()+sec*1000,dur:sec};L.set('rest',REST);clearInterval(restIv);restIv=setInterval(restTick,250);restTick()}
-function stopRest(){REST=null;L.set('rest',null);clearInterval(restIv);$('#rest').hidden=true}
+const relWake=()=>{try{if(!R||R.done)wake(false)}catch(e){}};
+function startRest(sec,n){unlock();REST={end:Date.now()+sec*1000,dur:sec,n:n||0};L.set('rest',REST);clearInterval(restIv);restIv=setInterval(restTick,250);try{wake(true)}catch(e){}restTick()}
+function stopRest(){REST=null;L.set('rest',null);clearInterval(restIv);$('#rest').hidden=true;relWake();renderRestCard()}
+function adjRest(d){if(!REST||REST.fin)return;const now=Date.now();REST.end=Math.max(now,REST.end+d*1000);REST.dur=Math.max(1,REST.dur+d,(REST.end-now)/1000);L.set('rest',REST);restTick()}
 function restTick(){
- if(!REST){$('#rest').hidden=true;clearInterval(restIv);return}
+ if(!REST){$('#rest').hidden=true;clearInterval(restIv);renderRestCard();return}
  const left=(REST.end-Date.now())/1000;$('#rest').hidden=false;
  if(left<=0){
-  if(!REST.fin){REST.fin=true;L.set('rest',null);if(left>-3){tone(880,.2);tone(880,.2,.3);tone(1175,.4,.6);buzz([200,100,200])}
-   $('#rlab').textContent=tr('restDone');$('#rtime').textContent='';$('#rpf').style.width='100%';setTimeout(()=>{if(REST&&REST.fin)stopRest()},4000)}
-  return}
- $('#rlab').textContent=tr('rest');$('#rtime').textContent=fmt(Math.ceil(left));$('#rpf').style.width=((1-left/REST.dur)*100)+'%';
+  if(!REST.fin){REST.fin=true;L.set('rest',null);if(left>-3){tone(880,.2);tone(880,.2,.3);tone(1175,.4,.6);buzz([200,100,200]);say(REST.n?tr('restGo',REST.n):tr('restDone'))}
+   $('#rlab').textContent=tr('restDone');$('#rtime').textContent='';$('#rpf').style.width='100%';relWake();setTimeout(()=>{if(REST&&REST.fin)stopRest()},5000)}
+  renderRestCard();return}
+ const w=Math.ceil(left);if(REST.lw!=null&&w!==REST.lw&&w>=1&&w<=3)tone(880,.13);REST.lw=w;
+ $('#rlab').textContent=REST.n?tr('restNext',REST.n):tr('rest');$('#rtime').textContent=fmt(w);$('#rpf').style.width=((1-left/REST.dur)*100)+'%';
+ renderRestCard();
 }
+function renderRestCard(){
+ const c=$('#rcard');if(!c||!F)return;
+ if(REST&&!REST.fin){
+  if(c.dataset.st!='run'){c.dataset.st='run';c.className='';c.innerHTML=`<div class="big num" id="rbig" role="timer"></div><p class="sm rsub" id="rsub"></p><div class="rbar"><i id="rbf"></i></div>
+   <div class="r3"><button class="btn" data-radj="-15">${esc(tr('minus15'))}</button><button class="btn" data-radj="15">${esc(tr('plus15'))}</button><button class="btn" data-rstop>${esc(tr('restSkip'))}</button></div>`}
+  const left=Math.max(0,(REST.end-Date.now())/1000);
+  $('#rbig').textContent=fmt(Math.ceil(left));$('#rsub').textContent=REST.n?tr('restNext',REST.n):tr('rest');$('#rbf').style.width=((1-left/REST.dur)*100)+'%';return}
+ if(REST&&REST.fin){if(c.dataset.st!='fin'){c.dataset.st='fin';c.className='fin';c.innerHTML=`<div class="big num">0:00</div><p class="rsub" role="status"><b>${esc(REST.n?tr('restGo',REST.n):tr('restDone'))}</b></p>`}return}
+ if(c.dataset.st=='idle')return;
+ const sec=restSecFor(F.ex);c.dataset.st='idle';c.className='';
+ c.innerHTML=`<div class="sm">${esc(tr('restLen'))}</div><div class="seg r5" role="group" aria-label="${esc(tr('restLen'))}">${[30,60,90,120,180].map(v=>`<button data-rsel="${v}" aria-pressed="${v==sec}">${fmt(v)}</button>`).join('')}</div>
+  <button class="btn pri wide" data-rgo style="margin-top:8px">${esc(tr('restStart',fmt(sec)))}</button>
+  <label class="tr2" for="rauto"><span>${esc(tr('restAuto'))}</span><input type="checkbox" class="sw" id="rauto" ${RP.auto?'checked':''}></label>`;
+}
+// the slim bar hides while the big card is on screen
+function watchRestCard(){rcIO?.disconnect();document.body.classList.remove('rcvis');const c=$('#rcard');if(!c||!('IntersectionObserver' in window))return;
+ rcIO=new IntersectionObserver(([en])=>document.body.classList.toggle('rcvis',en.isIntersecting&&!$('#det').hidden),{root:$('#sheet')});rcIO.observe(c)}
 $('#rx').addEventListener('click',stopRest);
 if(REST){restIv=setInterval(restTick,250);restTick()}
 
@@ -1619,7 +1657,7 @@ function setLang(l){
   if(F&&!$('#det').hidden){const y=$('#sheet').scrollTop,n=F.isNew;openDetail(F);F.isNew=n;$('#sheet').scrollTop=y}
   else{$('#stitle').textContent=tr('addEx');renderPick()}
  }
- if(REST)$('#rlab').textContent=tr(REST.fin?'restDone':'rest');
+ if(REST)restTick();
  if(R){ // step names follow the language; position and time stay
   const w=R.w.q?quickWorkout(R.w.q.mode,R.w.q):R.w.ex?examples().find(x=>x.id==R.w.id):null;
   if(w){const segs=compile(w);if(segs.length==R.segs.length){R.w=w;R.segs=segs}}
