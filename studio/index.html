@@ -50,6 +50,13 @@
 
   <!-- BEATS -->
   <main id="view-beats" class="view" hidden>
+    <form id="desc-form" class="search desc" autocomplete="off">
+      <input id="beat-desc" class="key-input" type="text" maxlength="120" autocapitalize="off" autocorrect="off" enterkeyhint="go"
+             placeholder="Describe a beat: Dr. Dre type beat, 90s boom bap…" aria-label="Describe a beat">
+      <button id="btn-desc" class="go" type="submit">Make</button>
+    </form>
+    <div id="desc-note" class="mode-note"></div>
+
     <div class="field-label">Style</div>
     <div class="chips opts" id="style-chips"></div>
     <div class="field-label">Mood</div>
@@ -58,16 +65,28 @@
     <div class="field-label tempo-label">Tempo <b id="bpm-val"></b> BPM</div>
     <input id="bpm" type="range" min="60" max="170" step="1" aria-label="Tempo">
 
+    <div class="mode-row">
+      <div class="seg" id="form-seg" role="radiogroup" aria-label="Length">
+        <button type="button" role="radio" data-form="song">Song</button>
+        <button type="button" role="radio" data-form="loop">Loop</button>
+      </div>
+      <span id="form-hint" class="hint"></span>
+    </div>
+
     <div class="beat-main">
       <button id="btn-play" class="play" aria-label="Play">&#9654;</button>
       <button id="btn-stop" class="stop" aria-label="Stop">&#9632;</button>
       <button id="btn-gen" class="primary">New beat</button>
     </div>
-    <div id="beat-info" class="beat-info"></div>
+    <div class="beat-info-row"><div id="beat-info" class="beat-info"></div><span id="beat-section" class="section-tag"></span></div>
     <div id="beat-steps" class="beat-steps" aria-hidden="true"></div>
 
     <div class="field-label">Parts <span class="hint">tap to turn on/off</span></div>
     <div class="chips opts" id="part-chips"></div>
+    <details id="mixer" class="backup mixer">
+      <summary>Mixer</summary>
+      <div id="mix-rows"></div>
+    </details>
 
     <div class="actions">
       <button id="btn-save-beat" class="ghost">&#9734; Save beat</button>
@@ -150,6 +169,7 @@
 <script src="lexicon.js"></script>
 <script src="ai.js"></script>
 <script src="beats.js"></script>
+<script src="typebeat.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
