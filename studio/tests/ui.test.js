@@ -167,6 +167,48 @@ function shown(page, q, re) {
   await page.click('#btn-save-beat'); assert.match(await page.textContent('#btn-save-beat'), /Saved/);
   const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.click('#btn-wav')]);
   assert.match(dl.suggestedFilename(), /^gesh-.*\.wav$/); ok('beat saved; export gives ' + dl.suggestedFilename());
+
+  // describe a beat
+  await page.fill('#beat-desc', 'Dr. Dre type beat'); await page.click('#btn-desc');
+  await page.waitForFunction(() => /G-Funk/.test(document.querySelector('#beat-info').textContent));
+  assert.match(await page.textContent('#desc-note'), /Dr\. Dre/);
+  assert.match(await page.textContent('#mood-chips'), /Classic West Coast/);
+  assert.match(await page.textContent('#mood-chips .opt.on'), /Classic West Coast/);
+  ok('describe "Dr. Dre type beat" → ' + (await page.textContent('#beat-info')).split(' · ').slice(0, 3).join(' · '));
+  // nothing recognizable: says so, beat unchanged
+  const infoBefore = await page.textContent('#beat-info');
+  await page.fill('#beat-desc', 'asdf qwerty'); await page.click('#btn-desc');
+  await page.waitForFunction(() => /Couldn't tell/.test(document.querySelector('#desc-note').textContent), null, { timeout: 20000 });
+  assert.equal(await page.textContent('#beat-info'), infoBefore);
+  ok('describe gibberish: "' + (await page.textContent('#desc-note')).trim() + '"');
+  // style switch keeps a valid mood
+  await page.click('#style-chips >> text=Trap'); await page.click('#mood-chips >> text=Sad');
+  await page.click('#style-chips >> text=Old School');
+  assert.match(await page.textContent('#mood-chips .opt.on'), /Soulful/);
+  ok('switching Trap/Sad → Old School picks its first mood (Soulful)');
+  // song form + section label
+  await page.click('#form-seg button[data-form=song]');
+  assert.equal(await page.getAttribute('#form-seg button[data-form=song]', 'aria-checked'), 'true');
+  await page.click('#btn-play');
+  await page.waitForFunction(() => /Intro/.test(document.querySelector('#beat-section').textContent));
+  ok('Song form plays and shows the section: ' + await page.textContent('#beat-section'));
+  // mixer
+  await page.click('#mixer summary');
+  await page.$eval('#vol-drums', e => { e.value = 30; e.dispatchEvent(new Event('input')); });
+  await page.click('#btn-play'); // pause
+  await page.click('#btn-save-beat');
+  const savedBeat = await page.evaluate(() => JSON.parse(localStorage.getItem('gs.library')).find(x => x.type === 'beat' && x.style === 'oldschool'));
+  assert.equal(savedBeat.form, 'song'); assert.equal(savedBeat.vol.drums, 0.3);
+  ok('mixer volume and Song form are saved with the beat');
+  const [dl2] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.click('#btn-wav')]);
+  assert.match(dl2.suggestedFilename(), /^gesh-oldschool-soulful-song-\d+bpm-.*\.wav$/); ok('song export: ' + dl2.suggestedFilename());
+  // an old saved beat (no form, no volumes) opens as Loop
+  await page.click('.tabs button[data-tab=saved]');
+  await page.click('#saved-list .saved-item:has-text("Lo-fi") .open');
+  await page.waitForFunction(() => /Lo-fi/.test(document.querySelector('#beat-info').textContent));
+  assert.equal(await page.getAttribute('#form-seg button[data-form=loop]', 'aria-checked'), 'true');
+  await page.click('#btn-stop');
+  ok('old saved Lo-fi beat opens as Loop');
   if (SHOT) await page.screenshot({ path: SHOT + '/beats.png', fullPage: true });
 
   assert.deepEqual(errors, []);

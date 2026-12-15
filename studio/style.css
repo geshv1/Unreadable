@@ -220,3 +220,16 @@ button.chip { color: var(--text); }
 .stop { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 18px; display: grid; place-items: center; }
 .set-title { font-size: 15px; margin: 20px 0 6px; }
 .wide { width: 100%; }
+
+/* beats: describe, song/loop, section, mixer */
+.search.desc { margin-bottom: 2px; }
+.search.desc .key-input { flex: 1; }
+.beat-info-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.section-tag { flex: none; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #1a0d03; background: var(--accent); border-radius: 999px; padding: 3px 9px; }
+.section-tag:empty { display: none; }
+.mixer { margin: 0 0 14px; }
+.mix-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.mix-row label { width: 64px; color: var(--muted); font-size: 14px; }
+.mix-row input { flex: 1; accent-color: var(--accent); height: 28px; }
+#desc-note { margin: 6px 0 14px; }
+#desc-note:empty { display: none; }
