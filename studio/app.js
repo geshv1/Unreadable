@@ -82,7 +82,8 @@
     $("#q").value = q; autosize(); $("#q").blur();
     showTab("words"); setKind("word");
     var cur = { id: uid(), q: q, lang: resolveLang(q), dictLang: isCyrillic(q) ? "bg" : "en", local: null, localErr: "",
-                ai: null, aiState: "off", aiErr: null, max: 20, cachedAt: 0, savedAt: 0 };
+                ai: null, aiState: "off", aiErr: null, max: 20, cachedAt: 0, savedAt: 0,
+                fromScan: !!(state.current && state.current.fromScan) }; // exploring on from a scan keeps "Back to your text"
     state.current = cur;
     addRecent(q);
     Lexicon.lookup(q, cur.dictLang, cur.max).then(function (r) { cur.local = r; draw(); }, function () {

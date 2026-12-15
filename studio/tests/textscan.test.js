@@ -84,6 +84,10 @@ const wordAnswer = { kind: 'noun', meaning: 'Linked metal rings.', translation: 
   await page.waitForFunction(() => { const r = document.querySelector('#result'); return r && r.offsetParent && /chains/i.test((r.querySelector('h2') || {}).textContent || '') && /break the chains/.test(r.textContent); });
   assert(await page.isVisible('#back-text')); assert(await page.isHidden('#text-pane'));
   ok('tap a key word -> the normal word card with AI');
+  await page.click('#result button.chip:has-text("shackles")');
+  await page.waitForFunction(() => /shackles/.test((document.querySelector('#result h2') || {}).textContent || ''));
+  assert(await page.isVisible('#back-text'), 'Back stays while exploring');
+  ok('tap a synonym in the card: Back to your text is still there');
   await page.click('#back-text');
   await page.waitForSelector('#scan-text mark.kw', { state: 'visible' });
   assert.equal(await page.inputValue('#long'), TEXT);
@@ -92,7 +96,7 @@ const wordAnswer = { kind: 'noun', meaning: 'Linked metal rings.', translation: 
 
   // Word <-> Text keeps each side
   await page.click('#kind-seg button[data-kind=word]');
-  assert.equal(await page.inputValue('#q'), 'chains');
+  assert.equal(await page.inputValue('#q'), 'shackles');
   await page.click('#kind-seg button[data-kind=text]');
   assert.equal(await page.locator('#scan-text mark.kw').count(), 6);
   ok('switching Word / Text keeps both');
