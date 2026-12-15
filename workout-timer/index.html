@@ -189,6 +189,7 @@ body.rcvis #rest{display:none!important}
 .r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .seg.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
 #rcard .tr2{margin-top:8px}
+#savebox{margin-top:12px}#savebox p{margin:8px 0 0}
 
 /* timer tab */
 .modes{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 16px}
@@ -312,6 +313,7 @@ padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-righ
     <p class="sm num" id="sum"></p>
     <button class="btn pri wide" id="add" data-t="addEx">Add exercise</button>
     <ul class="list" id="ents"></ul>
+    <div id="savebox" hidden><button class="btn wide" id="saveday" data-t="saveDay">Save as workout</button><p class="sm" data-t="saveDayNote"></p></div>
     <div class="week">
       <h2 data-t="last7">Last 7 days</h2>
       <div id="week"></div>
@@ -543,6 +545,7 @@ en:{loc:'en-GB',
   sumInt:(r,w,x,s)=>`${r} round${r==1?'':'s'} of ${w} work, ${x} rest${s>1?` × ${s} sets`:''}`,sumEmom:(r,e,w)=>`${r} round${r==1?'':'s'}, a new one every ${e}${w?`, ${w} work`:''}`,sumAmrap:'As many rounds as possible',sumCountdown:'One countdown',sumStopwatch:'Counts up, with laps',
   setOf:(i,n)=>`Set ${i} of ${n}`,getReady:'Get ready',tapDone:'Tap Done',openTimer:'Open timer',repSets:n=>`${n} rep set${n==1?'':'s'}`,
   nSteps:n=>`${n} step${n==1?'':'s'}`,nBlocks:n=>`${n} blocks`,
+  saveDay:'Save as workout',saveDayNote:'Turns all of this day’s sets into a workout in the Timer, with your reps as targets and your rests in between, so you can repeat it.',dayWorkout:d=>`Workout · ${d}`,savedWLog:n=>`Saved “${n}” in Timer › My workouts`,
   myWorkouts:'My workouts',newW:'New workout',noWorkouts:'No saved workouts yet. Tap New workout, or save a copy of a template.',
   examples:'Templates',examplesSub:'Ready-made bodyweight workouts. Start one as it is, or save a copy to change it.',edit:'Edit',copy:'Save copy',untitled:'Untitled',myWorkout:'My workout',copySuffix:' (copy)',
   statWeek:'Workouts this week',statTime:'Time this week',statAll:'All time',chartLbl:'Minutes trained, last 14 days',wk:'SMTWTFS',histEmpty:'Finished workouts show up here.',stoppedEarly:'stopped early',removeEntry:'Remove entry',
@@ -688,6 +691,7 @@ bg:{loc:'bg-BG',
   sumInt:(r,w,x,s)=>`${r} ${r==1?'рунд':'рунда'} по ${w} работа и ${x} почивка${s>1?` × ${s} серии`:''}`,sumEmom:(r,e,w)=>`${r} ${r==1?'рунд':'рунда'}, нов на всеки ${e}${w?`, ${w} работа`:''}`,sumAmrap:'Колкото се може повече рундове',sumCountdown:'Едно обратно броене',sumStopwatch:'Отброява нагоре, с обиколки',
   setOf:(i,n)=>`Серия ${i} от ${n}`,getReady:'Приготви се',tapDone:'Натисни „Готово“',openTimer:'Свободен таймер',repSets:n=>`${n} ${n==1?'серия':'серии'} с повторения`,
   nSteps:n=>`${n} ${n==1?'стъпка':'стъпки'}`,nBlocks:n=>`${n} блока`,
+  saveDay:'Запази като тренировка',saveDayNote:'Всички серии от деня стават тренировка в „Таймер“ – с повторенията ти като цел и почивките между тях, за да можеш да я повториш.',dayWorkout:d=>`Тренировка · ${d}`,savedWLog:n=>`Запазено в „Таймер › Моите тренировки“: „${n}“`,
   myWorkouts:'Моите тренировки',newW:'Нова тренировка',noWorkouts:'Още няма запазени тренировки. Натисни „Нова тренировка“ или запази копие на шаблон.',
   examples:'Шаблони',examplesSub:'Готови тренировки със собствено тегло. Стартирай някоя както е или запази копие, за да я промениш.',edit:'Редактирай',copy:'Запази копие',untitled:'Без име',myWorkout:'Моята тренировка',copySuffix:' (копие)',
   statWeek:'Тренировки тази седмица',statTime:'Време тази седмица',statAll:'Общо',chartLbl:'Минути тренировка за последните 14 дни',wk:'НПВСЧПС',histEmpty:'Завършените тренировки се появяват тук.',stoppedEarly:'спряна по-рано',removeEntry:'Премахни записа',
@@ -1061,6 +1065,7 @@ function renderLog(){
  $('#ents').innerHTML=list.length?list.map(x=>{const e=exById(x.ex,x.name);
   return `<li><button data-open="${esc(x.id)}"><span>${esc(x.name&&e.custom?x.name:e.n)}</span><span class="sets num">${x.sets.length?x.sets.map((s,i)=>`<span class="nw">${esc(setTxt(e,s)+(i==x.sets.length-1&&!e.hold?tr('repsTail'):''))}</span>`).join(', '):esc(tr('noSets'))}</span></button></li>`}).join('')
   :`<li class="empty">${esc(tr('empty'))}</li>`;
+ $('#savebox').hidden=!list.some(x=>x.sets.length);
  const from=addDays(t,-6),cnt={Push:0,Pull:0,Legs:0,Core:0};
  for(const x of all)if(x.day>=from&&x.day<=t){const a=exById(x.ex).area;if(a in cnt)cnt[a]+=x.sets.length}
  const mx=Math.max(1,...Object.values(cnt));
@@ -1483,8 +1488,20 @@ $('#edsave').addEventListener('click',()=>{
  E.name=(E.name||'').trim()||tr('myWorkout');E.desc=(E.desc||'').trim();if(!E.desc)delete E.desc;E.upd=Date.now();
  E.blocks=E.blocks.filter(b=>b.steps&&b.steps.length);
  const w=E,i=W.findIndex(x=>x&&x.id==w.id);if(i<0)W.push(w);else W[i]=w;
- saveTL();putT('workouts',w);closeEd();renderTimerLists();toast(tr('savedW',w.name));
+ const fl=w.fromLog;delete w.fromLog;saveTL();putT('workouts',w);closeEd();renderTimerLists();toast(tr(fl?'savedWLog':'savedW',w.name));
 });
+// Log → Timer: the day's sets become a workout (reps as targets, the exercise's rest in between)
+function dayWorkout(day){
+ const list=entries().filter(x=>x.day==day&&x.sets.length).sort((a,b)=>a.at-b.at);let sets=0,reps=0,secs=0;
+ const blocks=list.map(x=>{const e=exById(x.ex,x.name),nm=x.name&&e.custom?x.name:e.n,rest=restSecFor(x.ex),steps=[];
+  x.sets.forEach((st,i)=>{sets++;e.hold?secs+=st.r:reps+=st.r;
+   const extra=(st.kg>0?' +'+D().ui.num(st.kg)+' '+tr('kg'):'')+(st.band?' · '+tr('band'):'');
+   steps.push(e.hold?{n:nm+extra,k:'work',s:st.r}:{n:nm+extra,k:'work',s:0,rc:st.r});
+   if(i<x.sets.length-1&&rest>0)steps.push({n:tr('rest'),k:'rest',s:rest})});
+  return{name:nm,rounds:1,rest,steps}});
+ return{id:uid(),name:tr('dayWorkout',fmtDay(day)),desc:tr('summary',list.length,sets,reps,secs),fromDay:day,blocks};
+}
+$('#saveday').addEventListener('click',()=>{const w=dayWorkout(LD);if(!w.blocks.length)return;w.fromLog=true;openEd(w,true)});
 $('#eddup').addEventListener('click',()=>{const w=clone(E);w.id=uid();w.name=(w.name||tr('myWorkout'))+tr('copySuffix');openEd(w,true)});
 $('#eddel').addEventListener('click',()=>{
  const id=E.id,old=W.find(w=>w&&w.id==id);closeEd();if(!old)return;
