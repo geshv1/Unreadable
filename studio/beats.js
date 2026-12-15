@@ -456,7 +456,7 @@
   function uniqSort(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }).sort(function (p, q) { return p - q; }); }
 
   // ---------- sounds ----------
-  var GROUP = { kick: "drums", snare: "drums", clap: "drums", hat: "drums", ohat: "drums", rim: "drums", dum: "drums", tek: "drums", crackle: "drums", shk: "perc", tamb: "perc", conga: "perc", cow: "perc", bass: "bass", chord: "chords", lead: "melody", smp: "sample" };
+  var GROUP = { kick: "drums", snare: "drums", clap: "drums", hat: "drums", ohat: "drums", rim: "drums", dum: "drums", tek: "drums", crackle: "drums", crash: "drums", shk: "perc", tamb: "perc", conga: "perc", cow: "perc", bass: "bass", chord: "chords", lead: "melody", smp: "sample" };
   var noiseCache = typeof WeakMap !== "undefined" ? new WeakMap() : null;
   function noise(ctx) {
     var b = noiseCache && noiseCache.get(ctx);
@@ -526,8 +526,66 @@
   }
 
   // play one event at time t (seconds); sd = seconds per step
+  // ---------- real recorded sounds (sounds.js) ----------
+  // which kit slot plays each engine sound; the first slot the kit has wins
+  var SLOT = { kick: ["kick"], snare: ["snare"], clap: ["clap"], hat: ["hat"], ohat: ["ohat"], rim: ["rim"], tek: ["rim"],
+               shk: ["shaker", "perc"], tamb: ["shaker", "perc"], conga: ["conga", "tom", "perc"], cow: ["cow", "perc"], dum: ["tom"], crash: ["crash"] };
+  var SLOT_LEVEL = { kick: 1, snare: .8, clap: .75, hat: .42, ohat: .42, rim: .6, perc: .5, crash: .5, shaker: .4, conga: .6, tom: .7, cow: .5 };
+  var INST_ENV = { piano: [.003, .3], strings: [.07, .45], brass: [.03, .18] }; // attack, release (seconds)
+  function peakGain(b) { // every sample plays at the same loudness, whatever its file level
+    if (b._g == null) { var d = b.getChannelData(0), m = 1e-6; for (var i = 0; i < d.length; i++) { var a = d[i] < 0 ? -d[i] : d[i]; if (a > m) m = a; } b._g = 1 / m; }
+    return b._g;
+  }
+  function playBuf(ctx, out, buf, t, gain, rate, hold, rel) {
+    var src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buf; src.playbackRate.value = rate || 1;
+    src.connect(g); g.connect(out);
+    g.gain.setValueAtTime(gain, t);
+    if (hold != null) { g.gain.setValueAtTime(gain, t + hold); g.gain.setTargetAtTime(0, t + hold, rel / 3); }
+    src.start(t); src.stop(t + (hold != null ? hold + rel + .05 : buf.duration / (rate || 1) + .02));
+    return src;
+  }
+  // plays e with a real sample if one is loaded for it; returns false to let the synth play it
+  function sampled(ctx, out, e, t, sd, P) {
+    var S = P.sounds, v = e.v, k;
+    if (SLOT[e.i]) {
+      var slots = SLOT[e.i];
+      for (k = 0; k < slots.length; k++) {
+        var b = S.drums[slots[k]];
+        if (b) { playBuf(ctx, out, b, t, v * .9 * SLOT_LEVEL[slots[k]] * peakGain(b), e.i === "conga" ? Math.pow(2, (e.n || 0) * 3 / 12) : 1); return true; }
+      }
+      return false;
+    }
+    if (e.i === "bass" && S.b808 && (P.fx.bass === "808" || P.fx.bass === "sub" || P.form === "remake")) {
+      var B = S.b808, dur = Math.max(.15, e.d * sd);
+      var src = playBuf(ctx, out, B.buf, t, v * .85 * peakGain(B.buf), Math.pow(2, (e.n - B.base) / 12), dur, .12);
+      if (e.g != null) {
+        src.playbackRate.setValueAtTime(Math.pow(2, (e.g - B.base) / 12), t);
+        src.playbackRate.exponentialRampToValueAtTime(Math.pow(2, (e.n - B.base) / 12), t + .12);
+      }
+      return true;
+    }
+    if ((e.i === "chord" || e.i === "lead") && S.zones && S.zones.length) {
+      var en = INST_ENV[S.inst] || INST_ENV.piano, notes = e.i === "chord" ? e.n : [e.n];
+      var each = e.i === "chord" ? .32 / Math.sqrt(notes.length) : .5, hold = Math.max(.08, e.d * sd);
+      notes.forEach(function (nn, idx) {
+        var z = window.Sounds.zoneFor(S.zones, nn), tt = t + (e.i === "chord" && S.inst === "piano" ? idx * .01 : 0);
+        var g2 = ctx.createGain(); g2.connect(out);
+        g2.gain.setValueAtTime(0, tt); g2.gain.linearRampToValueAtTime(1, tt + en[0]);
+        var s2 = playBuf(ctx, g2, z.buf, tt, v * each * peakGain(z.buf), Math.pow(2, (nn - z.n) / 12), hold, en[1]);
+        if (e.from != null && e.i === "lead") {
+          s2.playbackRate.setValueAtTime(Math.pow(2, (e.from - z.n) / 12), tt);
+          s2.playbackRate.exponentialRampToValueAtTime(Math.pow(2, (nn - z.n) / 12), tt + .13);
+        }
+      });
+      return true;
+    }
+    return false;
+  }
+
   function voice(ctx, out, e, t, sd, P) {
     var v = e.v, g, o, n, f;
+    if (P.sounds && sampled(ctx, out, e, t, sd, P)) return;
     switch (e.i) {
       case "kick": {
         g = ctx.createGain(); g.connect(out);
@@ -944,8 +1002,11 @@
     return out;
   }
 
+  // a copy of the beat that plays with real sounds (S from Sounds.load)
+  function withSounds(P, S) { var out = {}, k; for (k in P) out[k] = P[k]; out.sounds = S || null; return out; }
+
   window.BeatEngine = {
     STYLES: STYLES, MOODS: MOODS, generate: generate, defaultBpm: defaultBpm, PARTS: ["drums", "perc", "bass", "chords", "melody"],
-    Player: Player, renderWav: renderWav, withSample: withSample, toWav: toWav
+    Player: Player, renderWav: renderWav, withSample: withSample, withSounds: withSounds, toWav: toWav
   };
 })();
