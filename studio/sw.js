@@ -3,9 +3,9 @@
    App files: network first, so updates show up. Bump VERSION when any app file changes.
    Dictionary files (data/*.json, ~4 MB): saved once in their own cache, used from the phone after that,
    and kept across app updates. Change ?v= in lexicon.js and DATA_FILES together to replace them. */
-var VERSION = "gesh-v4";
+var VERSION = "gesh-v5";
 var DATA = "gesh-data";
-var FILES = ["./", "index.html", "style.css", "lexicon.js", "ai.js", "beats.js", "typebeat.js", "app.js", "manifest.webmanifest", "data/CREDITS.md",
+var FILES = ["./", "index.html", "style.css", "lexicon.js", "ai.js", "beats.js", "typebeat.js", "analyze.js", "audio.js", "samples.js", "app.js", "sampler-ui.js", "manifest.webmanifest", "data/CREDITS.md",
              "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 var DATA_FILES = ["data/en.json?v=1", "data/bg.json?v=1"];
 

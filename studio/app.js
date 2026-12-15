@@ -331,28 +331,33 @@
 
   // ---------- saved library ----------
   function renderSavedCount() { $("#saved-count").textContent = state.lib.length ? "(" + state.lib.length + ")" : ""; }
-  var BADGE = { word: "Word", item: "Phrase", beat: "Beat" };
+  var BADGE = { word: "Word", item: "Phrase", beat: "Beat", sample: "Sample" };
   function renderSaved() {
     var box = $("#saved-list"); box.innerHTML = "";
     if (!state.lib.length) { box.appendChild(el("div", "empty", "Nothing saved yet. Tap ☆ on a word, a phrase, an example or a beat. Saved things work without internet.")); return; }
     state.lib.forEach(function (s) {
       var row = el("div", "saved-item"), open = el("button", "open");
       var top = el("div", "q"); top.appendChild(el("span", "badge " + s.type, s.type === "item" && s.kind === "line" ? "Line" : BADGE[s.type]));
-      var title = s.type === "word" ? s.q : s.type === "item" ? s.text : (BE.STYLES[s.style] || { label: s.style }).label + " · " + (BE.MOODS[s.mood] || { label: s.mood }).label;
+      var title = s.type === "word" ? s.q : s.type === "item" ? s.text : s.type === "sample" ? s.name : (BE.STYLES[s.style] || { label: s.style }).label + " · " + (BE.MOODS[s.mood] || { label: s.mood }).label;
       top.appendChild(document.createTextNode(" " + title)); open.appendChild(top);
       var meta = s.type === "word" ? ((s.lang === "bg" ? "БГ" : "EN") + (s.ai && s.ai.vibe && s.ai.vibe.length ? " · " + s.ai.vibe.slice(0, 3).join(" · ") : ""))
         : s.type === "item" ? (s.from ? "from “" + s.from + "”" : "")
+        : s.type === "sample" ? (Math.round(s.dur * 10) / 10) + " s" + (s.bpm ? " · " + s.bpm + " BPM" : "") + (s.key ? " · " + s.key : "")
         : (s.form === "song" ? "Song" : "Loop") + " · " + s.bpm + " BPM · " + (s.key || "");
       open.appendChild(el("div", "meta", meta + " · " + when(s.t)));
       open.onclick = function () { openSaved(s); };
       var cp = el("button", "act", "Copy"); cp.onclick = function () { copy(savedText(s)); };
       var del = el("button", "del", "✕"); del.setAttribute("aria-label", "Delete");
-      del.onclick = function () { state.lib = state.lib.filter(function (x) { return x !== s; }); saveLib(); renderSaved(); };
+      del.onclick = function () {
+        state.lib = state.lib.filter(function (x) { return x !== s; }); saveLib(); renderSaved();
+        if (s.type === "sample" && window.Samples) Samples.del(s.id).catch(function () {});
+      };
       row.appendChild(open); row.appendChild(cp); row.appendChild(del); box.appendChild(row);
     });
   }
   function savedText(s) {
     if (s.type === "item") return s.text;
+    if (s.type === "sample") return "GESH STUDIO sample: " + s.name + (s.bpm ? ", " + s.bpm + " BPM" : "") + (s.key ? ", key " + s.key : "");
     if (s.type === "beat") return "GESH STUDIO beat: " + s.style + ", " + s.mood + ", " + s.bpm + " BPM, key " + (s.key || "") + " (#" + s.seed.toString(36).toUpperCase() + ")";
     return asText({ q: s.q, lang: s.lang, local: s.local, ai: s.ai });
   }
@@ -365,7 +370,8 @@
       $("#q").value = s.q; autosize(); showTab("words"); draw(); window.scrollTo(0, 0);
     } else if (s.type === "item") {
       if (s.from) search(s.from); else copy(s.text);
-    } else openBeat(s);
+    } else if (s.type === "sample") { showTab("beats"); Sampler.open(s.id).catch(function () {}); window.scrollTo(0, 0); }
+    else openBeat(s);
   }
 
   // ---------- tabs ----------
@@ -378,11 +384,13 @@
   // ---------- beats ----------
   var BE = window.BeatEngine;
   var PARTS = [["drums", "Drums"], ["perc", "Perc"], ["bass", "Bass"], ["chords", "Chords"], ["melody", "Melody"]];
-  var beat = Object.assign({ style: "trap", mood: "dark", bpm: 0, seed: 0, mutes: {}, vol: {}, form: "song" }, load(LS.beat, {}));
-  var player = null, pattern = null;
+  var beat = Object.assign({ style: "trap", mood: "dark", bpm: 0, seed: 0, mutes: {}, vol: {}, form: "song", root: null, scale: null }, load(LS.beat, {}));
+  var player = null, pattern = null, layer = null; // layer: the user's sample in the beat {buffer, bars, id, name}
+  function parts() { return layer ? PARTS.concat([["sample", "Sample"]]) : PARTS; }
   function newSeed() { return (Math.random() * 4294967295) >>> 0 || 1; }
   function makePattern() {
-    pattern = BE.generate({ style: beat.style, mood: beat.mood, bpm: beat.bpm, seed: beat.seed, form: beat.form });
+    pattern = BE.generate({ style: beat.style, mood: beat.mood, bpm: beat.bpm, seed: beat.seed, form: beat.form, root: beat.root, scale: beat.scale });
+    if (layer) pattern = BE.withSample(pattern, layer);
     beat.mood = pattern.mood; // the engine keeps the mood inside the style's own list
     store(LS.beat, beat); renderBeatInfo();
     if (player && player.playing) player.setPattern(pattern);
@@ -393,7 +401,7 @@
       player.onStep = function (st) { setTimeout(function () { markStep(st); }, 100); };
       player.onSection = function (name) { setTimeout(function () { $("#beat-section").textContent = beat.form === "song" && player.playing ? name : ""; }, 100); };
     }
-    PARTS.forEach(function (p) { player.mutes[p[0]] = !!beat.mutes[p[0]]; player.vol[p[0]] = vol(p[0]); });
+    parts().forEach(function (p) { player.mutes[p[0]] = !!beat.mutes[p[0]]; player.vol[p[0]] = vol(p[0]); });
     return player;
   }
   function markStep(st) {
@@ -403,16 +411,17 @@
   }
   function playPause() {
     var p = getPlayer();
-    if (p.playing) p.pause(); else { if (!pattern) makePattern(); p.play(pattern); }
+    if (p.playing) p.pause(); else { if (window.Sampler) Sampler.stopPreview(); if (!pattern) makePattern(); p.play(pattern); }
     renderPlay();
   }
   function stopBeat() { if (player) { player.stop(); markStep(-1); } $("#beat-section").textContent = ""; renderPlay(); }
   function vol(k) { return typeof beat.vol[k] === "number" ? beat.vol[k] : 1; }
-  function mixFor() { var m = {}; PARTS.forEach(function (p) { m[p[0]] = beat.mutes[p[0]] ? true : vol(p[0]); }); return m; }
+  function mixFor() { var m = {}; parts().forEach(function (p) { m[p[0]] = beat.mutes[p[0]] ? true : vol(p[0]); }); return m; }
   function pickStyle(k) {
-    beat.style = k;
+    beat.style = k; if (!layer) beat.root = beat.scale = null; // a sample keeps its key
     if (BE.STYLES[k].moods.indexOf(beat.mood) < 0) beat.mood = BE.STYLES[k].moods[0];
-    beat.bpm = BE.defaultBpm(beat.style, beat.mood); beat.seed = newSeed(); makePattern(); renderBeatControls();
+    if (!layer) beat.bpm = BE.defaultBpm(beat.style, beat.mood); // with a sample the tempo stays the sample's
+    beat.seed = newSeed(); makePattern(); renderBeatControls();
   }
   function renderPlay() {
     var on = !!(player && player.playing), b = $("#btn-play");
@@ -426,9 +435,9 @@
     chipRow($("#style-chips"), Object.keys(BE.STYLES).map(function (k) { return [k, BE.STYLES[k].label]; }), function (k) { return k === beat.style; },
       pickStyle);
     chipRow($("#mood-chips"), BE.STYLES[beat.style].moods.map(function (k) { return [k, BE.MOODS[k].label]; }), function (k) { return k === beat.mood; },
-      function (k) { beat.mood = k; beat.bpm = BE.defaultBpm(beat.style, beat.mood); beat.seed = newSeed(); makePattern(); renderBeatControls(); });
+      function (k) { beat.mood = k; if (!layer) { beat.root = beat.scale = null; beat.bpm = BE.defaultBpm(beat.style, beat.mood); } beat.seed = newSeed(); makePattern(); renderBeatControls(); });
     var pc = $("#part-chips"); pc.innerHTML = "";
-    PARTS.forEach(function (p) {
+    parts().forEach(function (p) {
       var b = el("button", "opt " + (beat.mutes[p[0]] ? "off" : "on"), p[1]); b.type = "button";
       b.onclick = function () { beat.mutes[p[0]] = !beat.mutes[p[0]]; store(LS.beat, beat); if (player) player.setMute(p[0], beat.mutes[p[0]]); renderBeatControls(); };
       pc.appendChild(b);
@@ -436,11 +445,12 @@
     $("#bpm").value = beat.bpm; $("#bpm-val").textContent = beat.bpm;
     document.querySelectorAll("#form-seg button").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.form === beat.form ? "true" : "false"); });
     $("#form-hint").textContent = beat.form === "song" ? "Intro · Verse · Hook · Break · Outro" : "4 bars, round and round";
-    PARTS.forEach(function (p) { var i = $("#vol-" + p[0]); if (i) i.value = Math.round(vol(p[0]) * 100); });
+    parts().forEach(function (p) { var i = $("#vol-" + p[0]); if (i) i.value = Math.round(vol(p[0]) * 100); });
+    $("#mix-sample").hidden = !layer;
     renderFind();
   }
   function findBeat() {
-    for (var i = 0; i < state.lib.length; i++) { var b = state.lib[i]; if (b.type === "beat" && b.style === beat.style && b.mood === beat.mood && b.seed === beat.seed && (b.form || "loop") === beat.form) return b; }
+    for (var i = 0; i < state.lib.length; i++) { var b = state.lib[i]; if (b.type === "beat" && b.style === beat.style && b.mood === beat.mood && b.seed === beat.seed && (b.form || "loop") === beat.form && (b.sampleId || null) === (layer && layer.id || null)) return b; }
     return null;
   }
   function renderBeatInfo() {
@@ -459,14 +469,24 @@
   function saveBeat() {
     if (!pattern) makePattern();
     var hit = findBeat();
-    if (hit) { state.lib = state.lib.filter(function (b) { return b !== hit; }); toast("Removed"); }
-    else { state.lib.unshift({ id: uid(), type: "beat", style: beat.style, mood: beat.mood, bpm: beat.bpm, seed: beat.seed, form: beat.form, mutes: Object.assign({}, beat.mutes), vol: Object.assign({}, beat.vol), key: pattern.key, t: Date.now() }); toast("Beat saved"); }
-    saveLib(); renderBeatInfo();
+    if (hit) { state.lib = state.lib.filter(function (b) { return b !== hit; }); toast("Removed"); saveLib(); renderBeatInfo(); return; }
+    // a beat with a sample keeps the sample too, so it can be opened again later
+    var withSmp = layer && !layer.id ? Sampler.saveCurrent() : Promise.resolve(layer && layer.id);
+    withSmp.then(function (sid) {
+      state.lib.unshift({ id: uid(), type: "beat", style: beat.style, mood: beat.mood, bpm: beat.bpm, seed: beat.seed, form: beat.form,
+        mutes: Object.assign({}, beat.mutes), vol: Object.assign({}, beat.vol), key: pattern.key, root: beat.root, scale: beat.scale,
+        sampleId: sid || null, sampleBars: layer ? layer.bars : null, t: Date.now() });
+      toast("Beat saved"); saveLib(); renderBeatInfo();
+    }, function () { toast("Couldn't save the sample on this phone"); });
   }
   function openBeat(s) {
     beat = { style: BE.STYLES[s.style] ? s.style : "trap", mood: s.mood, bpm: s.bpm, seed: s.seed, form: s.form === "song" ? "song" : "loop",
-             mutes: Object.assign({}, s.mutes || {}), vol: Object.assign({}, s.vol || {}) };
+             mutes: Object.assign({}, s.mutes || {}), vol: Object.assign({}, s.vol || {}), root: s.root != null ? s.root : null, scale: s.scale || null };
+    layer = null; $("#desc-note").textContent = "";
     makePattern(); renderBeatControls(); showTab("beats");
+    if (s.sampleId) Sampler.open(s.sampleId, { use: true, bars: s.sampleBars, keepBeat: true }).catch(function () {
+      $("#desc-note").textContent = "This beat's sample was deleted, so it plays without it.";
+    });
     var p = getPlayer(); PARTS.forEach(function (x) { p.setMute(x[0], !!beat.mutes[x[0]]); p.setVolume(x[0], vol(x[0])); });
     if (!p.playing) p.play(pattern);
     renderPlay(); window.scrollTo(0, 0);
@@ -474,14 +494,62 @@
   function exportBeat() {
     if (!pattern) makePattern();
     var btn = $("#btn-wav"); btn.disabled = true; btn.textContent = "Making file…";
-    var name = "gesh-" + beat.style + "-" + beat.mood + "-" + beat.form + "-" + pattern.bpm + "bpm-" + beat.seed.toString(36).slice(-4) + ".wav";
+    var name = "gesh-" + beat.style + "-" + beat.mood + "-" + beat.form + "-" + pattern.bpm + "bpm-" + beat.seed.toString(36).slice(-4) + (layer ? "-sample" : "") + ".wav";
     BE.renderWav(pattern, mixFor()).then(function (res) {
       btn.disabled = false; btn.textContent = "Export audio";
-      var file = null; try { file = new File([res.blob], name, { type: "audio/wav" }); } catch (e) {}
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: name }).catch(function () {});
-      else { var a = document.createElement("a"); a.href = URL.createObjectURL(res.blob); a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); }
+      shareFile(res.blob, name);
     }).catch(function () { btn.disabled = false; btn.textContent = "Export audio"; toast("Couldn't make the file"); });
   }
+  // share sheet on the phone, download elsewhere
+  function shareFile(blob, name) {
+    var file = null; try { file = new File([blob], name, { type: blob.type || "audio/wav" }); } catch (e) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: name }).catch(function () {});
+    else { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); }
+  }
+  // ---------- the sample in a beat, and beats made from an analysis ----------
+  var MOODMAP = { sad: ["sad", "soulful", "smooth", "relaxed"], dark: ["dark", "westdark", "street"], happy: ["happy", "relaxed", "funky", "cruising", "classic"], aggressive: ["aggressive", "gangsta", "energetic", "dark"] };
+  function moodFor(style, m) { var list = BE.STYLES[style].moods, want = MOODMAP[m] || [m]; for (var i = 0; i < want.length; i++) if (list.indexOf(want[i]) >= 0) return want[i]; return list[0]; }
+  // the measured tempo or its half/double, whichever suits the style
+  function tempoFor(style, a) {
+    var R = BE.STYLES[style].bpm, c = [a.bpm, a.bpmAlt].filter(Boolean);
+    for (var i = 0; i < c.length; i++) if (c[i] >= R[0] - 8 && c[i] <= R[1] + 8) return Math.max(60, Math.min(170, c[i]));
+    return c.length ? Math.max(60, Math.min(170, c[0])) : 0;
+  }
+  function keyOf(a) { return a && a.key && a.keyConf >= .4 ? { root: a.root, scale: a.scale } : { root: null, scale: null }; }
+  function startBeat() {
+    var p = getPlayer(); parts().forEach(function (x) { p.setMute(x[0], !!beat.mutes[x[0]]); p.setVolume(x[0], vol(x[0])); });
+    if (!p.playing) p.play(pattern); renderPlay();
+  }
+  function inspired(a) {
+    var style = a.guess && a.guess.style && BE.STYLES[a.guess.style] ? a.guess.style : "boombap", k = keyOf(a);
+    layer = null;
+    beat.style = style; beat.mood = moodFor(style, a.guess && a.guess.mood); beat.bpm = tempoFor(style, a) || BE.defaultBpm(style, beat.mood);
+    beat.root = k.root; beat.scale = k.scale; beat.form = "song"; beat.seed = newSeed();
+    makePattern(); renderBeatControls();
+    $("#desc-note").textContent = "Made: " + BE.STYLES[style].label + " · " + BE.MOODS[beat.mood].label + " · " + pattern.bpm + " BPM · " + pattern.key +
+      ", from the song's measured tempo" + (k.scale ? ", key" : "") + " and feel. New notes and sounds; nothing is copied from the song.";
+    startBeat();
+  }
+  // o: {buffer, bars, bpm, root, scale, id, name, keepBeat}
+  function useSample(o) {
+    layer = { buffer: o.buffer, bars: o.bars, id: o.id || null, name: o.name };
+    if (!o.keepBeat) {
+      if (o.bpm) beat.bpm = o.bpm;
+      beat.root = o.root != null ? o.root : null; beat.scale = o.scale || null;
+      beat.mutes.chords = true; beat.mutes.melody = true; // the sample brings the harmony; turn them back on if you like
+      beat.mutes.sample = false; beat.seed = newSeed();
+    }
+    makePattern(); renderBeatControls(); startBeat();
+  }
+  function clearSample() { layer = null; makePattern(); renderBeatControls(); }
+  window.GeshBeat = {
+    useSample: useSample, clearSample: clearSample, inspired: inspired, tempoFor: tempoFor, keyOf: keyOf,
+    pattern: function () { return pattern; }, bpm: function () { return beat.bpm; }, style: function () { return beat.style; },
+    usingSample: function () { return !!layer; }, setSampleId: function (id) { if (layer) layer.id = id; },
+    stopBeat: function () { stopBeat(); }, toast: function (m) { toast(m); }, showTab: function (n) { showTab(n); }, shareFile: shareFile,
+    addLib: function (entry) { state.lib = state.lib.filter(function (x) { return x.id !== entry.id; }); state.lib.unshift(entry); saveLib(); },
+    inLib: function (id) { return state.lib.some(function (x) { return x.id === id; }); }
+  };
   // "Dr. Dre type beat", "90s boom bap 92 bpm sad" -> style, mood, tempo; unknown names go to the AI when online
   function describe(text) {
     var note = $("#desc-note"), r = TypeBeat.parse(text, BE.STYLES, BE.MOODS);
@@ -499,7 +567,7 @@
     }, function () { note.textContent = nope; });
   }
   function applyHint(style, mood, bpm, label) {
-    beat.style = style;
+    beat.style = style; if (!layer) beat.root = beat.scale = null; // a sample keeps its key
     beat.mood = mood && BE.STYLES[style].moods.indexOf(mood) >= 0 ? mood : BE.STYLES[style].moods[0];
     beat.bpm = bpm || BE.defaultBpm(style, beat.mood); beat.seed = newSeed();
     makePattern(); renderBeatControls();
@@ -512,8 +580,8 @@
     if (beat.form !== "loop") beat.form = "song";
     beat.vol = beat.vol || {};
     var rows = $("#mix-rows");
-    PARTS.forEach(function (p) {
-      var row = el("div", "mix-row"), lab = el("label", "", p[1]), inp = el("input");
+    PARTS.concat([["sample", "Sample"]]).forEach(function (p) {
+      var row = el("div", "mix-row"); row.id = "mix-" + p[0]; var lab = el("label", "", p[1]), inp = el("input");
       inp.type = "range"; inp.min = 0; inp.max = 100; inp.id = "vol-" + p[0]; lab.htmlFor = inp.id;
       inp.addEventListener("input", function () {
         beat.vol[p[0]] = parseInt(this.value, 10) / 100; store(LS.beat, beat);
@@ -532,6 +600,8 @@
     makePattern(); renderBeatControls(); renderPlay();
     $("#btn-play").onclick = playPause;
     $("#btn-stop").onclick = stopBeat;
+    $("#act-new").onclick = function () { $("#maker").scrollIntoView({ behavior: "smooth" }); $("#btn-gen").click(); };
+    $("#act-find").onclick = function () { $("#find-card").scrollIntoView({ behavior: "smooth" }); };
     $("#btn-gen").onclick = function () { beat.seed = newSeed(); makePattern(); if (!player || !player.playing) { getPlayer().play(pattern); renderPlay(); } };
     $("#bpm").addEventListener("input", function () {
       beat.bpm = parseInt(this.value, 10); $("#bpm-val").textContent = beat.bpm;

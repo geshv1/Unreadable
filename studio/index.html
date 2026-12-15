@@ -50,6 +50,59 @@
 
   <!-- BEATS -->
   <main id="view-beats" class="view" hidden>
+    <div class="big-actions">
+      <button id="act-new" class="big-act" type="button"><b>New beat</b><span>Made here</span></button>
+      <button id="act-find" class="big-act" type="button"><b>Find beats</b><span>Online</span></button>
+      <button id="act-import" class="big-act" type="button"><b>Import audio</b><span>Sample a file</span></button>
+      <button id="act-analyze" class="big-act" type="button"><b>Analyze song</b><span>Tempo, key, feel</span></button>
+    </div>
+    <input id="file-audio" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg" hidden>
+    <p id="import-note" class="small muted">Use audio you own or may use. Files stay on this phone.</p>
+    <div id="smp-msg" class="mode-note"></div>
+
+    <section id="sample-card" class="card sample-card" hidden>
+      <div class="smp-head">
+        <h3 id="smp-name"></h3>
+        <span id="smp-len" class="hint"></span>
+        <button id="smp-close" class="icon-btn" type="button" aria-label="Close sample">&#10005;</button>
+      </div>
+      <canvas id="smp-wave" class="smp-wave" aria-label="Waveform: drag the orange lines to cut"></canvas>
+      <div class="beat-main">
+        <button id="smp-play" class="play" type="button" aria-label="Play">&#9654;</button>
+        <button id="smp-stop" class="stop" type="button" aria-label="Stop">&#9632;</button>
+        <label class="check"><input id="smp-loop" type="checkbox" checked> Loop</label>
+      </div>
+      <details id="smp-edit" class="backup">
+        <summary>Edit sound</summary>
+        <div class="fx-grid">
+          <label>Pitch <b id="v-pitch"></b><input id="e-pitch" type="range" min="-12" max="12" step="1"></label>
+          <label>Speed <b id="v-speed"></b><input id="e-speed" type="range" min="50" max="200" step="1"></label>
+          <label>Stretch <b id="v-stretch"></b><input id="e-stretch" type="range" min="50" max="200" step="1"></label>
+          <label>Volume <b id="v-vol"></b><input id="e-vol" type="range" min="0" max="150" step="1"></label>
+          <label>Tone <b id="v-tone"></b><input id="e-tone" type="range" min="-100" max="100" step="1"></label>
+          <label>Low <b id="v-low"></b><input id="e-low" type="range" min="-12" max="12" step="1"></label>
+          <label>Mid <b id="v-mid"></b><input id="e-mid" type="range" min="-12" max="12" step="1"></label>
+          <label>High <b id="v-high"></b><input id="e-high" type="range" min="-12" max="12" step="1"></label>
+          <label>Reverb <b id="v-reverb"></b><input id="e-reverb" type="range" min="0" max="100" step="1"></label>
+          <label>Delay <b id="v-delay"></b><input id="e-delay" type="range" min="0" max="100" step="1"></label>
+        </div>
+        <div class="row">
+          <label class="check"><input id="e-reverse" type="checkbox"> Reverse</label>
+          <button id="e-reset" class="ghost" type="button">Reset</button>
+        </div>
+        <p class="small muted">Speed changes tempo and pitch together, like a record. Stretch changes only the tempo. Pitch changes only the pitch.</p>
+      </details>
+      <div class="actions wrap">
+        <button id="smp-analyze" class="ghost" type="button">Analyze</button>
+        <button id="smp-inspire" class="ghost" type="button">Make a beat like this</button>
+        <button id="smp-use" class="ghost" type="button">Use in beat</button>
+        <button id="smp-save" class="ghost" type="button">&#9734; Save sample</button>
+        <button id="smp-export" class="ghost" type="button">Export sample</button>
+      </div>
+      <div id="smp-report" class="smp-report"></div>
+    </section>
+
+    <div id="maker"></div>
     <form id="desc-form" class="search desc" autocomplete="off">
       <input id="beat-desc" class="key-input" type="text" maxlength="120" autocapitalize="off" autocorrect="off" enterkeyhint="go"
              placeholder="Describe a beat: Dr. Dre type beat, 90s boom bap…" aria-label="Describe a beat">
@@ -93,7 +146,7 @@
       <button id="btn-wav" class="ghost">Export audio</button>
     </div>
 
-    <section class="card">
+    <section class="card" id="find-card">
       <h3>Find beats <span class="hint" id="find-for"></span></h3>
       <div class="find-row">
         <a id="find-yt" class="find" target="_blank" rel="noopener">YouTube</a>
@@ -170,6 +223,10 @@
 <script src="ai.js"></script>
 <script src="beats.js"></script>
 <script src="typebeat.js"></script>
+<script src="analyze.js"></script>
+<script src="audio.js"></script>
+<script src="samples.js"></script>
 <script src="app.js"></script>
+<script src="sampler-ui.js"></script>
 </body>
 </html>
