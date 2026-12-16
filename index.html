@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js?v=3"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=23"></script>
+<script src="i18n.js?v=24"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -647,6 +647,67 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
   .top .wrap{padding:8px 18px 4px!important;row-gap:4px!important}
   .nav{padding:4px 6px 6px!important}
 }
+
+/* ===== Home rework: the book's own lettering, depth, fewer words ===== */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#bv section{border-top-color:#141417}
+/* hero: the cover lit from behind, standing on a silver line */
+#bv .hero .stage3d{z-index:0}
+#bv .hero::before{display:none}
+#bv .hero{padding-bottom:56px}
+#bv .hero .stage3d::before{content:"";position:absolute;left:50%;top:46%;width:min(230%,900px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(156,31,44,.5),rgba(156,31,44,.16) 42%,rgba(156,31,44,.04) 64%,transparent 80%);z-index:-1;pointer-events:none}
+#bv .hero .stage3d{background:linear-gradient(90deg,transparent,rgba(200,204,210,.42),transparent) center bottom 16px/76% 1px no-repeat}
+#bv .book3d{width:clamp(214px,27vw,316px)}
+#bv .book3d img{box-shadow:30px 36px 64px -14px rgba(0,0,0,.96),-1px 0 0 rgba(238,240,243,.22)}
+/* quiz invite: a small panel with the pawn */
+#bv .hq{display:grid;grid-template-columns:76px 1fr;column-gap:18px;align-items:center;margin:40px 0 0;padding:16px;border:1px solid #232428;border-radius:18px;background:linear-gradient(180deg,rgba(200,204,210,.045),rgba(200,204,210,.01));max-width:430px}
+#bv .hq .hq-art{grid-row:1 / span 3;width:76px;height:96px;object-fit:cover;object-position:50% 60%;border-radius:10px;box-shadow:0 0 0 1px rgba(200,204,210,.16)}
+#bv .hq .hq-q{margin:0 0 12px;font-size:17px;line-height:1.3}
+#bv .hq-btn{justify-self:start;padding:11px 20px 11px 16px;font-size:15px}
+#bv .hq .hq-meta{margin:8px 0 0}
+/* four parts: big outlined numbers, in the cover's lettering */
+#bv #how .head h2{font-size:clamp(36px,9vw,58px);line-height:1.04;max-width:13ch}
+#bv .parts{max-width:780px;border-top:1px solid #222327}
+#bv .parts li{grid-template-columns:clamp(82px,21vw,128px) 1fr;gap:clamp(12px,3vw,30px);align-items:center;padding:26px 0;border-bottom:1px solid #222327}
+#bv .parts .n{font-family:var(--brand);font-size:clamp(64px,17vw,104px);line-height:.82;letter-spacing:.01em;color:transparent;-webkit-text-stroke:1px var(--silver-lo)}
+#bv .parts h3{font-size:clamp(24px,6.2vw,34px);line-height:1.08;margin:0 0 6px}
+#bv .parts p{font-size:15.5px;line-height:1.45;color:var(--soft);margin:0}
+#bv .slim{max-width:780px;margin-top:0;border:0;border-bottom:1px solid #222327;border-radius:0}
+#bv .slim div{padding:26px 4px 22px}
+#bv .slim div+div{border-left:1px solid #1d1e22}
+#bv .slim b{font-family:var(--brand);font-weight:400;font-size:clamp(40px,11vw,64px);line-height:1;background:linear-gradient(180deg,#f4f5f7,#c8ccd2 55%,#7d828a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bv .slim span{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+/* look inside: a dark band, pages laid out like on a desk */
+#bv #pages{background:radial-gradient(70% 55% at 50% 0%,rgba(156,31,44,.15),transparent 70%),#070709}
+#bv .pg img{border-radius:4px;box-shadow:0 34px 60px -22px rgba(0,0,0,1),0 0 0 1px rgba(200,204,210,.14)}
+@media (min-width:901px){
+  #bv #pages .strip{gap:0;padding:24px 4% 10px}
+  #bv #pages .pg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  #bv #pages .pg:nth-child(1){transform:rotate(-5deg) translateY(18px)}
+  #bv #pages .pg:nth-child(2){transform:rotate(-1.6deg)}
+  #bv #pages .pg:nth-child(3){transform:rotate(1.6deg)}
+  #bv #pages .pg:nth-child(4){transform:rotate(5deg) translateY(18px)}
+  #bv #pages .pg:hover{transform:translateY(-8px)}
+  #bv #pages .pg figcaption{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){#bv #pages .pg{transition:none}}
+/* story: the line people remember, big */
+#bv .story{background:radial-gradient(70% 60% at 0% 100%,rgba(156,31,44,.16),transparent 70%)}
+#bv .story p.pull{font-family:var(--serif)!important;font-style:normal;font-weight:400;font-size:clamp(30px,7.8vw,48px);line-height:1.16;letter-spacing:-.012em;color:var(--ink);border-left:0!important;padding:0;margin:46px 0 34px;text-wrap:balance}
+#bv .story p.pull::before{content:"";display:block;width:56px;height:1px;background:var(--metal);margin-bottom:28px}
+/* proof: a silver rim on the slider */
+#bv .compare{box-shadow:0 40px 80px -36px rgba(0,0,0,1),0 0 0 1px rgba(200,204,210,.16)}
+/* the book box: lit from behind, parts numbered like the cover */
+#bv .offer{background:radial-gradient(62% 46% at 50% 44%,rgba(156,31,44,.24),transparent 72%)}
+#bv .ticket{box-shadow:0 44px 90px -40px #000,inset 0 1px 0 rgba(238,240,243,.07)}
+#bv .ticket .tk-parts li{grid-template-columns:30px 1fr;align-items:baseline;gap:0;padding:11px 0}
+#bv .ticket .tk-parts i{font-family:var(--brand);font-style:normal;font-size:14px;letter-spacing:.04em;color:var(--red-soft)}
+#bv .ticket .tk-parts b{font-size:19px}
+@media (min-width:901px){
+  #bv #how .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:72px;align-items:start}
+  #bv #how .head{grid-row:1 / span 2;position:sticky;top:130px;margin:0}
+  #bv #how .parts,#bv #how .slim{grid-column:2;max-width:none}
+}
 </style>
 </head>
 <body>
@@ -736,10 +797,10 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
         <div><div class="wordmark nm" aria-hidden="true"><small>HOW TO BECOME</small><span>UN<span class="o">READ</span>ABLE</span></div><div class="sb">58-page interactive PDF</div></div></div>
         <p class="tk-type">Pages 7 and 20 are about your type.</p>
       <ul class="tk-parts">
-          <li><b>The Code</b><span>Five rules for the days motivation is gone.</span></li>
-          <li><b>The Mind Game</b><span>Read people, spot the moves and know what to say.</span></li>
-          <li><b>The Fighter's Mind</b><span>Fear, ego and composure, from the ring.</span></li>
-          <li><b>The Calisthenics Blueprint</b><span>36 bodyweight workouts. A 12-week plan, no gym.</span></li>
+          <li><i aria-hidden="true">00</i><b>The Code</b></li>
+          <li><i aria-hidden="true">01</i><b>The Mind Game</b></li>
+          <li><i aria-hidden="true">02</i><b>The Fighter's Mind</b></li>
+          <li><i aria-hidden="true">03</i><b>The Calisthenics Blueprint</b></li>
       </ul>
       <div class="perf" aria-hidden="true"></div>
       <div class="bt">
@@ -770,6 +831,7 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
       <h1 class="wis">Work in <span class="mark">silence.</span></h1>
       <p class="motto">Read. Adapt. Win.</p>
       <div class="hq">
+        <img class="hq-art" src="mirror-king.jpg" width="1080" height="1350" alt="" aria-hidden="true" decoding="async">
         <p class="hq-q">Who are you when no one's watching?</p>
         <a class="hq-btn" href="./#quiz" data-umami-event="hero-quiz"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1.2a2.6 2.6 0 0 1 1.6 4.65c1.1.5 1.9 1.4 1.9 2.4H4.5c0-1 .8-1.9 1.9-2.4A2.6 2.6 0 0 1 8 1.2ZM5.6 8.3h4.8l1 5.4H4.6l1-5.4ZM3 14.6h10l.9 2.2H2.1l.9-2.2Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Find your type</span></a>
         <p class="hq-meta"><b>Free</b> · 2 minutes</p>
@@ -789,10 +851,10 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
       <h2>Read them. Stay calm. <span class="r">Back it up.</span></h2>
     </div>
     <ul class="parts">
-      <li><span class="n">00</span><div><div class="k">Rules</div><h3>The Code</h3><p>Five rules for the days motivation is gone.</p></div></li>
-      <li><span class="n">01</span><div><div class="k">Mind</div><h3>The Mind Game</h3><p>Read people, spot the moves and know what to say.</p></div></li>
-      <li><span class="n">02</span><div><div class="k">Pressure</div><h3>The Fighter's Mind</h3><p>Fear, ego and composure, from the ring.</p></div></li>
-      <li><span class="n">03</span><div><div class="k">Body</div><h3>The Calisthenics Blueprint</h3><p>36 bodyweight workouts. A 12-week plan, no gym.</p></div></li>
+      <li><span class="n">00</span><div><h3>The Code</h3><p>Five rules for the days motivation is gone.</p></div></li>
+      <li><span class="n">01</span><div><h3>The Mind Game</h3><p>Spot the moves. Know what to say.</p></div></li>
+      <li><span class="n">02</span><div><h3>The Fighter's Mind</h3><p>Fear, ego and composure, from the ring.</p></div></li>
+      <li><span class="n">03</span><div><h3>The Calisthenics Blueprint</h3><p>36 workouts. 12 weeks. No gym.</p></div></li>
     </ul>
     <div class="slim">
       <div><b>58</b><span>pages</span></div>
@@ -809,7 +871,6 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
     <div class="head">
       <div class="eyebrow"><b>Look inside</b></div>
       <h2>You write in it.</h2>
-      <p class="lead">Tick the boxes and fill in the lines, right in the PDF.</p>
     </div>
     <div class="strip" id="strip">
       <figure class="pg"><img src="cover.jpg" alt="The How to Become Unreadable book cover" loading="lazy" width="643" height="1040"><figcaption>The cover</figcaption></figure>
@@ -865,10 +926,10 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
       <div class="tp"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
         <div><div class="wordmark nm" aria-hidden="true"><small>HOW TO BECOME</small><span>UN<span class="o">READ</span>ABLE</span></div><div class="sb">58-page interactive PDF</div></div></div>
       <ul class="tk-parts">
-          <li><b>The Code</b><span>Five rules for the days motivation is gone.</span></li>
-          <li><b>The Mind Game</b><span>Read people, spot the moves and know what to say.</span></li>
-          <li><b>The Fighter's Mind</b><span>Fear, ego and composure, from the ring.</span></li>
-          <li><b>The Calisthenics Blueprint</b><span>36 bodyweight workouts. A 12-week plan, no gym.</span></li>
+          <li><i aria-hidden="true">00</i><b>The Code</b></li>
+          <li><i aria-hidden="true">01</i><b>The Mind Game</b></li>
+          <li><i aria-hidden="true">02</i><b>The Fighter's Mind</b></li>
+          <li><i aria-hidden="true">03</i><b>The Calisthenics Blueprint</b></li>
       </ul>
       <div class="perf" aria-hidden="true"></div>
       <div class="bt">
@@ -888,10 +949,10 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
       <h2>Before you buy.</h2>
     </div>
     <div class="faq">
-      <details><summary>Is it a mindset book or a fitness book?<span class="pm"></span></summary><p>Both. Your head and your body, trained together. Self-improvement, not therapy.</p></details>
-      <details><summary>How do I get it?<span class="pm"></span></summary><p>A download link lands in your email right after you pay. To fill it in, use Files or Books on iPhone, or Adobe Acrobat Reader (free).</p></details>
+      <details><summary>Is it a mindset book or a fitness book?<span class="pm"></span></summary><p>Both. Head and body, trained together.</p></details>
+      <details><summary>How do I get it?<span class="pm"></span></summary><p>By email, right after you pay. Fill it in with Files on iPhone or Adobe Acrobat Reader (free).</p></details>
       <details><summary>Is the dark psychology about manipulating people?<span class="pm"></span></summary><p>No. It shows you the moves used on you, so you can answer calmly. Defence only.</p></details>
-      <details><summary>Do I need a gym or experience?<span class="pm"></span></summary><p>No. A pull-up bar, something to dip on and a floor. Every exercise has an easier version, even at zero pull-ups.</p></details>
+      <details><summary>Do I need a gym or experience?<span class="pm"></span></summary><p>No. A pull-up bar, something to dip on and a floor. Every exercise has an easier version.</p></details>
     </div>
   </div>
 </section>
