@@ -1,4 +1,12 @@
 window.I18N_PACK={lang:"de",t:{
+419:"Fünf Regeln für die Tage ohne Motivation.",
+420:"Menschen lesen, die Tricks erkennen und wissen, was du sagst.",
+421:"Angst, Ego und Fassung, aus dem Ring.",
+422:"36 Workouts mit dem eigenen Körpergewicht. Ein 12-Wochen-Plan, kein Gym.",
+423:"Bezahlt über Payhip. Das PDF kommt per E-Mail. 14 Tage Rückerstattung.",
+424:"Die Seiten 7 und 20 handeln von deinem Typ.",
+425:"In deinen eigenen Worten",
+426:"Dein zweites Muster:",
 418:"Finde deinen Typ",
 417:"Wer bist du, wenn keiner hinsieht?",
 2:"Über",3:"Beweis",4:"Kontakt",5:"Willkommen",

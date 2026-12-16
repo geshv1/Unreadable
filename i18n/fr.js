@@ -1,4 +1,12 @@
 window.I18N_PACK={lang:"fr",t:{
+419:"Cinq règles pour les jours sans motivation.",
+420:"Lire les gens, repérer les manœuvres et savoir quoi dire.",
+421:"Peur, ego et sang-froid, venus du ring.",
+422:"36 séances au poids du corps. Un plan de 12 semaines, sans salle.",
+423:"Paiement sur Payhip. Le PDF arrive par e-mail. Remboursement sous 14 jours.",
+424:"Les pages 7 et 20 parlent de ton type.",
+425:"Avec tes propres mots",
+426:"Ton deuxième schéma :",
 418:"Découvre ton type",
 417:"Qui es-tu quand personne ne regarde ?",
 2:"À propos",3:"Preuves",4:"Contact",5:"Bienvenue",

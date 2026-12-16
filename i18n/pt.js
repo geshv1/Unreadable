@@ -1,4 +1,12 @@
 window.I18N_PACK={lang:"pt",t:{
+419:"Cinco regras para os dias sem motivação.",
+420:"Lê as pessoas, repara nas jogadas e sabe o que dizer.",
+421:"Medo, ego e compostura, vindos do ringue.",
+422:"36 treinos com o peso do corpo. Um plano de 12 semanas, sem ginásio.",
+423:"Pagamento no Payhip. O PDF chega por email. Reembolso em 14 dias.",
+424:"As páginas 7 e 20 são sobre o teu tipo.",
+425:"Nas tuas palavras",
+426:"O teu segundo padrão:",
 418:"Descobre o teu tipo",
 417:"Quem és quando ninguém está a ver?",
 2:"Sobre",3:"Provas",4:"Contato",5:"Bem-vindo",

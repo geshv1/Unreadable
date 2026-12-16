@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js?v=3"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=22"></script>
+<script src="i18n.js?v=23"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -317,7 +317,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 #bv .yt .morecue{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;margin:34px 0 0;padding:6px 0;background:none;border:0;font:inherit;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bv .yt .morecue em{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(20px,5.2vw,24px);letter-spacing:0;text-transform:none;color:var(--ink)}
 #bv .yt .morecue i{color:var(--red-soft);font-style:normal;font-size:20px;letter-spacing:0;animation:cue 1.6s ease-in-out infinite}
-#bv .yt #youMore{scroll-margin-top:150px}
+#bv .yt #youMore{scroll-margin-top:104px}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media (prefers-reduced-motion:reduce){#bv .yt .morecue i{animation:none}}
 #bv .yt .buybox h3{font-size:clamp(32px,8.2vw,48px);line-height:1.05;margin:10px 0 22px}
@@ -605,6 +605,48 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
 #bv .ticket .bt > .btn{margin-top:26px}
 #home h1,#home h2,#home h3,#home .quote,#home .card .tl,.page .pull,.page .sign,#results .say,.clips figcaption,.pw-sub,#bv .yt .tag,#bv .yt .read li.up span,#bv .yt .rating .q,#bv .yt .gap,#bv .yt .morecue em,#bv .yt .buybox .dare,#bv .story .pull,#bv .sign,#bv .hq .hq-q{font-family:"Newsreader",Georgia,serif!important}
 #bv .yt .morecue i{font-family:var(--body)}
+
+/* ===== one book box (Home + every result), result words, proof page ===== */
+#bv .offer .wrap{display:block;max-width:560px}
+#bv .ticket .tk-h{font-family:var(--serif);font-style:normal;font-weight:400;font-size:clamp(28px,7vw,36px);line-height:1.1;margin:0 0 22px;padding:26px 26px 0;color:var(--ink)}
+#bv .ticket .tp{padding-top:0}
+#bv .ticket .tk-type{margin:0;padding:14px 26px 0;font-family:"Newsreader",Georgia,serif;font-size:17px;color:var(--silver)}
+#bv .ticket .tk-parts{list-style:none;margin:18px 26px 6px;padding:0;border-top:1px solid #222327}
+#bv .ticket .tk-parts li{display:grid;grid-template-columns:1fr;gap:2px;padding:12px 0;border-bottom:1px solid #222327}
+#bv .ticket .tk-parts b{font-family:var(--serif);font-weight:400;font-size:18px;color:var(--ink)}
+#bv .ticket .tk-parts span{font-size:14.5px;line-height:1.45;color:var(--soft)}
+#bv .ticket .bt .fine{font-size:12.5px;color:var(--muted);margin-top:14px}
+#bv .yt .ticket{margin-top:30px;text-align:left}
+#bv .yt .buybox{display:none}
+#offer .ticket .tk-type{display:none}
+#bv .yt .why{margin:30px 0 6px;padding:20px 0 4px;border-top:1px solid #222327}
+#bv .yt .why-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px;font-size:14px;color:var(--muted)}
+#bv .yt .why-n{font-family:var(--serif);font-size:15px;color:var(--silver)}
+#bv .yt .why-n b{font-weight:400;font-size:22px;color:var(--silver-hi)}
+#bv .yt .why-l{list-style:none;margin:0;padding:0}
+#bv .yt .why-l li{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;color:var(--ink);padding:6px 0 6px 16px;border-left:1px solid var(--silver-lo);margin:0 0 10px}
+#bv .yt .why-2{margin:12px 0 0;font-size:14px;color:var(--muted)}
+#bv .yt .why-2 b{font-weight:500;color:var(--silver)}
+#bv .yt .morecue,#bv .yt .morecue span{color:var(--silver)!important}
+#bv .yt .morecue i{color:var(--silver)!important}
+.clips figcaption.now{color:var(--silver-hi)}
+#results .nums b{color:var(--silver-hi)}
+#results .nums{border-color:#222327}
+.dms .dm{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+.dms .dm .av{display:none!important}
+.dms .dm .b{background:none!important;border:0!important;border-left:1px solid var(--silver-lo)!important;border-radius:0!important;padding:4px 0 4px 16px!important;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;color:var(--ink)}
+.dms .src{margin-left:17px!important}
+#results .eyebrow{display:flex!important;justify-content:flex-start;gap:8px;margin-bottom:6px;color:var(--muted)}
+#results .eyebrow::after,#results .eyebrow::before{display:none}
+#results .eyebrow b{color:var(--silver);font-weight:500}
+#results .nums{border:0;border-radius:0;border-top:1px solid #222327;border-bottom:1px solid #222327}
+#results .nums div{border-right:0}
+.pull,#bv .story .pull,.page .pull{border-left-color:var(--silver-lo)!important}
+#bv .price strong.wk.pwt{font-size:clamp(30px,8vw,38px)!important}
+@media (max-width:700px){
+  .top .wrap{padding:8px 18px 4px!important;row-gap:4px!important}
+  .nav{padding:4px 6px 6px!important}
+}
 </style>
 </head>
 <body>
@@ -671,9 +713,14 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
      The text for each type is in the script at the bottom (RESULTS). -->
 <section class="yt" id="you" hidden>
   <div class="wrap">
-    <div class="eyebrow"><b>Your result</b> · 10 answers</div>
+    <div class="eyebrow"><b>Your result</b></div>
     <h2 class="cap" id="youCap" tabindex="-1"><span class="pre" id="youPre">You're a</span><span class="name r" id="youName"></span></h2>
     <p class="tag" id="youTag"></p>
+    <div class="why" id="youWhy" hidden>
+      <p class="why-h"><span>In your own words</span><span class="why-n" aria-hidden="true"><b id="youCount"></b>/10</span></p>
+      <ul class="why-l" id="youWords"></ul>
+      <p class="why-2" id="youSecond" hidden><span>Your second pattern:</span> <b id="youSecondName"></b></p>
+    </div>
     <ul class="read" aria-label="Your analysis">
       <li><b>Strength</b><span id="youStr"></span></li>
       <li><b>Weakness</b><span id="youWeak"></span></li>
@@ -683,16 +730,23 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
     </ul>
     <button class="morecue" id="youMoreCue" type="button"><span>There's more</span><em><span>How to use it right</span> <i aria-hidden="true">↓</i></em></button>
     <!-- Right under the result: what else is in the book, then the checkout. No second page. -->
-    <div class="buybox" id="youMore">
-      <h3 id="youFixHead"></h3>
-      <ul class="checks">
-        <li><span><b>The Code</b> · five rules for the days motivation is gone</span></li>
-        <li><span><b>Mind</b> · read people, say no, stay out of their game</span></li>
-        <li><span><b>Pressure</b> · ego, fear and a fighter's composure</span></li>
-        <li><span><b>Body</b> · 36 workouts, no gym</span></li>
+    <div class="ticket tk-res" id="youMore">
+      <h3 class="tk-h">Get instant access</h3>
+      <div class="tp"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
+        <div><div class="wordmark nm" aria-hidden="true"><small>HOW TO BECOME</small><span>UN<span class="o">READ</span>ABLE</span></div><div class="sb">58-page interactive PDF</div></div></div>
+        <p class="tk-type">Pages 7 and 20 are about your type.</p>
+      <ul class="tk-parts">
+          <li><b>The Code</b><span>Five rules for the days motivation is gone.</span></li>
+          <li><b>The Mind Game</b><span>Read people, spot the moves and know what to say.</span></li>
+          <li><b>The Fighter's Mind</b><span>Fear, ego and composure, from the ring.</span></li>
+          <li><b>The Calisthenics Blueprint</b><span>36 bodyweight workouts. A 12-week plan, no gym.</span></li>
       </ul>
-      <div class="cover"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async"></div>
-      <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Go deeper <span aria-hidden="true">→</span></a>
+      <div class="perf" aria-hidden="true"></div>
+      <div class="bt">
+        <div class="price"><div><strong class="wk pwt">Pay what you want</strong><span class="pw-sub sug">Suggested: €4.99</span></div><div class="seal" aria-label="14-day refund"><b>14</b>day<br>refund</div></div>
+        <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Go deeper</a>
+        <p class="fine">Paid on Payhip. The PDF comes by email. 14-day refund.</p>
+      </div>
     </div>
 
     <button class="share" id="youShare" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share my result</span></button>
@@ -735,61 +789,16 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
       <h2>Read them. Stay calm. <span class="r">Back it up.</span></h2>
     </div>
     <ul class="parts">
-      <li><span class="n">00</span><div><div class="k">Rules</div><h3>The Code</h3><p>Five rules I live by, and the stories behind them.</p></div></li>
-      <li><span class="n">01</span><div><div class="k">Mind</div><h3>The Mind Game</h3><p>How people steer you, and what to say back.</p></div></li>
-      <li><span class="n">02</span><div><div class="k">Pressure</div><h3>The Fighter's Mind</h3><p>What the ring taught me about fear and ego.</p></div></li>
-      <li><span class="n">03</span><div><div class="k">Body</div><h3>The Blueprint</h3><p>36 workouts, no gym. Test yourself in week one and week twelve.</p></div></li>
+      <li><span class="n">00</span><div><div class="k">Rules</div><h3>The Code</h3><p>Five rules for the days motivation is gone.</p></div></li>
+      <li><span class="n">01</span><div><div class="k">Mind</div><h3>The Mind Game</h3><p>Read people, spot the moves and know what to say.</p></div></li>
+      <li><span class="n">02</span><div><div class="k">Pressure</div><h3>The Fighter's Mind</h3><p>Fear, ego and composure, from the ring.</p></div></li>
+      <li><span class="n">03</span><div><div class="k">Body</div><h3>The Calisthenics Blueprint</h3><p>36 bodyweight workouts. A 12-week plan, no gym.</p></div></li>
     </ul>
     <div class="slim">
       <div><b>58</b><span>pages</span></div>
       <div><b>11</b><span>moves</span></div>
       <div><b>36</b><span>workouts</span></div>
       <div><b>12</b><span>weeks</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 3 · THE OFFER (early, right after the four parts) -->
-<section class="offer" id="offer">
-  <div class="wrap">
-    <div>
-      <div class="eyebrow"><b>Your copy</b></div>
-      <h2>One book. Twelve weeks.</h2>
-      <p class="guarantee"><b>14-day refund.</b> Not for you? Message me and I'll refund you.</p>
-    </div>
-    <div class="ticket">
-      <div class="tp"><img src="cover.jpg" alt="" width="643" height="1040">
-        <div><div class="wordmark nm" aria-label="How to Become Unreadable"><small aria-hidden="true">HOW TO BECOME</small><span aria-hidden="true">UN<span class="o">READ</span>ABLE</span></div><div class="sb">58-page interactive PDF</div></div></div>
-      <div class="perf" aria-hidden="true"></div>
-      <div class="bt">
-        <div class="price"><div><strong class="wk pwt">Pay what you want</strong><span class="pw-sub sug">Suggested: €4.99</span></div><div class="seal" aria-label="14-day refund"><b>14</b>day<br>refund</div></div>
-        <a class="btn buy" href="#offer" data-umami-event="buy-click" data-umami-event-spot="offer">Get instant access <span aria-hidden="true">→</span></a>
-        <p class="fine">Your PDF arrives by email a minute after you pay.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · PROOF -->
-<section class="proof center" id="body">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow"><b>Proof</b> · 2022 to now</div>
-      <h2>One messy pull&#8209;up. Now clean <span class="r">sets.</span></h2>
-      <p class="lead">Same plan as the book. Drag to compare.</p>
-    </div>
-    <div class="compare" id="compare">
-      <img class="before" src="before-poster.jpg" width="480" height="600" alt="2022: struggling through one pull-up on a bar between two trees">
-      <img class="after" src="now-poster.jpg" width="480" height="600" alt="Now: clean, strict pull-ups from a full hang">
-      <span class="lab a">2022</span><span class="lab n">Now</span>
-      <span class="split"></span>
-      <span class="handle" aria-hidden="true"><svg width="20" height="12" viewBox="0 0 20 12"><path d="M6 1 1 6l5 5M14 1l5 5-5 5" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <div class="cap"><span>One messy rep</span><span>Strict, from a full hang</span></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare 2022 and now">
-    </div>
-    <div class="watch">
-      <button type="button" data-src="before.mp4" data-poster="before-poster.jpg" data-label="2022: one messy rep" data-umami-event="video-play" data-umami-event-clip="2022"><span aria-hidden="true">▶</span> Watch 2022</button>
-      <button type="button" data-src="now.mp4" data-poster="now-poster.jpg" data-label="Now: strict, from a full hang" data-umami-event="video-play" data-umami-event-clip="now"><span aria-hidden="true">▶</span> Watch now</button>
     </div>
   </div>
 </section>
@@ -821,6 +830,53 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
     <p>This book is what I learned there.</p>
     <p class="pull">Discipline isn't for the good days. The good days don't need it.</p>
     <div class="sign">Georgi<small>@geshv1</small></div>
+  </div>
+</section>
+
+<!-- 4 · PROOF -->
+<section class="proof center" id="body">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow"><b>Proof</b> · 2022 to now</div>
+      <h2>One messy pull&#8209;up. Now clean <span class="r">sets.</span></h2>
+      <p class="lead">Same plan as the book. Drag to compare.</p>
+    </div>
+    <div class="compare" id="compare">
+      <img class="before" src="before-poster.jpg" width="480" height="600" alt="2022: struggling through one pull-up on a bar between two trees">
+      <img class="after" src="now-poster.jpg" width="480" height="600" alt="Now: clean, strict pull-ups from a full hang">
+      <span class="lab a">2022</span><span class="lab n">Now</span>
+      <span class="split"></span>
+      <span class="handle" aria-hidden="true"><svg width="20" height="12" viewBox="0 0 20 12"><path d="M6 1 1 6l5 5M14 1l5 5-5 5" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="cap"><span>One messy rep</span><span>Strict, from a full hang</span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare 2022 and now">
+    </div>
+    <div class="watch">
+      <button type="button" data-src="before.mp4" data-poster="before-poster.jpg" data-label="2022: one messy rep" data-umami-event="video-play" data-umami-event-clip="2022"><span aria-hidden="true">▶</span> Watch 2022</button>
+      <button type="button" data-src="now.mp4" data-poster="now-poster.jpg" data-label="Now: strict, from a full hang" data-umami-event="video-play" data-umami-event-clip="now"><span aria-hidden="true">▶</span> Watch now</button>
+    </div>
+  </div>
+</section>
+
+<!-- THE OFFER: one book box, after the proof -->
+<section class="offer" id="offer">
+  <div class="wrap">
+    <div class="ticket">
+      <h3 class="tk-h">Get instant access</h3>
+      <div class="tp"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
+        <div><div class="wordmark nm" aria-hidden="true"><small>HOW TO BECOME</small><span>UN<span class="o">READ</span>ABLE</span></div><div class="sb">58-page interactive PDF</div></div></div>
+      <ul class="tk-parts">
+          <li><b>The Code</b><span>Five rules for the days motivation is gone.</span></li>
+          <li><b>The Mind Game</b><span>Read people, spot the moves and know what to say.</span></li>
+          <li><b>The Fighter's Mind</b><span>Fear, ego and composure, from the ring.</span></li>
+          <li><b>The Calisthenics Blueprint</b><span>36 bodyweight workouts. A 12-week plan, no gym.</span></li>
+      </ul>
+      <div class="perf" aria-hidden="true"></div>
+      <div class="bt">
+        <div class="price"><div><strong class="wk pwt">Pay what you want</strong><span class="pw-sub sug">Suggested: €4.99</span></div><div class="seal" aria-label="14-day refund"><b>14</b>day<br>refund</div></div>
+        <a class="btn buy" href="#offer" data-umami-event="buy-click" data-umami-event-spot="offer">Go deeper</a>
+        <p class="fine">Paid on Payhip. The PDF comes by email. 14-day refund.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -873,7 +929,7 @@ html:not([lang=en]) .btn,html:not([lang=en]) .top .nav{letter-spacing:.01em!impo
     <div class="sub">The pull-up</div>
     <div class="clips">
       <figure><img src="before-poster.jpg" width="480" height="600" alt="2022: one messy pull-up on a bar between two trees" loading="lazy"><figcaption>2022</figcaption></figure>
-      <figure><img src="now-poster.jpg" width="480" height="600" alt="Now: strict pull-ups from a full hang" loading="lazy"><figcaption class="r">Now</figcaption></figure>
+      <figure><img src="now-poster.jpg" width="480" height="600" alt="Now: strict pull-ups from a full hang" loading="lazy"><figcaption class="now">Now</figcaption></figure>
     </div>
     <div class="watch">
       <button type="button" data-src="before.mp4" data-poster="before-poster.jpg" data-label="2022: one messy rep" data-umami-event="video-play" data-umami-event-clip="2022-proof"><span aria-hidden="true">▶</span> Watch 2022</button>
@@ -986,6 +1042,7 @@ function score(picks){
   }
   return { counts, winner };
 }
+window.QUIZ = { QUESTIONS, ORDER, TIE_ORDER, score };   // read by the result page ("In your own words")
 
 /* ===== App ===== */
 const $ = id => document.getElementById(id);
@@ -1055,6 +1112,7 @@ function finish(){
   done = true;
   const { winner } = score(picks);
   store("gType", winner);
+  store("gPicks", JSON.stringify(picks));
   lastType = winner;
   track("quiz-finish", { type: TYPES[winner].name });
   gcCount("quiz-finish", "Quiz finished");
@@ -1361,7 +1419,7 @@ function go(url, push){
 }
 window.siteGo = go;
 // "There's more ↓" under the result: scroll down to the book box
-$("youMoreCue").addEventListener("click", () => $("youMore").scrollIntoView({ behavior: "smooth", block: "start" }));
+$("youMoreCue").addEventListener("click", () => $("youMore").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
 
 // Catch clicks on links to this page before router.js does
 document.addEventListener("click", e => {
@@ -1384,6 +1442,27 @@ window.addEventListener("popstate", () => go(new URL(location.href), false));
 /* Quiz result at the top of the book view.
    Straight from the quiz (?type=..): his type, his fix and the way to his own page.
    Came back later with a type saved from an earlier quiz: a slim "You're a ..." banner instead. */
+// "In your own words": the visitor's own answers for this type, read from this phone only
+const TYPE_THE = { ng: "The Nice Guy", ot: "The Overthinker", hh: "The Hothead", dr: "The Dreamer" };
+function showWords(t){
+  const box = $("youWhy"); const Z = window.QUIZ; if (!box || !Z) return;
+  box.hidden = true;
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem("gPicks") || "null"); } catch (e) { p = null; }
+  if (!Array.isArray(p) || p.length !== Z.QUESTIONS.length) return;
+  const { counts, winner } = Z.score(p);
+  if (winner !== t) return;
+  const idx = Z.TIE_ORDER.filter(i => p[i] === t).slice(0, 3).sort((x, y) => x - y);
+  const ul = $("youWords"); ul.textContent = "";
+  idx.forEach(i => { const li = document.createElement("li"); li.textContent = Z.QUESTIONS[i].a[Z.ORDER.indexOf(t)]; ul.append(li); });
+  $("youCount").textContent = counts[t];
+  const second = Z.ORDER.filter(k => k !== t).sort((x, y) => counts[y] - counts[x])[0];
+  const s2 = counts[second] >= 3;
+  $("youSecond").hidden = !s2;
+  if (s2) $("youSecondName").textContent = TYPE_THE[second];
+  box.hidden = false;
+}
+
 function showResult(q, plain){
   let t = q.get("type"), fresh = !!RESULTS[t];
   if (plain) { $("you").hidden = true; $("qbar").hidden = true; return; }
@@ -1411,7 +1490,7 @@ function showResult(q, plain){
   $("youUsed").textContent = R.used;
   $("youCost").textContent = R.cost;
   $("youPot").textContent = R.potential;
-  $("youFixHead").textContent = R.fixHead;
+  showWords(t);
   $("youBuy").setAttribute("data-umami-event-type", R.name);
   if ($("rateBox")) { $("rateBox").hidden = true; $("rateOpen").setAttribute("aria-expanded", "false"); }
   $("you").hidden = false;

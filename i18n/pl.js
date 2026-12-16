@@ -1,4 +1,12 @@
 window.I18N_PACK={lang:"pl",t:{
+419:"Pięć zasad na dni bez motywacji.",
+420:"Czytaj ludzi, zauważaj ruchy i wiedz, co powiedzieć.",
+421:"Strach, ego i opanowanie, prosto z ringu.",
+422:"36 treningów z masą własnego ciała. Plan na 12 tygodni, bez siłowni.",
+423:"Płatność przez Payhip. PDF przychodzi mailem. 14 dni na zwrot.",
+424:"Strony 7 i 20 są o twoim typie.",
+425:"Twoimi słowami",
+426:"Twój drugi wzorzec:",
 418:"Poznaj swój typ",
 417:"Kim jesteś, gdy nikt nie patrzy?",
 2:"O mnie",3:"Dowody",4:"Kontakt",5:"Witaj",

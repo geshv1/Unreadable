@@ -1,4 +1,12 @@
 window.I18N_PACK={lang:"tr",t:{
+419:"Motivasyonun olmadığı günler için beş kural.",
+420:"İnsanları oku, hamleleri fark et ve ne diyeceğini bil.",
+421:"Korku, ego ve soğukkanlılık, ringden.",
+422:"Vücut ağırlığıyla 36 antrenman. 12 haftalık plan, spor salonu yok.",
+423:"Ödeme Payhip'te. PDF e-postayla gelir. 14 gün iade.",
+424:"7. ve 20. sayfalar senin tipin hakkında.",
+425:"Kendi sözlerinle",
+426:"İkinci örüntün:",
 418:"Tipini keşfet",
 417:"Kimse bakmazken sen kimsin?",
 2:"Hakkında",3:"Kanıt",4:"İletişim",5:"Hoş geldin",

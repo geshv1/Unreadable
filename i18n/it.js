@@ -1,4 +1,12 @@
 window.I18N_PACK={lang:"it",t:{
+419:"Cinque regole per i giorni senza motivazione.",
+420:"Leggi le persone, riconosci le mosse e sappi cosa dire.",
+421:"Paura, ego e compostezza, dal ring.",
+422:"36 allenamenti a corpo libero. Un piano di 12 settimane, senza palestra.",
+423:"Pagamento su Payhip. Il PDF arriva via email. Rimborso entro 14 giorni.",
+424:"Le pagine 7 e 20 parlano del tuo tipo.",
+425:"Con le tue parole",
+426:"Il tuo secondo schema:",
 418:"Scopri il tuo tipo",
 417:"Chi sei quando nessuno guarda?",
 2:"Chi sono",3:"Prove",4:"Contatti",5:"Benvenuto",
