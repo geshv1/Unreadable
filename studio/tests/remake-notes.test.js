@@ -30,7 +30,7 @@ const server = http.createServer((req, res) => {
       // the grid: known (the render starts 50 ms in), or heard when the drums are on
       const beatSec = 60 / P.bpm, g = withDrums ? Remake.grid(mono, sr, P.bpm) : { beats: Array.from({ length: Math.ceil(mono.length / sr / beatSec) + 1 }, (_, i) => .05 + i * beatSec), down: 0, bpm: P.bpm };
       const heard = await Remake.hear(mono, sr);
-      const N = Remake.notes(heard, g, Remake.lowOnsets(mono, sr));
+      const N = Remake.notes(heard, g, Remake.lowOnsets(mono, sr), withDrums ? Remake.drums(mono, sr, g) : null);
       const off = withDrums ? (() => { // bar 0 may be a whole number of beats off: use the shift that lines the bass up best
         let best = 0, bs = -1; for (const o of [0, 4, 8, 12, -4, -8, -12]) { let c = 0; N.bass.forEach(q => { if (P.events.some(e => e.i === 'bass' && e.n === q.n && Math.abs(e.s - q.s - o) <= 1)) c++; }); if (c > bs) { bs = c; best = o; } } return best; })() : 0;
       // line scores: a heard note counts when its pitch is right and it starts within one step
