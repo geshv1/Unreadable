@@ -59,9 +59,9 @@
 - [x] Implemented, committed.
 ### Task 6: Building the remake
 **Files:** Modify `studio/remake.js`; Test `studio/tests/remake-build.test.js`
-**Produces:** `Remake.build({grid, bpm, key, drums, notes, sections, dur}) -> pattern` (engine format: events for every bar, `len = bars*16`, `sections` from loudness changes, `bpm`, `swing`, `form:"remake"`); `Remake.hits(mono, sr, grid, drums) -> {kick?, snare?, hat?: AudioBuffer}` (cleanest hit: strongest band ratio, 400 ms max, fade out).
-- [ ] Tests: build of an engine song re-rendered with the same kit correlates with the original (envelope correlation > .7); len and sections valid; empty drums still builds; hits start within 5 ms of the transient.
-- [ ] Fail → implement → pass → commit.
+**Produces:** `Remake.build({grid, bpm, key, drums, notes, sections, style?}) -> pattern` (engine format: events for every bar, `len = bars*16`, `bpm`, `swing`, `t0` (song time of bar 0), `fx` from the guessed style, `form:"remake"` so the 808 sample plays the bass); `Remake.sections(mono, sr, grid, bars) -> [{name,start,bars}]` (4-bar blocks: quiet blocks are Intro/Break/Outro by position, full blocks split into Hook/Verse at the biggest gap in mid-band level); `Remake.hits(mono, sr, grid, drums) -> {kick?, snare?, hat?: AudioBuffer, at:{kind: songSec}}` (cleanest hit of the pattern's usual step, cut at the biggest 1 ms jump near its swing-aware time; kick .4 s, snare .3 s, hat .12 s, 30% fade out). `Remake.notes` also takes the drums (bass follows the kick). `Remake.drums` swing is measured from odd 16ths only.
+- [x] Tests: build of an engine song re-rendered with the same kit correlates with the original (envelope correlation > .7); len and sections valid; empty drums still builds; song parts 13 of 13; hits start within 5 ms of the attack (truth includes humanize, swing and the decoded file's ~6 ms lead-in).
+- [x] Fail → implement → pass → commit.
 
 ### Task 7: Remake screen + remake by name
 **Files:** Modify `studio/index.html`, `studio/app.js`, `studio/style.css`, `studio/ai.js`, `studio/sw.js`; Create `studio/remake-ui.js`; Test `studio/tests/remake-ui.test.js`, extend `studio/tests/scanai.test.js` style for `AI.remakeRecipe`

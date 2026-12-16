@@ -4,7 +4,10 @@
    Remake.grid(mono, sr, bpm)   -> {beats:[sec], down, bpm}   beat times over the whole song; beats[down] is a "1".
                                    bpm is a first guess (e.g. from Analyze); half, double, 2/3 and 3/2 misreadings are fixed here
    Remake.hear(mono, sr, onProgress, signal) -> Promise<[{s, d, n, a, bend}]>   notes heard (seconds, MIDI)
-   Remake.notes(heard, grid)    -> {bass:[{s, d, n, g?}], chords:[{s, d, ns}], lead:[{s, d, n}]}   in steps from bar 0
+   Remake.notes(heard, grid, lowOnsets?, drums?) -> {bass:[{s, d, n, g?}], chords:[{s, d, ns}], lead:[{s, d, n}]}   in steps from bar 0
+   Remake.sections(mono, sr, grid, bars) -> [{name, start, bars}]   loud/quiet parts
+   Remake.build({grid, bpm, key, drums, notes, sections, style}) -> engine pattern, form "remake"
+   Remake.hits(mono, sr, grid, drums) -> {kick?, snare?, hat?: AudioBuffer, at}   clean hits cut from the song
    Remake.drums(mono, sr, grid) -> {bars:[{kick:[16], snare:[16], hat:[16], roll:[{s, i, v}]}], swing, t0, bpm}
                                    values are velocities 0..1 (0 = no hit); roll = hits between the 16th steps (s in steps,
                                    i = "kick" | "snare" | "hat"); swing = how late the odd 16ths come, in steps;
@@ -292,7 +295,11 @@
     sL = Math.max(sL, ref * KT.floorLow); sH = Math.max(sH, ref * KT.floorHigh);
     // swing: how far the odd 16ths sit after their place, compared with the even ones
     var odd = [], even = [];
-    hits.forEach(function (h) { h.s = stepOf(h.f); var w = Math.round(h.s), d = h.s - w; if (Math.abs(d) < .1) even.push(d); var o = h.s - (Math.floor(h.s) % 2 ? Math.floor(h.s) : Math.floor(h.s) - 1); if (o >= 1 - .05 && o < 1.4 && Math.floor(h.s) % 2) odd.push(o - 1); });
+    hits.forEach(function (h) {
+      h.s = stepOf(h.f);
+      var w = Math.round(h.s); if (((w % 2) + 2) % 2 === 0 && Math.abs(h.s - w) < .1) even.push(h.s - w);
+      var k = Math.round(h.s - .15); if (((k % 2) + 2) % 2 === 1 && h.s - k > -.1 && h.s - k < .45) odd.push(h.s - k);
+    });
     if (odd.length >= 8) sw = clamp(pct(odd, .5) - (even.length ? pct(even, .5) : 0), 0, .35);
     if (sw < .04) sw = 0;
     // how much a plain kick rings in the mids in this song: a snare on a kick must ring clearly more
@@ -392,7 +399,7 @@
       });
     });
   }
-  var NT = { onset: .5, frame: .3, minLen: 5, lowCut: 300, bassTop: 52, fragment: 1.2, glideGap: 2, glideFrom: .35, glideTo: .9, together: .6, leadGap: 5, leadAlone: 5, leadOver: 3, regQ: .35, ghostLen: 2.5, chordShare: .2, chordMin: .5, lowBack: 1.2 };
+  var NT = { onset: .5, frame: .3, minLen: 5, lowCut: 300, bassTop: 52, bassLow: 24, fragment: 1.2, glideGap: 2, glideFrom: .35, glideTo: .9, together: .6, leadGap: 5, leadAlone: 5, leadOver: 3, regQ: .35, ghostLen: 2.5, chordShare: .2, chordMin: .5, lowBack: 1.2, lowRel: .05, withKick: .6, kickNext: 6 };
 
   // time (sec) -> step, counted from bar 0 of a grid (same bars as drums())
   function stepper(g) {
@@ -408,8 +415,9 @@
   // Remake.notes(heard, grid) -> {bass:[{s, d, n, g?}], chords:[{s, d, ns:[midi]}], lead:[{s, d, n}]}  (s, d in steps from bar 0)
   // bass = the lowest line (below E3); lead = the top line that moves on its own; chords = what sounds in between,
   // summed per half bar into its main notes
-  // low (optional): Remake.lowOnsets(...) times, to put each bass note where it really starts
-  function notes(heard, g, low) {
+  // low (optional): Remake.lowOnsets(...) times, to put each bass note where it really starts;
+  // drums (optional): Remake.drums(...), for an 808 that plays with the kick
+  function notes(heard, g, low, drums) {
     var st = stepper(g), out = { bass: [], chords: [], lead: [] };
     var lowS = (low || []).map(st);
     var N = heard.map(function (q) {
@@ -417,7 +425,7 @@
       return { s: s0, e: Math.max(s1, s0 + .5), n: q.n, a: q.a, bend: q.bend || [] };
     }).filter(function (q) { return q.e > -.5; });
     // bass: below E3, one note at a time (the lowest wins when two start together)
-    var B = N.filter(function (q) { return q.n < NT.bassTop; }).sort(function (p, q) { return p.s - q.s || p.n - q.n; }), lastB = null;
+    var B = N.filter(function (q) { return q.n < NT.bassTop && q.n >= NT.bassLow; }).sort(function (p, q) { return p.s - q.s || p.n - q.n; }), lastB = null;
     B.forEach(function (q) {
       // an 808 slide: the new pitch only "arrives" part way into the step where the slide starts
       var fr = q.s - Math.floor(q.s), slide = lastB && lastB.n !== q.n && fr >= NT.glideFrom && fr <= NT.glideTo && q.s - lastB.e < NT.glideGap;
@@ -440,6 +448,26 @@
       out.bass.push(ev);
       lastB = ev; Object.defineProperty(ev, "e", { value: q.e, writable: true, enumerable: false }); Object.defineProperty(ev, "r", { value: q.s });
     });
+    // an 808 that plays with the kick (most of the heard bass notes sit on kicks): a kick with no bass note gets one,
+    // with the pitch of the next bass note heard soon after (the model often hears a repeated 808 late or not at all)
+    if (drums && drums.bars && out.bass.length >= 4) {
+      var kicks = [];
+      drums.bars.forEach(function (bar, bi) { bar.kick.forEach(function (v, k2) { if (v) kicks.push(bi * 16 + k2); }); });
+      var onKick = out.bass.filter(function (e) { return kicks.some(function (k2) { return Math.abs(k2 - e.s) <= 1; }); }).length;
+      if (kicks.length && onKick / out.bass.length >= NT.withKick) {
+        var raw = B.slice().sort(function (p, q) { return p.s - q.s; }), add = [];
+        kicks.forEach(function (k2) {
+          if (out.bass.some(function (e) { return Math.abs(e.s - k2) <= 1; })) return;
+          var next = raw.filter(function (q) { return q.s > k2 && q.s - k2 <= NT.kickNext; })[0];
+          var prevE = out.bass.concat(add).filter(function (e) { return e.s < k2; }).sort(function (p, q) { return q.s - p.s; })[0];
+          var n = next ? next.n : prevE && k2 - (prevE.s + prevE.d) <= 4 ? prevE.n : null;
+          if (n != null) add.push({ s: k2, d: 1, n: n });
+        });
+        out.bass = out.bass.concat(add).sort(function (p, q) { return p.s - q.s; });
+        // each note lasts until the next one (an 808 rings on)
+        out.bass.forEach(function (e, i2) { var nx = out.bass[i2 + 1]; if (nx && e.s + e.d > nx.s) e.d = Math.max(1, nx.s - e.s); else if (nx && e.d < 2 && nx.s - e.s <= 4) e.d = nx.s - e.s; });
+      }
+    }
     // the rest: groups of notes that start together are chord hits; a lone note above the chords is the lead
     var R = N.filter(function (q) { return q.n >= NT.bassTop; });
     // a short, quieter note an octave (or octave + fifth) above a note that is sounding is its overtone, not a note
@@ -503,10 +531,110 @@
   // times (sec) where something low starts (kicks, 808 and bass notes): the note model hears low notes a little late
   function lowOnsets(mono, sr) {
     var B = bands(mono, sr);
-    return peaks(B.low, B.fr, .05).map(function (p) { return p.f / B.fr + B.lag; });
+    return peaks(B.low, B.fr, NT.lowRel).map(function (p) { return p.f / B.fr + B.lag; });
   }
 
-  var api = { prepare: prepare, hear: hear, notes: notes, lowOnsets: lowOnsets, grid: grid, drums: drums, _bands: bands, _kt: KT };
+  // step (from bar 0) -> time (sec): the reverse of stepper()
+  function timeOf(g) {
+    var b = g.beats, nb = b.length, first = g.down > 0 ? g.down - 4 : 0, Lb = nb > 1 ? (b[nb - 1] - b[0]) / (nb - 1) : 60 / (g.bpm || 120);
+    return function (st) {
+      var beat = st / 4 + first, i = Math.floor(beat), f = beat - i;
+      if (!nb) return beat * Lb;
+      if (i < 0) return b[0] + beat * Lb;
+      if (i >= nb - 1) return b[nb - 1] + (beat - (nb - 1)) * Lb;
+      return b[i] + f * (b[i + 1] - b[i]);
+    };
+  }
+
+  // Remake.sections(mono, sr, grid, bars) -> [{name, start (step), bars}], in 4-bar blocks. A song's level is often
+  // squashed flat, so the parts are told apart by how full the mids are (a hook adds lines) and by the lows and level
+  // (an intro, break or outro drops the drums or bass): the fuller blocks are "Hook", the others "Verse"
+  function sections(mono, sr, g, bars) {
+    var B = bands(mono, sr), tOf = timeOf(g), blocks = [], i;
+    for (i = 0; i < bars; i += 4) {
+      var a = Math.max(0, Math.floor((tOf(i * 16) - B.lag) * B.fr)), z = Math.min(B.F, Math.floor((tOf(Math.min(bars, i + 4) * 16) - B.lag) * B.fr));
+      var m = function (k) { var e = 0; for (var f = a; f < z; f++) e += B[k][f]; return z > a ? 10 * Math.log10(e / (z - a) + 1e-12) : -120; };
+      blocks.push({ tot: m("tot"), lo: m("eLow"), mid: m("eMid"), bars: Math.min(4, bars - i) });
+    }
+    if (!blocks.length) return [];
+    function med(k) { var v = blocks.map(function (x) { return x[k]; }).sort(function (p, q) { return p - q; }); return v[Math.floor(v.length / 2)]; }
+    var mTot = med("tot"), mLo = med("lo");
+    blocks.forEach(function (x) { x.low = x.tot < mTot - SEC.drop || x.lo < mLo - SEC.drop; });
+    // the full blocks split in two by mid level (largest gap), if the gap is clear
+    var full = blocks.filter(function (x) { return !x.low; }).map(function (x) { return x.mid; }).sort(function (p, q) { return p - q; }), cut = null, gap = 0;
+    for (i = 1; i < full.length; i++) if (full[i] - full[i - 1] > gap) { gap = full[i] - full[i - 1]; cut = (full[i] + full[i - 1]) / 2; }
+    if (gap < SEC.gap) cut = null;
+    var out = [];
+    blocks.forEach(function (x, j) {
+      var name = x.low ? (j === 0 ? "Intro" : j === blocks.length - 1 ? "Outro" : "Break") : cut !== null && x.mid > cut ? "Hook" : "Verse";
+      var last = out[out.length - 1];
+      if (last && last.name === name) last.bars += x.bars; else out.push({ name: name, start: j * 64, bars: x.bars });
+    });
+    return out;
+  }
+  var SEC = { drop: 3, gap: .3 };
+
+  // Remake.build({grid, bpm, key, drums, notes, sections, style}) -> a pattern for the beat engine (form "remake"):
+  // every bar of the song, the heard drums, bass, chords and melody, to be played with real sounds
+  function build(o) {
+    var d = o.drums || { bars: [] }, nt = o.notes || {}, ev = [];
+    var bars = Math.max(1, d.bars.length, Math.ceil(Math.max.apply(null, [0].concat(
+      (nt.bass || []).concat(nt.lead || []).concat(nt.chords || []).map(function (q) { return q.s + 1; }))) / 16));
+    d.bars.forEach(function (bar, bi) {
+      ["kick", "snare", "hat"].forEach(function (k) { bar[k].forEach(function (v, st) { if (v > 0) ev.push({ s: bi * 16 + st, i: k, v: Math.round(clamp(v, .25, 1) * 100) / 100 }); }); });
+      bar.roll.forEach(function (r) { ev.push({ s: bi * 16 + r.s, i: r.i, v: Math.round(clamp(r.v, .2, 1) * 90) / 100 }); });
+    });
+    (nt.bass || []).forEach(function (q) { var e = { s: q.s, i: "bass", v: .85, n: q.n, d: q.d }; if (q.g != null) e.g = q.g; ev.push(e); });
+    (nt.chords || []).forEach(function (q) { ev.push({ s: q.s, i: "chord", v: .5, n: q.ns.slice(), d: q.d }); });
+    (nt.lead || []).forEach(function (q) { ev.push({ s: q.s, i: "lead", v: .65, n: q.n, d: q.d }); });
+    ev = ev.filter(function (e) { return e.s >= 0 && e.s < bars * 16; }).sort(function (p, q) { return p.s - q.s; });
+    var bpm = Math.round((o.bpm || (o.grid && o.grid.bpm) || 120) * 10) / 10;
+    var style = o.style || (bpm >= 125 ? "trap" : bpm >= 112 ? "house" : "boombap");
+    var base = window.BeatEngine ? window.BeatEngine.generate({ style: style, mood: window.BeatEngine.STYLES[style].moods[0], seed: 1, form: "loop" }) : { fx: {} };
+    var secs = o.sections && o.sections.length ? o.sections.map(function (x) { return { name: x.name, start: x.start, bars: x.bars }; }) : [{ name: "Song", start: 0, bars: bars }];
+    var covered = secs.reduce(function (n, x) { return n + x.bars; }, 0);
+    if (covered < bars) secs[secs.length - 1].bars += bars - covered; // notes that ring on after the last drum bar
+    return {
+      style: style, mood: base.mood, bpm: bpm, seed: 1, swing: d.swing || 0, fx: base.fx, events: ev, len: bars * 16,
+      form: "remake", sections: secs, key: o.key || base.key, t0: d.t0 || 0
+    };
+  }
+
+  // Remake.hits(mono, sr, grid, drums) -> {kick?, snare?, hat?: AudioBuffer, at: {kick: sec, ...}}: one clean hit of each
+  // drum, cut out of the song (at = where it was taken)
+  // (one where nothing else plays at the same step; it starts exactly at its attack and fades out)
+  function hits(mono, sr, g, d) {
+    var tOf = timeOf(g), out = { at: {} }, LEN = { kick: .4, snare: .3, hat: .12 }, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    var W = Math.max(1, Math.round(sr * .001)); // 1 ms envelope steps
+    function envAt(i) { var e = 0; for (var k = i; k < i + W && k < mono.length; k++) e = Math.max(e, Math.abs(mono[k])); return e; }
+    ["kick", "snare", "hat"].forEach(function (k) {
+      var cands = [];
+      d.bars.forEach(function (bar, bi) {
+        bar[k].forEach(function (v, st) {
+          if (!v) return;
+          var others = ["kick", "snare", "hat"].filter(function (o2) { return o2 !== k && bar[o2][st]; }).length;
+          var next = 0; for (var q = st + 1; q < Math.min(16, st + 1 + LEN[k] / (60 / (g.bpm || 120) / 4)); q++) if (bar.kick[q] || bar.snare[q]) next++;
+          var same = d.bars.filter(function (b2) { return b2[k][st]; }).length / d.bars.length; // the kick of the pattern, not a stray one
+          cands.push({ st: bi * 16 + st, score: v - others * .6 - next * .3 + same * .5 - (bi === d.bars.length - 1 ? .5 : 0) });
+        });
+      });
+      if (!cands.length) return;
+      cands.sort(function (p, q) { return q.score - p.score; });
+      var c = cands[0], sd = 60 / (g.bpm || 120) / 4, t = tOf(c.st) + (c.st % 2 ? (d.swing || 0) * sd : 0);
+      var i0 = Math.max(0, Math.floor((t - .03) * sr)), i1 = Math.min(mono.length - 1, Math.floor((t + .03) * sr));
+      // the attack: the biggest jump of the 1 ms envelope near the step
+      var best = i0, bj = -1, prev = envAt(Math.max(0, i0 - 3 * W));
+      for (var i = i0; i < i1; i += W) { var e = envAt(i), j = (e - prev) * (1 - .5 * Math.abs(i / sr - t) / .03); if (j > bj) { bj = j; best = i; } prev = Math.max(prev * .7, e * .6); }
+      var start = Math.max(0, best - W), n = Math.min(mono.length - start, Math.floor(LEN[k] * sr));
+      if (n < sr * .02) return;
+      var buf = new OAC(1, n, sr).createBuffer(1, n, sr), ch = buf.getChannelData(0), fade = Math.floor(n * .3);
+      for (i = 0; i < n; i++) ch[i] = mono[start + i] * (i > n - fade ? (n - i) / fade : 1);
+      out[k] = buf; out.at[k] = start / sr;
+    });
+    return out;
+  }
+
+  var api = { prepare: prepare, hear: hear, notes: notes, lowOnsets: lowOnsets, sections: sections, build: build, hits: hits, grid: grid, drums: drums, _bands: bands, _kt: KT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.Remake = api;
 })();
