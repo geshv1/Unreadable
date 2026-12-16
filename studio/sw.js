@@ -7,7 +7,7 @@
    their URLs carry ?v=, so a new version is a new file. */
 var VERSION = "gesh-v7";
 var DATA = "gesh-data";
-var FILES = ["./", "index.html", "style.css", "lexicon.js", "ai.js", "beats.js", "typebeat.js", "analyze.js", "audio.js", "samples.js", "scan.js", "sounds.js", "app.js", "sampler-ui.js", "manifest.webmanifest", "data/CREDITS.md",
+var FILES = ["./", "index.html", "style.css", "lexicon.js", "ai.js", "beats.js", "typebeat.js", "analyze.js", "audio.js", "samples.js", "scan.js", "sounds.js", "app.js", "sampler-ui.js", "remake.js", "remake-ui.js", "manifest.webmanifest", "data/CREDITS.md",
              "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 var DATA_FILES = ["data/en.json?v=1", "data/bg.json?v=1"];
 

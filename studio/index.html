@@ -70,7 +70,9 @@
       <button id="act-find" class="big-act" type="button"><b>Find beats</b><span>Online</span></button>
       <button id="act-import" class="big-act" type="button"><b>Import audio</b><span>Sample a file</span></button>
       <button id="act-analyze" class="big-act" type="button"><b>Analyze song</b><span>Tempo, key, feel</span></button>
+      <button id="act-remake" class="big-act wide" type="button"><b>Remake a song</b><span>Hear a song file you have and rebuild its beat with real sounds</span></button>
     </div>
+    <input id="file-remake" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg" hidden>
     <input id="file-audio" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg" hidden>
     <p id="import-note" class="small muted">Use audio you own or may use. Files stay on this phone.</p>
     <div id="smp-msg" class="mode-note"></div>
@@ -116,6 +118,65 @@
       </div>
       <div id="smp-report" class="smp-report"></div>
     </section>
+
+    <section id="remake-card" class="card sample-card remake-card" hidden>
+      <div class="smp-head">
+        <h3 id="rm-title">Remake</h3>
+        <button id="rm-close" class="icon-btn" type="button" aria-label="Close remake">&#10005;</button>
+      </div>
+      <div id="rm-progress" class="rm-progress" hidden>
+        <div id="rm-step" class="rm-step"></div>
+        <progress id="rm-bar" max="1" value="0"></progress>
+        <div class="rm-prow"><span class="hint">Listening takes about as long as the song on most phones. Keep the app open.</span>
+          <button id="rm-cancel" class="ghost" type="button">Cancel</button></div>
+      </div>
+      <div id="rm-msg" class="mode-note"></div>
+      <div id="rm-body" hidden>
+        <div id="rm-heard" class="smp-report"></div>
+        <div id="rm-fixes" class="rm-fixes">
+          <div class="field-label">Sounds off? <span class="hint">fix what was heard</span></div>
+          <div class="actions wrap">
+            <button id="rm-half" class="ghost" type="button">Move beat by half</button>
+            <button id="rm-x2" class="ghost" type="button">Tempo &times;2</button>
+            <button id="rm-d2" class="ghost" type="button">Tempo &divide;2</button>
+          </div>
+        </div>
+        <div class="beat-main">
+          <button id="rm-play" class="play" type="button" aria-label="Play">&#9654;</button>
+          <button id="rm-stop" class="stop" type="button" aria-label="Stop">&#9632;</button>
+          <span id="rm-section" class="section-tag"></span>
+        </div>
+        <div class="field-label">Parts <span class="hint">tap to turn on/off</span></div>
+        <div class="chips opts" id="rm-parts"></div>
+        <div class="field-label">Sounds</div>
+        <div class="seg sound-seg" id="rm-kit" role="radiogroup" aria-label="Remake drum kit">
+          <button type="button" role="radio" data-kit="808">808</button>
+          <button type="button" role="radio" data-kit="909">909</button>
+          <button type="button" role="radio" data-kit="707">707</button>
+          <button type="button" role="radio" data-kit="mine">My kit</button>
+        </div>
+        <label class="inst-row" for="rm-inst">Chords &amp; melody
+          <select id="rm-inst">
+            <option value="piano">Piano</option>
+            <option value="strings">Strings</option>
+            <option value="brass">Brass</option>
+            <option value="synth">Synth</option>
+          </select>
+        </label>
+        <label class="check" id="rm-own-row"><input id="rm-own" type="checkbox"> Sounds from the song <span class="hint">kick, snare and hat cut from your file</span></label>
+        <div id="rm-sound-note" class="mode-note"></div>
+        <div class="actions wrap">
+          <button id="rm-save" class="ghost" type="button">&#9734; Save remake</button>
+          <button id="rm-wav" class="ghost" type="button">Export audio</button>
+        </div>
+      </div>
+    </section>
+    <form id="rm-name-form" class="search desc rm-name-form" autocomplete="off" hidden>
+      <input id="rm-name" class="key-input" type="text" maxlength="120" autocapitalize="off" autocorrect="off" enterkeyhint="go"
+        placeholder="No file? Song name: artist – title" aria-label="Remake by song name">
+      <button id="btn-rm-name" class="go" type="submit">Remake</button>
+    </form>
+    <div id="rm-name-note" class="mode-note"></div>
 
     <div id="maker"></div>
     <form id="desc-form" class="search desc" autocomplete="off">
@@ -268,5 +329,7 @@
 <script src="sounds.js"></script>
 <script src="app.js"></script>
 <script src="sampler-ui.js"></script>
+<script src="remake.js"></script>
+<script src="remake-ui.js"></script>
 </body>
 </html>

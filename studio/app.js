@@ -483,19 +483,20 @@
 
   // ---------- saved library ----------
   function renderSavedCount() { $("#saved-count").textContent = state.lib.length ? "(" + state.lib.length + ")" : ""; }
-  var BADGE = { word: "Word", item: "Phrase", beat: "Beat", sample: "Sample", text: "Text" };
+  var BADGE = { word: "Word", item: "Phrase", beat: "Beat", sample: "Sample", text: "Text", remake: "Remake" };
   function renderSaved() {
     var box = $("#saved-list"); box.innerHTML = "";
     if (!state.lib.length) { box.appendChild(el("div", "empty", "Nothing saved yet. Tap ☆ on a word, a phrase, an example or a beat. Saved things work without internet.")); return; }
     state.lib.forEach(function (s) {
       var row = el("div", "saved-item"), open = el("button", "open");
       var top = el("div", "q"); top.appendChild(el("span", "badge " + s.type, s.type === "item" && s.kind === "line" ? "Line" : BADGE[s.type]));
-      var title = s.type === "word" ? s.q : s.type === "item" ? s.text : s.type === "sample" ? s.name
+      var title = s.type === "word" ? s.q : s.type === "item" ? s.text : s.type === "sample" || s.type === "remake" ? s.name
         : s.type === "text" ? (s.text.length > 60 ? s.text.slice(0, 60).trim() + "…" : s.text) : (BE.STYLES[s.style] || { label: s.style }).label + " · " + (BE.MOODS[s.mood] || { label: s.mood }).label;
       top.appendChild(document.createTextNode(" " + title)); open.appendChild(top);
       var meta = s.type === "word" ? ((s.lang === "bg" ? "БГ" : "EN") + (s.ai && s.ai.vibe && s.ai.vibe.length ? " · " + s.ai.vibe.slice(0, 3).join(" · ") : ""))
         : s.type === "item" ? (s.from ? "from “" + s.from + "”" : "")
         : s.type === "text" ? (s.sense || "Strongest words") + " · " + s.result.keywords.length + " key words"
+        : s.type === "remake" ? (s.ai ? "AI guess · " : "") + Math.round(s.bpm) + " BPM · " + s.bars + " bars" + (s.key ? " · " + s.key : "")
         : s.type === "sample" ? (Math.round(s.dur * 10) / 10) + " s" + (s.bpm ? " · " + s.bpm + " BPM" : "") + (s.key ? " · " + s.key : "")
         : (s.form === "song" ? "Song" : "Loop") + " · " + s.bpm + " BPM · " + (s.key || "");
       open.appendChild(el("div", "meta", meta + " · " + when(s.t)));
@@ -505,6 +506,7 @@
       del.onclick = function () {
         state.lib = state.lib.filter(function (x) { return x !== s; }); saveLib(); renderSaved();
         if (s.type === "sample" && window.Samples) Samples.del(s.id).catch(function () {});
+        if (s.type === "remake" && window.Samples) Samples.del("remake:" + s.id).catch(function () {});
       };
       row.appendChild(open); row.appendChild(cp); row.appendChild(del); box.appendChild(row);
     });
@@ -513,6 +515,7 @@
     if (s.type === "item") return s.text;
     if (s.type === "text") return s.text + "\n\nKey words" + (s.sense ? " (" + s.sense + ")" : "") + ": " + s.result.keywords.map(function (k) { return k.word; }).join(", ")
       + (s.result.mood ? "\nMood: " + s.result.mood : "");
+    if (s.type === "remake") return "GESH STUDIO remake: " + s.name + ", " + Math.round(s.bpm) + " BPM" + (s.key ? ", key " + s.key : "") + (s.ai ? " (AI guess)" : "");
     if (s.type === "sample") return "GESH STUDIO sample: " + s.name + (s.bpm ? ", " + s.bpm + " BPM" : "") + (s.key ? ", key " + s.key : "");
     if (s.type === "beat") return "GESH STUDIO beat: " + s.style + ", " + s.mood + ", " + s.bpm + " BPM, key " + (s.key || "") + " (#" + s.seed.toString(36).toUpperCase() + ")";
     return asText({ q: s.q, lang: s.lang, local: s.local, ai: s.ai });
@@ -528,6 +531,7 @@
       if (s.from) search(s.from); else copy(s.text);
     } else if (s.type === "text") openScan(s);
     else if (s.type === "sample") { showTab("beats"); Sampler.open(s.id).catch(function () {}); window.scrollTo(0, 0); }
+    else if (s.type === "remake") { showTab("beats"); RemakeUI.open(s.id).catch(function () { toast("Couldn't open this remake"); }); window.scrollTo(0, 0); }
     else openBeat(s);
   }
 
@@ -536,6 +540,7 @@
     ["words", "beats", "saved"].forEach(function (t) { $("#view-" + t).hidden = t !== name; });
     document.querySelectorAll(".tabs button").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === name); });
     if (name === "saved") renderSaved();
+    if (name === "beats" && window.RemakeUI) RemakeUI.renderName();
   }
 
   // ---------- beats ----------
@@ -660,7 +665,7 @@
   }
   function playPause() {
     var p = getPlayer();
-    if (p.playing) p.pause(); else { if (window.Sampler) Sampler.stopPreview(); if (!pattern) makePattern(); p.play(pattern); }
+    if (p.playing) p.pause(); else { if (window.Sampler) Sampler.stopPreview(); if (window.RemakeUI) RemakeUI.stop(); if (!pattern) makePattern(); p.play(pattern); }
     renderPlay();
   }
   function stopBeat() { if (player) { player.stop(); markStep(-1); } $("#beat-section").textContent = ""; renderPlay(); }
@@ -738,6 +743,7 @@
       $("#desc-note").textContent = "This beat's sample was deleted, so it plays without it.";
     });
     var p = getPlayer(); PARTS.forEach(function (x) { p.setMute(x[0], !!beat.mutes[x[0]]); p.setVolume(x[0], vol(x[0])); });
+    if (window.RemakeUI) RemakeUI.stop();
     if (!p.playing) p.play(pattern);
     renderPlay(); window.scrollTo(0, 0);
   }
@@ -768,6 +774,7 @@
   function keyOf(a) { return a && a.key && a.keyConf >= .4 ? { root: a.root, scale: a.scale } : { root: null, scale: null }; }
   function startBeat() {
     var p = getPlayer(); parts().forEach(function (x) { p.setMute(x[0], !!beat.mutes[x[0]]); p.setVolume(x[0], vol(x[0])); });
+    if (window.RemakeUI) RemakeUI.stop();
     if (!p.playing) p.play(pattern); renderPlay();
   }
   function inspired(a) {
@@ -804,7 +811,10 @@
     soundsNow: function () { return soundsKey === soundKey() ? sounds : null; },
     playerSounds: function () { var P = player && player.pattern; return P && P.sounds ? P.sounds.kit : "synth"; },
     kitSound: function (slot) { return sounds && sounds.drums[slot] || null; },
-    playing: function () { return !!(player && player.playing); }
+    playing: function () { return !!(player && player.playing); },
+    // the AI is asked only in Online mode, with internet and a free key; aiWhyNot says what is missing
+    aiReady: function () { return aiWanted() && !!(state.key || state.groqKey); },
+    aiWhyNot: function () { return state.mode !== "online" ? "switch to Online mode (Words tab)." : !netUp() ? "needs internet." : !(state.key || state.groqKey) ? "needs a free AI key (Settings)." : ""; }
   };
   // "Dr. Dre type beat", "90s boom bap 92 bpm sad" -> style, mood, tempo; unknown names go to the AI when online
   function describe(text) {

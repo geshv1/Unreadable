@@ -300,3 +300,17 @@ button.chip { color: var(--text); }
 .kit-slot .slot-file { flex: 1; min-width: 0; color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kit-slot button { background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; color: var(--text); font-size: 14px; }
 .kit-slot input[type=file] { display: none; }
+
+/* remake */
+.big-act.wide { grid-column: 1 / -1; }
+.rm-progress { margin: 10px 0; }
+.rm-step { font-size: 15px; margin-bottom: 6px; }
+.rm-progress progress { width: 100%; height: 10px; accent-color: var(--accent); }
+.rm-prow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.rm-prow .ghost { flex: 0 0 auto; }
+#rm-msg:empty, #rm-name-note:empty, #rm-sound-note:empty { display: none; }
+.rm-fixes { margin-top: 8px; }
+.remake-card .beat-main { margin-top: 12px; }
+.remake-card .check { margin: 6px 0; flex-wrap: wrap; }
+.smp-report .ai-guess { color: var(--accent-2); font-weight: 700; }
+.rm-name-form { margin-top: 4px; }

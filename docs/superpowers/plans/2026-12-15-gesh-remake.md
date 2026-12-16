@@ -64,10 +64,10 @@
 - [x] Fail → implement → pass → commit.
 
 ### Task 7: Remake screen + remake by name
-**Files:** Modify `studio/index.html`, `studio/app.js`, `studio/style.css`, `studio/ai.js`, `studio/sw.js`; Create `studio/remake-ui.js`; Test `studio/tests/remake-ui.test.js`, extend `studio/tests/scanai.test.js` style for `AI.remakeRecipe`
-**Produces:** `#act-remake` big action; `#remake-card` (progress `#rm-progress` + Cancel, report `#rm-heard`, Play `#rm-play`, parts, kit seg, inst select, "Sounds from the song" toggle `#rm-own`, Save, Export WAV); `#rm-name` + `#btn-rm-name` for by-name; saved item type "remake" (badge "Remake"); `AI.remakeRecipe(name) -> {bpm, key, kick:[16], snare:[16], hat:[16], bass:[{s,n,d}], chords:[...], fx:[...], note}`.
-- [ ] Tests: import an engine-rendered song → progress → report shows BPM/key/bars → Play → Export WAV downloads; Save → reload → open plays; "Sounds from the song" uses cut hits; by name with fake AI builds a 8-bar remake labelled "AI guess"; invalid AI JSON → friendly error; offline → by-name disabled with note.
-- [ ] Fail → implement → pass → commit.
+**Files:** Modify `studio/index.html`, `studio/app.js`, `studio/style.css`, `studio/ai.js`, `studio/sw.js`; Create `studio/remake-ui.js`; Test `studio/tests/remake-ui.test.js`, `studio/tests/remakeai.test.js`
+**Produces:** `#act-remake` big action + `#file-remake`; `#remake-card` (progress `#rm-progress`/`#rm-bar`/`#rm-step` + `#rm-cancel`, report `#rm-heard`, fixes `#rm-half`/`#rm-x2`/`#rm-d2` (only for a heard song), Play `#rm-play`/`#rm-stop`, parts `#rm-parts`, kit seg `#rm-kit`, inst select `#rm-inst`, "Sounds from the song" `#rm-own`, Save `#rm-save`, Export `#rm-wav`); `#rm-name-form` (`#rm-name` + `#btn-rm-name`, note `#rm-name-note`); saved item type "remake" (badge "Remake"; pattern + cut hits kept in IndexedDB as `remake:<id>`); `AI.remakeRecipe(name) -> {bpm, key, kick:[16], snare:[16], hat:[16], bass:[{s,n,d}], chords:[{s,notes,d}], fx:[...], note}` (2 bars, built into an 8-bar loop); `GeshBeat.aiReady()`, `GeshBeat.aiWhyNot()`; `window.RemakeUI = {open(id), stop(), renderName()}`. The song is turned into one channel at 22.05 kHz before listening.
+- [x] Tests: import an engine-rendered song → progress → report shows BPM/key/bars and "not an exact copy" → Play → Export WAV downloads; Cancel stops; fixes change the tempo (over 200 BPM refused); Save → reload → open plays; "Sounds from the song" uses cut hits; by name with fake AI builds an 8-bar remake labelled "AI guess"; invalid AI JSON → friendly error; offline → by-name disabled with note.
+- [x] Fail → implement → pass → commit.
 
 ### Task 8: Producer effects
 **Files:** Modify `studio/beats.js`, `studio/app.js`, `studio/remake-ui.js`, `studio/index.html`; Test `studio/tests/fx.test.js`
