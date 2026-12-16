@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js?v=3"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=27"></script>
+<script src="i18n.js?v=28"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -882,6 +882,29 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .yt .read li.pat span{display:block;margin-top:8px;font-family:"Newsreader",Georgia,serif;font-size:clamp(19px,5vw,22px);line-height:1.45;color:var(--ink);text-wrap:pretty}
 #bv .yt .read li.try{color:var(--ink);background:linear-gradient(90deg,rgba(79,143,122,.10),transparent 70%)}
 #bv .yt .read li.try b{color:#6fae98}
+
+/* ===== Result as three chapters: map, acts, bridges, the reader's own pages in the book, reading progress ===== */
+#bv .yt .refl{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:16.5px;color:var(--soft);margin-top:12px}
+#bv .yt .map{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 0;font-size:13.5px;color:var(--muted)}
+#bv .yt .map i,#bv .yt .act-k i{font-family:var(--brand);font-style:normal;letter-spacing:.04em;color:var(--red-soft);margin-right:4px}
+#bv .yt .act{margin-top:58px}
+#bv .yt .act-k{margin:0;font-size:13.5px;color:var(--silver)}
+#bv .yt .act-h{margin:8px 0 0;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(28px,7.4vw,38px);line-height:1.1;color:var(--ink)}
+#bv .yt .act .read{margin-top:20px}
+#bv .yt .act-next{margin:30px 0 0;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(20px,5.2vw,24px);line-height:1.35;color:var(--silver-hi);text-wrap:balance}
+#bv .yt .act-next::after{content:"";display:block;width:1px;height:34px;margin:18px 0 0 2px;background:linear-gradient(var(--red-soft),transparent)}
+#bv .yt .hear{display:block;margin-top:10px;font-size:13.5px;color:var(--muted)}
+#bv .yt .hear q{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:17px;color:var(--ink)}
+#bv .yt .refl-fine{margin:28px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+#bv .ticket .tk-lbl{margin:22px 26px 0;font-size:13px;color:var(--muted)}
+#bv .ticket .tk-pages{list-style:none;margin:10px 26px 0;padding:0;border-top:1px solid #222327}
+#bv .ticket .tk-pages li{display:grid;grid-template-columns:52px 1fr;column-gap:4px;row-gap:3px;align-items:baseline;padding:13px 0;border-bottom:1px solid #222327}
+#bv .ticket .tk-pages i{grid-row:span 2;font-family:var(--brand);font-style:normal;font-size:30px;line-height:1;background:linear-gradient(180deg,var(--silver-hi),var(--silver-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+#bv .ticket .tk-pages b{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--ink)}
+#bv .ticket .tk-pages span{font-size:14.5px;line-height:1.45;color:var(--soft)}
+#bv .ticket .tk-pages + .tk-lbl + .tk-parts{margin-top:10px}
+.rprog{position:fixed;left:0;right:0;top:0;height:2px;z-index:200;pointer-events:none}
+.rprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--silver));transition:width .12s linear}
 </style>
 </head>
 <body>
@@ -951,29 +974,53 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
     <div class="eyebrow"><b>Your result</b></div>
     <h2 class="cap" id="youCap" tabindex="-1"><span class="pre" id="youPre">You're a</span><span class="name r" id="youName"></span></h2>
     <p class="tag" id="youTag"></p>
-    <p class="refl">A reflection from your 10 answers, not a diagnosis or a validated test.<br>Your type isn't who you are. It's the habit that's been running you.</p>
+    <p class="refl">Your type isn't who you are. It's the habit that's been running you.</p>
+    <p class="map" aria-hidden="true"><span><i>01</i> <span>Observe</span></span><span><i>02</i> <span>Understand</span></span><span><i>03</i> <span>Develop</span></span></p>
     <div class="why" id="youWhy" hidden>
       <p class="why-h"><span>In your own words</span><span class="why-n" aria-hidden="true"><b id="youCount"></b>/10</span></p>
       <ul class="why-l" id="youWords"></ul>
       <p class="why-2" id="youSecond" hidden><span>Your second pattern:</span> <b id="youSecondName"></b></p>
     </div>
-    <ul class="read" aria-label="Your analysis">
-      <li class="pat"><b>Your pattern</b><span id="youPat"></span></li>
-      <li><b>Strength</b><span id="youStr"></span></li>
-      <li><b>Blind spot</b><span id="youWeak"></span></li>
-      <li><b>Under pressure</b><span id="youPress"></span></li>
-      <li class="hit"><b>Used on you</b><span id="youUsed"></span></li>
-      <li class="cost"><b>The cost</b><span id="youCost"></span></li>
-      <li class="up"><b>Potential</b><span id="youPot"></span></li>
-      <li class="try"><b>Try this week</b><span id="youTry"></span></li>
-    </ul>
-    <button class="morecue" id="youMoreCue" type="button"><span>Observe. Understand. Develop.</span><em><span>Where the book picks this up</span> <i aria-hidden="true">↓</i></em></button>
-    <!-- Right under the result: what else is in the book, then the checkout. No second page. -->
+    <!-- The result reads as three short chapters. Each one ends with a line that leads into the next,
+         and the last one hands over to the book: the free step first, then the twelve weeks. -->
+    <div class="act">
+      <p class="act-k"><i>01</i> <span>Observe</span></p>
+      <h3 class="act-h">What it looks like</h3>
+      <ul class="read">
+        <li class="pat"><b>Your pattern</b><span id="youPat"></span></li>
+        <li><b>Strength</b><span id="youStr"></span></li>
+        <li><b>Under pressure</b><span id="youPress"></span></li>
+      </ul>
+      <p class="act-next">Every strength has a price. Here's yours.</p>
+    </div>
+    <div class="act">
+      <p class="act-k"><i>02</i> <span>Understand</span></p>
+      <h3 class="act-h">What it costs you</h3>
+      <ul class="read">
+        <li><b>Blind spot</b><span id="youWeak"></span></li>
+        <li class="hit"><b>Used on you</b><span><span id="youUsed"></span><small class="hear"><span>You'll hear:</span> <q id="youHear"></q></small></span></li>
+        <li class="cost"><b>The cost</b><span id="youCost"></span></li>
+      </ul>
+      <p class="act-next">None of this is fixed. It's a habit, and habits can be trained.</p>
+    </div>
+    <div class="act">
+      <p class="act-k"><i>03</i> <span>Develop</span></p>
+      <h3 class="act-h">Where it can go</h3>
+      <ul class="read">
+        <li class="up"><b>Potential</b><span id="youPot"></span></li>
+        <li class="try"><b>Try this week</b><span id="youTry"></span></li>
+      </ul>
+    </div>
+    <p class="refl-fine">A reflection from your 10 answers, not a diagnosis or a validated test.</p>
+    <button class="morecue" id="youMoreCue" type="button"><span>That's one step.</span><em><span>The book is twelve weeks of them.</span> <i aria-hidden="true">↓</i></em></button>
+    <!-- Right under the result: the reader's own pages first, then the whole book, then the checkout. No second page. -->
     <div class="ticket tk-res" id="youMore">
-      <h3 class="tk-h">Get instant access</h3>
+      <h3 class="tk-h">Your next twelve weeks</h3>
       <div class="tp"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
         <div><div class="wordmark nm" aria-hidden="true"><small>HOW TO BECOME</small><span>UN<span class="o">READ</span>ABLE</span></div><div class="sb">58-page interactive PDF</div></div></div>
-        <p class="tk-type" id="youBook">Pages 7 and 20 are about your type.</p>
+      <p class="tk-lbl">Start with your pages</p>
+      <ul class="tk-pages" id="youPages"></ul>
+      <p class="tk-lbl">Then the full program</p>
       <ul class="tk-parts">
           <li><i aria-hidden="true">00</i><b>The Code</b><span>Five rules for the days motivation is gone.</span></li>
           <li><i aria-hidden="true">01</i><b>The Mind Game</b><span>Spot the moves. Know what to say.</span></li>
@@ -1569,6 +1616,8 @@ if (GUMROAD_URL) {
    Flow: the type and its line from page 7 of the book → a reflection, not a verdict → the pattern,
    its strength, blind spot, how it shows under pressure, what's used on it, what it costs, where it can go,
    and one thing to try this week (free, useful without the book) → where the book picks it up. ===== */
+const P7 = [7, "Which one are you?", "Your type, and the one thing you want to be different in 12 weeks."];
+const P20 = [20, "What they use on your type", "What you'll hear, why it works on you, and your move."];
 const RESULTS = {
   ng: {
     name: "Nice Guy", a: "a", page: "nice-guy.html",
@@ -1581,7 +1630,8 @@ const RESULTS = {
     cost: "Your time, your plans and the respect you're owed, given away one yes at a time.",
     potential: "Kindness with a spine. People trust your yes, because you can say no.",
     adjust: "Say no once without giving a reason. Then compare what you feared with what actually happened.",
-    book: "Pages 7, 20 and 23 are about your pattern: what's used on you, and how to say no."
+    hear: "I thought you were a real friend.",
+    pages: [P7, P20, [23, "Saying no", "A real no is short. How to say it, and how to hold it."]]
   },
   ot: {
     name: "Overthinker", a: "an", page: "overthinker.html",
@@ -1594,7 +1644,8 @@ const RESULTS = {
     cost: "The chances you replayed instead of took.",
     potential: "Insight with action. You see the move early, and make it in time.",
     adjust: "Give your next decision a deadline. When it comes, choose with what you know. Three seconds, not three days.",
-    book: "Pages 7, 20 and 24 are about your pattern: what's used on you, and how to think, then move."
+    hear: "Are you sure? That's not how it happened.",
+    pages: [P7, P20, [24, "Think, then move", "Six steps to stay one move ahead. Pause, yes. Then move."]]
   },
   hh: {
     name: "Hothead", a: "a", page: "hothead.html",
@@ -1607,7 +1658,8 @@ const RESULTS = {
     cost: "Fights you didn't need, and people who learn which button to press.",
     potential: "Courage with control. Harder to provoke, and the fire stays yours.",
     adjust: "Before you answer, ask: who wins if I react? If it's them, let it pass.",
-    book: "Pages 7, 20 and 24 are about your pattern: what's used on you, and the three seconds before you react."
+    hear: "What, you scared?",
+    pages: [P7, P20, [24, "Think, then move", "Six steps to stay one move ahead. The first one is your whole game."]]
   },
   dr: {
     name: "Dreamer", a: "a", page: "dreamer.html",
@@ -1620,7 +1672,8 @@ const RESULTS = {
     cost: "Months of new beginnings, while the person you plan to become stays a plan.",
     potential: "Vision with routine. You build what others only talk about.",
     adjust: "Missed a day? Don't start over. Pick up exactly where you stopped.",
-    book: "Pages 7, 20 and 36 are about your pattern: what's used on you, and discipline for the days motivation is gone."
+    hear: "With your talent, this is easy money.",
+    pages: [P7, P20, [36, "Discipline", "Discipline isn't for the good days. How to show up on the others."]]
   }
 };
 
@@ -1751,7 +1804,15 @@ function showResult(q, plain){
   $("youPot").textContent = R.potential;
   $("youPress").textContent = R.pressure;
   $("youTry").textContent = R.adjust;
-  $("youBook").textContent = R.book;
+  $("youHear").textContent = R.hear;
+  const pl = $("youPages"); pl.textContent = "";
+  R.pages.forEach(([n, title, what]) => {
+    const li = document.createElement("li");
+    const i = document.createElement("i"); i.textContent = n; i.setAttribute("aria-label", "Page " + n);
+    const b = document.createElement("b"); b.textContent = title;
+    const sp = document.createElement("span"); sp.textContent = what;
+    li.append(i, b, sp); pl.append(li);
+  });
   showWords(t);
   $("youBuy").setAttribute("data-umami-event-type", R.name);
   if ($("rateBox")) { $("rateBox").hidden = true; $("rateOpen").setAttribute("aria-expanded", "false"); }
@@ -1770,6 +1831,29 @@ function showResult(q, plain){
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 }
 
+
+// Reading progress on a fresh result: a thin line at the top that fills up to the price of the book
+(function(){
+  const you = $("you"); if (!you) return;
+  const wrap = document.createElement("div"); wrap.className = "rprog"; wrap.setAttribute("aria-hidden", "true"); wrap.hidden = true;
+  const bar = document.createElement("i"); wrap.append(bar); document.body.append(wrap);
+  let ticking = false;
+  const upd = () => {
+    ticking = false;
+    const on = !you.hidden && !bv.hidden && bv.classList.contains("resonly");
+    wrap.hidden = !on;
+    if (!on) return;
+    const end = $("youBuy");
+    const top = you.getBoundingClientRect().top + scrollY;
+    const stop = end.getBoundingClientRect().bottom + scrollY - innerHeight;
+    const p = stop > top ? Math.min(1, Math.max(0, (scrollY - top) / (stop - top))) : 1;
+    bar.style.width = (p * 100).toFixed(1) + "%";
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener("resize", upd);
+  addEventListener("popstate", () => setTimeout(upd, 50));
+  document.addEventListener("click", () => setTimeout(upd, 120));
+})();
 
 /* ===== Give a rating =====
    Under the result: how accurate did it feel, 1 to 5 stars. One rating per type per phone.
