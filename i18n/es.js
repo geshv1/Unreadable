@@ -1,4 +1,11 @@
 window.I18N_PACK={lang:"es",t:{
+427:"Aprende a ver lo que hace la gente, a mantener la calma cuando te presionan y a construir un cuerpo que lo respalde.",
+428:"Cinco reglas con las que vivo, cada una con la historia real detrás. Lee una al día y luego firma las tuyas.",
+429:"Los movimientos que la gente usa para manejarte, y las palabras tranquilas que los frenan.",
+430:"Miedo, ego y compostura, desde el ring. Para que dejes de dar la reacción que buscan.",
+431:"36 entrenamientos con peso corporal. Un test el primer día y en la semana doce. Sin gimnasio.",
+432:"Hecho para usarse,",
+433:"Pago en Payhip. Reembolso en 14 días.",
 419:"Cinco reglas para los días sin motivación.",
 420:"Detecta los movimientos. Sabe qué decir.",
 421:"Miedo, ego y compostura, desde el ring.",

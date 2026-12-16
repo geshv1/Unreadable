@@ -1,4 +1,11 @@
 window.I18N_PACK={lang:"it",t:{
+427:"Impara a vedere cosa fanno le persone, a restare calmo quando spingono e a costruire un corpo che ti sostiene.",
+428:"Cinque regole con cui vivo, ognuna con la storia vera dietro. Leggine una al giorno, poi firma le tue.",
+429:"Le mosse che le persone usano per guidarti, e le parole calme che le fermano.",
+430:"Paura, ego e autocontrollo, dal ring. Così smetti di dare la reazione che vogliono.",
+431:"36 allenamenti a corpo libero. Un test il primo giorno e alla dodicesima settimana. Niente palestra.",
+432:"Fatto per essere usato,",
+433:"Pagato su Payhip. Rimborso entro 14 giorni.",
 419:"Cinque regole per i giorni senza motivazione.",
 420:"Riconosci le mosse. Sappi cosa dire.",
 421:"Paura, ego e compostezza, dal ring.",

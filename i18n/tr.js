@@ -1,4 +1,11 @@
 window.I18N_PACK={lang:"tr",t:{
+427:"İnsanların ne yaptığını görmeyi, baskı yaptıklarında sakin kalmayı ve bunun arkasında duran bir beden inşa etmeyi öğren.",
+428:"Yaşadığım beş kural, her birinin arkasında gerçek hikâyesiyle. Günde birini oku, sonra kendi kurallarını imzala.",
+429:"İnsanların seni yönlendirmek için kullandığı hamleler ve onları durduran sakin sözler.",
+430:"Korku, ego ve soğukkanlılık, ringden. Böylece istedikleri tepkiyi vermeyi bırakırsın.",
+431:"Vücut ağırlığıyla 36 antrenman. İlk gün ve on ikinci haftada bir test. Spor salonu yok.",
+432:"Kullanılmak için yapıldı,",
+433:"Ödeme Payhip üzerinden. 14 gün iade.",
 419:"Motivasyonun olmadığı günler için beş kural.",
 420:"Hamleleri fark et. Ne diyeceğini bil.",
 421:"Korku, ego ve soğukkanlılık, ringden.",

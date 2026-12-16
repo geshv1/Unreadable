@@ -1,4 +1,11 @@
 window.I18N_PACK={lang:"de",t:{
+427:"Lerne zu sehen, was Menschen tun, bleib ruhig, wenn sie Druck machen, und bau einen Körper, der dahintersteht.",
+428:"Fünf Regeln, nach denen ich lebe, jede mit der echten Geschichte dahinter. Lies eine pro Tag, dann unterschreib deine eigenen.",
+429:"Die Züge, mit denen Menschen dich lenken, und die ruhigen Worte, die sie stoppen.",
+430:"Angst, Ego und Fassung, aus dem Ring. Damit du nicht mehr die Reaktion lieferst, die sie wollen.",
+431:"36 Workouts mit Körpergewicht. Ein Test an Tag eins und in Woche zwölf. Kein Gym.",
+432:"Zum Benutzen gemacht,",
+433:"Bezahlt über Payhip. 14 Tage Rückerstattung.",
 419:"Fünf Regeln für die Tage ohne Motivation.",
 420:"Die Tricks erkennen. Wissen, was du sagst.",
 421:"Angst, Ego und Fassung, aus dem Ring.",

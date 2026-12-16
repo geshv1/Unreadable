@@ -1,4 +1,11 @@
 window.I18N_PACK={lang:"pl",t:{
+427:"Naucz się widzieć, co robią ludzie, zachowywać spokój, kiedy naciskają, i zbudować ciało, które za tym stoi.",
+428:"Pięć zasad, którymi żyję, każda z prawdziwą historią. Czytaj jedną dziennie, potem podpisz własne.",
+429:"Ruchy, którymi ludzie tobą sterują, i spokojne słowa, które je zatrzymują.",
+430:"Strach, ego i opanowanie, prosto z ringu. Żebyś przestał dawać reakcję, której chcą.",
+431:"36 treningów z masą ciała. Test pierwszego dnia i w dwunastym tygodniu. Bez siłowni.",
+432:"Stworzona do używania,",
+433:"Płatność przez Payhip. 14 dni na zwrot.",
 419:"Pięć zasad na dni bez motywacji.",
 420:"Zauważaj ruchy. Wiedz, co powiedzieć.",
 421:"Strach, ego i opanowanie, prosto z ringu.",

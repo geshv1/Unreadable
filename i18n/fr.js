@@ -1,4 +1,11 @@
 window.I18N_PACK={lang:"fr",t:{
+427:"Apprends à voir ce que font les gens, à garder ton calme quand ils poussent et à construire un corps qui suit.",
+428:"Cinq règles que je suis, chacune avec la vraie histoire derrière. Lis-en une par jour, puis signe les tiennes.",
+429:"Les coups que les gens utilisent pour te diriger, et les mots calmes qui les arrêtent.",
+430:"La peur, l'ego et le sang-froid, depuis le ring. Pour arrêter de donner la réaction qu'ils veulent.",
+431:"36 séances au poids du corps. Un test le premier jour et en semaine douze. Sans salle.",
+432:"Fait pour être utilisé,",
+433:"Payé sur Payhip. Remboursement sous 14 jours.",
 419:"Cinq règles pour les jours sans motivation.",
 420:"Repère les manœuvres. Sache quoi dire.",
 421:"Peur, ego et sang-froid, venus du ring.",
