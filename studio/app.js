@@ -5,7 +5,7 @@
   "use strict";
 
   var LS = { key: "wl.key", groq: "wl.groq", lang: "wl.lang", recent: "wl.recent", beat: "wl.beat",
-             mode: "gs.mode", lib: "gs.library", cache: "gs.cache", migrated: "gs.migrated" };
+             mode: "gs.mode", lib: "gs.library", cache: "gs.cache", migrated: "gs.migrated", draft: "gs.textDraft", kind: "gs.kind" };
   var MAX_RECENT = 12, MAX_CACHE = 40;
 
   // ---------- helpers ----------
@@ -35,7 +35,8 @@
 
   var state = {
     key: load(LS.key, ""), groqKey: load(LS.groq, ""), lang: load(LS.lang, "auto"), mode: load(LS.mode, "online"),
-    recent: load(LS.recent, []), lib: load(LS.lib, []), current: null, reqId: 0
+    recent: load(LS.recent, []), lib: load(LS.lib, []), current: null, reqId: 0,
+    kind: load(LS.kind, "word"), scan: null // kind: "word" (one word) or "text" (scan a long text)
   };
   AI.configure({ geminiKey: function () { return state.key; }, groqKey: function () { return state.groqKey; }, timeoutMs: 30000 });
 
@@ -79,9 +80,10 @@
     q = String(q || "").trim();
     if (!q) return;
     $("#q").value = q; autosize(); $("#q").blur();
-    showTab("words");
+    showTab("words"); setKind("word");
     var cur = { id: uid(), q: q, lang: resolveLang(q), dictLang: isCyrillic(q) ? "bg" : "en", local: null, localErr: "",
-                ai: null, aiState: "off", aiErr: null, max: 20, cachedAt: 0, savedAt: 0 };
+                ai: null, aiState: "off", aiErr: null, max: 20, cachedAt: 0, savedAt: 0,
+                fromScan: !!(state.current && state.current.fromScan) }; // exploring on from a scan keeps "Back to your text"
     state.current = cur;
     addRecent(q);
     Lexicon.lookup(q, cur.dictLang, cur.max).then(function (r) { cur.local = r; draw(); }, function () {
@@ -211,6 +213,10 @@
     var box = $("#result"); box.innerHTML = "";
     var cur = state.current; if (!cur) return;
     var L = cur.local, A = cur.ai;
+    if (cur.fromScan && state.scan) {
+      var bk = el("button", "back-text", "← Back to your text"); bk.id = "back-text"; bk.type = "button"; bk.onclick = backToText;
+      box.appendChild(bk);
+    }
 
     var head = el("div", "query-head"), left = el("div");
     left.appendChild(el("h2", "", cur.q));
@@ -329,19 +335,167 @@
     state.recent.forEach(function (q) { var b = el("button", "chip", q); b.onclick = function () { search(q); }; box.appendChild(b); });
   }
 
+  // ---------- long text: scan it for key words ----------
+  var SENSES = [
+    ["Dark & symbolic", "dark, symbolic words with a deeper meaning behind them"],
+    ["Love / pain", "love, longing, heartbreak and pain"],
+    ["Street / raw", "street life, raw and real, hustle and survival"],
+    ["Spiritual", "faith, the soul, the sacred and the unseen"],
+    ["Hope / rise", "hope, rising up, strength and winning"],
+    ["Anger", "anger, rage, conflict and defiance"],
+    ["Poetic images", "strong images and metaphors you can see"]
+  ];
+  function setKind(k) {
+    k = k === "text" ? "text" : "word";
+    if (state.kind !== k) { state.kind = k; store(LS.kind, k); }
+    document.querySelectorAll("#kind-seg button").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.kind === k ? "true" : "false"); });
+    $("#search-form").hidden = k !== "word"; $("#word-pane").hidden = k !== "word"; $("#text-pane").hidden = k !== "text";
+  }
+  function aiReady() { return aiWanted() && !!(state.key || state.groqKey); }
+  function countLong() { $("#long-count").textContent = $("#long").value.length + " / " + Scan.MAX; }
+  function findLib(id) { for (var i = 0; i < state.lib.length; i++) if (state.lib[i].id === id) return state.lib[i]; return null; }
+  function offlineResult(s) {
+    return { source: "offline", mood: "", themes: [], keywords: Scan.keywords(s.text, s.lang, 15).map(function (k) {
+      return { word: k.word, why: k.count > 1 ? "used " + k.count + " times" : "a strong word here" };
+    }) };
+  }
+  function startScan() {
+    var text = $("#long").value.trim();
+    if (!text) { toast("Type or paste some text first"); $("#long").focus(); return; }
+    state.scan = { id: uid(), text: text, lang: state.lang === "auto" ? Scan.lang(text) : state.lang, sense: "", own: false, ownOpen: false, ownText: "",
+                   result: null, err: "", busy: false, req: 0, y: 0 };
+    $("#long").blur();
+    renderScan();
+    var out = $("#scan-out"); if (out.scrollIntoView) out.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function chooseSense(label, full, own) {
+    var s = state.scan; if (!s || !aiReady()) return;
+    var id = ++s.req;
+    s.sense = label; s.own = !!own; s.busy = true; s.err = ""; s.result = null;
+    renderScan();
+    AI.scanText(s.text, s.lang, full).then(function (r) {
+      if (state.scan !== s || s.req !== id) return;
+      s.busy = false; s.result = { source: "ai", mood: r.mood, themes: r.themes, keywords: r.keywords };
+      syncSavedScan(s); renderScan();
+    }, function (e) {
+      if (state.scan !== s || s.req !== id) return;
+      s.busy = false; s.err = (e && e.message) || "No answer"; s.result = offlineResult(s);
+      renderScan();
+    });
+  }
+  function openKeyword(w) {
+    var s = state.scan; if (s) s.y = window.scrollY;
+    search(String(w).toLowerCase());
+    if (state.current) state.current.fromScan = true;
+    draw();
+  }
+  function backToText() {
+    showTab("words"); setKind("text"); renderScan();
+    var y = state.scan ? state.scan.y : 0; window.scrollTo(0, y || 0);
+  }
+  function toggleSaveScan() {
+    var s = state.scan; if (!s) return;
+    var have = findLib(s.id);
+    if (have) { state.lib = state.lib.filter(function (x) { return x !== have; }); toast("Removed from Saved"); }
+    else { state.lib.unshift(scanEntry(s)); toast("Saved"); }
+    saveLib(); renderScan();
+  }
+  function scanEntry(s) {
+    var r = s.result || offlineResult(s);
+    return { id: s.id, type: "text", text: s.text, lang: s.lang, sense: r.source === "ai" ? s.sense : "", result: r, err: s.err, t: Date.now() };
+  }
+  function syncSavedScan(s) {
+    var have = findLib(s.id); if (!have) return;
+    var e = scanEntry(s); have.sense = e.sense; have.result = e.result; have.err = e.err; saveLib();
+  }
+  function renderScan() {
+    var out = $("#scan-out"); out.innerHTML = "";
+    var s = state.scan; if (!s) return;
+    var ai = aiReady();
+    if (ai) {
+      var c = card("What sense are you looking for?", "tap one"), box = el("div", "chips");
+      SENSES.forEach(function (x) {
+        var b = el("button", "chip sense" + (!s.own && s.sense === x[0] ? " on" : ""), x[0]); b.type = "button";
+        b.onclick = function () { chooseSense(x[0], x[0] + " (" + x[1] + ")"); };
+        box.appendChild(b);
+      });
+      var own = el("button", "chip sense" + (s.own ? " on" : ""), s.own ? "Your own: " + s.sense : "Your own…"); own.type = "button";
+      box.appendChild(own); c.appendChild(box);
+      var row = el("div", "own-row"); row.hidden = !s.ownOpen;
+      var inp = el("input"); inp.id = "sense-own"; inp.type = "text"; inp.maxLength = 100; inp.value = s.ownText;
+      inp.placeholder = "e.g. cold winter, lost love…"; inp.setAttribute("enterkeyhint", "go");
+      var go = el("button", "", "Go"); go.id = "btn-sense"; go.type = "button";
+      function goOwn() { var v = inp.value.trim(); if (!v) { inp.focus(); return; } s.ownText = v; chooseSense(v, v, true); }
+      inp.oninput = function () { s.ownText = inp.value; };
+      inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); goOwn(); } };
+      go.onclick = goOwn;
+      own.onclick = function () { s.ownOpen = !s.ownOpen; row.hidden = !s.ownOpen; if (s.ownOpen) inp.focus(); };
+      row.appendChild(inp); row.appendChild(go); c.appendChild(row);
+      out.appendChild(c);
+    }
+    if (s.busy) { out.appendChild(spinner("Reading your text…")); return; }
+    var r = s.result || (ai ? null : offlineResult(s));
+    if (!r) return;
+
+    var rc = el("section", "card"), head = el("div", "scan-head");
+    head.appendChild(el("h3", "", r.source === "ai" ? "Key words · " + s.sense : "Strongest words"));
+    var on = !!findLib(s.id), star = el("button", "star" + (on ? " on" : ""), on ? "★ Saved" : "☆ Save");
+    star.id = "btn-save-scan"; star.type = "button"; star.onclick = toggleSaveScan;
+    head.appendChild(star); rc.appendChild(head);
+    var note = "";
+    if (r.source !== "ai") {
+      if (s.err) note = "The AI didn't answer (" + s.err + "). These are the strongest words in your text instead.";
+      else if (!ai) note = "Offline: these are the strongest words by how often and how long they are. Picking words by sense needs Online mode and a free key.";
+      else note = "The strongest words by how often and how long they are. Pick a sense above to let the AI choose.";
+    }
+    if (note) rc.appendChild(el("p", "scan-note", note));
+    if (!r.keywords.length) { rc.appendChild(el("p", "", "No strong words found. Try a longer text.")); out.appendChild(rc); return; }
+    if (r.mood || (r.themes && r.themes.length)) {
+      var md = el("div"); md.id = "scan-mood";
+      if (r.mood) md.appendChild(el("p", "mood", r.mood));
+      if (r.themes && r.themes.length) md.appendChild(chips(r.themes, "vibe"));
+      rc.appendChild(md);
+    }
+    var list = el("div"); list.id = "scan-list";
+    r.keywords.forEach(function (k) {
+      var row = el("div", "kw-row"), b = el("button", "", k.word); b.type = "button";
+      b.onclick = function () { openKeyword(k.word); };
+      row.appendChild(b); if (k.why) row.appendChild(el("span", "why", k.why)); list.appendChild(row);
+    });
+    rc.appendChild(list); out.appendChild(rc);
+
+    var tc = card("Your text", "tap a marked word"), tx = el("div"), frag = document.createDocumentFragment();
+    tx.id = "scan-text";
+    Scan.segments(s.text, r.keywords.map(function (k) { return k.word; })).forEach(function (g) {
+      if (g.key) frag.appendChild(el("mark", "kw", g.t)); else frag.appendChild(document.createTextNode(g.t));
+    });
+    tx.appendChild(frag);
+    tx.onclick = function (e) { var m = e.target.closest && e.target.closest("mark.kw"); if (m) openKeyword(m.textContent); };
+    tc.appendChild(tx); out.appendChild(tc);
+  }
+  function openScan(e) {
+    showTab("words"); setKind("text");
+    $("#long").value = e.text; store(LS.draft, e.text); countLong();
+    state.scan = { id: e.id, text: e.text, lang: e.lang, sense: e.sense || "", own: !!e.sense && !SENSES.some(function (x) { return x[0] === e.sense; }),
+                   ownOpen: false, ownText: "", result: e.result, err: e.err || "", busy: false, req: 0, y: 0 };
+    renderScan(); window.scrollTo(0, 0);
+  }
+
   // ---------- saved library ----------
   function renderSavedCount() { $("#saved-count").textContent = state.lib.length ? "(" + state.lib.length + ")" : ""; }
-  var BADGE = { word: "Word", item: "Phrase", beat: "Beat", sample: "Sample" };
+  var BADGE = { word: "Word", item: "Phrase", beat: "Beat", sample: "Sample", text: "Text" };
   function renderSaved() {
     var box = $("#saved-list"); box.innerHTML = "";
     if (!state.lib.length) { box.appendChild(el("div", "empty", "Nothing saved yet. Tap ☆ on a word, a phrase, an example or a beat. Saved things work without internet.")); return; }
     state.lib.forEach(function (s) {
       var row = el("div", "saved-item"), open = el("button", "open");
       var top = el("div", "q"); top.appendChild(el("span", "badge " + s.type, s.type === "item" && s.kind === "line" ? "Line" : BADGE[s.type]));
-      var title = s.type === "word" ? s.q : s.type === "item" ? s.text : s.type === "sample" ? s.name : (BE.STYLES[s.style] || { label: s.style }).label + " · " + (BE.MOODS[s.mood] || { label: s.mood }).label;
+      var title = s.type === "word" ? s.q : s.type === "item" ? s.text : s.type === "sample" ? s.name
+        : s.type === "text" ? (s.text.length > 60 ? s.text.slice(0, 60).trim() + "…" : s.text) : (BE.STYLES[s.style] || { label: s.style }).label + " · " + (BE.MOODS[s.mood] || { label: s.mood }).label;
       top.appendChild(document.createTextNode(" " + title)); open.appendChild(top);
       var meta = s.type === "word" ? ((s.lang === "bg" ? "БГ" : "EN") + (s.ai && s.ai.vibe && s.ai.vibe.length ? " · " + s.ai.vibe.slice(0, 3).join(" · ") : ""))
         : s.type === "item" ? (s.from ? "from “" + s.from + "”" : "")
+        : s.type === "text" ? (s.sense || "Strongest words") + " · " + s.result.keywords.length + " key words"
         : s.type === "sample" ? (Math.round(s.dur * 10) / 10) + " s" + (s.bpm ? " · " + s.bpm + " BPM" : "") + (s.key ? " · " + s.key : "")
         : (s.form === "song" ? "Song" : "Loop") + " · " + s.bpm + " BPM · " + (s.key || "");
       open.appendChild(el("div", "meta", meta + " · " + when(s.t)));
@@ -357,6 +511,8 @@
   }
   function savedText(s) {
     if (s.type === "item") return s.text;
+    if (s.type === "text") return s.text + "\n\nKey words" + (s.sense ? " (" + s.sense + ")" : "") + ": " + s.result.keywords.map(function (k) { return k.word; }).join(", ")
+      + (s.result.mood ? "\nMood: " + s.result.mood : "");
     if (s.type === "sample") return "GESH STUDIO sample: " + s.name + (s.bpm ? ", " + s.bpm + " BPM" : "") + (s.key ? ", key " + s.key : "");
     if (s.type === "beat") return "GESH STUDIO beat: " + s.style + ", " + s.mood + ", " + s.bpm + " BPM, key " + (s.key || "") + " (#" + s.seed.toString(36).toUpperCase() + ")";
     return asText({ q: s.q, lang: s.lang, local: s.local, ai: s.ai });
@@ -367,10 +523,11 @@
                   ai: s.ai, aiState: s.ai ? "done" : "off", aiErr: null, max: 20, cachedAt: 0, savedAt: s.t };
       state.current = cur;
       if (!s.local) Lexicon.lookup(s.q, cur.dictLang, 20).then(function (r) { cur.local = r; draw(); }, function () {});
-      $("#q").value = s.q; autosize(); showTab("words"); draw(); window.scrollTo(0, 0);
+      $("#q").value = s.q; autosize(); showTab("words"); setKind("word"); draw(); window.scrollTo(0, 0);
     } else if (s.type === "item") {
       if (s.from) search(s.from); else copy(s.text);
-    } else if (s.type === "sample") { showTab("beats"); Sampler.open(s.id).catch(function () {}); window.scrollTo(0, 0); }
+    } else if (s.type === "text") openScan(s);
+    else if (s.type === "sample") { showTab("beats"); Sampler.open(s.id).catch(function () {}); window.scrollTo(0, 0); }
     else openBeat(s);
   }
 
@@ -646,7 +803,7 @@
       store(LS.key, k); AI.resetLimits();
       ks.className = "key-status ok"; ks.textContent = "✓ Key works.";
       if (state.mode !== "online") { state.mode = "online"; store(LS.mode, "online"); }
-      setTimeout(function () { closeSettings(); var cur = state.current; if (cur && !cur.ai) search(cur.q); }, 800);
+      setTimeout(function () { closeSettings(); renderScan(); var cur = state.current; if (cur && !cur.ai && state.kind === "word") search(cur.q); }, 800);
     }, function (e) {
       if (e.kind === "network") { store(LS.key, k); ks.className = "key-status"; ks.textContent = "Saved, but couldn't reach Google to check it: " + errText(e); return; }
       state.key = old; ks.className = "key-status bad"; ks.textContent = e.kind === "key" ? "That key doesn't work. Check you copied all of it, or make a new one." : errText(e);
@@ -675,13 +832,18 @@
     document.querySelectorAll("#lang-seg button").forEach(function (b) { b.onclick = function () { state.lang = b.dataset.lang; store(LS.lang, state.lang); renderLang(); }; });
     document.querySelectorAll("#mode-seg button").forEach(function (b) {
       b.onclick = function () {
-        state.mode = b.dataset.mode; store(LS.mode, state.mode); renderModeNote();
+        state.mode = b.dataset.mode; store(LS.mode, state.mode); renderModeNote(); renderScan();
         if (state.mode === "offline" && netUp()) { Lexicon.warm("en"); Lexicon.warm("bg"); }
         var cur = state.current;
-        if (cur && state.mode === "online" && !cur.ai && cur.aiState !== "loading" && !cur.savedAt) search(cur.q); else draw();
+        if (cur && state.kind === "word" && state.mode === "online" && !cur.ai && cur.aiState !== "loading" && !cur.savedAt) search(cur.q); else draw();
       };
     });
     document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { showTab(b.dataset.tab); }; });
+    document.querySelectorAll("#kind-seg button").forEach(function (b) { b.onclick = function () { setKind(b.dataset.kind); }; });
+    $("#long").value = load(LS.draft, ""); countLong();
+    var draftTimer = 0;
+    $("#long").addEventListener("input", function () { countLong(); clearTimeout(draftTimer); draftTimer = setTimeout(function () { store(LS.draft, $("#long").value); }, 400); });
+    $("#btn-scan").onclick = startScan;
     $("#btn-settings").onclick = function () { openSettings(); };
     $("#btn-close-settings").onclick = closeSettings;
     $("#settings").addEventListener("click", function (e) { if (e.target.id === "settings") closeSettings(); });
@@ -692,10 +854,10 @@
     $("#btn-delete-groq").onclick = function () { state.groqKey = ""; localStorage.removeItem(LS.groq); $("#groq-key").value = ""; $("#groq-status").textContent = "Groq key deleted."; };
     $("#btn-clear-recent").onclick = function () { state.recent = []; store(LS.recent, []); renderRecent(); toast("Recent cleared"); };
     $("#btn-dict").onclick = downloadDict;
-    window.addEventListener("online", function () { renderModeNote(); draw(); });
-    window.addEventListener("offline", function () { renderModeNote(); draw(); });
+    window.addEventListener("online", function () { renderModeNote(); draw(); renderScan(); });
+    window.addEventListener("offline", function () { renderModeNote(); draw(); renderScan(); });
 
-    renderLang(); renderModeNote(); renderRecent(); renderSavedCount(); initBeats();
+    setKind(state.kind); renderLang(); renderModeNote(); renderRecent(); renderSavedCount(); initBeats();
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
     if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(function () {});
     // put the dictionary on the phone early so it works offline later
