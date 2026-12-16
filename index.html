@@ -843,6 +843,36 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   #bv .hq{background:none!important}
   #bv .hero-art img{-webkit-mask-image:radial-gradient(60% 50% at 60% 40%,#000 25%,transparent 92%);mask-image:radial-gradient(60% 50% at 60% 40%,#000 25%,transparent 92%)}
 }
+
+/* ===== calmer opening, more variety ===== */
+/* hero: one statement at the top, the image in the middle, the invitation at the bottom */
+#bv .hero{padding:0;overflow:hidden}
+#bv .hero .hero-copy{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - 72px);padding:44px 0 40px;box-sizing:border-box}
+#bv .hero h1.wis{font-size:clamp(60px,18vw,128px)}
+#bv .hq{margin:0!important;padding:0!important;border:0!important;max-width:420px}
+#bv .hq .hq-q{font-size:clamp(24px,6.4vw,32px);margin:0 0 18px}
+@media (min-width:901px){
+  #bv .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+  #bv .hero .hero-copy{min-height:min(calc(100vh - 72px),860px);padding:72px 0 64px}
+  #bv .hero-art{align-self:center;width:min(100%,540px)}
+}
+@media (max-width:900px){
+  #bv .hero-art{right:-16%;top:auto;bottom:12%;width:84%;opacity:.72}
+  #bv .hero-art img{-webkit-mask-image:radial-gradient(56% 50% at 58% 50%,#000 30%,transparent 95%);mask-image:radial-gradient(56% 50% at 58% 50%,#000 30%,transparent 95%)}
+}
+/* four parts: the number is the backdrop, the parts alternate sides */
+#bv .parts li{display:block!important;position:relative;padding:64px 0 40px!important;min-height:0;overflow:hidden}
+#bv .parts .n{position:absolute;top:6px;left:-4px;font-size:clamp(150px,42vw,230px)!important;line-height:.8!important;-webkit-text-stroke:1px rgba(210,88,95,.42)!important;z-index:0;pointer-events:none}
+#bv .parts li > div{position:relative;z-index:1;max-width:min(80%,440px);margin-left:auto;padding-top:clamp(40px,12vw,70px)}
+#bv .parts li:nth-child(even) .n{left:auto;right:-4px}
+#bv .parts li:nth-child(even) > div{margin-left:0}
+#bv .parts h3{font-size:clamp(28px,7.4vw,38px)!important}
+
+/* story: the line becomes its own centred moment */
+#bv .story p.pull{text-align:center;margin:64px auto 40px;max-width:16ch;font-size:clamp(32px,8.6vw,54px)!important}
+#bv .story p.pull::before{margin:0 auto 30px}
+#bv .story .sign{text-align:center}
+@media (min-width:901px){#bv .story p.pull{max-width:18ch}}
 </style>
 </head>
 <body>
