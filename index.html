@@ -1855,6 +1855,18 @@ function showResult(q, plain){
   document.addEventListener("click", () => setTimeout(upd, 120));
 })();
 
+// Counted once per result: the reader reached their pages in the book box (GoatCounter "result-end")
+(function(){
+  const box = $("youPages"); if (!box || !("IntersectionObserver" in window)) return;
+  let seen = null;
+  new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || $("you").hidden || !bv.classList.contains("resonly") || seen === shareKey) return;
+    seen = shareKey;
+    if (window.gcCount) gcCount("result-end", "Result read to the book");
+    if (window.track) track("result-end", { type: RESULTS[shareKey] ? RESULTS[shareKey].name : "" });
+  }), { threshold: 0.5 }).observe(box);
+})();
+
 /* ===== Give a rating =====
    Under the result: how accurate did it feel, 1 to 5 stars. One rating per type per phone.
    Counted in GoatCounter as an event "rating/<type>/<stars>", so the dashboard shows the spread per type. */
