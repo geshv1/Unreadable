@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"fr",t:{
+418:"Découvre ton type",
+417:"Qui es-tu quand personne ne regarde ?",
 2:"À propos",3:"Preuves",4:"Contact",5:"Bienvenue",
 6:"La personne la plus calme de la pièce est la plus difficile à",7:"lire.",
 8:"La psychologie du combattant pour un esprit calme et une confiance tranquille.",
@@ -17,7 +19,7 @@ window.I18N_PACK={lang:"fr",t:{
 47:"Ton résultat",48:"· 10 réponses",49:"Tu es un",50:"Force",51:"Faiblesse",52:"Utilisé contre toi",53:"Potentiel",
 54:"Et maintenant",55:"Voir ton chemin",56:"2 minutes de lecture, faites pour ton profil",
 57:"Voir ce qu'il y a dedans ↓",58:"Refaire le quiz",59:"Un programme de 12 semaines pour le mental et le corps",
-60:"Ce que la boxe m'a appris sur les gens, la pression et mon propre corps, écrit sous forme de plan de 12 semaines.",
+60:"Pour les discrets qui en ont assez de se laisser marcher dessus.",
 61:"Obtenir le livre",62:"PDF immédiat · Sur ton téléphone · Remboursé sous 14 jours",
 63:"À l'intérieur",64:"· Trois parties",65:"Lis-les. Reste calme.",66:"Assure derrière.",67:"Mental",
 69:"Comment les gens te mènent, et quoi leur répondre.",70:"Pression",

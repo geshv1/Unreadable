@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"pt",t:{
+418:"Descobre o teu tipo",
+417:"Quem és quando ninguém está a ver?",
 2:"Sobre",3:"Provas",4:"Contato",5:"Bem-vindo",
 6:"A pessoa mais calma da sala é a mais difícil de",7:"ler.",
 8:"Psicologia de lutador para uma mente calma e uma confiança silenciosa.",
@@ -17,7 +19,7 @@ window.I18N_PACK={lang:"pt",t:{
 47:"Seu resultado",48:"· 10 respostas",49:"Você é um",50:"Força",51:"Fraqueza",52:"Usado contra você",53:"Potencial",
 54:"Daqui pra frente",55:"Ver seu caminho",56:"2 minutos de leitura, feito para o seu tipo",
 57:"Ver o que tem dentro ↓",58:"Refazer o quiz",59:"Um programa de 12 semanas para mente e corpo",
-60:"O que o boxe me ensinou sobre pessoas, pressão e o meu próprio corpo, escrito como um plano de 12 semanas.",
+60:"Para os calados que estão fartos de ser empurrados.",
 61:"Pegue o livro",62:"PDF na hora · Funciona no seu celular · Reembolso em 14 dias",
 63:"Por dentro",64:"· Três partes",65:"Leia-os. Fique calmo.",66:"Sustente.",67:"Mente",
 69:"Como as pessoas te conduzem, e o que responder.",70:"Pressão",

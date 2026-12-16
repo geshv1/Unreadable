@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"de",t:{
+418:"Finde deinen Typ",
+417:"Wer bist du, wenn keiner hinsieht?",
 2:"Über",3:"Beweis",4:"Kontakt",5:"Willkommen",
 6:"Der ruhigste Mensch im Raum ist am schwersten zu",7:"lesen.",
 8:"Kämpferpsychologie für einen ruhigen Kopf und stilles Selbstvertrauen.",
@@ -17,7 +19,7 @@ window.I18N_PACK={lang:"de",t:{
 47:"Dein Ergebnis",48:"· 10 Antworten",49:"Du bist ein",50:"Stärke",51:"Schwäche",52:"Wird gegen dich genutzt",53:"Potenzial",
 54:"Wie es für dich weitergeht",55:"Deinen Weg ansehen",56:"2 Minuten Lesezeit, für deinen Typ gemacht",
 57:"Was drin ist ↓",58:"Quiz neu starten",59:"Ein 12-Wochen-Programm für Kopf und Körper",
-60:"Was mich das Boxen über Menschen, Druck und meinen Körper gelehrt hat, aufgeschrieben als 12-Wochen-Plan.",
+60:"Für die Stillen, die genug davon haben, herumgeschubst zu werden.",
 61:"Hol dir das Buch",62:"Sofort-PDF · Läuft auf deinem Handy · 14 Tage Geld zurück",
 63:"Inhalt",64:"· Drei Teile",65:"Lies sie. Bleib ruhig.",66:"Steh dafür ein.",67:"Kopf",
 69:"Wie Menschen dich lenken, und was du darauf sagst.",70:"Druck",

@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"tr",t:{
+418:"Tipini keşfet",
+417:"Kimse bakmazken sen kimsin?",
 2:"Hakkında",3:"Kanıt",4:"İletişim",5:"Hoş geldin",
 6:"Odadaki en sakin kişi",7:"okunması en zor olandır.",
 8:"Sakin bir zihin ve sessiz bir özgüven için dövüşçü psikolojisi.",
@@ -17,7 +19,7 @@ window.I18N_PACK={lang:"tr",t:{
 47:"Sonucun",48:"· 10 cevap",49:"Tipin",50:"Güç",51:"Zayıflık",52:"Sana karşı kullanılan",53:"Potansiyel",
 54:"Buradan nereye",55:"Yolunu gör",56:"2 dakikalık okuma, tipin için hazırlandı",
 57:"İçinde ne var ↓",58:"Testi tekrar çöz",59:"Zihin ve beden için 12 haftalık program",
-60:"Boksun bana insanlar, baskı ve kendi bedenim hakkında öğrettikleri, 12 haftalık bir plan olarak yazıldı.",
+60:"İtilip kakılmaktan bıkmış sessizler için.",
 61:"Kitabı al",62:"Anında PDF · Telefonunda çalışır · 14 gün iade",
 63:"İçinde",64:"· Üç bölüm",65:"Onları oku. Sakin kal.",66:"Arkasını doldur.",67:"Zihin",
 69:"İnsanlar seni nasıl yönlendirir ve onlara ne dersin.",70:"Baskı",

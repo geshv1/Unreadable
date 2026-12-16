@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"es",t:{
+418:"Descubre tu tipo",
+417:"¿Quién eres cuando nadie mira?",
 2:"Sobre mí",3:"Pruebas",4:"Contacto",5:"Bienvenido",
 6:"La persona más tranquila de la sala es la más difícil de",7:"leer.",
 8:"Psicología de luchador para una mente tranquila y una confianza silenciosa.",
@@ -17,7 +19,7 @@ window.I18N_PACK={lang:"es",t:{
 47:"Tu resultado",48:"· 10 respuestas",49:"Eres un",50:"Fortaleza",51:"Debilidad",52:"Lo que usan contra ti",53:"Potencial",
 54:"Por dónde seguir",55:"Ver tu camino",56:"2 minutos de lectura, hecho para tu tipo",
 57:"Ver lo que hay dentro ↓",58:"Repetir el test",59:"Un programa de 12 semanas para mente y cuerpo",
-60:"Lo que el boxeo me enseñó sobre la gente, la presión y mi propio cuerpo, escrito como un plan de 12 semanas.",
+60:"Para los callados que ya se cansaron de que los pisoteen.",
 61:"Consigue el libro",62:"PDF al instante · Funciona en tu móvil · Reembolso en 14 días",
 63:"Dentro",64:"· Tres partes",65:"Léelos. Mantén la calma.",66:"Respáldalo.",67:"Mente",
 69:"Cómo te manipula la gente, y qué responder.",70:"Presión",

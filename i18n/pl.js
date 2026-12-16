@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"pl",t:{
+418:"Poznaj swój typ",
+417:"Kim jesteś, gdy nikt nie patrzy?",
 2:"O mnie",3:"Dowody",4:"Kontakt",5:"Witaj",
 6:"Najspokojniejsza osoba w pokoju jest najtrudniejsza do",7:"odczytania.",
 8:"Psychologia fightera dla spokojnej głowy i cichej pewności siebie.",
@@ -17,7 +19,7 @@ window.I18N_PACK={lang:"pl",t:{
 47:"Twój wynik",48:"· 10 odpowiedzi",49:"Jesteś",50:"Siła",51:"Słabość",52:"Używają przeciw tobie",53:"Potencjał",
 54:"Co dalej",55:"Zobacz swoją drogę",56:"2 minuty czytania, dla twojego typu",
 57:"Zobacz, co jest w środku ↓",58:"Zrób quiz jeszcze raz",59:"12-tygodniowy program dla głowy i ciała",
-60:"Czego boks nauczył mnie o ludziach, presji i własnym ciele, spisane jako 12-tygodniowy plan.",
+60:"Dla cichych, którzy mają dość bycia popychanymi.",
 61:"Zdobądź książkę",62:"PDF od razu · Działa na telefonie · Zwrot w 14 dni",
 63:"W środku",64:"· Trzy części",65:"Czytaj ich. Zachowaj spokój.",66:"Poprzyj to.",67:"Głowa",
 69:"Jak ludzie tobą sterują i co im odpowiedzieć.",70:"Presja",
