@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js?v=3"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=28"></script>
+<script src="i18n.js?v=29"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -905,6 +905,64 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .ticket .tk-pages + .tk-lbl + .tk-parts{margin-top:10px}
 .rprog{position:fixed;left:0;right:0;top:0;height:2px;z-index:200;pointer-events:none}
 .rprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--silver));transition:width .12s linear}
+/* ===== Result as a short story: first lines, blurred depth, one sentence, the book ===== */
+#bv .yt .ln{opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.1,1)}
+#bv .yt .ln.in{opacity:1;transform:none}
+#bv .yt .first{margin-top:22px}
+#bv .yt .first p{margin:0;font-family:"Newsreader",Georgia,serif;font-size:clamp(23px,6vw,30px);line-height:1.34;color:var(--ink);text-wrap:balance}
+#bv .yt .first p + p{margin-top:6px}
+#bv .yt .first p:last-child{font-style:italic;color:var(--silver-hi)}
+#bv .yt .tobook{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:14px;font-size:14px;color:var(--soft);text-decoration:none;border-bottom:1px solid #2a2a30}
+#bv .yt .tobook b{font-weight:500;color:var(--ink)}
+#bv .yt .tobook i{font-style:normal;color:var(--red-soft)}
+#bv .yt .deep{margin-top:34px;border-top:1px solid var(--line)}
+#bv .yt .dh{padding:16px 0 17px;border-bottom:1px solid var(--line)}
+#bv .yt .dh h3{margin:0;font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--silver)}
+#bv .yt .dt{margin:8px 0 0;font-size:16.5px;line-height:1.5;color:#d3d5dc;transition:filter 1.8s ease,opacity 1.8s ease}
+#bv .yt .deep.locked .dt{filter:blur(6px);opacity:.7;-webkit-user-select:none;user-select:none;pointer-events:none}
+#bv .yt .ask{margin-top:30px;padding:24px 18px 20px;border:1px solid #1c1c21;border-radius:22px;background:linear-gradient(180deg,#0c0c0f,#08080a);box-shadow:0 40px 90px -50px var(--glow)}
+#bv .yt .ask-t{margin:0;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(22px,5.8vw,27px);line-height:1.3;color:var(--ink)}
+#bv .yt .ask-t span{display:block}
+#bv .yt .ask-t span + span{color:var(--silver-hi)}
+#bv .yt .ask-s{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--soft)}
+#bv .yt .opts{display:grid;gap:9px;margin-top:18px}
+#bv .yt .opt{display:block;width:100%;min-height:50px;padding:13px 16px;text-align:left;border:1px solid #2a2a30;border-radius:14px;background:rgba(255,255,255,.015);font-family:"Newsreader",Georgia,serif;font-size:17.5px;line-height:1.35;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s}
+#bv .yt .opt:hover,#bv .yt .opt:focus-visible{border-color:var(--red-soft);background:rgba(196,50,63,.06)}
+#bv .yt .opt:focus-visible,#bv .yt .own-go:focus-visible,#bv .yt .share-i:focus-visible,#bv .yt .tobook:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+#bv .yt .opt.own{font-family:var(--body);font-size:14px;letter-spacing:.04em;color:var(--soft);border-style:dashed}
+#bv .yt .ownbox{display:flex;gap:8px;margin-top:10px}
+#bv .yt .ownbox input{flex:1;min-width:0;min-height:50px;padding:0 14px;border:1px solid #2a2a30;border-radius:14px;background:#0a0a0d;color:var(--ink);font:inherit;font-size:16px}
+#bv .yt .ownbox input:focus{outline:none;border-color:var(--red-soft)}
+#bv .yt .own-go{flex:none;min-height:50px;min-width:76px;padding:0 16px;border:0;border-radius:14px;background:var(--red);color:#fff;font:inherit;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+#bv .yt .own-go:disabled{opacity:.4;cursor:default}
+#bv .yt .said{margin-top:30px;outline:none;scroll-margin-top:84px}
+#bv .yt .said-q{margin:0;padding:2px 0 2px 16px;border-left:2px solid var(--red-soft)}
+#bv .yt .said-q p{margin:0;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(23px,6vw,29px);line-height:1.32;color:var(--ink);overflow-wrap:anywhere}
+#bv .yt .said-q p::before{content:"\201C"}
+#bv .yt .said-q p::after{content:"\201D"}
+#bv .yt .said-l{margin-top:20px}
+#bv .yt .said-l p{margin:0;font-family:"Newsreader",Georgia,serif;font-size:clamp(18.5px,4.9vw,21px);line-height:1.42;color:#d3d5dc}
+#bv .yt .said-l p + p{margin-top:5px}
+#bv .yt .said-l p:last-child{margin-top:12px;font-style:italic;color:var(--ink)}
+#bv .yt .said + .deep{margin-top:26px}
+#bv .yt .close-l{margin:28px 0 0;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(19px,5vw,22px);line-height:1.38;color:var(--silver-hi);text-wrap:balance}
+#bv .yt .offer-r{margin-top:30px;padding:28px 22px 22px;border:1px solid #1c1c21;border-radius:22px;background:linear-gradient(180deg,#0c0c0f,#08080a);box-shadow:0 40px 90px -50px var(--glow);text-align:center}
+#bv .yt .o-l{margin:0;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(20px,5.3vw,24px);line-height:1.34;color:var(--ink);text-wrap:balance}
+#bv .yt .o-l span{display:block}
+#bv .yt .o-l span + span{margin-top:6px;color:var(--silver-hi)}
+#bv .yt .o-c{width:92px;height:auto;margin:22px auto 0;border-radius:3px 6px 6px 3px;border:1px solid #1f1f24;box-shadow:0 24px 50px -20px rgba(0,0,0,.95),0 0 60px -24px var(--glow)}
+#bv .yt .o-t{margin:16px 0 0;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(26px,7vw,34px);line-height:1.1;color:var(--ink)}
+#bv .yt .o-s{margin:8px auto 0;max-width:340px;font-size:15px;line-height:1.5;color:var(--soft);text-wrap:balance}
+#bv .yt .offer-r .btn{display:flex;width:100%;margin-top:20px;font-size:14px;padding:19px 18px;min-height:52px;letter-spacing:.18em;text-align:center}
+#bv .yt .o-pw{margin:12px 0 0}
+#bv .yt .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+#bv .yt .foot .more{margin-top:0}
+#bv .yt .share-i{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #2a2a30;border-radius:50%;background:transparent;color:var(--red-soft);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#bv .yt .share-i[aria-busy="true"]{opacity:.55;cursor:progress}
+#bv .yt .more .rate-open,#bv .yt .more a{min-height:44px;display:inline-flex;align-items:center;border-bottom:0;padding:0;text-decoration:underline;text-decoration-color:#3a3a42;text-underline-offset:5px}
+#bv .yt .tobook{border-bottom:0;text-decoration:underline;text-decoration-color:#3a3a42;text-underline-offset:6px}
+#bv .yt .said-l p,#bv .yt .first p,#bv .yt .dt{text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){#bv .yt .ln{opacity:1;transform:none;transition:none}#bv .yt .dt{transition:none}}
 </style>
 </head>
 <body>
@@ -973,72 +1031,61 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   <div class="wrap">
     <div class="eyebrow"><b>Your result</b></div>
     <h2 class="cap" id="youCap" tabindex="-1"><span class="pre" id="youPre">You're a</span><span class="name r" id="youName"></span></h2>
-    <p class="tag" id="youTag"></p>
-    <p class="refl">Your type isn't who you are. It's the habit that's been running you.</p>
-    <p class="map" aria-hidden="true"><span><i>01</i> <span>Observe</span></span><span><i>02</i> <span>Understand</span></span><span><i>03</i> <span>Develop</span></span></p>
-    <div class="why" id="youWhy" hidden>
-      <p class="why-h"><span>In your own words</span><span class="why-n" aria-hidden="true"><b id="youCount"></b>/10</span></p>
-      <ul class="why-l" id="youWords"></ul>
-      <p class="why-2" id="youSecond" hidden><span>Your second pattern:</span> <b id="youSecondName"></b></p>
+    <!-- A · the first result: a real moment, then a turn. No advice. -->
+    <div class="first" id="youFirst"></div>
+    <a class="tobook ln" href="./#book"><span>From the book:</span> <b>How to Become Unreadable</b> <i aria-hidden="true">→</i></a>
+
+    <!-- D · opens after the unlock: the visitor's own sentence, then lines for this type and that sentence.
+         The sentence lives in this page's memory only: never stored, sent, counted or shared. -->
+    <div class="said" id="youSaid" tabindex="-1" hidden>
+      <blockquote class="said-q ln"><p id="youQuote"></p></blockquote>
+      <div class="said-l" id="youLines"></div>
     </div>
-    <!-- The result reads as three short chapters. Each one ends with a line that leads into the next,
-         and the last one hands over to the book: the free step first, then the twelve weeks. -->
-    <div class="act">
-      <p class="act-k"><i>01</i> <span>Observe</span></p>
-      <h3 class="act-h">What it looks like</h3>
-      <ul class="read">
-        <li class="pat"><b>Your pattern</b><span id="youPat"></span></li>
-        <li><b>Strength</b><span id="youStr"></span></li>
-        <li><b>Under pressure</b><span id="youPress"></span></li>
-      </ul>
-      <p class="act-next">Every strength has a price. Here's yours.</p>
+
+    <!-- B · the deeper result, blurred until the unlock. The text under each heading is the real result. -->
+    <div class="deep locked ln" id="youDeep">
+      <div class="dh"><h3>Where it comes from</h3><p class="dt" id="youFrom" aria-hidden="true"></p></div>
+      <div class="dh"><h3>What they see</h3><p class="dt" id="youSeen" aria-hidden="true"></p></div>
+      <div class="dh"><h3>What it costs you</h3><p class="dt" id="youCost" aria-hidden="true"></p></div>
     </div>
-    <div class="act">
-      <p class="act-k"><i>02</i> <span>Understand</span></p>
-      <h3 class="act-h">What it costs you</h3>
-      <ul class="read">
-        <li><b>Blind spot</b><span id="youWeak"></span></li>
-        <li class="hit"><b>Used on you</b><span><span id="youUsed"></span><small class="hear"><span>You'll hear:</span> <q id="youHear"></q></small></span></li>
-        <li class="cost"><b>The cost</b><span id="youCost"></span></li>
-      </ul>
-      <p class="act-next">None of this is fixed. It's a habit, and habits can be trained.</p>
-    </div>
-    <div class="act">
-      <p class="act-k"><i>03</i> <span>Develop</span></p>
-      <h3 class="act-h">Where it can go</h3>
-      <ul class="read">
-        <li class="up"><b>Potential</b><span id="youPot"></span></li>
-        <li class="try"><b>Try this week</b><span id="youTry"></span></li>
-      </ul>
-    </div>
-    <p class="refl-fine">A reflection from your 10 answers, not a diagnosis or a validated test.</p>
-    <button class="morecue" id="youMoreCue" type="button"><span>That's one step.</span><em><span>The book is twelve weeks of them.</span> <i aria-hidden="true">↓</i></em></button>
-    <!-- Right under the result: the reader's own pages first, then the whole book, then the checkout. No second page. -->
-    <div class="ticket tk-res" id="youMore">
-      <h3 class="tk-h">Your next twelve weeks</h3>
-      <div class="tp"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
-        <div><div class="wordmark nm" aria-hidden="true"><small>HOW TO BECOME</small><span>UN<span class="o">READ</span>ABLE</span></div><div class="sb">58-page interactive PDF</div></div></div>
-      <p class="tk-lbl">Start with your pages</p>
-      <ul class="tk-pages" id="youPages"></ul>
-      <p class="tk-lbl">Then the full program</p>
-      <ul class="tk-parts">
-          <li><i aria-hidden="true">00</i><b>The Code</b><span>Five rules for the days motivation is gone.</span></li>
-          <li><i aria-hidden="true">01</i><b>The Mind Game</b><span>Spot the moves. Know what to say.</span></li>
-          <li><i aria-hidden="true">02</i><b>The Fighter's Mind</b><span>Fear, ego and composure, from the ring.</span></li>
-          <li><i aria-hidden="true">03</i><b>The Calisthenics Blueprint</b><span>36 workouts. 12 weeks. No gym.</span></li>
-      </ul>
-      <div class="perf" aria-hidden="true"></div>
-      <div class="bt">
-        <div class="price"><div><strong class="wk pwt">Pay what you want</strong><span class="pw-sub sug">Suggested: €4.99</span></div><div class="seal" aria-label="14-day refund"><b>14</b>day<br>refund</div></div>
-        <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Go deeper</a>
-        <p class="fine">Paid on Payhip. 14-day refund.</p>
+
+    <!-- C · the condition. Any option, or any non-empty sentence, unlocks everything. Nothing here is a form: nothing can be submitted anywhere. -->
+    <div class="ask ln" id="youAsk">
+      <p class="ask-t"><span>There's something you never said.</span><span>To him. To her. To yourself.</span></p>
+      <p class="ask-s" id="youAskS">Say it here. Nobody will read it. Not even me.</p>
+      <div class="opts" role="group" aria-labelledby="youAskS">
+        <button type="button" class="opt" data-o="a">I needed you, and you weren't there.</button>
+        <button type="button" class="opt" data-o="b">I said I was fine. I wasn't.</button>
+        <button type="button" class="opt" data-o="c">I deserved more, and I stayed.</button>
+        <button type="button" class="opt own" id="youOwnBtn" aria-expanded="false" aria-controls="youOwn">Write my own…</button>
+      </div>
+      <div class="ownbox" id="youOwn" hidden>
+        <label class="sr" for="youOwnIn">Your sentence</label>
+        <input id="youOwnIn" type="text" maxlength="120" autocomplete="off" autocorrect="on" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="In one sentence…">
+        <button type="button" class="own-go" id="youOwnGo" disabled>Done</button>
       </div>
     </div>
 
-    <button class="share" id="youShare" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share my result</span></button>
-    <div class="more">
-      <button class="rate-open" id="rateOpen" type="button" aria-expanded="false" aria-controls="rateBox">Give a rating</button>
-      <a href="./#quiz">Retake the quiz</a>
+    <!-- E · after the unlock: one closing line from page 7, then the offer (the only main button) -->
+    <div class="after" id="youAfter" hidden>
+      <p class="close-l ln">Your type isn't who you are. It's the habit that's been running you.</p>
+      <div class="offer-r ln" id="youOffer">
+        <p class="o-l"><span>You just said it here.</span><span>The next step is becoming someone who doesn't have to hide it.</span></p>
+        <img class="o-c" src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
+        <h3 class="o-t">How to Become Unreadable</h3>
+        <p class="o-s">Mind. Fight. Body. A book you work through, not just read.</p>
+        <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Start the work</a>
+        <p class="o-pw"><span class="pw-sub">Pay what you want</span></p>
+      </div>
+    </div>
+
+    <p class="refl-fine">A reflection from your 10 answers, not a diagnosis or a validated test.</p>
+    <div class="foot">
+      <button class="share-i" id="youShare" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="sr">Share my result</span></button>
+      <div class="more">
+        <button class="rate-open" id="rateOpen" type="button" aria-expanded="false" aria-controls="rateBox">Give a rating</button>
+        <a href="./#quiz">Retake the quiz</a>
+      </div>
     </div>
     <!-- Rating: how accurate the result felt. Each rating is counted in GoatCounter as rating/<type>/<stars> -->
     <div class="rating" id="rateBox" hidden>
@@ -1612,7 +1659,10 @@ if (GUMROAD_URL) {
   }, { passive: true });
 })();
 
-/* ===== Quiz results: what each type sees at the top of the page. Edit the text here.
+/* ===== Quiz results. Edit the text here.
+   The result page uses: first (the opening lines), from / seen / cost (the three headings, blurred until
+   the unlock) and said (the lines after the visitor's sentence: a, b, c = the three options, own = "Write my own").
+   tag is used on the share picture. The other fields are kept for reference.
    Flow: the type and its line from page 7 of the book → a reflection, not a verdict → the pattern,
    its strength, blind spot, how it shows under pressure, what's used on it, what it costs, where it can go,
    and one thing to try this week (free, useful without the book) → where the book picks it up. ===== */
@@ -1621,6 +1671,15 @@ const P20 = [20, "What they use on your type", "What you'll hear, why it works o
 const RESULTS = {
   ng: {
     name: "Nice Guy", a: "a", page: "nice-guy.html",
+    first: ["You said yes when you meant no.", "Everyone left happy.", "Except you."],
+    from: "You'd rather lose yourself than lose their approval. So you give before anyone asks.",
+    seen: "Someone who always says yes. They know it, and they count on it.",
+    said: {
+      a: ["You're the one who shows up for everyone.", "You notice what people need, often before they ask.", "When it was your turn, you didn't ask.", "And nobody noticed.", "Being there for everyone isn't the same as being seen."],
+      b: ["“Fine” keeps things smooth. You know that better than anyone.", "It saved them an awkward moment.", "It cost you the truth.", "People feel safe around you.", "Do you feel safe around them?"],
+      c: ["Leaving would have made things awkward. So you stayed.", "You kept giving, and waited for it to be noticed.", "They got used to it.", "So did you.", "Somewhere, you're still waiting to be asked what you want."],
+      own: ["You wrote it down. Most people never do.", "For someone who keeps the peace, that's not small.", "You give people what they need, often before they ask.", "What you need tends to stay unsaid.", "Until now."]
+    },
     tag: "Liked by everyone. Respected by no one.",
     pattern: "You keep things smooth. You notice what people need and give it, often before they ask, and often before you've asked what you need.",
     strength: "Loyal and considerate. People feel safe around you.",
@@ -1635,6 +1694,15 @@ const RESULTS = {
   },
   ot: {
     name: "Overthinker", a: "an", page: "overthinker.html",
+    first: ["You knew what to say. You saw the moment.", "Then you talked yourself out of it.", "Later, alone, you said it perfectly. To no one."],
+    from: "You already doubt yourself. So you wait for a certainty that rarely comes.",
+    seen: "Someone who goes quiet while others move. A confident voice can rewrite what you saw.",
+    said: {
+      a: ["You probably saw it coming before it happened.", "You read the silence. You replayed it.", "You still didn't say it. Not then.", "Now it lives in your head, word for word.", "Seeing everything doesn't stop it from hurting."],
+      b: ["You had the real answer ready. You usually do.", "Then you weighed it, and chose the safe one.", "“Fine” took one second.", "The rest you've been replaying ever since.", "You see what others miss. Who sees you?"],
+      c: ["You knew. You went over it again and again.", "Every reason to go. Every reason to stay.", "While you weighed it, the moment passed.", "Not deciding was a decision too.", "Seeing it clearly was the easy part."],
+      own: ["You wrote it. For someone who weighs every word, that's not small.", "You see what others miss, and you replay what happened.", "Most of what you think never leaves your head.", "This one did."]
+    },
     tag: "Sees every move. Makes none.",
     pattern: "You look before you move. You weigh every option, read between the lines and replay what happened, sometimes after the moment to act has passed.",
     strength: "You notice what others miss and think a step ahead.",
@@ -1649,6 +1717,15 @@ const RESULTS = {
   },
   hh: {
     name: "Hothead", a: "a", page: "hothead.html",
+    first: ["One comment. That's all it took.", "You answered fast, and you answered loud.", "They wanted exactly that."],
+    from: "Your pride answers before your brain does. When something feels unfair, you answer fast, in the open.",
+    seen: "Someone strong, and easy to control. Your reaction is their remote control.",
+    said: {
+      a: ["You'd never say it like that. Not out loud.", "You protect your people. You show up.", "So when nobody showed up for you, it probably came out as something else.", "Anger is easier to show than need.", "They saw the fire. Not what was under it."],
+      b: ["You don't back down. You don't show weakness.", "So “fine” was the only answer you allowed yourself.", "Maybe the rest came out later, at the wrong person, over something small.", "They saw someone strong.", "That was the whole point."],
+      c: ["You fight for everyone. You didn't fight for this.", "Not the loud way. The hard way: walking away.", "So you stayed, and the anger had to go somewhere.", "Maybe some of the fights you didn't need were really about this one.", "The one you never had."],
+      own: ["You wrote it down instead of reacting.", "You meet problems head-on, fast and in the open.", "But some things never come out as words.", "They come out as fire.", "This one came out as a sentence."]
+    },
     tag: "Strong. And easy to control.",
     pattern: "You meet problems head-on. When something feels unfair or disrespectful, you answer fast and in the open.",
     strength: "You don't back down, and you protect your people.",
@@ -1663,6 +1740,15 @@ const RESULTS = {
   },
   dr: {
     name: "Dreamer", a: "a", page: "dreamer.html",
+    first: ["Monday, you had a whole new plan.", "By Wednesday, the plan was still there.", "You weren't."],
+    from: "You love the vision more than the work. New plans give you energy. The slow middle is where it fades.",
+    seen: "Big plans, every Monday. Someone easy to win over with flattery and big promises.",
+    said: {
+      a: ["Looking ahead is easier than looking back.", "New plans. New starts. Somewhere better.", "Somewhere in there was a moment you needed someone.", "You moved on before you felt it.", "Every fresh start took it with you."],
+      b: ["“Fine” is easy when you're already thinking about what's next.", "Next week. Next plan. Next version of you.", "It sounds like hope.", "Sometimes it's a way of not being here.", "The person you plan to become is still waiting for the one you are now."],
+      c: ["You stayed because you could see what it could become.", "You keep believing when others stop.", "That's your strength. It's also what kept you there.", "Big promises cost you later.", "Some of them were your own."],
+      own: ["You wrote it down. It's not a plan. It's not a fresh start.", "It's just true. For you, that's different.", "You live a step ahead, in what could be.", "What's already here tends to wait.", "Today, it got said."]
+    },
     tag: "Big plans. Every Monday.",
     pattern: "You live a step ahead, in what could be. New plans give you energy. The slow middle is where it tends to fade.",
     strength: "You think big, and keep believing when others stop.",
@@ -1719,6 +1805,7 @@ function go(url, push){
   bv.classList.toggle("resonly", resultOnly);
   bv.querySelector(".backbar").hidden = !resultOnly;   // "← Back" only on a quiz result, back to the quiz
   if (book) showResult(id === "book" ? new URLSearchParams() : q, id === "book");
+  if (id === "quiz") said = null;               // a new quiz forgets the sentence
   if (id === "quiz" && window.resetQuiz) window.resetQuiz();
   const el = id && document.getElementById(id);
   const top = !el || page || resultOnly || id === "book" || id === "top" || (id === "you" && !$("you").hidden);
@@ -1729,8 +1816,6 @@ function go(url, push){
   if (opened && window.gcCount) gcCount("book-open", "Book section opened");
 }
 window.siteGo = go;
-// "There's more ↓" under the result: scroll down to the book box
-$("youMoreCue").addEventListener("click", () => $("youMore").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
 
 // Catch clicks on links to this page before router.js does
 document.addEventListener("click", e => {
@@ -1753,27 +1838,6 @@ window.addEventListener("popstate", () => go(new URL(location.href), false));
 /* Quiz result at the top of the book view.
    Straight from the quiz (?type=..): his type, his fix and the way to his own page.
    Came back later with a type saved from an earlier quiz: a slim "You're a ..." banner instead. */
-// "In your own words": the visitor's own answers for this type, read from this phone only
-const TYPE_THE = { ng: "The Nice Guy", ot: "The Overthinker", hh: "The Hothead", dr: "The Dreamer" };
-function showWords(t){
-  const box = $("youWhy"); const Z = window.QUIZ; if (!box || !Z) return;
-  box.hidden = true;
-  let p = null;
-  try { p = JSON.parse(localStorage.getItem("gPicks") || "null"); } catch (e) { p = null; }
-  if (!Array.isArray(p) || p.length !== Z.QUESTIONS.length) return;
-  const { counts, winner } = Z.score(p);
-  if (winner !== t) return;
-  const idx = Z.TIE_ORDER.filter(i => p[i] === t).slice(0, 3).sort((x, y) => x - y);
-  const ul = $("youWords"); ul.textContent = "";
-  idx.forEach(i => { const li = document.createElement("li"); li.textContent = Z.QUESTIONS[i].a[Z.ORDER.indexOf(t)]; ul.append(li); });
-  $("youCount").textContent = counts[t];
-  const second = Z.ORDER.filter(k => k !== t).sort((x, y) => counts[y] - counts[x])[0];
-  const s2 = counts[second] >= 3;
-  $("youSecond").hidden = !s2;
-  if (s2) $("youSecondName").textContent = TYPE_THE[second];
-  box.hidden = false;
-}
-
 function showResult(q, plain){
   let t = q.get("type"), fresh = !!RESULTS[t];
   if (plain) { $("you").hidden = true; $("qbar").hidden = true; return; }
@@ -1795,29 +1859,14 @@ function showResult(q, plain){
 
   $("youPre").textContent = "You're " + R.a;
   $("youName").textContent = R.name + ".";
-  $("youTag").textContent = R.tag;
-  $("youPat").textContent = R.pattern;
-  $("youStr").textContent = R.strength;
-  $("youWeak").textContent = R.weakness;
-  $("youUsed").textContent = R.used;
+  $("youFrom").textContent = R.from;
+  $("youSeen").textContent = R.seen;
   $("youCost").textContent = R.cost;
-  $("youPot").textContent = R.potential;
-  $("youPress").textContent = R.pressure;
-  $("youTry").textContent = R.adjust;
-  $("youHear").textContent = R.hear;
-  const pl = $("youPages"); pl.textContent = "";
-  R.pages.forEach(([n, title, what]) => {
-    const li = document.createElement("li");
-    const i = document.createElement("i"); i.textContent = n; i.setAttribute("aria-label", "Page " + n);
-    const b = document.createElement("b"); b.textContent = title;
-    const sp = document.createElement("span"); sp.textContent = what;
-    li.append(i, b, sp); pl.append(li);
-  });
-  showWords(t);
   $("youBuy").setAttribute("data-umami-event-type", R.name);
   if ($("rateBox")) { $("rateBox").hidden = true; $("rateOpen").setAttribute("aria-expanded", "false"); }
   $("you").hidden = false;
   shareKey = t; prepareCard();
+  storyStart(R, t);
   if (window.track) track("result-view", { type: R.name });
 
   // Long names like Overthinker: shrink the caption until it fits the screen
@@ -1825,12 +1874,109 @@ function showResult(q, plain){
     const el = $("youName");
     el.style.fontSize = "";
     let fs = parseFloat(getComputedStyle(el).fontSize);
-    while (el.scrollWidth > el.clientWidth + 1 && fs > 30) { fs -= 2; el.style.fontSize = fs + "px"; }
+    const over = () => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > el.parentElement.getBoundingClientRect().right + 1;
+    while (over() && fs > 30) { fs -= 2; el.style.fontSize = fs + "px"; }
   };
   requestAnimationFrame(fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 }
 
+/* ===== The result as a short story =====
+   A: the first lines → B: the deeper result, blurred → C: one sentence unlocks it → D: that sentence and the
+   lines for it, the blur clears → E: the book.
+   PRIVACY: the visitor's sentence (typed or chosen) is kept in the variable `said` only, in this page's memory.
+   It is never written to storage, the address, analytics, the share picture or any request, and neither is
+   which option was chosen. Typed text is shown with textContent (never as HTML) and is never translated. */
+const OPTS = {"a": "I needed you, and you weren't there.", "b": "I said I was fine. I wasn't.", "c": "I deserved more, and I stayed."};
+let said = null;                 // { key, text, o } for the result on screen; page memory only
+let fades = [];
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function clearFades(){ fades.forEach(clearTimeout); fades = []; }
+function linesInto(box, lines){
+  box.textContent = "";
+  return lines.map(s => { const p = document.createElement("p"); p.className = "ln"; p.textContent = s; box.append(p); return p; });
+}
+// one by one, about half a second apart (all at once with reduced motion); returns when the last one starts
+function fadeIn(els, start){
+  if (calm()) { els.forEach(e => e.classList.add("in")); return 0; }
+  els.forEach((e, k) => fades.push(setTimeout(() => e.classList.add("in"), start + k * 500)));
+  return start + els.length * 500;
+}
+function clearBlur(){
+  const d = $("youDeep");
+  d.classList.remove("locked");
+  d.querySelectorAll(".dt").forEach(p => p.removeAttribute("aria-hidden"));
+}
+// one tap anywhere on the result (not on a button, link or field) shows every line still waiting
+$("you").addEventListener("click", e => {
+  if (!fades.length || (e.target.closest && e.target.closest("button,a,input,label"))) return;
+  clearFades();
+  $("you").querySelectorAll(".ln:not(.in)").forEach(el => { if (!el.closest("[hidden]")) el.classList.add("in"); });
+  if (said) clearBlur();
+});
+
+function storyStart(R, t){
+  clearFades();
+  const you = $("you");
+  you.querySelectorAll(".ln.in").forEach(el => el.classList.remove("in"));
+  const first = linesInto($("youFirst"), R.first);
+  const d = $("youDeep");
+  d.classList.add("locked");
+  d.querySelectorAll(".dt").forEach(p => p.setAttribute("aria-hidden", "true"));
+  $("youOwn").hidden = true; $("youOwnBtn").setAttribute("aria-expanded", "false");
+  $("youOwnIn").value = ""; $("youOwnGo").disabled = true;
+  if (said && said.key === t) { opened(false); return; }       // came back to the same result in this visit
+  said = null;
+  $("youSaid").hidden = true; $("youAfter").hidden = true; $("youAsk").hidden = false;
+  fadeIn([...first, you.querySelector(".tobook"), d, $("youAsk")], 250);
+}
+
+function opened(animate){
+  const R = RESULTS[said.key]; if (!R) return;
+  $("youAsk").hidden = true;
+  const q = $("youQuote");
+  if (said.o === "own") q.setAttribute("data-notr", ""); else q.removeAttribute("data-notr");   // typed text: never translated
+  q.textContent = said.text;
+  const lines = linesInto($("youLines"), R.said[said.o === "own" ? "own" : said.o]);
+  $("youSaid").hidden = false; $("youAfter").hidden = false;
+  const quote = document.querySelector("#youSaid .said-q");
+  const rest = [$("youDeep"), document.querySelector("#youAfter .close-l"), $("youOffer")];
+  const top = [...document.querySelectorAll("#you .first .ln"), document.querySelector("#you .tobook")];
+  if (!animate || calm()) {
+    [...top, quote, ...lines, ...rest].forEach(el => el.classList.add("in"));
+    clearBlur();
+    if (animate) { $("youSaid").focus({ preventScroll: true }); $("youSaid").scrollIntoView({ block: "start" }); }
+    return;
+  }
+  clearFades();
+  top.forEach(el => el.classList.add("in"));
+  quote.classList.remove("in"); rest.forEach(el => el.classList.remove("in"));
+  $("youDeep").classList.add("in");
+  $("youSaid").focus({ preventScroll: true });
+  $("youSaid").scrollIntoView({ behavior: "smooth", block: "start" });
+  const end = fadeIn([quote, ...lines], 350);
+  fades.push(setTimeout(clearBlur, end + 200));
+  fadeIn(rest.slice(1), end + 1400);
+}
+function unlock(text, o){
+  if (!RESULTS[shareKey] || !text) return;
+  said = { key: shareKey, text: text, o: o };
+  $("youOwnIn").value = "";
+  opened(true);
+}
+document.querySelectorAll("#youAsk .opt[data-o]").forEach(b => b.addEventListener("click", () => unlock(OPTS[b.dataset.o], b.dataset.o)));
+(function(){
+  const btn = $("youOwnBtn"), box = $("youOwn"), inp = $("youOwnIn"), go = $("youOwnGo");
+  btn.addEventListener("click", () => {
+    box.hidden = !box.hidden; btn.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+    if (!box.hidden) inp.focus();
+  });
+  const ok = () => inp.value.trim().length > 0;
+  inp.addEventListener("input", () => { go.disabled = !ok(); });
+  const send = () => { if (ok()) unlock(inp.value.trim().slice(0, 120), "own"); };
+  go.addEventListener("click", send);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); send(); } });
+})();
 
 // Reading progress on a fresh result: a thin line at the top that fills up to the price of the book
 (function(){
@@ -1843,7 +1989,7 @@ function showResult(q, plain){
     const on = !you.hidden && !bv.hidden && bv.classList.contains("resonly");
     wrap.hidden = !on;
     if (!on) return;
-    const end = $("youBuy");
+    const end = $("youAfter").hidden ? $("youAsk") : $("youBuy");
     const top = you.getBoundingClientRect().top + scrollY;
     const stop = end.getBoundingClientRect().bottom + scrollY - innerHeight;
     const p = stop > top ? Math.min(1, Math.max(0, (scrollY - top) / (stop - top))) : 1;
@@ -1855,9 +2001,9 @@ function showResult(q, plain){
   document.addEventListener("click", () => setTimeout(upd, 120));
 })();
 
-// Counted once per result: the reader reached their pages in the book box (GoatCounter "result-end")
+// Counted once per result: the reader reached the book offer (GoatCounter "result-end"). Says nothing about the sentence.
 (function(){
-  const box = $("youPages"); if (!box || !("IntersectionObserver" in window)) return;
+  const box = $("youBuy"); if (!box || !("IntersectionObserver" in window)) return;
   let seen = null;
   new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting || $("you").hidden || !bv.classList.contains("resonly") || seen === shareKey) return;
