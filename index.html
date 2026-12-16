@@ -781,6 +781,28 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #results .eyebrow,#results .eyebrow b{text-transform:none!important;letter-spacing:.01em!important;font-size:14px}
 #results .pull,.page .pull:last-of-type{border-left-color:var(--green-hi)!important}
 .ans.picked{transition:none}
+
+/* social proof above the book box: real numbers, one real message */
+#bv .social{max-width:560px;margin:0 auto 44px;text-align:center}
+#bv .social .sp-n{display:flex;justify-content:center;gap:clamp(36px,12vw,72px)}
+#bv .social .sp-n b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,11vw,56px);line-height:1;color:var(--silver-hi)}
+#bv .social .sp-n span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+#bv .social .sp-src{margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+#bv .social .sp-q{margin:26px auto 0;padding:0 0 0 16px;max-width:34ch;text-align:left;border-left:1px solid var(--green-hi)}
+#bv .social .sp-q p{margin:0;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;color:var(--ink)}
+#bv .social .sp-q cite{display:block;margin-top:8px;font-style:normal;font-size:12.5px;color:var(--muted)}
+/* the close: same line as the top, one free step */
+#bv section.close{padding:96px 0 104px;text-align:center;border-top:1px solid #141417;background:radial-gradient(60% 55% at 50% 100%,rgba(156,31,44,.20),transparent 72%)}
+#bv .close .cl-1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(44px,12vw,80px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+#bv .close .cl-1 .mark{position:relative;display:inline-block;padding-bottom:.06em}
+#bv .close .cl-1 .mark::after{content:"";position:absolute;left:.02em;right:.14em;bottom:-.02em;height:2px;background:var(--hl)}
+#bv .close .cl-2{margin:18px 0 0;font-family:"Newsreader",Georgia,serif;font-size:clamp(18px,4.8vw,22px);letter-spacing:.06em;color:var(--silver)}
+#bv .close .cl-q{margin:44px auto 16px;max-width:26ch;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:19px;color:var(--soft)}
+#bv .close .hq-btn{display:inline-flex;align-items:center;gap:12px;padding:14px 26px 14px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px;white-space:nowrap;color:#fff;border:1px solid rgba(210,88,95,.6);background:linear-gradient(180deg,rgba(156,31,44,.55),rgba(156,31,44,.32));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 34px -20px rgba(156,31,44,.9)}
+#bv .close .hq-btn svg{color:#fff}
+#bv .close .cl-meta{margin:10px 0 0;font-size:13px;color:var(--muted)}
+#bv .close .cl-meta b{font-weight:500}
+#bv.resonly .close{display:none}
 </style>
 </head>
 <body>
@@ -1004,6 +1026,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 <!-- THE OFFER: one book box, after the proof -->
 <section class="offer" id="offer">
   <div class="wrap">
+    <div class="social">
+      <div class="sp-n"><div><b>9.7M</b><span>views</span></div><div><b>1.3M</b><span>likes</span></div></div>
+      <p class="sp-src"><span>TikTok analytics · @geshv1</span> <span>· Oct 2 – Nov 30</span></p>
+      <blockquote class="sp-q"><p>Great story, bro. Good luck. You will succeed, it's only a matter of time</p><cite>A follower · via DM</cite></blockquote>
+    </div>
     <div class="ticket">
       <h3 class="tk-h">Get instant access</h3>
       <div class="tp"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
@@ -1037,6 +1064,17 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
       <details><summary>Is the dark psychology about manipulating people?<span class="pm"></span></summary><p>No. It shows you the moves used on you, so you can answer calmly. Defence only.</p></details>
       <details><summary>Do I need a gym or experience?<span class="pm"></span></summary><p>No. A pull-up bar, something to dip on and a floor. Every exercise has an easier version.</p></details>
     </div>
+  </div>
+</section>
+
+<!-- 8 · THE CLOSE: the line again, the question, one free step -->
+<section class="close" id="close">
+  <div class="wrap">
+    <p class="cl-1">Work in <span class="mark">silence.</span></p>
+    <p class="cl-2">Read. Adapt. Win.</p>
+    <p class="cl-q">Who are you when no one's watching?</p>
+    <a class="hq-btn" href="./#quiz" data-umami-event="close-quiz"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1.2a2.6 2.6 0 0 1 1.6 4.65c1.1.5 1.9 1.4 1.9 2.4H4.5c0-1 .8-1.9 1.9-2.4A2.6 2.6 0 0 1 8 1.2ZM5.6 8.3h4.8l1 5.4H4.6l1-5.4ZM3 14.6h10l.9 2.2H2.1l.9-2.2Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Find your type</span></a>
+    <p class="cl-meta"><b>Free</b> · 2 minutes</p>
   </div>
 </section>
 
@@ -1516,7 +1554,7 @@ const RESULTS = {
    #home: the quiz page, shown as "The Quiz" (./#quiz).
    Links to these addresses never leave the page: they switch the view and update the address bar.
    (TikTok's in-app browser refuses to open other pages, so staying on one page also keeps it working there.) */
-const BOOK_IDS = ["book", "you", "intro", "how", "body", "pages", "story", "offer", "faq", "bv"];
+const BOOK_IDS = ["book", "you", "intro", "close", "how", "body", "pages", "story", "offer", "faq", "bv"];
 const bv = $("bv");
 const VIEWS = { home: $("home"), book: bv, about: $("about"), results: $("results") };
 const PAGE_IDS = ["about", "results"];
