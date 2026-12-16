@@ -708,6 +708,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   #bv #how .head{grid-row:1 / span 2;position:sticky;top:130px;margin:0}
   #bv #how .parts,#bv #how .slim{grid-column:2;max-width:none}
 }
+/* highlight: a thin line under the word, red fading into silver */
+:root{--hl:linear-gradient(90deg,var(--red-soft) 0,var(--red-soft) 34%,var(--silver) 72%,rgba(200,204,210,.2) 100%)}
+.r,#bv .r{color:inherit;text-shadow:none;background:var(--hl) left bottom .02em / 100% 2px no-repeat;padding-bottom:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#home .quizsec h2 .r,#quiz h2 .r{background:none;padding:0}
+#bv .hero h1.wis .mark::after{background:var(--hl);height:2px}
 </style>
 </head>
 <body>
