@@ -70,7 +70,7 @@
 - [x] Fail → implement → pass → commit.
 
 ### Task 8: Producer effects
-**Files:** Modify `studio/beats.js`, `studio/app.js`, `studio/remake-ui.js`, `studio/index.html`; Test `studio/tests/fx.test.js`
-**Produces:** `P.fx2 = {pump, tapeStop, riser, revCym, stutter, vinyl}` (booleans); toggles `.fx2` data-fx in maker and remake.
-- [ ] Tests: pump → level after each kick dips ≥ 6 dB then recovers within one beat; tapeStop → last beat before each section change falls in pitch; riser/revCym → energy rises in the bar before Hook sections; stutter repeats the last half-beat; all off → render identical to before.
-- [ ] Fail → implement → pass → full suite → commit.
+**Files:** Modify `studio/beats.js`, `studio/app.js`, `studio/remake-ui.js`, `studio/index.html`, `studio/style.css`; Test `studio/tests/fx.test.js` (+ effect toggles in `studio/tests/remake-ui.test.js`)
+**Produces:** `P.fx2 = {pump, tapeStop, riser, revCym, stutter, vinyl}` (booleans); `BeatEngine.fx2Events(P)`, `BeatEngine.FX2_LABELS`; toggles `#fx2-chips` (maker, kept in the beat state and saved beats) and `#rm-fx2` (remake, kept in saved remakes), buttons carry `data-fx`. Tape stop and stutter happen before each new part and before the beat starts over; riser and reverse cymbal lead into each Hook (a loop with no Hook: into its start). Also fixed: the soft limiter's curve left a tiny constant offset (DC) in every render.
+- [x] Tests: pump → level after each kick dips ≥ 6 dB then recovers within one beat; tapeStop → pitch in the last beat before a section change falls (and fades), back after; riser/revCym → energy rises in the bar before the Hook and nothing elsewhere; stutter repeats the first 32nd of the last half-beat; vinyl → hiss + crackle with every part muted; all off → render matches no effects (within the browser's own render-to-render difference); live player runs every effect.
+- [x] Fail → implement → pass → full suite → commit.

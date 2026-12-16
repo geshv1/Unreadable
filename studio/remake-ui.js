@@ -13,7 +13,7 @@
 
   var st = { name: "", mono: null, sr: SR, a: null, g: null, d: null, heard: null, low: null, notesErr: false,
              R: null, P: null, hits: null, ai: false, recipe: null, own: false, kit: null, inst: "piano", sounds: null,
-             player: null, mutes: {}, job: null, id: null, busy: false };
+             player: null, mutes: {}, fx2: {}, job: null, id: null, busy: false };
 
   function msg(t) { $("#rm-msg").textContent = t || ""; }
   function progress(p, text) {
@@ -84,7 +84,7 @@
   function cancel() { if (st.job) st.job.aborted = true; }
   function reset() {
     st.mono = st.a = st.g = st.d = st.heard = st.low = st.R = st.P = st.hits = st.recipe = null;
-    st.notesErr = false; st.ai = false; st.own = false; st.id = null; st.mutes = {};
+    st.notesErr = false; st.ai = false; st.own = false; st.id = null; st.mutes = {}; st.fx2 = {};
   }
   function rebuild() {
     var notes = st.heard ? RM.notes(st.heard, st.g, st.low, st.d) : { bass: [], chords: [], lead: [] };
@@ -177,7 +177,7 @@
   }
   function applySounds() {
     if (!st.R) return;
-    st.P = BE.withSounds(st.R, soundsNow());
+    st.P = BE.withSounds(st.R, soundsNow()); st.P.fx2 = Object.assign({}, st.fx2);
     if (st.player && st.player.playing) st.player.setPattern(st.P);
   }
 
@@ -210,7 +210,7 @@
     if (st.id && GeshBeat.inLib(st.id)) { toast("Already saved"); return; }
     var id = st.id || uid(), h = st.hits || {};
     Samples.put({ id: "remake:" + id, name: st.name, remake: true, pattern: st.R, ai: st.ai, note: st.recipe ? st.recipe.note : "",
-                  mutes: st.mutes, kit: st.kit, inst: st.inst, own: st.own, hits: { kick: pcm(h.kick), snare: pcm(h.snare), hat: pcm(h.hat) } }).then(function () {
+                  mutes: st.mutes, fx2: st.fx2, kit: st.kit, inst: st.inst, own: st.own, hits: { kick: pcm(h.kick), snare: pcm(h.snare), hat: pcm(h.hat) } }).then(function () {
       st.id = id;
       GeshBeat.addLib({ id: id, type: "remake", name: st.name, bpm: st.R.bpm, key: st.R.key, bars: st.R.len / 16, ai: st.ai, t: Date.now() });
       toast("Remake saved"); renderButtons();
@@ -221,7 +221,7 @@
       if (!rec || !rec.pattern) { toast("This remake was deleted"); return; }
       stop(); cancel(); reset();
       st.id = id; st.name = rec.name; st.R = rec.pattern; st.ai = !!rec.ai; st.recipe = rec.ai ? { note: rec.note || "", fx: [] } : null;
-      st.mutes = rec.mutes || {}; st.kit = rec.kit || st.kit; st.inst = rec.inst || st.inst; st.own = !!rec.own;
+      st.mutes = rec.mutes || {}; st.fx2 = rec.fx2 || {}; st.kit = rec.kit || st.kit; st.inst = rec.inst || st.inst; st.own = !!rec.own;
       var h = rec.hits || {}; st.hits = { kick: unpcm(h.kick), snare: unpcm(h.snare), hat: unpcm(h.hat) };
       showCard(st.name); msg(""); progress(null); $("#rm-body").hidden = false;
       applySounds(); renderAll(); loadSounds(); play();
@@ -275,6 +275,15 @@
       box.appendChild(b);
     });
   }
+  function renderFx2() {
+    var box = $("#rm-fx2"); box.innerHTML = "";
+    BE.FX2_LABELS.forEach(function (f) {
+      var b = el("button", "opt" + (st.fx2[f[0]] ? " on" : ""), f[1]); b.type = "button"; b.dataset.fx = f[0];
+      b.setAttribute("aria-pressed", st.fx2[f[0]] ? "true" : "false");
+      b.onclick = function () { st.fx2[f[0]] = !st.fx2[f[0]]; applySounds(); renderFx2(); };
+      box.appendChild(b);
+    });
+  }
   function renderSoundControls() {
     document.querySelectorAll("#rm-kit button").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.kit === st.kit ? "true" : "false"); });
     $("#rm-inst").value = st.inst;
@@ -285,7 +294,7 @@
     $("#rm-fixes").hidden = !st.mono;
     $("#rm-save").innerHTML = st.id && GeshBeat.inLib(st.id) ? "&#9733; Saved" : "&#9734; Save remake";
   }
-  function renderAll() { renderHeard(); renderParts(); renderSoundControls(); renderButtons(); renderPlay(); }
+  function renderAll() { renderHeard(); renderParts(); renderFx2(); renderSoundControls(); renderButtons(); renderPlay(); }
 
   // ---------- wiring ----------
   function init() {

@@ -314,3 +314,4 @@ button.chip { color: var(--text); }
 .remake-card .check { margin: 6px 0; flex-wrap: wrap; }
 .smp-report .ai-guess { color: var(--accent-2); font-weight: 700; }
 .rm-name-form { margin-top: 4px; }
+.fx2-note { margin: 4px 0 12px; }

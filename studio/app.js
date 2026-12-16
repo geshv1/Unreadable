@@ -546,7 +546,7 @@
   // ---------- beats ----------
   var BE = window.BeatEngine;
   var PARTS = [["drums", "Drums"], ["perc", "Perc"], ["bass", "Bass"], ["chords", "Chords"], ["melody", "Melody"]];
-  var beat = Object.assign({ style: "trap", mood: "dark", bpm: 0, seed: 0, mutes: {}, vol: {}, form: "song", root: null, scale: null, kit: null, inst: "synth" }, load(LS.beat, {}));
+  var beat = Object.assign({ style: "trap", mood: "dark", bpm: 0, seed: 0, mutes: {}, vol: {}, form: "song", root: null, scale: null, kit: null, inst: "synth", fx2: {} }, load(LS.beat, {}));
   var player = null, pattern = null, layer = null; // layer: the user's sample in the beat {buffer, bars, id, name}
   function parts() { return layer ? PARTS.concat([["sample", "Sample"]]) : PARTS; }
   function newSeed() { return (Math.random() * 4294967295) >>> 0 || 1; }
@@ -554,6 +554,7 @@
     pattern = BE.generate({ style: beat.style, mood: beat.mood, bpm: beat.bpm, seed: beat.seed, form: beat.form, root: beat.root, scale: beat.scale });
     if (layer) pattern = BE.withSample(pattern, layer);
     if (soundsKey === soundKey()) pattern = BE.withSounds(pattern, sounds);
+    pattern.fx2 = Object.assign({}, beat.fx2);
     beat.mood = pattern.mood; // the engine keeps the mood inside the style's own list
     store(LS.beat, beat); renderBeatInfo();
     if (player && player.playing) player.setPattern(pattern);
@@ -696,6 +697,17 @@
       b.onclick = function () { beat.mutes[p[0]] = !beat.mutes[p[0]]; store(LS.beat, beat); if (player) player.setMute(p[0], beat.mutes[p[0]]); renderBeatControls(); };
       pc.appendChild(b);
     });
+    var fc = $("#fx2-chips"); fc.innerHTML = "";
+    BE.FX2_LABELS.forEach(function (f) {
+      var b = el("button", "opt" + (beat.fx2[f[0]] ? " on" : ""), f[1]); b.type = "button"; b.dataset.fx = f[0];
+      b.setAttribute("aria-pressed", beat.fx2[f[0]] ? "true" : "false");
+      b.onclick = function () {
+        beat.fx2[f[0]] = !beat.fx2[f[0]]; store(LS.beat, beat);
+        if (pattern) { pattern = Object.assign({}, pattern, { fx2: Object.assign({}, beat.fx2) }); if (player && player.playing) player.setPattern(pattern); }
+        renderBeatControls();
+      };
+      fc.appendChild(b);
+    });
     $("#bpm").value = beat.bpm; $("#bpm-val").textContent = beat.bpm;
     document.querySelectorAll("#form-seg button").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.form === beat.form ? "true" : "false"); });
     $("#form-hint").textContent = beat.form === "song" ? "Intro · Verse · Hook · Break · Outro" : "4 bars, round and round";
@@ -729,14 +741,14 @@
     withSmp.then(function (sid) {
       state.lib.unshift({ id: uid(), type: "beat", style: beat.style, mood: beat.mood, bpm: beat.bpm, seed: beat.seed, form: beat.form,
         mutes: Object.assign({}, beat.mutes), vol: Object.assign({}, beat.vol), key: pattern.key, root: beat.root, scale: beat.scale,
-        sampleId: sid || null, sampleBars: layer ? layer.bars : null, kit: beat.kit || null, inst: instNow(), t: Date.now() });
+        sampleId: sid || null, sampleBars: layer ? layer.bars : null, kit: beat.kit || null, inst: instNow(), fx2: Object.assign({}, beat.fx2), t: Date.now() });
       toast("Beat saved"); saveLib(); renderBeatInfo();
     }, function () { toast("Couldn't save the sample on this phone"); });
   }
   function openBeat(s) {
     beat = { style: BE.STYLES[s.style] ? s.style : "trap", mood: s.mood, bpm: s.bpm, seed: s.seed, form: s.form === "song" ? "song" : "loop",
              mutes: Object.assign({}, s.mutes || {}), vol: Object.assign({}, s.vol || {}), root: s.root != null ? s.root : null, scale: s.scale || null,
-             kit: s.kit || null, inst: s.inst || "synth" };
+             kit: s.kit || null, inst: s.inst || "synth", fx2: Object.assign({}, s.fx2 || {}) };
     layer = null; $("#desc-note").textContent = "";
     makePattern(); renderBeatControls(); loadSounds(); showTab("beats");
     if (s.sampleId) Sampler.open(s.sampleId, { use: true, bars: s.sampleBars, keepBeat: true }).catch(function () {
@@ -841,6 +853,7 @@
     var p = getPlayer(); if (!p.playing) { p.play(pattern); renderPlay(); }
   }
   function initBeats() {
+    if (!beat.fx2 || typeof beat.fx2 !== "object") beat.fx2 = {};
     if (!BE.STYLES[beat.style]) beat.style = "trap";
     if (!BE.MOODS[beat.mood] || BE.STYLES[beat.style].moods.indexOf(beat.mood) < 0) beat.mood = BE.STYLES[beat.style].moods[0];
     if (beat.form !== "loop") beat.form = "song";

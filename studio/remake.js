@@ -560,9 +560,10 @@
     function med(k) { var v = blocks.map(function (x) { return x[k]; }).sort(function (p, q) { return p - q; }); return v[Math.floor(v.length / 2)]; }
     var mTot = med("tot"), mLo = med("lo");
     blocks.forEach(function (x) { x.low = x.tot < mTot - SEC.drop || x.lo < mLo - SEC.drop; });
-    // the full blocks split in two by mid level (largest gap), if the gap is clear
+    // the full blocks split in two by mid level (largest gap), if the gap is clear; each side at least 8 bars,
+    // so one odd block (a thinner last bar, a fill) doesn't become the split
     var full = blocks.filter(function (x) { return !x.low; }).map(function (x) { return x.mid; }).sort(function (p, q) { return p - q; }), cut = null, gap = 0;
-    for (i = 1; i < full.length; i++) if (full[i] - full[i - 1] > gap) { gap = full[i] - full[i - 1]; cut = (full[i] + full[i - 1]) / 2; }
+    for (i = 2; i <= full.length - 2; i++) if (full[i] - full[i - 1] > gap) { gap = full[i] - full[i - 1]; cut = (full[i] + full[i - 1]) / 2; }
     if (gap < SEC.gap) cut = null;
     var out = [];
     blocks.forEach(function (x, j) {

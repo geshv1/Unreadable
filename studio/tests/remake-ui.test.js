@@ -102,6 +102,14 @@ const row = on => Array.from({ length: 16 }, (_, i) => on.includes(i) ? 1 : 0);
   await page.click('#rm-half');
   ok('fixes: tempo ×2, ÷2, move beat by half');
 
+  // producer effects: in the remake card and in the beat maker (kept after a reload)
+  await page.click('#rm-fx2 button[data-fx="pump"]');
+  assert(await page.evaluate(() => RemakeUI._state().pattern.fx2.pump === true));
+  assert.equal(await page.getAttribute('#rm-fx2 button[data-fx="pump"]', 'aria-pressed'), 'true');
+  await page.click('#fx2-chips button[data-fx="vinyl"]');
+  assert(await page.evaluate(() => GeshBeat.pattern().fx2.vinyl === true && !GeshBeat.pattern().fx2.pump));
+  ok('effects: Pump on the remake, Vinyl on the beat maker, each on its own');
+
   // sounds from the song
   assert(await page.isVisible('#rm-own-row'));
   await page.check('#rm-own');
@@ -121,12 +129,15 @@ const row = on => Array.from({ length: 16 }, (_, i) => on.includes(i) ? 1 : 0);
   await page.click('.tabs button[data-tab="saved"]');
   const item = page.locator('#saved-list .saved-item', { hasText: 'my song' });
   assert.match(await item.textContent(), /Remake/);
+  await page.click('.tabs button[data-tab="beats"]');
+  assert.equal(await page.getAttribute('#fx2-chips button[data-fx="vinyl"]', 'aria-pressed'), 'true', 'beat maker effect kept after reload');
+  await page.click('.tabs button[data-tab="saved"]');
   await item.locator('.open').click();
   await page.waitForFunction(() => window.RemakeUI && RemakeUI._state().playing, null, { timeout: 30000 });
-  const re = await page.evaluate(() => { const s = RemakeUI._state(); return { own: s.own, kit: s.pattern.sounds && s.pattern.sounds.kit, fixes: document.querySelector('#rm-fixes').hidden }; });
-  assert(re.own && re.kit === 'song' && re.fixes, JSON.stringify(re));
+  const re = await page.evaluate(() => { const s = RemakeUI._state(); return { own: s.own, kit: s.pattern.sounds && s.pattern.sounds.kit, fixes: document.querySelector('#rm-fixes').hidden, pump: !!s.pattern.fx2.pump }; });
+  assert(re.own && re.kit === 'song' && re.fixes && re.pump, JSON.stringify(re));
   await page.click('#rm-stop');
-  ok('saved remake opens after a reload and plays (with its cut sounds)');
+  ok('saved remake opens after a reload and plays (with its cut sounds and effects)');
 
   // by name, fake AI
   answer = JSON.stringify({ bpm: 95, key: 'A minor', kick: row([0, 7, 10]), snare: row([4, 12]), hat: row([0, 2, 4, 6, 8, 10, 12, 14]),

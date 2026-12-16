@@ -488,8 +488,9 @@
   function shaper(ctx, amount) {
     var key = Math.round(amount * 10);
     if (!curves[key]) {
-      var c = new Float32Array(1024), k = 1 + amount * 8;
-      for (var i = 0; i < 1024; i++) { var x = i / 512 - 1; c[i] = Math.tanh(k * x) / Math.tanh(k); }
+      // an odd number of points, so silence maps to exactly 0 (an even count leaves a small DC offset)
+      var c = new Float32Array(1025), k = 1 + amount * 8;
+      for (var i = 0; i < 1025; i++) { var x = i / 512 - 1; c[i] = Math.tanh(k * x) / Math.tanh(k); }
       curves[key] = c;
     }
     var w = ctx.createWaveShaper(); w.curve = curves[key]; return w;
@@ -824,16 +825,104 @@
     var master = ctx.createGain(); master.gain.value = P.fx.sat ? .22 : .3; // more drive in, less level out
     var comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -18; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .15;
-    var bus = ctx.createGain();
-    if (P.fx.lp) { var lp = filt(ctx, "lowpass", P.fx.lp, .5); bus.connect(lp); lp.connect(comp); } else bus.connect(comp);
+    var bus = ctx.createGain(), f = fx2Of(P), head = bus, G = { master: master, groups: {} };
+    if (f.tapeStop) { // tape stop: everything runs through a delay whose time speeds up, so the pitch falls
+      G.tape = ctx.createDelay(2); G.tapeG = ctx.createGain(); bus.connect(G.tape); G.tape.connect(G.tapeG); head = G.tapeG;
+    }
+    if (P.fx.lp) { var lp = filt(ctx, "lowpass", P.fx.lp, .5); head.connect(lp); lp.connect(comp); } else head.connect(comp);
     var clip = shaper(ctx, P.fx.sat || .2); // soft limiter so loud parts round off instead of crackling
     comp.connect(master); master.connect(clip); clip.connect(dest);
-    var groups = {};
+    if (f.pump) { G.duck = ctx.createGain(); G.duck.connect(bus); } // sidechain: all but the drums dip on each kick
     ["drums", "perc", "bass", "chords", "melody", "sample"].forEach(function (k) {
-      var g = ctx.createGain(); g.gain.value = level(mutes, null, k); g.connect(bus); groups[k] = g;
+      var g = ctx.createGain(); g.gain.value = level(mutes, null, k); g.connect(G.duck && k !== "drums" ? G.duck : bus); G.groups[k] = g;
     });
-    return { master: master, groups: groups };
+    if (f.riser || f.revCym || f.vinyl) { G.fx = ctx.createGain(); G.fx.connect(bus); }
+    if (f.vinyl) {
+      var v = ctx.createBufferSource(), vg = ctx.createGain(); v.buffer = vinylBuf(ctx); v.loop = true; vg.gain.value = .5;
+      v.connect(vg); vg.connect(G.fx); v.start(ctx.currentTime); G.vinyl = v;
+    }
+    return G;
   }
+
+  // ---------- producer effects: P.fx2 = {pump, tapeStop, riser, revCym, stutter, vinyl} ----------
+  var FX2 = ["pump", "tapeStop", "riser", "revCym", "stutter", "vinyl"];
+  function fx2Of(P) { var f = P.fx2 || {}, o = {}; FX2.forEach(function (k) { o[k] = !!f[k]; }); return o; }
+  function fx2Key(P) { var f = fx2Of(P); return FX2.filter(function (k) { return f[k]; }).join(","); }
+  // where a new part starts, and where the beat starts over
+  function changes(P) {
+    var L = P.len || 64, out = [];
+    (P.sections || []).forEach(function (x) { if (x.start > 0 && x.start < L && out.indexOf(x.start) < 0) out.push(x.start); });
+    out.push(L); return out;
+  }
+  // where a Hook starts (a loop with no Hook: where it starts over)
+  function hookStarts(P) {
+    var h = (P.sections || []).filter(function (x) { return x.name === "Hook" && x.start > 0; }).map(function (x) { return x.start; });
+    return h.length ? h : [P.len || 64];
+  }
+  // stutter: the last half-beat before each change repeats its first 32nd four times
+  function fx2Events(P) {
+    if (!(P.fx2 && P.fx2.stutter)) return P.events;
+    var B = changes(P).filter(function (b) { return b >= 2; }), ev = P.events, out = [];
+    function inTail(s) { for (var i = 0; i < B.length; i++) if (s >= B[i] - 2 && s < B[i]) return B[i]; return 0; }
+    ev.forEach(function (e) {
+      var b = inTail(e.s);
+      if (!b) { out.push(e); return; }
+      if (e.s >= b - 1.5) return; // replaced by the repeats
+      for (var k = 0; k < 4; k++) {
+        var c = {}, q; for (q in e) c[q] = e[q];
+        c.s = e.s + k * .5; c.j = 0; c.v = Math.round(e.v * (1 - k * .08) * 100) / 100; if (c.d) c.d = Math.min(c.d, .5);
+        out.push(c);
+      }
+    });
+    return out.sort(function (a, z) { return a.s - z.s; });
+  }
+  function fx2Note(G, e, t, sd) { // sidechain dip on every kick, back within the beat
+    if (G.duck && e.i === "kick") { var g = G.duck.gain; g.setTargetAtTime(.25, t, .004); g.setTargetAtTime(1, t + .03, 4 * sd / 5); }
+  }
+  // called once per step: tape stops, risers and reverse cymbals that start on this step
+  function fx2Step(ctx, G, P, st, t, sd) {
+    var f = P.fx2; if (!f) return;
+    try {
+      if (f.tapeStop && G.tape) changes(P).forEach(function (b) { if (b >= 4 && st === b - 4) tapeStop(ctx, G, t, 4 * sd); });
+      if (f.riser && G.fx) hookStarts(P).forEach(function (b) { if (b >= 16 && st === b - 16) riser(ctx, G.fx, t, 16 * sd); });
+      if (f.revCym && G.fx) hookStarts(P).forEach(function (b) { if (b >= 8 && st === b - 8) revCym(ctx, G.fx, t, 8 * sd); });
+    } catch (err) {}
+  }
+  function tapeStop(ctx, G, t, T) {
+    // delay time d(x) = .9x²/2T: the speed (1 - d') falls from 1 to .1 across the beat; the level fades in its second half
+    var n = 64, c = new Float32Array(n);
+    for (var i = 0; i < n; i++) { var x = i / (n - 1) * T; c[i] = .9 * x * x / (2 * T); }
+    G.tape.delayTime.setValueCurveAtTime(c, t, T * .99); G.tape.delayTime.setValueAtTime(0, t + T);
+    var g = G.tapeG.gain; g.setValueAtTime(1, t + T * .5); g.linearRampToValueAtTime(0, t + T * .98); g.setValueAtTime(1, t + T);
+  }
+  function riser(ctx, out, t, T) { // white noise sweeping up through a band-pass, louder and louder, cut at the Hook
+    var s = ctx.createBufferSource(), bp = filt(ctx, "bandpass", 400, 4), g = ctx.createGain();
+    s.buffer = noise(ctx); s.loop = true;
+    bp.frequency.setValueAtTime(400, t); bp.frequency.exponentialRampToValueAtTime(8000, t + T);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.6, t + T * .98); g.gain.setValueAtTime(0, t + T);
+    s.connect(bp); bp.connect(g); g.connect(out); s.start(t); s.stop(t + T);
+  }
+  function revCym(ctx, out, t, T) { // a cymbal played backwards: bright noise swelling into the Hook
+    var s = ctx.createBufferSource(), hp = filt(ctx, "highpass", 6000, .7), g = ctx.createGain();
+    s.buffer = noise(ctx); s.loop = true;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + T * .97); g.gain.linearRampToValueAtTime(0, t + T);
+    s.connect(hp); hp.connect(g); g.connect(out); s.start(t); s.stop(t + T);
+  }
+  var vinylCache = typeof WeakMap !== "undefined" ? new WeakMap() : null;
+  function vinylBuf(ctx) { // 2 s of record hiss with crackles, looped
+    var b = vinylCache && vinylCache.get(ctx);
+    if (b) return b;
+    var n = ctx.sampleRate * 2, d, r = rng(11), y = 0, i, k;
+    b = ctx.createBuffer(1, n, ctx.sampleRate); d = b.getChannelData(0);
+    for (i = 0; i < n; i++) { y = .85 * y + .15 * (r() * 2 - 1); d[i] = y * .06; }
+    for (k = 0; k < 16; k++) {
+      var at = Math.floor(r() * (n - 80)), amp = (.25 + r() * .35) * (r() < .5 ? -1 : 1);
+      for (i = 0; i < 60; i++) d[at + i] += amp * Math.exp(-i / 8) * (i % 2 ? -.6 : 1);
+    }
+    if (vinylCache) vinylCache.set(ctx, b);
+    return b;
+  }
+  function stopVinyl(G, t) { if (G && G.vinyl) try { G.vinyl.stop(t); } catch (e) {} }
 
   // part volume: mute flags (true) win, then a 0..1 volume, else full
   function level(mix, vol, k) {
@@ -874,20 +963,20 @@
       this.pattern = p; this._index();
       var self = this; Object.keys(this.graph.groups).forEach(function (k) { self.graph.groups[k].gain.value = level(self.mutes, self.vol, k); });
       this.step = this.step % (p.len || 64); this._section = null;
-      if (p.fx.lp !== this.graphLp) this._rebuild();
+      if (p.fx.lp !== this.graphLp || fx2Key(p) !== this.graphFx) this._rebuild();
     } else { this.pattern = p; this._index(); }
   };
   Player.prototype._index = function () {
     var L = this.pattern.len || 64, by = []; for (var i = 0; i < L; i++) by.push([]);
-    this.pattern.events.forEach(function (e) { by[Math.floor(e.s) % L].push(e); });
+    fx2Events(this.pattern).forEach(function (e) { by[Math.floor(e.s) % L].push(e); });
     this.byStep = by;
   };
   Player.prototype._rebuild = function () {
     var old = this.graph;
     var mix = {}, self = this; ["drums", "perc", "bass", "chords", "melody", "sample"].forEach(function (k) { mix[k] = level(self.mutes, self.vol, k); });
     this.graph = buildGraph(this.ctx, this.ctx.destination, this.pattern, mix);
-    this.graphLp = this.pattern.fx.lp;
-    if (old) { var m = old.master, c = this.ctx; m.gain.setTargetAtTime(0, c.currentTime, .05); setTimeout(function () { m.disconnect(); }, 600); }
+    this.graphLp = this.pattern.fx.lp; this.graphFx = fx2Key(this.pattern);
+    if (old) { var m = old.master, c = this.ctx; m.gain.setTargetAtTime(0, c.currentTime, .05); stopVinyl(old, c.currentTime + .5); setTimeout(function () { m.disconnect(); }, 600); }
   };
   Player.prototype.play = function (p) {
     if (p) this.setPattern(p);
@@ -909,8 +998,9 @@
       var sd = 60 / P.bpm / 4, self = this, t0 = this.next, st = this.step;
       this.byStep[st].forEach(function (e) {
         var t = t0 + (e.s - st + (e.j || 0)) * sd + stepOffset(e, P, sd);
-        try { self._live.push(note(ctx, self.graph.groups[GROUP[e.i]], e, t, sd, P)); } catch (err) {}
+        try { fx2Note(self.graph, e, t, sd); self._live.push(note(ctx, self.graph.groups[GROUP[e.i]], e, t, sd, P)); } catch (err) {}
       });
+      fx2Step(ctx, this.graph, P, st, t0, sd);
       if (this.onStep) this.onStep(st);
       var secName = sectionAt(P, st);
       if (secName !== this._section) { this._section = secName; if (this.onSection) this.onSection(secName); }
@@ -927,7 +1017,7 @@
     this.resumeAt = 0;
     if (!this.playing) return;
     clearInterval(this.timer); this.timer = null; this.playing = false; this._live = [];
-    if (this.graph) { var m = this.graph.master; m.gain.setTargetAtTime(0, this.ctx.currentTime, .03); this.graph = null; setTimeout(function () { m.disconnect(); }, 500); }
+    if (this.graph) { var m = this.graph.master; m.gain.setTargetAtTime(0, this.ctx.currentTime, .03); stopVinyl(this.graph, this.ctx.currentTime + .3); this.graph = null; setTimeout(function () { m.disconnect(); }, 500); }
   };
   Player.prototype.setMute = function (part, muted) {
     this.mutes[part] = muted;
@@ -952,9 +1042,10 @@
     var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     var ctx = new OAC(2, Math.ceil(len * sr), sr);
     var graph = buildGraph(ctx, ctx.destination, P, mutes);
-    var todo = [];
+    var todo = [], evs = fx2Events(P);
     for (var l = 0; l < loops; l++) {
-      P.events.forEach(function (e) { todo.push({ e: e, t: .05 + (l * L + e.s + (e.j || 0)) * sd + stepOffset(e, P, sd) }); });
+      evs.forEach(function (e) { todo.push({ e: e, t: .05 + (l * L + e.s + (e.j || 0)) * sd + stepOffset(e, P, sd) }); });
+      if (P.fx2) for (var st = 0; st < L; st++) fx2Step(ctx, graph, P, st, .05 + (l * L + st) * sd, sd);
     }
     todo.sort(function (a, b) { return a.t - b.t; });
     // Add the notes a few seconds ahead of the render, slice by slice. Creating every note of a 3-minute song at
@@ -962,7 +1053,7 @@
     var next = 0, SLICE = 1, live = [];
     function unplug(now) { live = live.filter(function (x) { if (x.end < now) { x.node.disconnect(); return false; } return true; }); }
     function addUntil(until) {
-      while (next < todo.length && todo[next].t < until) { var x = todo[next++]; live.push(note(ctx, graph.groups[GROUP[x.e.i]], x.e, x.t, sd, P)); }
+      while (next < todo.length && todo[next].t < until) { var x = todo[next++]; fx2Note(graph, x.e, x.t, sd); live.push(note(ctx, graph.groups[GROUP[x.e.i]], x.e, x.t, sd, P)); }
     }
     if (typeof ctx.suspend === "function" && len > SLICE * 3) {
       addUntil(SLICE * 2);
@@ -1007,6 +1098,7 @@
 
   window.BeatEngine = {
     STYLES: STYLES, MOODS: MOODS, generate: generate, defaultBpm: defaultBpm, PARTS: ["drums", "perc", "bass", "chords", "melody"],
-    Player: Player, renderWav: renderWav, withSample: withSample, withSounds: withSounds, toWav: toWav
+    Player: Player, renderWav: renderWav, withSample: withSample, withSounds: withSounds, toWav: toWav, fx2Events: fx2Events, FX2: FX2,
+    FX2_LABELS: [["pump", "Pump"], ["tapeStop", "Tape stop"], ["riser", "Riser"], ["revCym", "Rev cymbal"], ["stutter", "Stutter"], ["vinyl", "Vinyl"]]
   };
 })();
