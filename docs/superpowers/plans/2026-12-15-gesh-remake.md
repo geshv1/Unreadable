@@ -48,11 +48,10 @@
 - [ ] Fail → implement → pass → commit.
 
 ### Task 4: Hearing the drums of a song
-**Files:** Modify `studio/analyze.js` (expose `grid: {beats:[sec], down:int}`); Create `studio/remake.js`; Test `studio/tests/remake-drums.test.js` (Playwright, songs rendered by the engine with the 808 kit = exact answers)
-**Produces:** `Remake.drums(mono, sr, grid) -> {bars:[{kick:[16], snare:[16], hat:[16], roll:[{s, i:"hat", div:32|24}]}], kickSound, snareSound}` where step values are velocities 0..1 (0 = none).
-- [ ] Tests (6 engine songs, trap/boom-bap/house, 8 bars each, with hat rolls): kick and snare hits found per step ≥ 90% F1, hats ≥ 80% F1, 32nd rolls found in ≥ 2 of 3 places; a piano-only file gives ≥ 90% empty steps; a grid with every other beat (half tempo) still finds kick/snare ≥ 80% F1.
-- [ ] Fail → implement (per step: onset strength in low/mid/high bands at the grid time, adaptive threshold = median + k·MAD per band; snare vs kick by band ratio; rolls = hat onsets between 16ths) → pass → commit.
-
+**Files:** Create `studio/remake.js` (its own full-song grid: analyze.js crops to 90 s, so it is not used for the grid); Test `studio/tests/remake-drums.test.js` (Playwright, songs rendered by the engine with real kits = exact answers)
+**Produces:** `Remake.prepare(mono, sr, onProgress, signal) -> Promise` (the heavy listening in pieces; AbortError on cancel); `Remake.grid(mono, sr, bpmGuess) -> {beats:[sec], down, bpm}` (fixes half/double and 2/3–3/2 tempo misreads); `Remake.drums(mono, sr, grid) -> {bars:[{kick:[16], snare:[16], hat:[16], roll:[{s, i, v}]}], swing, t0, bpm}` where step values are velocities 0..1 (0 = none), `roll` holds hits between 16ths (s in steps within the bar), `t0` = time of bar 0 (a pickup bar comes first when the song starts mid-bar).
+- [x] Tests (6 drum-only engine songs, trap/boom-bap/house on 808/707/909, with hat rolls; 3 full mixes): kick and snare F1 ≥ .9, hats ≥ .8, rolls found in ≥ 2 of 3 songs that have them; full mix kick/snare ≥ .75; a song without drums gets a hit on ≤ 10% of steps; told half the tempo it still lines up (kick/snare ≥ .8); a 2-minute song shows progress, can be stopped, keeps the screen alive.
+- [x] Implemented: harmonic/percussive split (median filtering) so chords and 808 tails don't count as hits; per hit, the rise in lows / mids / highs / 2.5–5.5 kHz crack and the ring after it say kick / snare / hat; a fine (3 ms) hi-hat track for rolls; swing measured from the odd 16ths.
 ### Task 5: Hearing the notes (Basic Pitch)
 **Files:** Create `studio/vendor/basic-pitch.js`, `studio/vendor/basic-pitch-model/*`, `studio/vendor/LICENSE-basic-pitch.txt`, `studio/tools/build-basic-pitch.sh`; Modify `studio/remake.js`; Test `studio/tests/remake-notes.test.js`
 **Produces:** `Remake.hear(mono, sr, onProgress, signal) -> Promise<[{s:sec, d:sec, n:midi, a:0..1, bend:[]}]>` (lazy-loads the vendor script); `Remake.notes(notes, grid) -> {bass:[{s:step, d:steps, n, g?}], chords:[{s, d, ns:[midi]}], lead:[{s, d, n}]}` (steps from bar 0 of the grid).
