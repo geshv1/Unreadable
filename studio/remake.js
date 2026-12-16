@@ -3,6 +3,8 @@
    Remake.prepare(mono, sr, onProgress, signal) -> Promise   the heavy part, in small pieces, with progress and cancel
    Remake.grid(mono, sr, bpm)   -> {beats:[sec], down, bpm}   beat times over the whole song; beats[down] is a "1".
                                    bpm is a first guess (e.g. from Analyze); half, double, 2/3 and 3/2 misreadings are fixed here
+   Remake.hear(mono, sr, onProgress, signal) -> Promise<[{s, d, n, a, bend}]>   notes heard (seconds, MIDI)
+   Remake.notes(heard, grid)    -> {bass:[{s, d, n, g?}], chords:[{s, d, ns}], lead:[{s, d, n}]}   in steps from bar 0
    Remake.drums(mono, sr, grid) -> {bars:[{kick:[16], snare:[16], hat:[16], roll:[{s, i, v}]}], swing, t0, bpm}
                                    values are velocities 0..1 (0 = no hit); roll = hits between the 16th steps (s in steps,
                                    i = "kick" | "snare" | "hat"); swing = how late the odd 16ths come, in steps;
@@ -322,7 +324,189 @@
 
   }
 
-  var api = { prepare: prepare, grid: grid, drums: drums, _bands: bands, _kt: KT };
+  // ---- notes (Spotify's Basic Pitch model, loaded only when needed; runs on the phone) ----
+  var BP_SRC = "vendor/basic-pitch.js", BP_MODEL = "vendor/basic-pitch-model/model.json", bpLoad = null, bpModel = null;
+  function loadBP() {
+    if (bpLoad) return bpLoad;
+    bpLoad = new Promise(function (resolve, reject) {
+      if (window.BasicPitchLib) return resolve(window.BasicPitchLib);
+      var sc = document.createElement("script"); sc.src = BP_SRC; sc.async = true;
+      sc.onload = function () { window.BasicPitchLib ? resolve(window.BasicPitchLib) : reject(new Error("The note listener didn't start")); };
+      sc.onerror = function () { reject(new Error("Couldn't load the note listener (it needs one download with internet, about 1.7 MB)")); };
+      document.head.appendChild(sc);
+    }).then(function (L) {
+      // the phone's graphics chip when it can, else the normal processor
+      return L.tf.setBackend("webgl").catch(function () { return false; }).then(function (ok) {
+        if (!ok) return L.tf.setBackend("cpu");
+      }).then(function () { return L.tf.ready(); }).then(function () { return L; });
+    });
+    bpLoad.catch(function () { bpLoad = null; });
+    return bpLoad;
+  }
+  // the model wants 22050 Hz mono at full level. cut > 0 turns the lows down first (for chords and melody:
+  // a loud bass otherwise drowns them out)
+  function to22k(mono, sr, cut) {
+    var len = Math.ceil(mono.length * 22050 / sr), OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    var ctx = new OAC(1, len, 22050), buf = ctx.createBuffer(1, mono.length, sr), node;
+    buf.getChannelData(0).set(mono);
+    var src = ctx.createBufferSource(); src.buffer = buf; node = src;
+    if (cut) { var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = cut; hp.Q.value = .5; src.connect(hp); node = hp; }
+    node.connect(ctx.destination); src.start();
+    return ctx.startRendering().then(function (r) {
+      var x = r.getChannelData(0), pk = 0, i;
+      for (i = 0; i < x.length; i++) { var a = x[i] < 0 ? -x[i] : x[i]; if (a > pk) pk = a; }
+      if (pk > 1e-4) { var gn = .9 / pk; for (i = 0; i < x.length; i++) x[i] *= gn; }
+      return x;
+    });
+  }
+  function aborted() { var e = new Error("Stopped"); e.name = "AbortError"; return e; }
+  // Remake.hear(mono, sr, onProgress(0..1), signal) -> Promise<[{s: sec, d: sec, n: midi, a: 0..1, bend: [semitones per frame]}]>
+  function hear(mono, sr, onProgress, signal) {
+    if (signal && signal.aborted) return Promise.reject(aborted());
+    return loadBP().then(function (L) {
+      if (!bpModel) bpModel = new L.BasicPitch(BP_MODEL);
+      // one listen to the whole song (for the bass), one with the lows cut (for chords and melody)
+      function listen(x, p0) {
+        var frames = [], onsets = [], contours = [];
+        return bpModel.evaluateModel(x, function (f, o, c) {
+          for (var i = 0; i < f.length; i++) { frames.push(Float32Array.from(f[i])); onsets.push(Float32Array.from(o[i])); contours.push(Float32Array.from(c[i])); }
+        }, function (p) {
+          if (signal && signal.aborted) throw aborted();
+          if (onProgress) onProgress(Math.min(.99, p0 + p / 2));
+        }).then(function () {
+          if (signal && signal.aborted) throw aborted();
+          var ns = L.outputToNotesPoly(frames, onsets, NT.onset, NT.frame, NT.minLen, true, null, null, true, 11);
+          return L.noteFramesToTime(L.addPitchBendsToNoteEvents(contours, ns));
+        });
+      }
+      var low;
+      return to22k(mono, sr, 0).then(function (x) { return listen(x, 0); }).then(function (a) {
+        low = a.filter(function (q) { return q.pitchMidi < NT.bassTop; });
+        return to22k(mono, sr, NT.lowCut);
+      }).then(function (x) { return listen(x, .5); }).then(function (b) {
+        if (onProgress) onProgress(1);
+        return low.concat(b.filter(function (q) { return q.pitchMidi >= NT.bassTop; })).map(function (q) {
+          return { s: q.startTimeSeconds, d: q.durationSeconds, n: q.pitchMidi, a: Math.round(q.amplitude * 100) / 100,
+                   bend: (q.pitchBends || []).map(function (v) { return v / 3; }) };
+        }).sort(function (p, q) { return p.s - q.s || p.n - q.n; });
+      });
+    });
+  }
+  var NT = { onset: .5, frame: .3, minLen: 5, lowCut: 300, bassTop: 52, fragment: 1.2, glideGap: 2, glideFrom: .35, glideTo: .9, together: .6, leadGap: 5, leadAlone: 5, leadOver: 3, regQ: .35, ghostLen: 2.5, chordShare: .2, chordMin: .5, lowBack: 1.2 };
+
+  // time (sec) -> step, counted from bar 0 of a grid (same bars as drums())
+  function stepper(g) {
+    var b = g.beats, nb = b.length, first = g.down > 0 ? g.down - 4 : 0, Lb = nb > 1 ? (b[nb - 1] - b[0]) / (nb - 1) : 60 / (g.bpm || 120);
+    return function (t) {
+      if (!nb) return t / Lb * 4;
+      var i = 0; while (i + 1 < nb && b[i + 1] <= t) i++;
+      var b0 = b[i], b1 = i + 1 < nb ? b[i + 1] : b0 + Lb;
+      return (i - first) * 4 + (t - b0) / (b1 - b0) * 4;
+    };
+  }
+
+  // Remake.notes(heard, grid) -> {bass:[{s, d, n, g?}], chords:[{s, d, ns:[midi]}], lead:[{s, d, n}]}  (s, d in steps from bar 0)
+  // bass = the lowest line (below E3); lead = the top line that moves on its own; chords = what sounds in between,
+  // summed per half bar into its main notes
+  // low (optional): Remake.lowOnsets(...) times, to put each bass note where it really starts
+  function notes(heard, g, low) {
+    var st = stepper(g), out = { bass: [], chords: [], lead: [] };
+    var lowS = (low || []).map(st);
+    var N = heard.map(function (q) {
+      var s0 = st(q.s), s1 = st(q.s + q.d);
+      return { s: s0, e: Math.max(s1, s0 + .5), n: q.n, a: q.a, bend: q.bend || [] };
+    }).filter(function (q) { return q.e > -.5; });
+    // bass: below E3, one note at a time (the lowest wins when two start together)
+    var B = N.filter(function (q) { return q.n < NT.bassTop; }).sort(function (p, q) { return p.s - q.s || p.n - q.n; }), lastB = null;
+    B.forEach(function (q) {
+      // an 808 slide: the new pitch only "arrives" part way into the step where the slide starts
+      var fr = q.s - Math.floor(q.s), slide = lastB && lastB.n !== q.n && fr >= NT.glideFrom && fr <= NT.glideTo && q.s - lastB.e < NT.glideGap;
+      if (!slide && lowS.length) { // a plain note heard late: move it back to the low hit just before it
+        var best = null;
+        for (var k = 0; k < lowS.length; k++) { var dd = q.s - lowS[k]; if (dd >= -.25 && dd <= NT.lowBack && (best === null || dd < q.s - best)) best = lowS[k]; }
+        if (best !== null) q.s = best;
+      }
+      var s0 = Math.max(0, slide ? Math.floor(q.s) : Math.round(q.s)), d = Math.max(1, Math.round(q.e - s0));
+      if (lastB && q.n === lastB.n && lastB.e - lastB.r < NT.fragment && q.s - lastB.r < NT.fragment + .3) { // a short piece, then the same note: one note
+        lastB.e = q.e; lastB.d = Math.max(1, Math.round(q.e - lastB.s)); return;
+      }
+      if (lastB && s0 <= lastB.s) { // starts with the note before: one note (the lowest; a slide mark stays)
+        if (q.n < lastB.n && !lastB.g) lastB.n = q.n;
+        lastB.e = Math.max(lastB.e, q.e); lastB.d = Math.max(lastB.d, Math.round(lastB.e - lastB.s)); return;
+      }
+      if (lastB && lastB.s + lastB.d > s0) lastB.d = Math.max(1, s0 - lastB.s);
+      var ev = { s: s0, d: d, n: q.n };
+      if (slide) ev.g = lastB.n;
+      out.bass.push(ev);
+      lastB = ev; Object.defineProperty(ev, "e", { value: q.e, writable: true, enumerable: false }); Object.defineProperty(ev, "r", { value: q.s });
+    });
+    // the rest: groups of notes that start together are chord hits; a lone note above the chords is the lead
+    var R = N.filter(function (q) { return q.n >= NT.bassTop; });
+    // a short, quieter note an octave (or octave + fifth) above a note that is sounding is its overtone, not a note
+    R = R.filter(function (q) {
+      if (q.e - q.s > NT.ghostLen) return true;
+      return !R.some(function (p) { var dn = q.n - p.n; return p !== q && (dn === 12 || dn === 19 || dn === 24) && p.a >= q.a && p.s <= q.s + .5 && p.e >= q.e - .5; });
+    }).sort(function (p, q) { return p.s - q.s || q.n - p.n; });
+    var groups = [], i, j;
+    for (i = 0; i < R.length; i = j) {
+      j = i + 1; while (j < R.length && R[j].s - R[i].s < NT.together) j++;
+      groups.push(R.slice(i, j).sort(function (p, q) { return q.n - p.n; })); // highest first
+    }
+    // the chord register: a low-middle point of what sounds (longer notes count more; the lead often holds long notes too)
+    var wsum = 0, byN = R.slice().sort(function (p, q) { return p.n - q.n; }), tot = 0, regMid = 60;
+    R.forEach(function (q) { tot += q.e - q.s; });
+    for (i = 0; i < byN.length; i++) { wsum += byN[i].e - byN[i].s; if (wsum >= tot * NT.regQ) { regMid = byN[i].n; break; } }
+    var L = [], C = [];
+    groups.forEach(function (gr) {
+      var top = gr[0], rest = gr.slice(1), lead = false, at = top.s + .25;
+      // what else is sounding when it starts
+      var under = R.filter(function (q) { return q !== top && gr.indexOf(q) < 0 && q.s <= at && q.e > at; }).map(function (q) { return q.n; });
+      var hiUnder = Math.max.apply(null, under.concat(rest.map(function (q) { return q.n; })).concat([-1]));
+      if (top.n > hiUnder) {
+        if (rest.length >= 2) lead = top.n - rest[0].n >= NT.leadGap;          // on top of a chord hit: only when it stands clear
+        else if (hiUnder < 0) lead = top.n >= regMid + NT.leadAlone;          // alone: only above the chords' register
+        else lead = top.n - hiUnder >= NT.leadOver;                          // over held notes
+      }
+      if (lead) { L.push(top); C = C.concat(rest); } else C = C.concat(gr);
+    });
+    // lead: one note at a time
+    var lastL = null;
+    L.sort(function (p, q) { return p.s - q.s; }).forEach(function (q) {
+      var s0 = Math.max(0, Math.round(q.s)), d = Math.max(1, Math.round(q.e - q.s));
+      if (lastL && s0 <= lastL.s) { if (q.n > lastL.n) lastL.n = q.n; return; }
+      if (lastL && lastL.s + lastL.d > s0) lastL.d = Math.max(1, s0 - lastL.s);
+      lastL = { s: s0, d: d, n: q.n }; out.lead.push(lastL);
+    });
+    // chords: per half bar, the pitch classes that sound longest (and loudest) make the chord
+    var end = 0; N.forEach(function (q) { if (q.e > end) end = q.e; });
+    var prev = null;
+    for (var w = 0; w < end; w += 8) {
+      var wt = {}, pick = {};
+      C.forEach(function (q) {
+        var ov = Math.min(q.e, w + 8) - Math.max(q.s, w); if (ov <= 0) return;
+        var pc = q.n % 12, v = ov * (.3 + q.a);
+        wt[pc] = (wt[pc] || 0) + v;
+        if (!pick[pc] || v > pick[pc].v) pick[pc] = { v: v, n: q.n };
+      });
+      var pcs = Object.keys(wt).map(Number).sort(function (p, q) { return wt[q] - wt[p]; });
+      var top1 = pcs.length ? wt[pcs[0]] : 0;
+      pcs = pcs.filter(function (pc) { return wt[pc] >= top1 * NT.chordShare && wt[pc] >= NT.chordMin; }).slice(0, 4);
+      if (pcs.length < 2) { prev = null; continue; }
+      var ns = pcs.map(function (pc) { return pick[pc].n; }).sort(function (p, q) { return p - q; });
+      var key = ns.join(".");
+      if (prev && prev.key === key && prev.ev.s + prev.ev.d === w) { prev.ev.d += 8; continue; }
+      var ev = { s: w, d: 8, ns: ns }; out.chords.push(ev); prev = { key: key, ev: ev };
+    }
+    return out;
+  }
+
+  // times (sec) where something low starts (kicks, 808 and bass notes): the note model hears low notes a little late
+  function lowOnsets(mono, sr) {
+    var B = bands(mono, sr);
+    return peaks(B.low, B.fr, .05).map(function (p) { return p.f / B.fr + B.lag; });
+  }
+
+  var api = { prepare: prepare, hear: hear, notes: notes, lowOnsets: lowOnsets, grid: grid, drums: drums, _bands: bands, _kt: KT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.Remake = api;
 })();

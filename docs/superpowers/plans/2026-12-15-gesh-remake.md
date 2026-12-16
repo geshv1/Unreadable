@@ -54,10 +54,9 @@
 - [x] Implemented: harmonic/percussive split (median filtering) so chords and 808 tails don't count as hits; per hit, the rise in lows / mids / highs / 2.5–5.5 kHz crack and the ring after it say kick / snare / hat; a fine (3 ms) hi-hat track for rolls; swing measured from the odd 16ths.
 ### Task 5: Hearing the notes (Basic Pitch)
 **Files:** Create `studio/vendor/basic-pitch.js`, `studio/vendor/basic-pitch-model/*`, `studio/vendor/LICENSE-basic-pitch.txt`, `studio/tools/build-basic-pitch.sh`; Modify `studio/remake.js`; Test `studio/tests/remake-notes.test.js`
-**Produces:** `Remake.hear(mono, sr, onProgress, signal) -> Promise<[{s:sec, d:sec, n:midi, a:0..1, bend:[]}]>` (lazy-loads the vendor script); `Remake.notes(notes, grid) -> {bass:[{s:step, d:steps, n, g?}], chords:[{s, d, ns:[midi]}], lead:[{s, d, n}]}` (steps from bar 0 of the grid).
-- [ ] Tests: engine songs with 808 bass + piano chords + piano lead: bass note & onset (±1 step) ≥ 70%, lead ≥ 50%, chord pitch classes per bar ≥ 70%; glides marked where the source had `g`; cancelling via AbortSignal rejects with "cancelled".
-- [ ] Fail → implement → pass → commit.
-
+**Produces:** `Remake.hear(mono, sr, onProgress, signal) -> Promise<[{s:sec, d:sec, n:midi, a:0..1, bend:[]}]>` (lazy-loads the vendor script; listens twice: whole song for the bass, lows cut for chords and melody); `Remake.lowOnsets(mono, sr) -> [sec]`; `Remake.notes(heard, grid, lowOnsets?) -> {bass:[{s:step, d:steps, n, g?}], chords:[{s, d, ns:[midi]}], lead:[{s, d, n}]}` (steps from bar 0 of the grid, same bars as drums()).
+- [x] Tests: engine songs with 808 bass + piano/strings chords + lead (one with drums and a heard grid): bass note & onset (±1 step) ≥ 70% (precision ≥ 60%), lead ≥ 50%, chord pitch classes per bar ≥ 70%; ≥ half the 808 slides marked; Stop rejects with AbortError.
+- [x] Implemented, committed.
 ### Task 6: Building the remake
 **Files:** Modify `studio/remake.js`; Test `studio/tests/remake-build.test.js`
 **Produces:** `Remake.build({grid, bpm, key, drums, notes, sections, dur}) -> pattern` (engine format: events for every bar, `len = bars*16`, `sections` from loudness changes, `bpm`, `swing`, `form:"remake"`); `Remake.hits(mono, sr, grid, drums) -> {kick?, snare?, hat?: AudioBuffer}` (cleanest hit: strongest band ratio, 400 ms max, fade out).
