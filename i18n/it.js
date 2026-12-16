@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"it",t:{
+434:"Leggili.",
+435:"Resta calmo.",
 427:"Impara a vedere cosa fanno le persone, a restare calmo quando spingono e a costruire un corpo che ti sostiene.",
 428:"Cinque regole con cui vivo, ognuna con la storia vera dietro. Leggine una al giorno, poi firma le tue.",
 429:"Le mosse che le persone usano per guidarti, e le parole calme che le fermano.",

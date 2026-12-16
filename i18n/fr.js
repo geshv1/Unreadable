@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"fr",t:{
+434:"Lis-les.",
+435:"Reste calme.",
 427:"Apprends à voir ce que font les gens, à garder ton calme quand ils poussent et à construire un corps qui suit.",
 428:"Cinq règles que je suis, chacune avec la vraie histoire derrière. Lis-en une par jour, puis signe les tiennes.",
 429:"Les coups que les gens utilisent pour te diriger, et les mots calmes qui les arrêtent.",

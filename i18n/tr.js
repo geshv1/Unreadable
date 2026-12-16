@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"tr",t:{
+434:"Onları oku.",
+435:"Sakin kal.",
 427:"İnsanların ne yaptığını görmeyi, baskı yaptıklarında sakin kalmayı ve bunun arkasında duran bir beden inşa etmeyi öğren.",
 428:"Yaşadığım beş kural, her birinin arkasında gerçek hikâyesiyle. Günde birini oku, sonra kendi kurallarını imzala.",
 429:"İnsanların seni yönlendirmek için kullandığı hamleler ve onları durduran sakin sözler.",

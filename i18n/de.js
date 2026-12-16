@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"de",t:{
+434:"Lies sie.",
+435:"Bleib ruhig.",
 427:"Lerne zu sehen, was Menschen tun, bleib ruhig, wenn sie Druck machen, und bau einen Körper, der dahintersteht.",
 428:"Fünf Regeln, nach denen ich lebe, jede mit der echten Geschichte dahinter. Lies eine pro Tag, dann unterschreib deine eigenen.",
 429:"Die Züge, mit denen Menschen dich lenken, und die ruhigen Worte, die sie stoppen.",

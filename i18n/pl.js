@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"pl",t:{
+434:"Czytaj ich.",
+435:"Zachowaj spokój.",
 427:"Naucz się widzieć, co robią ludzie, zachowywać spokój, kiedy naciskają, i zbudować ciało, które za tym stoi.",
 428:"Pięć zasad, którymi żyję, każda z prawdziwą historią. Czytaj jedną dziennie, potem podpisz własne.",
 429:"Ruchy, którymi ludzie tobą sterują, i spokojne słowa, które je zatrzymują.",

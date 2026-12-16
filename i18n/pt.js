@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"pt",t:{
+434:"Leia-os.",
+435:"Fique calmo.",
 427:"Aprenda a ver o que as pessoas estão fazendo, a manter a calma quando pressionam e a construir um corpo que sustente isso.",
 428:"Cinco regras que eu sigo, cada uma com a história real por trás. Leia uma por dia e depois assine as suas.",
 429:"Os movimentos que as pessoas usam para te conduzir, e as palavras calmas que os param.",

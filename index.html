@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js?v=3"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=25"></script>
+<script src="i18n.js?v=26"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -831,6 +831,18 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .faq details[open]{background:none}
 #home .quizsec{background:radial-gradient(70% 45% at 50% 30%,rgba(24,61,50,.32),transparent 75%),#030304!important}
 @media (hover:hover){.ans:not(.picked):hover{background:rgba(24,61,50,.2)}}
+
+/* quiz question in the hero's typeface; three short lines */
+#bv .hq .hq-q,#bv .close .cl-q,#home #qintro h2{font-family:var(--serif)!important;font-style:normal!important;font-weight:400;letter-spacing:-.012em;color:var(--ink)}
+#bv .hq .hq-q{font-size:clamp(26px,7vw,34px);line-height:1.12;margin:0 0 20px;max-width:14ch}
+#bv .close .cl-q{font-size:clamp(28px,7.6vw,38px);line-height:1.12;max-width:14ch;margin:40px auto 22px}
+#bv .hq{margin-top:34px}
+#bv h2.three span{display:block}
+#bv h2.three span.r{display:table}
+@media (max-width:900px){
+  #bv .hq{background:none!important}
+  #bv .hero-art img{-webkit-mask-image:radial-gradient(60% 50% at 60% 40%,#000 25%,transparent 92%);mask-image:radial-gradient(60% 50% at 60% 40%,#000 25%,transparent 92%)}
+}
 </style>
 </head>
 <body>
@@ -952,7 +964,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   <div class="wrap">
     <div class="hero-copy">
       <h1 class="wis">Work in <span class="mark">silence.</span></h1>
-      <p class="motto">Read. Adapt. Win.</p>
       <div class="hq">
         <p class="hq-q">Who are you when no one's watching?</p>
         <a class="hq-btn" href="./#quiz" data-umami-event="hero-quiz"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1.2a2.6 2.6 0 0 1 1.6 4.65c1.1.5 1.9 1.4 1.9 2.4H4.5c0-1 .8-1.9 1.9-2.4A2.6 2.6 0 0 1 8 1.2ZM5.6 8.3h4.8l1 5.4H4.6l1-5.4ZM3 14.6h10l.9 2.2H2.1l.9-2.2Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Find your type</span></a>
@@ -987,7 +998,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   <div class="wrap">
     <div class="head">
       <div class="eyebrow"><b>Inside</b> · Four parts</div>
-      <h2>Read them. Stay calm. <span class="r">Back it up.</span></h2>
+      <h2 class="three"><span>Read them.</span> <span>Stay calm.</span> <span class="r">Back it up.</span></h2>
     </div>
     <ul class="parts">
       <li><span class="n">00</span><div><h3>The Code</h3><p>Five rules I live by, each with the real story behind it. Read one a day, then sign your own.</p></div></li>
@@ -1099,7 +1110,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 <section class="close" id="close">
   <div class="wrap">
     <p class="cl-1">Work in <span class="mark">silence.</span></p>
-    <p class="cl-2">Read. Adapt. Win.</p>
     <p class="cl-q">Who are you when no one's watching?</p>
     <a class="hq-btn" href="./#quiz" data-umami-event="close-quiz"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1.2a2.6 2.6 0 0 1 1.6 4.65c1.1.5 1.9 1.4 1.9 2.4H4.5c0-1 .8-1.9 1.9-2.4A2.6 2.6 0 0 1 8 1.2ZM5.6 8.3h4.8l1 5.4H4.6l1-5.4ZM3 14.6h10l.9 2.2H2.1l.9-2.2Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Find your type</span></a>
     <p class="cl-meta"><b>Free</b> · 2 minutes</p>

@@ -1,4 +1,6 @@
 window.I18N_PACK={lang:"es",t:{
+434:"Léelos.",
+435:"Mantén la calma.",
 427:"Aprende a ver lo que hace la gente, a mantener la calma cuando te presionan y a construir un cuerpo que lo respalde.",
 428:"Cinco reglas con las que vivo, cada una con la historia real detrás. Lee una al día y luego firma las tuyas.",
 429:"Los movimientos que la gente usa para manejarte, y las palabras tranquilas que los frenan.",
