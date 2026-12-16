@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js?v=3"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=26"></script>
+<script src="i18n.js?v=27"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -873,6 +873,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .story p.pull::before{margin:0 auto 30px}
 #bv .story .sign{text-align:center}
 @media (min-width:901px){#bv .story p.pull{max-width:18ch}}
+
+/* ===== Quiz rework: situation label, reflection note, pattern first, one thing to try ===== */
+#round #lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
+#home .quote{max-width:340px}
+#bv .yt .refl{margin:14px 0 0;max-width:520px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+#bv .yt .read li.pat{display:block;padding:18px 0 20px}
+#bv .yt .read li.pat span{display:block;margin-top:8px;font-family:"Newsreader",Georgia,serif;font-size:clamp(19px,5vw,22px);line-height:1.45;color:var(--ink);text-wrap:pretty}
+#bv .yt .read li.try{color:var(--ink);background:linear-gradient(90deg,rgba(79,143,122,.10),transparent 70%)}
+#bv .yt .read li.try b{color:#6fae98}
 </style>
 </head>
 <body>
@@ -904,7 +913,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
       <h2>Who are you when <span class="r">no one's watching?</span></h2>
       <div class="art"><img src="mirror-king.jpg" width="1080" height="1350" alt="A pawn stands in front of a mirror. Its reflection is a king."></div>
       <div class="eyebrow under-art"><b>Free</b> · 2 minutes</div>
-      <p class="quote">The only person who can really break you is <span class="r">you.</span></p>
+      <p class="quote">Ten everyday situations.<br>Pick what you'd actually do, not what you'd like to do.</p>
       <button class="btn" id="start" type="button">Start quiz</button>
       <p class="note">10 questions · Answers stay on your phone</p>
       <noscript><p class="note">The quiz needs JavaScript.</p></noscript>
@@ -942,25 +951,29 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
     <div class="eyebrow"><b>Your result</b></div>
     <h2 class="cap" id="youCap" tabindex="-1"><span class="pre" id="youPre">You're a</span><span class="name r" id="youName"></span></h2>
     <p class="tag" id="youTag"></p>
+    <p class="refl">A reflection from your 10 answers, not a diagnosis or a validated test.<br>Your type isn't who you are. It's the habit that's been running you.</p>
     <div class="why" id="youWhy" hidden>
       <p class="why-h"><span>In your own words</span><span class="why-n" aria-hidden="true"><b id="youCount"></b>/10</span></p>
       <ul class="why-l" id="youWords"></ul>
       <p class="why-2" id="youSecond" hidden><span>Your second pattern:</span> <b id="youSecondName"></b></p>
     </div>
     <ul class="read" aria-label="Your analysis">
+      <li class="pat"><b>Your pattern</b><span id="youPat"></span></li>
       <li><b>Strength</b><span id="youStr"></span></li>
-      <li><b>Weakness</b><span id="youWeak"></span></li>
+      <li><b>Blind spot</b><span id="youWeak"></span></li>
+      <li><b>Under pressure</b><span id="youPress"></span></li>
       <li class="hit"><b>Used on you</b><span id="youUsed"></span></li>
-      <li class="cost"><b>What it costs you</b><span id="youCost"></span></li>
+      <li class="cost"><b>The cost</b><span id="youCost"></span></li>
       <li class="up"><b>Potential</b><span id="youPot"></span></li>
+      <li class="try"><b>Try this week</b><span id="youTry"></span></li>
     </ul>
-    <button class="morecue" id="youMoreCue" type="button"><span>There's more</span><em><span>How to use it right</span> <i aria-hidden="true">↓</i></em></button>
+    <button class="morecue" id="youMoreCue" type="button"><span>Observe. Understand. Develop.</span><em><span>Where the book picks this up</span> <i aria-hidden="true">↓</i></em></button>
     <!-- Right under the result: what else is in the book, then the checkout. No second page. -->
     <div class="ticket tk-res" id="youMore">
       <h3 class="tk-h">Get instant access</h3>
       <div class="tp"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
         <div><div class="wordmark nm" aria-hidden="true"><small>HOW TO BECOME</small><span>UN<span class="o">READ</span>ABLE</span></div><div class="sb">58-page interactive PDF</div></div></div>
-        <p class="tk-type">Pages 7 and 20 are about your type.</p>
+        <p class="tk-type" id="youBook">Pages 7 and 20 are about your type.</p>
       <ul class="tk-parts">
           <li><i aria-hidden="true">00</i><b>The Code</b><span>Five rules for the days motivation is gone.</span></li>
           <li><i aria-hidden="true">01</i><b>The Mind Game</b><span>Spot the moves. Know what to say.</span></li>
@@ -1222,59 +1235,61 @@ const TYPES = {
 };
 const ORDER = ["ng", "ot", "hh", "dr"];
 
-/* ===== The 10 questions. Answers are in the order: Nice Guy, Overthinker, Hothead, Dreamer.
-   They get shuffled on screen. ===== */
+/* ===== The 10 questions. Each one is an everyday situation (k = the label shown next to the round number).
+   Answers are in the order: Nice Guy, Overthinker, Hothead, Dreamer. They get shuffled on screen.
+   Every answer is a reasonable thing to do, so people pick by habit, not by which one sounds best.
+   Each answer also reads on its own, because the result shows some of them again ("In your own words"). ===== */
 const QUESTIONS = [
-  { q: "Someone disrespects you in front of everyone. What do you do?", a: [
-    "Laugh it off. You don't want to make it awkward.",
-    "Say nothing, then replay it for three days.",
-    "Go straight back at him. Nobody talks to you like that.",
-    "Tell yourself one day you'll be so successful it won't matter." ] },
-  { q: "It's 1am. Phone in your hand. What's going through your head?", a: [
-    "Whether someone's annoyed with you.",
-    "A conversation from today, replayed over and over.",
-    "An argument you're still winning in your head.",
-    "The new life you're starting tomorrow. Again." ] },
-  { q: "A friend asks for a favour you really don't want to do.", a: [
-    "You say yes. You always say yes.",
-    "You think about how to say no until it's too late to say it.",
-    "You tell him straight. Maybe a bit too straight.",
-    "You say “yeah, for sure” and hope he forgets." ] },
-  { q: "Round 1. You take a clean shot to the face. What happens?", a: [
-    "You ease off. You don't want it to turn into a war.",
-    "You cover up and try to work out what just happened.",
-    "Something snaps. You start swinging.",
-    "Fire for thirty seconds, then you're gassed." ] },
-  { q: "What do people get wrong about you?", a: [
-    "They think you're fine with everything. You're not.",
-    "They think you're calm. Your head is never quiet.",
-    "They think you're aggressive. You just hate being disrespected.",
-    "They think you're lazy. You've got big plans." ] },
-  { q: "Someone your age is way more successful than you.", a: [
-    "You're happy for him. Out loud, anyway.",
-    "You compare every detail and wonder where you went wrong.",
-    "It gets to you more than you'd ever admit.",
-    "You save the video and say “that'll be me.”" ] },
-  { q: "Someone important leaves you on read.", a: [
-    "You send another message to check everything's okay.",
-    "You reread the whole chat looking for what you did wrong.",
-    "You act like you don't care. You care.",
-    "You've already moved on to your next big idea." ] },
-  { q: "What are you most scared people think about you?", a: [
-    "That you're weak.",
-    "That you're not good enough, and they can see it.",
-    "That you can be pushed around.",
-    "That you're all talk." ] },
-  { q: "Monday. Something important is due Friday. What really happens?", a: [
+  { k: "Conflict", q: "A joke at your expense. The whole table laughs.", a: [
+    "You laugh with them. Better than making it awkward.",
+    "You smile, say nothing, and replay it on the way home.",
+    "You answer right there. It won't happen twice.",
+    "You let it go. A year from now, it won't matter." ] },
+  { k: "Criticism", q: "Your boss or coach calls out your mistake in front of everyone. Part of it is fair.", a: [
+    "You nod, apologise, and let the moment pass.",
+    "You go quiet. Later, you go over every word.",
+    "You push back on the part that wasn't fair. Right there.",
+    "You decide your next move will make them forget this one." ] },
+  { k: "A request", q: "A friend asks for a favour. It would cost you your whole weekend.", a: [
+    "You help. They'd do the same for you.",
+    "You say you'll think about it, and weigh it all evening.",
+    "You tell them no, plainly. It's your weekend.",
+    "You say yes. You'll fit your own plans in somehow." ] },
+  { k: "Pressure", q: "Round one of a hard session. You get caught by something you didn't see coming.", a: [
+    "You ease off. It doesn't need to become a war.",
+    "You cover up and work out what you missed.",
+    "You go straight back, harder.",
+    "You throw everything into a comeback. Right now." ] },
+  { k: "Uncertainty", q: "A big decision, due tomorrow. You don't have all the facts, and you won't get them.", a: [
+    "You ask the people it affects what they'd prefer.",
+    "You keep researching until the very last moment.",
+    "You choose and commit. Waiting won't make it clearer.",
+    "You choose the option that could lead somewhere bigger." ] },
+  { k: "Responsibility", q: "You were in charge. It went wrong. Part of it was on you.", a: [
+    "You take all the blame, so nobody else has to.",
+    "You go back over every step to find where it broke.",
+    "You fix it fast and say plainly what went wrong.",
+    "You're already focused on the next attempt." ] },
+  { k: "Silence", q: "You message someone who matters to you. Hours pass. Nothing.", a: [
+    "You send another message, just to check everything's okay.",
+    "You reread what you sent, looking for what you got wrong.",
+    "You don't write again. They know where to find you.",
+    "You get lost in something new. They'll reply when they reply." ] },
+  { k: "Comparison", q: "Someone your age is years ahead of you in the thing you care about most.", a: [
+    "You congratulate them, and mean most of it.",
+    "You study how they did it, and where your paths split.",
+    "It stings. You use the sting to train harder.",
+    "You save it as proof it can be done. That'll be you." ] },
+  { k: "Follow-through", q: "Monday. Something important is due on Friday.", a: [
     "You help everyone else with theirs first.",
-    "It's on your mind all week, but starting feels impossible.",
-    "You put it off, then do it angry on Thursday night.",
-    "You make a perfect plan on Monday. By Wednesday it's gone." ] },
-  { q: "One year from now, nothing has changed. What hurts most?", a: [
-    "You spent another year living for everyone else.",
-    "You thought about it all year and never moved.",
-    "You let the same things get to you, again and again.",
-    "You said “this is my year” again." ] }
+    "You plan it carefully. Starting takes a while.",
+    "You leave it, then finish it in one hard push.",
+    "You start strong on Monday, with a big plan." ] },
+  { k: "Final round", q: "A year from now, nothing has changed. What would hurt most?", a: [
+    "Another year spent on everyone's plans but your own.",
+    "Seeing it all so clearly, and still not moving.",
+    "Letting the same things get to you, again and again.",
+    "Starting over again, instead of finishing something." ] }
 ];
 
 /* ===== Scoring =====
@@ -1328,7 +1343,7 @@ function render(){
   const Q = QUESTIONS[cur];
   if (!orders[cur]) orders[cur] = shuffle(Q.a.length);
   $("num").textContent = cur + 1;
-  $("lbl").textContent = cur === QUESTIONS.length - 1 ? "Final round" : "";
+  $("lbl").textContent = Q.k || "";
   $("bar").style.width = (cur / QUESTIONS.length * 100) + "%";
   $("q").textContent = Q.q;
   const box = $("answers"); box.innerHTML = "";
@@ -1551,68 +1566,61 @@ if (GUMROAD_URL) {
 })();
 
 /* ===== Quiz results: what each type sees at the top of the page. Edit the text here.
-   Flow: who he is (strength, weakness, what's used on him, what he could become) → the line that hits
-   → where he goes from here (what changes) → his own page (page = nice-guy.html etc.), where the book is. ===== */
+   Flow: the type and its line from page 7 of the book → a reflection, not a verdict → the pattern,
+   its strength, blind spot, how it shows under pressure, what's used on it, what it costs, where it can go,
+   and one thing to try this week (free, useful without the book) → where the book picks it up. ===== */
 const RESULTS = {
   ng: {
     name: "Nice Guy", a: "a", page: "nice-guy.html",
     tag: "Liked by everyone. Respected by no one.",
-    strength: "Loyal. You feel what people need.",
-    weakness: "You trade respect for approval.",
-    used: "Guilt. One sigh and you fold.",
-    potential: "Empathy and loyalty. Add a spine, and you're the man people trust and follow.",
-    sting: "You keep everyone happy. Nobody's asked what you want. Not even you.",
-    cost: "Your time, your plans, your respect. Given away one yes at a time.",
-    bridge: ["The Mind Game", "You see the guilt trip coming and say no without explaining yourself. Your yes starts to mean something."],
-    fixHead: "Kindness with a spine.",
-    say: "You don't have to become colder to be respected. You just have to stop giving your yes away. Here's what changes for the Nice Guy, and where it starts.",
-    shifts: [["Yes to everyone", "Yes when you mean it"], ["Folding to guilt", "Seeing the guilt trip"], ["Approval", "Respect"]],
-    cta: "See the Nice Guy's path"
+    pattern: "You keep things smooth. You notice what people need and give it, often before they ask, and often before you've asked what you need.",
+    strength: "Loyal and considerate. People feel safe around you.",
+    weakness: "You can trade respect for approval without noticing.",
+    pressure: "You give way to keep the peace, and feel it later.",
+    used: "Guilt, and your need to be liked.",
+    cost: "Your time, your plans and the respect you're owed, given away one yes at a time.",
+    potential: "Kindness with a spine. People trust your yes, because you can say no.",
+    adjust: "Say no once without giving a reason. Then compare what you feared with what actually happened.",
+    book: "Pages 7, 20 and 23 are about your pattern: what's used on you, and how to say no."
   },
   ot: {
     name: "Overthinker", a: "an", page: "overthinker.html",
     tag: "Sees every move. Makes none.",
-    strength: "You notice what everyone else misses.",
-    weakness: "You wait for a certainty that never comes.",
-    used: "Doubt. One “are you sure?” and you stop.",
-    potential: "Insight and foresight. Add action, and you see the move before anyone makes it.",
-    sting: "You've won every argument in your head. And missed every chance you didn't take.",
-    cost: "Every chance you replayed instead of took. They don't come back.",
-    bridge: ["The Mind Game", "You stop replaying and start deciding. A clear head, faster moves, and sleep at night."],
-    fixHead: "From thinking to moving.",
-    say: "Your mind is your edge. It just needs a way out of the replay. Here's what changes for the Overthinker, and where it starts.",
-    shifts: [["Replaying", "Deciding"], ["Waiting to be sure", "Moving anyway"], ["Doubt", "A plan"]],
-    cta: "See the Overthinker's path"
+    pattern: "You look before you move. You weigh every option, read between the lines and replay what happened, sometimes after the moment to act has passed.",
+    strength: "You notice what others miss and think a step ahead.",
+    weakness: "You may be waiting for a certainty that rarely comes.",
+    pressure: "You go quiet and think harder, while others are already moving.",
+    used: "Doubt. A confident voice can rewrite what you saw.",
+    cost: "The chances you replayed instead of took.",
+    potential: "Insight with action. You see the move early, and make it in time.",
+    adjust: "Give your next decision a deadline. When it comes, choose with what you know. Three seconds, not three days.",
+    book: "Pages 7, 20 and 24 are about your pattern: what's used on you, and how to think, then move."
   },
   hh: {
     name: "Hothead", a: "a", page: "hothead.html",
     tag: "Strong. And easy to control.",
-    strength: "You don't back down. You protect your people.",
-    weakness: "Whoever makes you angry controls you.",
+    pattern: "You meet problems head-on. When something feels unfair or disrespectful, you answer fast and in the open.",
+    strength: "You don't back down, and you protect your people.",
+    weakness: "Whoever knows how to make you angry can steer you.",
+    pressure: "You react first and think it through afterwards.",
     used: "Bait. Your reaction is their remote control.",
-    potential: "Courage and drive. Add control, and nobody can rattle you.",
-    sting: "Every time you lose it, someone else wins. And they planned it.",
-    cost: "The fights you didn't need. And people who now know exactly which button to press.",
-    bridge: ["The Fighter's Mind", "You stay calm when they push. The fire stays yours, and nobody can use it against you."],
-    fixHead: "Fire, under control.",
-    say: "You don't need less fire. You need to be the one holding it. Here's what changes for the Hothead, and where it starts.",
-    shifts: [["Taking the bait", "Seeing it coming"], ["Reacting", "Choosing"], ["Anger", "Strength you can measure"]],
-    cta: "See the Hothead's path"
+    cost: "Fights you didn't need, and people who learn which button to press.",
+    potential: "Courage with control. Harder to provoke, and the fire stays yours.",
+    adjust: "Before you answer, ask: who wins if I react? If it's them, let it pass.",
+    book: "Pages 7, 20 and 24 are about your pattern: what's used on you, and the three seconds before you react."
   },
   dr: {
     name: "Dreamer", a: "a", page: "dreamer.html",
     tag: "Big plans. Every Monday.",
-    strength: "You think big. You still believe.",
-    weakness: "Your motivation runs out by Wednesday.",
+    pattern: "You live a step ahead, in what could be. New plans give you energy. The slow middle is where it tends to fade.",
+    strength: "You think big, and keep believing when others stop.",
+    weakness: "Starting can feel like progress, even when nothing gets finished.",
+    pressure: "You look for a fresh start instead of fixing what's in front of you.",
     used: "Flattery and big promises that cost you later.",
-    potential: "Vision and belief. Add discipline, and you build what others only talk about.",
-    sting: "How many Mondays have you started over? Make this the last one.",
-    cost: "Another year of Mondays. The guy you keep planning to become stays a plan.",
-    bridge: ["The Code", "You show up even when motivation doesn't. And in week 12, you have the numbers to prove it."],
-    fixHead: "From Monday to every day.",
-    say: "The vision isn't the problem. The restarts are. Here's what changes for the Dreamer, and where it starts.",
-    shifts: [["Starting over", "Picking up where you left off"], ["Waiting for motivation", "Rules for the bad days"], ["“That'll be me”", "Proof in numbers"]],
-    cta: "See the Dreamer's path"
+    cost: "Months of new beginnings, while the person you plan to become stays a plan.",
+    potential: "Vision with routine. You build what others only talk about.",
+    adjust: "Missed a day? Don't start over. Pick up exactly where you stopped.",
+    book: "Pages 7, 20 and 36 are about your pattern: what's used on you, and discipline for the days motivation is gone."
   }
 };
 
@@ -1735,11 +1743,15 @@ function showResult(q, plain){
   $("youPre").textContent = "You're " + R.a;
   $("youName").textContent = R.name + ".";
   $("youTag").textContent = R.tag;
+  $("youPat").textContent = R.pattern;
   $("youStr").textContent = R.strength;
   $("youWeak").textContent = R.weakness;
   $("youUsed").textContent = R.used;
   $("youCost").textContent = R.cost;
   $("youPot").textContent = R.potential;
+  $("youPress").textContent = R.pressure;
+  $("youTry").textContent = R.adjust;
+  $("youBook").textContent = R.book;
   showWords(t);
   $("youBuy").setAttribute("data-umami-event-type", R.name);
   if ($("rateBox")) { $("rateBox").hidden = true; $("rateOpen").setAttribute("aria-expanded", "false"); }
