@@ -61,5 +61,7 @@ sets `placed` and `placed_odds`.
   single figures, empty rooms, flat landscapes). Every picture must be intense, energetic, emotional or carry a
   deep symbolic meaning, and be high-detail, high-resolution painting (dramatic light, action, faces with real
   emotion, storms, battles, fire). If the library has nothing that fits a line, search for a better image.
+- Narration source: `content/book_lines.md` holds the user's own book lines, grouped by theme. Build new videos
+  on their meaning and quote them word for word; never reword them or add outside quotes (no Tyson, no sayings).
 - CTA facts (from the site, don't invent others): free 2-minute quiz "Who are you when no one's watching?"
   at geshv1.com, with four results (Nice Guy, Overthinker, Hothead, Dreamer); the book is *How to Become Unreadable*.
