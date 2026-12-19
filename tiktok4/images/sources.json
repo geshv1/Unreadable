@@ -1,0 +1,114 @@
+{
+ "pollice": {
+  "from": "library/06_Warriors_and_Fighting/gerome--pollice-verso.jpg",
+  "artist": "Jean-Leon Gerome",
+  "title": "Pollice Verso",
+  "year": 1872,
+  "rights": "UNVERIFIED reproduction rights (WikiArt scan); artwork itself is public domain by age"
+ },
+ "socrates": {
+  "from": "library/04_Stoic_Philosophy/unknown--the-death-of-socrates-17th-c.jpg",
+  "artist": "Unverified (17th-century painter)",
+  "title": "The Death of Socrates",
+  "year": null,
+  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)"
+ },
+ "bearded": {
+  "from": "library/05_Classical_Sculpture/roman--marble-bust-bearded-man-met.jpg",
+  "artist": "Roman (unknown sculptor)",
+  "title": "Marble bust of a bearded man",
+  "year": null,
+  "rights": "verified: CC0 (per PD12M metadata)"
+ },
+ "bocklin": {
+  "from": "library/10_Memento_Mori/bocklin--self-portrait-with-death-as-a-fiddler.jpg",
+  "artist": "Arnold B\u00f6cklin",
+  "title": "Self-Portrait with Death as a Fiddler",
+  "year": 1872,
+  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)"
+ },
+ "dyck": {
+  "from": "library/07_Portraits_and_Character/dyck--charles-i-in-three-positions.jpg",
+  "artist": "Anthony van Dyck",
+  "title": "Charles I in Three Positions",
+  "year": 1636,
+  "rights": "UNVERIFIED reproduction rights (WikiArt scan); artwork itself is public domain by age"
+ },
+ "moon": {
+  "from": "library/01_German_Romanticism/friedrich--two-men-contemplating-the-moon.jpg",
+  "artist": "Caspar David Friedrich",
+  "title": "Two Men Contemplating the Moon",
+  "year": 1830,
+  "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)"
+ },
+ "statue": {
+  "from": "tiktok3/images/statue_head.jpg",
+  "meta": null
+ },
+ "ring": {
+  "from": "tiktok3/images/ring_club.jpg",
+  "meta": {
+   "source": "National Gallery of Art",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/8fd40b82-10f2-5100-98a8-90456fd09c17.jpeg",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "PD12M dataset; boxing scene in the style of George Bellows, artist/title not verified"
+  }
+ },
+ "crowd": {
+  "from": "tiktok2/images/crowd_bull.jpg",
+  "meta": {
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/b9c37263-ae06-50b8-a791-4b8eb6b09bbb.jpeg",
+   "source": "Wikimedia Commons",
+   "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "note": "PD12M dataset; artist/title not verified (The image shows a painting of a bullfight in a bullring, with people and horses in the for)"
+  }
+ },
+ "demon": {
+  "from": "tiktok3/images/sure_demon.jpg",
+  "meta": {
+   "source": "Wikimedia Commons",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/31707577-3a92-543c-bb63-697a91cc4b4e.jpeg",
+   "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "note": "PD12M dataset; artist/title as identified visually, not verified: The image shows a black and white painting of a demon with its mouth open, set against a dark background."
+  }
+ },
+ "folds": {
+  "from": "tiktok2/images/guilt_folds.jpg",
+  "meta": {
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/d3135ac2-e606-5835-83de-03bf9a525214.jpeg",
+   "source": "Rijksmuseum",
+   "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "note": "PD12M dataset; artist/title not verified (The image shows a black and white drawing of a man kneeling on the ground with his head in)"
+  }
+ },
+ "wanderer": {
+  "from": "tiktok2/images/end_wanderer.jpg",
+  "meta": {
+   "title": "The Wanderer Above the Sea of Fog",
+   "artist": "Caspar David Friedrich",
+   "year": 1818,
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/10c3c83c-be29-565b-9dca-e84cc3abfbc1.jpeg",
+   "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "rights": "verified: Public Domain Mark (per PD12M / Commons metadata)"
+  }
+ },
+ "punch": {
+  "from": "tiktok3/images/decide_punch.jpg",
+  "meta": {
+   "source": "Yale University Art Gallery",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/aba0c7bb-bf84-5d95-bbe1-ebc54c84fa52.jpeg",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "note": "PD12M dataset; boxing scene in the style of George Bellows, artist/title not verified"
+  }
+ },
+ "francis": {
+  "from": "tiktok3/images/wait_francis.jpg",
+  "meta": {
+   "source": "Wikimedia Commons",
+   "url": "https://pd12m.s3.us-west-2.amazonaws.com/images/7825d202-29b2-5684-a10a-1172eec55ce8.jpeg",
+   "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "note": "PD12M dataset; artist/title as identified visually, not verified: The image shows a painting of Saint Francis of Assisi, painted by Caravaggio, depicting him kneeling in prayer with a bo",
+   "identified_as": "Caravaggio, Saint Francis in Meditation, by eye"
+  }
+ }
+}
