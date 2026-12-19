@@ -9,6 +9,16 @@ disciplined, not emotionless · able to fight, never looking for it · silent by
 
 If an image makes him look **aggressive, superior, cold or cruel**, it is the wrong image.
 
+## Picture choice (user feedback, Dec 2026)
+
+- **No statues or busts.** No plain, odd or "boring" pictures: single-figure engravings, empty interiors,
+  quiet flat landscapes, stiff formal portraits.
+- Every picture must be **intense, energetic, emotional, or carry deep symbolic meaning**, and be
+  **high-detail and high-resolution**: dramatic chiaroscuro, action and struggle, faces with real emotion,
+  storms, battles, fire, crowds in motion.
+- Rejected in the "Let him think he's right" video: Roman marble busts, Charles I in three positions,
+  the kneeling-figure engraving, the demon sculpture, Death of Socrates (too flat/stiff).
+
 ## Black is part of the brand
 
 - Roughly **half the runtime is pure black** with white serif words. Paintings are earned: they appear on the
