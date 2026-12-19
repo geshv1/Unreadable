@@ -1,0 +1,1168 @@
+[
+ {
+  "n": 1,
+  "quote": "They weren’t above me. They were just louder.",
+  "directions": [
+   {
+    "direction": "The loud man vs the quiet one: a crowd erupting, then a single calm face",
+    "ids": [
+     "q350",
+     "p51",
+     "q375"
+    ]
+   },
+   {
+    "direction": "Vintage fighter standing his ground in a hostile ring",
+    "ids": [
+     "p136",
+     "p129"
+    ]
+   },
+   {
+    "direction": "Low-angle storm skyline: the towers shout, the city doesn't care",
+    "ids": [
+     "p18",
+     "p62"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "quote": "Respect everyone, worship no one, because nobody is above you and you’re above nobody.",
+  "directions": [
+   {
+    "direction": "Lone figure above the clouds: nobody above you",
+    "ids": [
+     "q418",
+     "p624"
+    ]
+   },
+   {
+    "direction": "City seen from a night flight: everyone the same size from up here",
+    "ids": [
+     "q62",
+     "q68"
+    ]
+   },
+   {
+    "direction": "Grand hall, one person in it: respect the room, don't kneel to it",
+    "ids": [
+     "p111",
+     "p667"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "quote": "Most of what looks like talent is reps you didn’t see; you’re seeing their highlight reel, not their first year, and someone else’s day 300 is not your day 1.",
+  "directions": [
+   {
+    "direction": "Dark bag work alone, no audience",
+    "ids": [
+     "p218",
+     "p216"
+    ]
+   },
+   {
+    "direction": "Swimmers coiled on the blocks: the reps you didn't see end here",
+    "ids": [
+     "q152",
+     "p191"
+    ]
+   },
+   {
+    "direction": "Night stadium from above: the highlight reel",
+    "ids": [
+     "q351",
+     "p365"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "quote": "Save your energy for fights you can win.",
+  "directions": [
+   {
+    "direction": "Poker hand and chips: choosing which pot to play",
+    "ids": [
+     "q509",
+     "p708"
+    ]
+   },
+   {
+    "direction": "Marksman behind a scope: waiting for the right shot",
+    "ids": [
+     "q254",
+     "q260"
+    ]
+   },
+   {
+    "direction": "Judo grip fight: not every grip is worth taking",
+    "ids": [
+     "p201",
+     "p204"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "quote": "Act like the man you’re becoming, and remember that over-explaining sounds like asking permission.",
+  "directions": [
+   {
+    "direction": "Fastening the cufflink: dressing as the man you're becoming",
+    "ids": [
+     "q109",
+     "q102"
+    ]
+   },
+   {
+    "direction": "Man in a suit with the city behind",
+    "ids": [
+     "p107",
+     "p60"
+    ]
+   },
+   {
+    "direction": "Tilt up a lit tower at night",
+    "ids": [
+     "p63",
+     "q1"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "quote": "Copies are cheap, so be the original, because original without dedication is just an idea.",
+  "directions": [
+   {
+    "direction": "Concept car under show lights: one of one",
+    "ids": [
+     "q78",
+     "p48"
+    ]
+   },
+   {
+    "direction": "Blacksmith shaping metal: originality takes the hammer",
+    "ids": [
+     "p497",
+     "p493"
+    ]
+   },
+   {
+    "direction": "Lone runner on the horizon: no one to copy out here",
+    "ids": [
+     "q527"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "quote": "A code isn’t what you say; it’s what you do when it’s hard.",
+  "directions": [
+   {
+    "direction": "Welder in a shower of sparks: doing it when it's hard",
+    "ids": [
+     "p461",
+     "p466"
+    ]
+   },
+   {
+    "direction": "Machinist at the lathe: quiet work, no speech",
+    "ids": [
+     "p459",
+     "p454"
+    ]
+   },
+   {
+    "direction": "Grimy worker's stare",
+    "ids": [
+     "q293"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "quote": "Fighters are some of the kindest people you’ll meet. They learned to fight because someone once used their kindness against them.",
+  "directions": [
+   {
+    "direction": "Fighter in the corner being treated: hard hands, gentle care",
+    "ids": [
+     "q148",
+     "p772"
+    ]
+   },
+   {
+    "direction": "Vintage prizefighters: kindness that learned to defend itself",
+    "ids": [
+     "p135",
+     "p126"
+    ]
+   },
+   {
+    "direction": "Jack Johnson in the ring (archive)",
+    "ids": [
+     "i08",
+     "i07"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "quote": "A compliment right before a request is a price tag, and flattery hates questions.",
+  "directions": [
+   {
+    "direction": "Casino table in evening wear: the charm before the ask",
+    "ids": [
+     "p705",
+     "p707"
+    ]
+   },
+   {
+    "direction": "Two men, one pointing: pressure dressed as friendliness",
+    "ids": [
+     "p657",
+     "p658"
+    ]
+   },
+   {
+    "direction": "Poker chips and cash on felt: everything has a price",
+    "ids": [
+     "p708"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "quote": "Trust what you saw, not how sure they sound, because confidence isn’t evidence.",
+  "directions": [
+   {
+    "direction": "Extreme close-up of the eyes: trust what you saw",
+    "ids": [
+     "p350",
+     "q460"
+    ]
+   },
+   {
+    "direction": "Thinking with hands clasped: weigh it, don't absorb it",
+    "ids": [
+     "q464",
+     "q284"
+    ]
+   },
+   {
+    "direction": "Night-vision figure: seeing past the performance",
+    "ids": [
+     "q268"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "quote": "Judge the pattern, not the good days.",
+  "directions": [
+   {
+    "direction": "Spiral staircase from above: the pattern repeats",
+    "ids": [
+     "p118",
+     "p807"
+    ]
+   },
+   {
+    "direction": "Hedge maze from above: patterns, not moments",
+    "ids": [
+     "q487",
+     "q486"
+    ]
+   },
+   {
+    "direction": "Chess players studying the board",
+    "ids": [
+     "q461",
+     "p280"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "quote": "Real chances survive a night’s sleep, and yesterday’s yes isn’t today’s.",
+  "directions": [
+   {
+    "direction": "Misty forest road at dawn: sleep on it",
+    "ids": [
+     "p602",
+     "p605"
+    ]
+   },
+   {
+    "direction": "Rainy neon street at night: the decision can wait until morning",
+    "ids": [
+     "p573",
+     "p645"
+    ]
+   },
+   {
+    "direction": "Night boulevard of lamps, black and white",
+    "ids": [
+     "p649",
+     "p648"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "quote": "If they want a reaction, your reaction is their win.",
+  "directions": [
+   {
+    "direction": "Man emerging from darkness, unmoved",
+    "ids": [
+     "q369",
+     "p359"
+    ]
+   },
+   {
+    "direction": "Head in hand in a chamber full of noise",
+    "ids": [
+     "p720"
+    ]
+   },
+   {
+    "direction": "Storm wave hitting a rock that doesn't move",
+    "ids": [
+     "p582",
+     "p591"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "quote": "Don’t chase, don’t laugh at the ‘joke’, and don’t defend yourself against a story.",
+  "directions": [
+   {
+    "direction": "Two men, one pointing, the other calm",
+    "ids": [
+     "p657"
+    ]
+   },
+   {
+    "direction": "Card players in a dark room: no one laughs at the joke",
+    "ids": [
+     "p711",
+     "p717"
+    ]
+   },
+   {
+    "direction": "Walking away into the fog",
+    "ids": [
+     "q437",
+     "q432"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "quote": "Watch how they talk about people who aren’t in the room, because one day that person will be you.",
+  "directions": [
+   {
+    "direction": "Faces in a listening crowd: who is talking about whom",
+    "ids": [
+     "q510",
+     "q516"
+    ]
+   },
+   {
+    "direction": "Card game with men watching",
+    "ids": [
+     "q503",
+     "p716"
+    ]
+   },
+   {
+    "direction": "Round council chamber",
+    "ids": [
+     "p667",
+     "p724"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "quote": "When words and actions don’t match, believe the actions, every time.",
+  "directions": [
+   {
+    "direction": "Two negotiators across a table: watch the hands, not the words",
+    "ids": [
+     "p658",
+     "q472"
+    ]
+   },
+   {
+    "direction": "Card players smoking: the tell is in the action",
+    "ids": [
+     "p717",
+     "p711"
+    ]
+   },
+   {
+    "direction": "Hearing room, men listening",
+    "ids": [
+     "p724"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "quote": "Watch how they treat people who can’t do anything for them, because that’s who they really are.",
+  "directions": [
+   {
+    "direction": "Engine-room mechanic: the people who keep it running",
+    "ids": [
+     "p450",
+     "p459"
+    ]
+   },
+   {
+    "direction": "Firefighters at night: they serve people who can't repay them",
+    "ids": [
+     "p755",
+     "p756"
+    ]
+   },
+   {
+    "direction": "Crowd of faces, black and white",
+    "ids": [
+     "q510"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "quote": "Anyone can act right for a week, but patterns take months.",
+  "directions": [
+   {
+    "direction": "Spiral hedge maze: patterns take months",
+    "ids": [
+     "q487"
+    ]
+   },
+   {
+    "direction": "Rowers in sync: consistency over a season",
+    "ids": [
+     "p248"
+    ]
+   },
+   {
+    "direction": "Chess clock: time reveals the move",
+    "ids": [
+     "q472",
+     "q462"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 19,
+  "quote": "The person who needs the conversation less holds it, and the calm one sets the pace.",
+  "directions": [
+   {
+    "direction": "Over-the-shoulder chess duel: the calm one sets the pace",
+    "ids": [
+     "q465",
+     "q471"
+    ]
+   },
+   {
+    "direction": "Man in a dark room, chin on hand",
+    "ids": [
+     "p359",
+     "q104"
+    ]
+   },
+   {
+    "direction": "Man with cigarette in profile: in no hurry",
+    "ids": [
+     "q286",
+     "q291"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 20,
+  "quote": "No is a full sentence: every reason is a handle they can grab and argue with, and a friend who only stays while you say yes isn’t one.",
+  "directions": [
+   {
+    "direction": "Empty road at night: walking away is an answer",
+    "ids": [
+     "q428",
+     "q459"
+    ]
+   },
+   {
+    "direction": "Man on a cliff above the clouds",
+    "ids": [
+     "q418"
+    ]
+   },
+   {
+    "direction": "Lone silhouette against the night sky",
+    "ids": [
+     "p626",
+     "q87"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 21,
+  "quote": "I don’t owe anyone anything. Neither do you.",
+  "directions": [
+   {
+    "direction": "Astronaut alone above the Earth",
+    "ids": [
+     "p534",
+     "p535"
+    ]
+   },
+   {
+    "direction": "Silhouettes above the clouds",
+    "ids": [
+     "p624",
+     "q528"
+    ]
+   },
+   {
+    "direction": "Storm over a mesa with a lone tree",
+    "ids": [
+     "p557",
+     "p554"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 22,
+  "quote": "Quiet mind, sharp eyes, fast hands.",
+  "directions": [
+   {
+    "direction": "Archer at full draw",
+    "ids": [
+     "p310",
+     "p311"
+    ]
+   },
+   {
+    "direction": "Soldier in a doorway of light",
+    "ids": [
+     "q269",
+     "q254"
+    ]
+   },
+   {
+    "direction": "Karate bout under lights: fast hands",
+    "ids": [
+     "p257",
+     "p259"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 23,
+  "quote": "Not everyone who asks about your plans is rooting for you, and whoever solves your problems gets to make your decisions.",
+  "directions": [
+   {
+    "direction": "Two figures in a foggy field: not everyone walking with you is on your side",
+    "ids": [
+     "q430",
+     "p626"
+    ]
+   },
+   {
+    "direction": "Stock Exchange: whoever pays decides",
+    "ids": [
+     "p62",
+     "p66"
+    ]
+   },
+   {
+    "direction": "Silhouette at a window over the city",
+    "ids": [
+     "p108"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 24,
+  "quote": "The guy who can’t be alone is the easiest guy to control.",
+  "directions": [
+   {
+    "direction": "Astronaut alone above the Earth",
+    "ids": [
+     "p534"
+    ]
+   },
+   {
+    "direction": "Silhouette at a train window at sunset",
+    "ids": [
+     "p620",
+     "q87"
+    ]
+   },
+   {
+    "direction": "Lone figure in a fog park",
+    "ids": [
+     "q432",
+     "p626"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 25,
+  "quote": "Stop performing it, live it, and let the work talk.",
+  "directions": [
+   {
+    "direction": "Welder at work, no audience",
+    "ids": [
+     "p463",
+     "p461"
+    ]
+   },
+   {
+    "direction": "Workers on scaffolding: let the building talk",
+    "ids": [
+     "p471"
+    ]
+   },
+   {
+    "direction": "Radar room: focused work in the dark",
+    "ids": [
+     "p508",
+     "p509"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 26,
+  "quote": "Growth isn’t about being better than others but better than your old habits.",
+  "directions": [
+   {
+    "direction": "Dark grand staircase: one step above yesterday",
+    "ids": [
+     "p113",
+     "p114"
+    ]
+   },
+   {
+    "direction": "Vintage race cars: racing your own lap",
+    "ids": [
+     "p381",
+     "p382"
+    ]
+   },
+   {
+    "direction": "Golden summit at sunrise",
+    "ids": [
+     "q357"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 27,
+  "quote": "You don’t think your way into a new identity; you act your way into it.",
+  "directions": [
+   {
+    "direction": "Night skyline with light trails: momentum first, feeling later",
+    "ids": [
+     "q6",
+     "p16"
+    ]
+   },
+   {
+    "direction": "Man in red walking a misty path",
+    "ids": [
+     "q437"
+    ]
+   },
+   {
+    "direction": "Narrow stone passage toward light",
+    "ids": [
+     "q493",
+     "q499"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 28,
+  "quote": "Not cold. Not fake. Just in control.",
+  "directions": [
+   {
+    "direction": "Man emerging from darkness",
+    "ids": [
+     "q369"
+    ]
+   },
+   {
+    "direction": "Racing driver's hard stare",
+    "ids": [
+     "q375",
+     "q265"
+    ]
+   },
+   {
+    "direction": "Pilot in a helmet, eyes forward",
+    "ids": [
+     "p540"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 29,
+  "quote": "Motivation is unreliable, so don’t ask ‘Do I feel like it today?’ but ‘Did I commit to this?’",
+  "directions": [
+   {
+    "direction": "Silhouette pressing a barbell at sunrise: committed before you felt like it",
+    "ids": [
+     "p157"
+    ]
+   },
+   {
+    "direction": "Lone runner on the horizon at dawn",
+    "ids": [
+     "q527"
+    ]
+   },
+   {
+    "direction": "Soldiers in a downpour at night",
+    "ids": [
+     "p785"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 30,
+  "quote": "The disciplined person doesn’t feel less resistance than you. He just gives it less authority.",
+  "directions": [
+   {
+    "direction": "Intense weightlifter mid-lift",
+    "ids": [
+     "p159",
+     "p155"
+    ]
+   },
+   {
+    "direction": "Pull-up under strain",
+    "ids": [
+     "q170",
+     "q171"
+    ]
+   },
+   {
+    "direction": "Ground grappling, faces strained",
+    "ids": [
+     "q188"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 31,
+  "quote": "Discipline isn’t for the good days; the good days don’t need it.",
+  "directions": [
+   {
+    "direction": "Dark bag work",
+    "ids": [
+     "p218",
+     "p210"
+    ]
+   },
+   {
+    "direction": "Soldiers in a downpour at night",
+    "ids": [
+     "p785"
+    ]
+   },
+   {
+    "direction": "Woman boxer in teal light",
+    "ids": [
+     "q216"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 32,
+  "quote": "Every promise you break to yourself weakens your trust in yourself.",
+  "directions": [
+   {
+    "direction": "Pull-up under strain: one rep at a time",
+    "ids": [
+     "q170"
+    ]
+   },
+   {
+    "direction": "Lone runner at dawn",
+    "ids": [
+     "q527"
+    ]
+   },
+   {
+    "direction": "Swimmer breathing mid-race",
+    "ids": [
+     "p197"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 33,
+  "quote": "Pressure reveals the patterns comfort lets you hide.",
+  "directions": [
+   {
+    "direction": "Lightning over a dark bay",
+    "ids": [
+     "q530",
+     "q536"
+    ]
+   },
+   {
+    "direction": "Warship in heavy seas through a porthole",
+    "ids": [
+     "q571",
+     "q580"
+    ]
+   },
+   {
+    "direction": "Wildfire on a mountain at night",
+    "ids": [
+     "p358",
+     "p631"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 34,
+  "quote": "The panic isn’t the problem; obeying it is, so slow your breathing first and decide second.",
+  "directions": [
+   {
+    "direction": "Driver covering his ears before the start",
+    "ids": [
+     "q379"
+    ]
+   },
+   {
+    "direction": "Pilot in a helmet, calm on the radio",
+    "ids": [
+     "p540",
+     "p541"
+    ]
+   },
+   {
+    "direction": "Lighting a cigarette in the dark: slow down first",
+    "ids": [
+     "q287"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 35,
+  "quote": "Fear isn’t a stop sign.",
+  "directions": [
+   {
+    "direction": "Firefighters advancing into fire",
+    "ids": [
+     "p756",
+     "q553"
+    ]
+   },
+   {
+    "direction": "Boxers mid-exchange",
+    "ids": [
+     "q116",
+     "p134"
+    ]
+   },
+   {
+    "direction": "Eruption under the stars",
+    "ids": [
+     "q596",
+     "q534"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 36,
+  "quote": "Strength isn’t ignoring pain; it’s understanding what it’s telling you.",
+  "directions": [
+   {
+    "direction": "Firefighter's hose into black smoke",
+    "ids": [
+     "q556",
+     "p750"
+    ]
+   },
+   {
+    "direction": "Fighter in the corner being treated",
+    "ids": [
+     "q148"
+    ]
+   },
+   {
+    "direction": "Soldier crawling through mud",
+    "ids": [
+     "p740",
+     "q188"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 37,
+  "quote": "Most of the pain lives in the moment before you commit.",
+  "directions": [
+   {
+    "direction": "Swimmers on the blocks: the moment before",
+    "ids": [
+     "q152",
+     "q151"
+    ]
+   },
+   {
+    "direction": "Mud crawl under wire",
+    "ids": [
+     "p741"
+    ]
+   },
+   {
+    "direction": "Lava breaking through rock",
+    "ids": [
+     "q595"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 38,
+  "quote": "Being right feels good for a minute, but being honest about where you’re wrong makes you better for good.",
+  "directions": [
+   {
+    "direction": "Two negotiators across a table",
+    "ids": [
+     "p658"
+    ]
+   },
+   {
+    "direction": "Man thinking, hand to mouth",
+    "ids": [
+     "q284"
+    ]
+   },
+   {
+    "direction": "Fencers on guard",
+    "ids": [
+     "p304"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 39,
+  "quote": "In a war of egos, the one who lets go wins.",
+  "directions": [
+   {
+    "direction": "Two men, one pointing: let him have it",
+    "ids": [
+     "p657"
+    ]
+   },
+   {
+    "direction": "Head in hand in a crowded chamber",
+    "ids": [
+     "p720"
+    ]
+   },
+   {
+    "direction": "Man walking away into the mist",
+    "ids": [
+     "q437"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 40,
+  "quote": "Don’t ask what failure says about you; ask what it teaches you.",
+  "directions": [
+   {
+    "direction": "Fighter in the corner after a hard round",
+    "ids": [
+     "q148"
+    ]
+   },
+   {
+    "direction": "Ship battling rough seas",
+    "ids": [
+     "q580"
+    ]
+   },
+   {
+    "direction": "Athlete screaming after the race",
+    "ids": [
+     "p794"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 41,
+  "quote": "Your mind forgets your wins and remembers your failures, so change ‘I can’t’ to ‘I can’t yet’, because ‘impossible’ is just a list you haven’t worked through yet.",
+  "directions": [
+   {
+    "direction": "Ice climber on a frozen wall",
+    "ids": [
+     "p766"
+    ]
+   },
+   {
+    "direction": "Spiral staircase from below",
+    "ids": [
+     "p119"
+    ]
+   },
+   {
+    "direction": "Climber reaching for a hold",
+    "ids": [
+     "p239",
+     "p238"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 42,
+  "quote": "A hardened mind isn’t emotionally cold; it’s emotionally controlled, and asking for help isn’t weakness but strategy.",
+  "directions": [
+   {
+    "direction": "Pilot in the cockpit: controlled, not cold",
+    "ids": [
+     "p540",
+     "p549"
+    ]
+   },
+   {
+    "direction": "Fighter's corner: asking for help is strategy",
+    "ids": [
+     "q148"
+    ]
+   },
+   {
+    "direction": "Man in a dark room, chin on hand",
+    "ids": [
+     "p359"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 43,
+  "quote": "Ten clean reps beat twenty sloppy ones, and the people who get results aren’t the most talented; they’re the ones who didn’t quit in week 3.",
+  "directions": [
+   {
+    "direction": "Hammer on an anvil, one clean strike",
+    "ids": [
+     "p493"
+    ]
+   },
+   {
+    "direction": "Sparring: hook landing on the pads",
+    "ids": [
+     "q211",
+     "q212"
+    ]
+   },
+   {
+    "direction": "Rowers in sync",
+    "ids": [
+     "p248"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 44,
+  "quote": "A fighter isn’t defined by how many belts he has, but by how many times he gets up when everything in him wants to stay down.",
+  "directions": [
+   {
+    "direction": "Boxer taking a punch",
+    "ids": [
+     "q149"
+    ]
+   },
+   {
+    "direction": "Muddy men driving forward",
+    "ids": [
+     "p745",
+     "p740"
+    ]
+   },
+   {
+    "direction": "Ship battling rough seas",
+    "ids": [
+     "q580"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 45,
+  "quote": "Twelve weeks ago you had excuses. Now you have proof.",
+  "directions": [
+   {
+    "direction": "Athlete with fist raised",
+    "ids": [
+     "q336",
+     "p437"
+    ]
+   },
+   {
+    "direction": "Trophy raised above the crowd",
+    "ids": [
+     "p365"
+    ]
+   },
+   {
+    "direction": "Muscle-up on a bar",
+    "ids": [
+     "q171",
+     "i03"
+    ]
+   }
+  ]
+ }
+]
