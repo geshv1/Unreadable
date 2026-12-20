@@ -1,4 +1,8 @@
 window.I18N_PACK={lang:"it",t:{
+683:"Un programma di 12 settimane per leggere le persone, restare calmo sotto pressione e costruire un corpo più forte.",
+684:"I muscoli crescono contro la resistenza. Anche la forza mentale.",
+685:"Prezzo consigliato: 4,99 €",
+686:"Scegli tu.",
 566:"Dal libro:",
 567:"Da dove viene",
 568:"Cosa vedono",

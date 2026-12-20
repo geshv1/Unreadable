@@ -1,4 +1,8 @@
 window.I18N_PACK={lang:"tr",t:{
+683:"İnsanları okumak, baskı altında sakin kalmak ve daha güçlü bir beden kurmak için 12 haftalık bir program.",
+684:"Kaslar dirence karşı büyür. Zihinsel dayanıklılık da öyle.",
+685:"Önerilen fiyat: 4,99 €",
+686:"Sen seç.",
 566:"Kitaptan:",
 567:"Nereden geliyor",
 568:"Onlar ne görüyor",

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js?v=3"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=29"></script>
+<script src="i18n.js?v=30"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -963,6 +963,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .yt .tobook{border-bottom:0;text-decoration:underline;text-decoration-color:#3a3a42;text-underline-offset:6px}
 #bv .yt .said-l p,#bv .yt .first p,#bv .yt .dt{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){#bv .yt .ln{opacity:1;transform:none;transition:none}#bv .yt .dt{transition:none}}
+/* brand fixes: what the book is, in one line; why the body belongs */
+#bv .yt .o-d{margin:10px auto 0;max-width:330px;font-size:13.5px;line-height:1.5;color:var(--muted);text-wrap:balance}
+#bv .proof .lead.bridge{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(19px,5vw,22px);line-height:1.38;color:var(--ink);margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -1074,6 +1077,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
         <img class="o-c" src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
         <h3 class="o-t">How to Become Unreadable</h3>
         <p class="o-s">Mind. Fight. Body. A book you work through, not just read.</p>
+        <p class="o-d">A 12-week program to read people, stay calm under pressure and build a stronger body.</p>
         <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Start the work</a>
         <p class="o-pw"><span class="pw-sub">Pay what you want</span></p>
       </div>
@@ -1181,6 +1185,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
     <div class="head">
       <div class="eyebrow"><b>Proof</b> · 2022 to now</div>
       <h2>One messy pull&#8209;up. Now clean <span class="r">sets.</span></h2>
+      <p class="lead bridge">Muscles grow against resistance. So does mental toughness.</p>
       <p class="lead">Same plan as the book. Drag to compare.</p>
     </div>
     <div class="compare" id="compare">
@@ -1219,7 +1224,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
       </ul>
       <div class="perf" aria-hidden="true"></div>
       <div class="bt">
-        <div class="price"><div><span class="pw-sub sug">Suggested: €4.99</span></div><div class="seal" aria-label="14-day refund"><b>14</b>day<br>refund</div></div>
+        <div class="price"><div><span class="pw-sub sug">Suggested price: €4.99<br>You choose.</span></div><div class="seal" aria-label="14-day refund"><b>14</b>day<br>refund</div></div>
         <a class="btn buy" href="#offer" data-umami-event="buy-click" data-umami-event-spot="offer">Go deeper</a>
         <p class="fine">Paid on Payhip. 14-day refund.</p>
       </div>

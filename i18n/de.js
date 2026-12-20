@@ -1,4 +1,8 @@
 window.I18N_PACK={lang:"de",t:{
+683:"Ein 12-Wochen-Programm, um Menschen zu lesen, unter Druck ruhig zu bleiben und einen stärkeren Körper aufzubauen.",
+684:"Muskeln wachsen gegen Widerstand. Mentale Stärke auch.",
+685:"Empfohlener Preis: 4,99 €",
+686:"Du entscheidest.",
 566:"Aus dem Buch:",
 567:"Woher es kommt",
 568:"Was sie sehen",

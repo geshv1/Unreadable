@@ -1,4 +1,8 @@
 window.I18N_PACK={lang:"es",t:{
+683:"Un programa de 12 semanas para leer a la gente, mantener la calma bajo presión y construir un cuerpo más fuerte.",
+684:"Los músculos crecen contra la resistencia. La fortaleza mental también.",
+685:"Precio sugerido: 4,99 €",
+686:"Tú eliges.",
 566:"Del libro:",
 567:"De dónde viene",
 568:"Lo que ven",

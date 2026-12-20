@@ -1,4 +1,8 @@
 window.I18N_PACK={lang:"pl",t:{
+683:"12-tygodniowy program, by czytać ludzi, zachować spokój pod presją i zbudować silniejsze ciało.",
+684:"Mięśnie rosną pod oporem. Odporność psychiczna też.",
+685:"Sugerowana cena: 4,99 €",
+686:"Ty wybierasz.",
 566:"Z książki:",
 567:"Skąd to się bierze",
 568:"Co widzą inni",
