@@ -967,7 +967,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .yt .o-d{margin:10px auto 0;max-width:330px;font-size:13.5px;line-height:1.5;color:var(--muted);text-wrap:balance}
 #bv .proof .lead.bridge{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(19px,5vw,22px);line-height:1.38;color:var(--ink);margin-bottom:6px}
 /* ===== Result, visual pass: each type has its own colour and object; one highlighted phrase per line;
-   the deeper result as three cards; the four patterns with yours lit; the book's three parts as icons ===== */
+   the deeper result as three cards; the book's three parts as icons ===== */
 #you[data-type="ng"]{--acc:#6fae98;--acc-a:rgba(111,174,152,.16);--acc-m:rgba(111,174,152,.34)}
 #you[data-type="ot"]{--acc:#8fa6c8;--acc-a:rgba(143,166,200,.16);--acc-m:rgba(143,166,200,.34)}
 #you[data-type="hh"]{--acc:#d6555f;--acc-a:rgba(214,85,95,.17);--acc-m:rgba(214,85,95,.36)}
@@ -981,15 +981,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .yt .first p{font-size:clamp(25px,6.6vw,32px);line-height:1.28}
 #bv .yt .first p + p{margin-top:10px;font-style:italic;color:var(--silver-hi);font-size:clamp(20px,5.3vw,25px)}
 #bv .yt .first p:last-child{font-style:italic}
-#bv .yt .four{margin-top:24px}
-#bv .yt .four-h{margin:0 0 10px;font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-#bv .yt .four-r{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#bv .yt .four-i{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border:1px solid #1b1b20;border-radius:14px;color:#5d6068;opacity:.55}
-#bv .yt .four-i svg{width:30px;height:30px}
-#bv .yt .four-i span{max-width:100%;font-size:9.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;text-align:center;line-height:1.2;overflow-wrap:break-word}
-#bv .yt .four-i.on{opacity:1;color:var(--acc);border-color:var(--acc-m);background:linear-gradient(180deg,var(--acc-a),transparent)}
-#bv .yt .four-i.on span{color:var(--ink)}
-#bv .yt .tobook{margin-top:10px}
+#bv .yt .tobook{margin-top:16px}
 #bv .yt .deep{position:relative;margin-top:30px;border-top:0}
 #bv .yt .dh{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;padding:16px;margin-top:10px;border:1px solid #1c1c21;border-left:2px solid var(--acc);border-radius:16px;background:linear-gradient(180deg,#0c0c0f,#09090b)}
 #bv .yt .dh .di{width:38px;height:38px;padding:8px;border-radius:50%;background:var(--acc-a);color:var(--acc);stroke-width:1.7}
@@ -1085,7 +1077,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
     <h2 class="cap" id="youCap" tabindex="-1"><span class="pre" id="youPre">You're a</span><span class="name r" id="youName"></span></h2>
     <!-- A · the first result: a real moment, then a turn. No advice. -->
     <div class="first" id="youFirst"></div>
-    <div class="four ln" id="youFour" aria-hidden="true"></div>
     <a class="tobook ln" href="./#book"><span>From the book:</span> <b>How to Become Unreadable</b> <i aria-hidden="true">→</i></a>
 
     <!-- D · opens after the unlock: the visitor's own sentence, then lines for this type and that sentence.
@@ -1975,20 +1966,10 @@ function linesInto(box, lines){
   return lines.map(s => { const p = document.createElement("p"); p.className = "ln"; setRich(p, s); box.append(p); return p; });
 }
 const EMB = {"ng": "<path d=\"M13 14c6 3 12 4.5 19 4.5S45 17 51 14c2.2 10.5 1 22-4.2 30.5C42.6 51 37.5 55 32 55s-10.6-4-14.8-10.5C12 36 10.8 24.5 13 14Z\"/><path d=\"M21 30.5c2.4-2.6 6-2.6 8.4 0M34.6 30.5c2.4-2.6 6-2.6 8.4 0\"/><path d=\"M22.5 40c5.6 5.6 13.4 5.6 19 0\"/>", "ot": "<path d=\"M7 52h50l-4.5-23h-41L7 52Z\"/><circle cx=\"22.5\" cy=\"40\" r=\"7.5\"/><circle cx=\"41.5\" cy=\"40\" r=\"7.5\"/><path d=\"M22.5 40v-4.5M41.5 40l3.4-2.2\"/><path d=\"M18.5 29v-7h8v7M37.5 29v-3.5h8V29\"/>", "hh": "<path d=\"M17 55 41.5 27\"/><circle cx=\"42.6\" cy=\"25.8\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M44.5 21.5c-5.2-1.8-6.8-7-3.4-11.6.4 2.6 2 3.8 3.6 3.2-.4-3.6 1.4-6.6 4.4-8.6.6 5 5.6 7.8 5 13.4-.4 3.8-4.4 5.8-9.6 3.6Z\"/>", "dr": "<rect x=\"9\" y=\"14\" width=\"46\" height=\"41\" rx=\"5\"/><path d=\"M9 25h46M20 9v9M44 9v9\"/><ellipse cx=\"22\" cy=\"36.5\" rx=\"9.5\" ry=\"7\" transform=\"rotate(-8 22 36.5)\"/><path d=\"M37 34.5h11M37 42.5h11M17 47.5h9\"/>"};
-const TYPE_NAMES = {"ng": "Nice Guy", "ot": "Overthinker", "hh": "Hothead", "dr": "Dreamer"};
 function emblem(t){ return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + EMB[t] + '</svg>'; }
 function drawType(t){
   $("you").setAttribute("data-type", t);
   $("youEmb").innerHTML = emblem(t);                 // fixed drawings from this file, never visitor text
-  const four = $("youFour"); four.textContent = "";
-  const lab = document.createElement("p"); lab.className = "four-h"; lab.textContent = "The four patterns"; four.append(lab);
-  const row = document.createElement("div"); row.className = "four-r"; four.append(row);
-  Object.keys(EMB).forEach(k => {
-    const d = document.createElement("div"); d.className = "four-i" + (k === t ? " on" : ""); d.setAttribute("data-type", k);
-    d.innerHTML = emblem(k);
-    const n = document.createElement("span"); n.textContent = TYPE_NAMES[k]; d.append(n);
-    row.append(d);
-  });
 }
 (function(){
   const prev = window.onLangChange;
@@ -2027,7 +2008,7 @@ function storyStart(R, t){
   if (said && said.key === t) { opened(false); return; }       // came back to the same result in this visit
   said = null;
   $("youSaid").hidden = true; $("youAfter").hidden = true; $("youAsk").hidden = false;
-  fadeIn([...first, $("youFour"), you.querySelector(".tobook"), d, $("youAsk")], 250);
+  fadeIn([...first, you.querySelector(".tobook"), d, $("youAsk")], 250);
 }
 
 function opened(animate){
@@ -2040,7 +2021,7 @@ function opened(animate){
   $("youSaid").hidden = false; $("youAfter").hidden = false;
   const quote = document.querySelector("#youSaid .said-q");
   const rest = [$("youDeep"), document.querySelector("#youAfter .close-l"), $("youOffer")];
-  const top = [...document.querySelectorAll("#you .first .ln"), $("youFour"), document.querySelector("#you .tobook")];
+  const top = [...document.querySelectorAll("#you .first .ln"), document.querySelector("#you .tobook")];
   if (!animate || calm()) {
     [...top, quote, ...lines, ...rest].forEach(el => el.classList.add("in"));
     clearBlur();
