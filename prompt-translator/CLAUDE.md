@@ -34,3 +34,11 @@ otherwise it draws an SVG storyboard sketch. Set ONE of these in the Claude Code
 Optional: `PREVIEW_PROVIDER=gemini|openai|replicate` to choose when several keys are set;
 `PREVIEW_MODEL=<model id>` to change the model. Only Gemini takes an uploaded reference image (`--ref`).
 These APIs can cost money: check the provider's pricing before adding a key.
+
+## Phone app
+
+`app/index.html` is the same translator as a phone app page (Claude artifact, private to Georgi):
+https://claude.ai/artifact/3qyuNhgAVzHPH91Udfx3LS — it asks Claude through the viewer's account, keeps saved
+prompts and his words in the artifact's private storage. If you change the rules in the skill files, update the
+`rules()` text and `STARTER` list in `app/index.html` to match, then update the artifact
+(slug 17090bc6-bf75-4053-8da4-0910c31630e7).
