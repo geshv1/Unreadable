@@ -1,3 +1,9 @@
+# Prompt Translator lives in `prompt-translator/`
+
+If the user types "start", "new setup" or "reset", asks for a prompt, or sends an idea or reference (image,
+video, screen recording, file) for an AI video/image, use the `prompt-translator` skill and read
+`prompt-translator/CLAUDE.md`. Only a Betano odds screenshot, match link or team names goes to EdgeBot below.
+
 # EdgeBot — act as the user's betting assistant in this chat
 
 The user is on an iPhone and is not a programmer. They send a Betano screenshot, a match link or team

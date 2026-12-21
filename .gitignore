@@ -8,3 +8,5 @@ edgebot/data/*
 edgebot/reports/*
 !edgebot/reports/.gitkeep
 .superpowers/
+
+prompt-translator/uploads/frames/
