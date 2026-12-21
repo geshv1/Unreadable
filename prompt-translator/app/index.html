@@ -4,649 +4,192 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prompt Translator</title>
-<meta name="claude:search" content="A phone app that turns rough ideas, slang and reference photos or videos into professional prompts for AI video and image generators. You pick what you are making, the prompt size, preview and language, type or attach a reference, and get copy-ready prompts with notes on what was translated. Dark, minimal app with saved prompts and a personal slang dictionary.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0f0f10;--panel:#19191b;--panel2:#222225;--line:#2e2e32;--ink:#f1ede6;--mute:#a29e97;--red:#e5402f;--red2:#ff6a55}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
-h1{font:700 24px/1 Oswald,Impact,sans-serif;letter-spacing:.5px;margin:0}
-h1 span{color:var(--red)}
-.set{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
-main{max-width:720px;margin:0 auto;padding:16px}
-.hero{position:relative;border-radius:18px;overflow:hidden;background:#09090a;margin-bottom:16px;min-height:150px;display:grid;align-items:end}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero p{position:relative;margin:0;padding:18px;font:700 30px/1.05 Oswald,Impact,sans-serif;max-width:15ch}
-.hero p em{font-style:normal;color:var(--red)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
-.q{margin:0 0 6px;font-weight:700}
-.q small{color:var(--mute);font-weight:500}
-.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:16px}
-.seg button{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:52px;text-align:left}
-.seg button b{display:block;font-size:15px}
-.seg button span{display:block;font-size:13px;color:var(--mute);line-height:1.3}
-.seg button[aria-pressed=true]{border-color:var(--red);background:#2a1513}
-input[type=text],textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
-textarea{resize:vertical;min-height:110px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.btn{border:0;border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
-.primary{background:var(--red);color:#fff;flex:1}
-.primary:disabled{opacity:.5}
-.ghost{background:var(--panel2);border:1px solid var(--line)}
-.small{min-height:40px;padding:0 12px;font-size:14px}
-.hint{color:var(--mute);font-size:14px;margin:0 0 10px}
-.atts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.att{position:relative;width:68px;height:68px;border-radius:10px;overflow:hidden;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;text-align:center;padding:2px}
-.att img{width:100%;height:100%;object-fit:cover}
-.att button{position:absolute;top:2px;right:2px;width:24px;height:24px;border-radius:50%;border:0;background:#000c;color:#fff;font-size:14px;line-height:1}
-.att i{position:absolute;bottom:2px;left:2px;font-style:normal;background:#000c;border-radius:6px;padding:0 4px;font-size:10px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chips button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px;font-size:14px}
-.chips button[aria-pressed=true]{border-color:var(--red);background:#2a1513}
-.status{display:flex;align-items:center;gap:12px;color:var(--mute);margin:8px 0 14px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:p 1s infinite alternate}
-@keyframes p{to{opacity:.2}}
-@media (prefers-reduced-motion:reduce){.dot{animation:none}}
-.line{font-size:13px;color:var(--mute);font-weight:600;margin-bottom:10px}
-.lbl{font:600 18px/1.1 Oswald,Impact,sans-serif;letter-spacing:.4px;margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.lbl:first-child{margin-top:0}
-.lbl small{font:500 13px Inter,sans-serif;color:var(--mute)}
-pre{margin:0;background:#0a0a0b;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-monospace,Menlo,monospace}
-.blk>div{margin-top:8px}
-.copy{background:var(--red);color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;font-size:14px}
-ul{margin:4px 0 0;padding-left:20px}
-li{margin:2px 0}
-.q2{background:#2a1513;border:1px solid var(--red);border-radius:12px;padding:12px;font-weight:600}
-.nw{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--panel2);border-radius:12px;padding:10px;margin-top:6px}
-.nw p{margin:0;flex:1 1 200px}
-.sb{width:100%;max-width:300px;display:block;border-radius:12px;border:1px solid var(--line)}
-.fu{display:flex;gap:8px;margin-top:6px}
-.fu input{flex:1}
-.item{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:block}
-.item b{display:block;font-size:16px}
-.item span{display:block;color:var(--mute);font-size:13px}
-.item p{margin:6px 0 0;font-size:14px;color:#cfcac2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-table{width:100%;border-collapse:collapse;font-size:14px}
-td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
-td:first-child{font-weight:700;width:38%}
-.empty{color:var(--mute);text-align:center;padding:30px 10px}
-.note{font-size:13px;color:var(--mute);margin-top:8px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0b0b0cf2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav button{background:none;border:0;min-height:62px;font-weight:700;font-size:14px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-nav button[aria-current=page]{color:var(--ink)}
-nav button[aria-current=page] svg{color:var(--red)}
-.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-[hidden]{display:none!important}
-</style>
+<meta name="claude:search" content="A phone-first app that turns a rough idea, slang or a reference photo or video into a professional, ready-to-paste prompt for AI video, image and other tools. You pick video, image or other, the prompt size and optional tool, type the idea in English or Bulgarian, and get copy-ready prompts with notes, a storyboard sketch, saved prompts and a personal slang dictionary. Clean app with light and dark themes.">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <h1>PROMPT <span>TRANSLATOR</span></h1>
-  <button class="set" id="setBtn" type="button" aria-label="Settings">Setup</button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><span>Prompt Translator</span></div>
+  <fieldset class="lang">
+    <legend class="vh" data-i18n="langLabel"></legend>
+    <label><input type="radio" name="lang" value="EN"><span>EN</span></label>
+    <label><input type="radio" name="lang" value="BG"><span lang="bg">БГ</span></label>
+  </fieldset>
 </header>
 
-<main>
-  <section id="v-make">
-    <div class="hero" id="hero">
-      <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><radialGradient id="hg" cx=".72" cy=".2" r=".7"><stop offset="0" stop-color="#e5402f" stop-opacity=".55"/><stop offset="1" stop-color="#e5402f" stop-opacity="0"/></radialGradient></defs>
-        <rect width="400" height="180" fill="#0b0b0c"/>
-        <rect width="400" height="180" fill="url(#hg)"/>
-        <rect x="0" y="128" width="400" height="52" fill="#141416"/>
-        <line x1="289" y1="0" x2="289" y2="38" stroke="#555" stroke-width="1.5"/>
-        <path d="M276 38h26l6 10h-38z" fill="#ff8f6e"/>
-        <g fill="#050505"><circle cx="300" cy="86" r="11"/><path d="M282 101q0-5 8-5h20q8 0 8 5l-3 45h-30z"/></g>
-        <path d="M318 101l-3 45" stroke="#ff6a55" stroke-width="1.5"/>
-        <g stroke="#ffffff" stroke-opacity=".08"><line x1="133" y1="0" x2="133" y2="180"/><line x1="266" y1="0" x2="266" y2="180"/><line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/></g>
-      </svg>
-      <p id="heroTxt">Say it your way. Get the <em>pro prompt.</em></p>
-    </div>
+<main id="main">
+  <!-- ============ CREATE ============ -->
+  <section id="v-create" class="view create" aria-labelledby="h-create">
+    <h1 id="h-create" class="vh" data-i18n="navCreate"></h1>
+    <div class="form">
+      <p class="tagline" data-i18n="tagline"></p>
 
-    <div class="card" id="setup" hidden>
-      <p class="q" id="q1">What are we making a prompt for? <small>/ За какво е промптът?</small></p>
-      <div class="seg" data-k="niche">
-        <button type="button" data-v="Video"><b>Video</b><span>AI video clip</span></button>
-        <button type="button" data-v="Image"><b>Image</b><span>AI image / frame</span></button>
-        <button type="button" data-v="Other"><b>Other</b><span>cover, voiceover…</span></button>
-      </div>
-      <input type="text" id="other" placeholder="What? e.g. thumbnail, ebook cover, music" hidden>
-      <p class="q" id="q2">Prompt size? <small>/ Размер?</small></p>
-      <div class="seg" data-k="size">
-        <button type="button" data-v="Small"><b>Small</b><span>quick, simple</span></button>
-        <button type="button" data-v="Medium"><b>Medium</b><span>content, posts</span></button>
-        <button type="button" data-v="Large"><b>Large</b><span>projects, clients</span></button>
-      </div>
-      <p class="q" id="q3">Visual preview? <small>/ Визуален преглед?</small></p>
-      <div class="seg" data-k="preview">
-        <button type="button" data-v="on"><b>On</b><span>storyboard sketch</span></button>
-        <button type="button" data-v="off"><b>Off</b><span>text only</span></button>
-      </div>
-      <p class="q" id="q4">Language? <small>/ Език?</small></p>
-      <div class="seg" data-k="lang">
-        <button type="button" data-v="EN"><b>English</b></button>
-        <button type="button" data-v="BG"><b>Български</b></button>
-      </div>
-      <p class="q" id="q5">AI tool <small id="q5s">(optional)</small></p>
-      <select id="tool">
-        <option value="">Not named</option>
-        <option>Veo</option><option>Kling</option><option>Runway</option>
-        <option>Midjourney</option><option>Nano Banana</option><option>FLUX</option><option>Ideogram</option>
-      </select>
-      <div class="row"><button class="btn primary" id="startBtn" type="button">Start</button></div>
-    </div>
+      <fieldset class="group">
+        <legend data-i18n="catLegend"></legend>
+        <div class="cards three" id="cats"></div>
+      </fieldset>
 
-    <div id="compose">
-      <div class="card">
-        <p class="hint" id="hint">Type your idea, use the keyboard mic, or attach photos, videos, screen recordings or notes.</p>
-        <textarea id="idea" placeholder="bro me training alone in the garage at night, dark vibe…"></textarea>
-        <div class="atts" id="atts"></div>
-        <div class="chips" id="modeRow" hidden></div>
-        <input class="vh" type="file" id="file" multiple accept="image/*,video/*,.txt,.md,text/plain" tabindex="-1" aria-hidden="true">
-        <div class="row">
-          <button class="btn ghost" id="attBtn" type="button">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7"/></svg>
-            <span id="attTxt">Attach</span></button>
-          <button class="btn primary" id="go" type="button">Translate</button>
+      <div class="field" id="otherWrap" hidden>
+        <label for="other" data-i18n="otherLabel"></label>
+        <input type="text" id="other" maxlength="80" autocomplete="off" data-i18n-ph="otherPh">
+      </div>
+
+      <div class="field">
+        <label for="idea" class="lbl-lg" data-i18n="ideaLabel"></label>
+        <p class="help" id="ideaHelp" data-i18n="ideaHelp"></p>
+        <textarea id="idea" rows="4" aria-describedby="ideaHelp ideaErr ideaCount"></textarea>
+        <div class="under">
+          <p class="err" id="ideaErr" role="alert"></p>
+          <p class="count" id="ideaCount" aria-live="off"></p>
+        </div>
+        <div class="examples" id="examplesWrap">
+          <p class="mini" id="exLbl" data-i18n="examples"></p>
+          <div class="chips" id="examples" role="group" aria-labelledby="exLbl"></div>
         </div>
       </div>
+
+      <div class="field">
+        <input class="vh" type="file" id="file" multiple accept="image/*,video/*,.txt,.md,text/plain" tabindex="-1" aria-hidden="true">
+        <button class="btn secondary" id="attBtn" type="button" aria-describedby="attHelp">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.2 5.2 0 01-7.4-7.4l9-9a3.5 3.5 0 015 5l-9 9a1.8 1.8 0 01-2.5-2.5l8.3-8.3"/></svg>
+          <span data-i18n="attach"></span>
+        </button>
+        <p class="help" id="attHelp" data-i18n="attachHelp"></p>
+        <ul class="atts" id="atts"></ul>
+        <fieldset class="group modes" id="modes" hidden>
+          <legend data-i18n="modeLegend"></legend>
+          <div class="chips" id="modeChips"></div>
+        </fieldset>
+      </div>
+
+      <section class="options" aria-labelledby="h-opt">
+        <h2 id="h-opt" class="h3" data-i18n="optionsTitle"></h2>
+        <fieldset class="group">
+          <legend data-i18n="sizeLegend"></legend>
+          <div class="cards three" id="sizes"></div>
+        </fieldset>
+
+        <div class="field" id="toolWrap">
+          <label for="tool" data-i18n="toolLabel"></label>
+          <select id="tool" aria-describedby="toolHelp"></select>
+          <p class="help" id="toolHelp"></p>
+        </div>
+
+        <div class="switch-row">
+          <label class="switch">
+            <input type="checkbox" role="switch" id="preview" aria-describedby="previewHelp">
+            <span class="track" aria-hidden="true"></span>
+            <span class="sw-text"><span data-i18n="previewLabel"></span><span class="help" id="previewHelp"></span></span>
+          </label>
+          <label class="switch" id="facelessWrap">
+            <input type="checkbox" role="switch" id="faceless" aria-describedby="facelessHelp">
+            <span class="track" aria-hidden="true"></span>
+            <span class="sw-text"><span data-i18n="facelessLabel"></span><span class="help" id="facelessHelp" data-i18n="facelessHelp"></span></span>
+          </label>
+        </div>
+      </section>
+
+      <p class="note" data-i18n="englishNote"></p>
+      <button class="btn primary big" id="createBtn" type="button">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+        <span data-i18n="create"></span>
+      </button>
     </div>
 
-    <div class="status" id="status" hidden><div class="dot"></div><span id="statusTxt">Thinking…</span><button class="btn ghost small" id="stop" type="button">Stop</button></div>
-    <div id="out"></div>
-  </section>
-
-  <section id="v-saved" hidden>
-    <div id="savedList"></div>
-    <div id="savedOne"></div>
-  </section>
-
-  <section id="v-words" hidden>
-    <div class="card">
-      <p class="lbl" id="wAddL">Add a word</p>
-      <input type="text" id="wWord" placeholder="I say… e.g. locked in">
-      <div style="height:8px"></div>
-      <input type="text" id="wRead" placeholder="Translate to… e.g. static camera, razor-sharp subject">
-      <div class="row"><button class="btn primary" id="wAdd" type="button">Add</button></div>
+    <div class="output" id="output" aria-live="polite" aria-busy="false">
+      <div class="status" id="status" hidden>
+        <span class="spinner" aria-hidden="true"></span><span id="statusTxt"></span>
+        <button class="btn ghost sm" id="stopBtn" type="button" data-i18n="stop"></button>
+      </div>
+      <div id="alert"></div>
+      <div id="result"></div>
     </div>
-    <div class="card"><p class="lbl" id="wMineL">My words</p><div id="wMine"></div></div>
-    <div class="card"><p class="lbl" id="wStartL">Starter dictionary</p><div id="wStart"></div></div>
+  </section>
+
+  <!-- ============ SAVED ============ -->
+  <section id="v-saved" class="view" aria-labelledby="h-saved" hidden>
+    <div id="savedListView">
+      <div class="view-head">
+        <h1 id="h-saved" class="h2" data-i18n="savedTitle"></h1>
+        <p class="mini" id="savedCount"></p>
+      </div>
+      <div class="field search">
+        <label for="savedSearch" class="vh" data-i18n="searchLabel"></label>
+        <input type="search" id="savedSearch" autocomplete="off" data-i18n-ph="searchPh">
+      </div>
+      <p class="state" id="savedState" role="status"></p>
+      <ul class="list" id="savedList"></ul>
+    </div>
+    <div id="savedDetail" hidden></div>
+  </section>
+
+  <!-- ============ WORDS ============ -->
+  <section id="v-words" class="view" aria-labelledby="h-words" hidden>
+    <div class="view-head">
+      <h1 id="h-words" class="h2" data-i18n="wordsTitle"></h1>
+      <p class="help" data-i18n="wordsIntro"></p>
+    </div>
+    <div class="field search">
+      <label for="wordSearch" class="vh" data-i18n="searchLabel"></label>
+      <input type="search" id="wordSearch" autocomplete="off" data-i18n-ph="wordsSearchPh">
+    </div>
+
+    <section class="panel" aria-labelledby="h-mine">
+      <h2 id="h-mine" class="h3" data-i18n="myWords"></h2>
+      <p class="state" id="wordsState" role="status"></p>
+      <ul class="wlist" id="myWords"></ul>
+      <form class="addword" id="wordForm" novalidate>
+        <h3 class="h4" data-i18n="addWord"></h3>
+        <div class="field">
+          <label for="wWord" data-i18n="iSay"></label>
+          <input type="text" id="wWord" maxlength="60" autocomplete="off" data-i18n-ph="iSayPh">
+        </div>
+        <div class="field">
+          <label for="wRead" data-i18n="means"></label>
+          <input type="text" id="wRead" maxlength="300" autocomplete="off" data-i18n-ph="meansPh">
+        </div>
+        <p class="err" id="wordErr" role="alert"></p>
+        <button class="btn primary" type="submit" data-i18n="add"></button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="h-built">
+      <h2 id="h-built" class="h3" data-i18n="builtIn"></h2>
+      <p class="help" data-i18n="builtInHelp"></p>
+      <ul class="wlist" id="builtWords"></ul>
+    </section>
   </section>
 </main>
 
-<nav>
-  <button type="button" data-tab="make" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><span id="tMake">Make</span></button>
-  <button type="button" data-tab="saved"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span id="tSaved">Saved</span></button>
-  <button type="button" data-tab="words"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h10M4 19h13"/></svg><span id="tWords">Words</span></button>
+<nav class="tabs" aria-label="Prompt Translator">
+  <a href="#create" data-tab="create">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5z"/><path d="M13.5 7l3.5 3.5"/></svg>
+    <span data-i18n="navCreate"></span></a>
+  <a href="#saved" data-tab="saved">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>
+    <span data-i18n="navSaved"></span></a>
+  <a href="#words" data-tab="words">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h9M5 19h11"/></svg>
+    <span data-i18n="navWords"></span></a>
 </nav>
 
-<script>
-{
-const $ = id => document.getElementById(id);
-const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-const STARTER = [
-  ['dark vibe, dark, тъмно','low-key lighting, deep shadows, crushed blacks, desaturated cool grade'],
-  ['hard, hits hard, heavy, яко','low-angle shot, hard rim light, high contrast, slow push-in'],
-  ['lonely, alone, solo, сам','wide shot, small figure in large negative space, still camera, empty surroundings'],
-  ['silent, quiet grind, тихо','minimal motion, ambient sound only, soft natural light, long take'],
-  ['like a movie, cinematic','anamorphic lens look, shallow depth of field, film grain, motivated lighting'],
-  ['grainy, old film','35mm film grain, slight halation, muted colors'],
-  ['slow mo, бавно','120fps slow motion'],
-  ['clean','sharp focus, simple composition, soft even light, minimal background'],
-  ['moody','overcast or blue-hour light, haze, cool shadows, warm practical lights'],
-  ['on fire, crazy energy','fast handheld tracking, motion blur, dynamic angle, punchy contrast'],
-  ['the grind, grinding','close-up details: chalked hands, taped wrists, sweat, breath vapor'],
-  ['night drive, city at night','wet streets, neon and sodium-vapor reflections, bokeh, low light'],
-  ['garage vibe','concrete floor, single hanging work lamp, tools on wall, oil stains, warm tungsten light'],
-  ['raw, real','handheld, natural light, no stylization, documentary feel'],
-  ['from the back','over-the-shoulder or rear tracking shot, face not visible'],
-  ['like this, така (with an upload)',"match the reference's light, framing and grade"],
-  ['locked in','tight framing on the subject, static locked-off camera, subject razor sharp, background melted into shallow-focus bokeh, minimal motion']
-];
+<dialog id="dlg" aria-labelledby="dlgMsg">
+  <form method="dialog" id="dlgForm">
+    <p id="dlgMsg"></p>
+    <div class="field" id="dlgField" hidden>
+      <label for="dlgInput" id="dlgLabel"></label>
+      <input type="text" id="dlgInput" maxlength="300" autocomplete="off">
+    </div>
+    <div class="dlg-actions">
+      <button class="btn ghost" value="cancel" id="dlgCancel" type="submit"></button>
+      <button class="btn primary" value="ok" id="dlgOk" type="submit"></button>
+    </div>
+  </form>
+</dialog>
 
-const T = {
-  EN: { hero:'Say it your way. Get the <em>pro prompt.</em>', hint:'Type your idea, use the keyboard mic, or attach photos, videos, screen recordings or notes.',
-    attach:'Attach', go:'Translate', start:'Start', thinking:'Thinking…', stop:'Stop', copy:'Copy', copied:'Copied',
-    prompt:'Prompt', negative:'Negative', translated:'What I translated', ref:'From your reference', neww:'New words', vars:'Variations',
-    notes:'Notes', bible:'Style bible', preview:'Preview', add:'Add', added:'Added to your words', skip:'Skip', change:'Change something… (make it large, more rain)',
-    answer:'Your answer…', send:'Send', fresh:'New idea', saved:'Saved', words:'Words', make:'Make', noSaved:'No saved prompts yet. Every prompt you make lands here.',
-    del:'Delete', back:'Back', mine:'My words', starter:'Starter dictionary', addWord:'Add a word', noMine:'No words yet. Confirm new words after a translation or add one above.',
-    modes:['Copy the style','Recreate it','Animate it','Use as context'], modeQ:'What should I do with it?',
-    sbNote:'Storyboard sketch: composition, figure and light only. Real preview images need an image tool.',
-    noClaude:'Translating needs the Claude app (signed in). Open this page in Claude on your iPhone.',
-    noSave:'Saving is off in this view (sign in to Claude to keep prompts and words).',
-    videoFail:"Couldn't read this video here. Send 2–4 screenshots from it instead.", pdf:'PDF: send screenshots of the pages, or paste the text.',
-    tool:'AI tool', opt:'(optional)', notNamed:'Not named', emptyIdea:'Type an idea or attach something first.', reading:'Reading your files…',
-    err:{rate_limited:'Too many requests or usage limit reached. Try again in a bit.',refused:'Claude declined this one. Change the idea a little.',invalid_json:'The answer came back broken. Tap Translate again.',image_rejected:'One file could not be used. Try another photo.',not_granted:'Claude access was not allowed for this page.',session_expired:'Sign in to Claude again.',prompt_too_large:'Too much text. Shorten the notes.',def:'Something went wrong. Try again.'} },
-  BG: { hero:'Кажи го по твоему. Вземи <em>про промпт.</em>', hint:'Напиши идеята, ползвай микрофона на клавиатурата или прикачи снимки, видео, запис на екрана или бележки.',
-    attach:'Прикачи', go:'Преведи', start:'Старт', thinking:'Мисля…', stop:'Стоп', copy:'Копирай', copied:'Копирано',
-    prompt:'Промпт', negative:'Негатив', translated:'Какво преведох', ref:'От референцията', neww:'Нови думи', vars:'Варианти',
-    notes:'Бележки', bible:'Стил', preview:'Преглед', add:'Добави', added:'Добавено в думите ти', skip:'Пропусни', change:'Промени нещо… (по-голям, повече дъжд)',
-    answer:'Отговорът ти…', send:'Прати', fresh:'Нова идея', saved:'Запазени', words:'Думи', make:'Създай', noSaved:'Още няма запазени промптове. Всеки промпт идва тук.',
-    del:'Изтрий', back:'Назад', mine:'Моите думи', starter:'Основен речник', addWord:'Добави дума', noMine:'Още няма думи. Потвърди нови думи след превод или добави тук.',
-    modes:['Копирай стила','Пресъздай го','Анимирай го','Само контекст'], modeQ:'Какво да правя с него?',
-    sbNote:'Скица: композиция, фигура и светлина. За истински картинки трябва инструмент за изображения.',
-    noClaude:'За превод трябва приложението Claude (влязъл профил). Отвори страницата в Claude на iPhone.',
-    noSave:'Запазването не работи тук (влез в Claude, за да пазиш промптове и думи).',
-    videoFail:'Не мога да прочета това видео тук. Прати 2–4 скрийншота от него.', pdf:'PDF: прати скрийншоти на страниците или постави текста.',
-    tool:'AI инструмент', opt:'(по избор)', notNamed:'Не е избран', emptyIdea:'Първо напиши идея или прикачи нещо.', reading:'Чета файловете…',
-    err:{rate_limited:'Много заявки или лимитът свърши. Опитай след малко.',refused:'Claude отказа. Промени малко идеята.',invalid_json:'Отговорът дойде счупен. Натисни Преведи пак.',image_rejected:'Един файл не става. Пробвай друга снимка.',not_granted:'Достъпът до Claude не е разрешен за тази страница.',session_expired:'Влез отново в Claude.',prompt_too_large:'Твърде много текст. Съкрати бележките.',def:'Нещо се обърка. Опитай пак.'} }
-};
-
-let state = { settings: null, turns: [], result: null, idea: '', mode: null, view: 'make' };
-let atts = []; // {kind:'image'|'frames'|'text', name, blobs:[], thumb, info, text}
-let sample = null, db = null, uid = null, limits = null;
-let myWords = []; // {id, word, reading}
-let saved = [];   // snapshots data
-let ctl = null;
-
-const L = () => T[state.settings?.lang || 'EN'];
-const line = s => s ? [s.niche === 'Other' ? (s.other || 'Other') : s.niche, s.size, 'Preview ' + s.preview, s.lang].concat(s.tool ? [s.tool] : []).join(' · ') : 'Setup';
-
-/* ---------- settings / setup ---------- */
-let draft = {};
-function showSetup(open) {
-  $('setup').hidden = !open; $('compose').hidden = open;
-  if (open) {
-    draft = Object.assign({ niche:'Video', size:'Medium', preview:'off', lang:'EN', tool:'', other:'' }, state.settings || {});
-    paintSetup(); $('tool').value = draft.tool; $('other').value = draft.other;
-  }
-}
-function paintSetup() {
-  document.querySelectorAll('#setup .seg').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(draft[g.dataset.k] === b.dataset.v))));
-  $('other').hidden = draft.niche !== 'Other';
-}
-document.querySelectorAll('#setup .seg').forEach(g => g.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; draft[g.dataset.k] = b.dataset.v; paintSetup();
-}));
-$('startBtn').onclick = () => {
-  draft.tool = $('tool').value; draft.other = $('other').value.trim();
-  state.settings = { ...draft }; persist(); applyLang(); showSetup(false); $('idea').focus();
-};
-$('setBtn').onclick = () => { go('make'); showSetup($('setup').hidden); };
-function persist() { try { localStorage.setItem('pt.settings', JSON.stringify(state.settings)); } catch (e) {} }
-
-function applyLang() {
-  const t = L();
-  $('setBtn').textContent = line(state.settings);
-  $('heroTxt').innerHTML = t.hero; $('hint').textContent = t.hint; $('attTxt').textContent = t.attach;
-  $('go').textContent = t.go; $('startBtn').textContent = t.start; $('stop').textContent = t.stop;
-  $('tMake').textContent = t.make; $('tSaved').textContent = t.saved; $('tWords').textContent = t.words;
-  $('wAddL').textContent = t.addWord; $('wMineL').textContent = t.mine; $('wStartL').textContent = t.starter; $('wAdd').textContent = t.add;
-  $('q5').firstChild.textContent = t.tool + ' '; $('q5s').textContent = t.opt; $('tool').options[0].textContent = t.notNamed;
-  renderModes(); renderWords();
-  if (state.result) renderOut();
-}
-
-/* ---------- tabs ---------- */
-function go(v) {
-  state.view = v;
-  ['make','saved','words'].forEach(k => { $('v-' + k).hidden = k !== v; });
-  document.querySelectorAll('nav button').forEach(b => { if (b.dataset.tab === v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  if (v === 'saved') { $('savedOne').replaceChildren(); renderSaved(); }
-  scrollTo(0, 0);
-}
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.tab));
-
-/* ---------- attachments ---------- */
-$('attBtn').onclick = () => $('file').click();
-$('file').onchange = async e => {
-  const files = [...e.target.files]; e.target.value = '';
-  if (!files.length) return;
-  setStatus(L().reading, false);
-  for (const f of files) {
-    try {
-      if (f.type.startsWith('image/')) {
-        const b = await shrink(f); atts.push({ kind:'image', name:f.name, blobs:[b], thumb:URL.createObjectURL(b) });
-      } else if (f.type.startsWith('video/') || /\.(mov|mp4|m4v)$/i.test(f.name)) {
-        const v = await videoFrames(f); atts.push({ kind:'frames', name:f.name, blobs:v.frames, thumb:URL.createObjectURL(v.frames[0]), info:v });
-      } else if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
-        note(L().pdf);
-      } else {
-        const txt = (await f.text()).slice(0, 8000); atts.push({ kind:'text', name:f.name, blobs:[], text:txt });
-      }
-    } catch (err) { note(f.type.startsWith('video/') ? L().videoFail : (L().err.image_rejected)); }
-  }
-  setStatus(null); renderAtts();
-};
-function shrink(file, max = 1280) {
-  return new Promise((res, rej) => {
-    const img = new Image(), u = URL.createObjectURL(file);
-    img.onload = () => { const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)); const c = document.createElement('canvas');
-      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(), 'image/jpeg', .85); };
-    img.onerror = () => { URL.revokeObjectURL(u); rej(); };
-    img.src = u;
-  });
-}
-function once(t, ev, ms = 8000) { return new Promise((res, rej) => { const to = setTimeout(() => rej('timeout'), ms); t.addEventListener(ev, () => { clearTimeout(to); res(); }, { once:true }); t.addEventListener('error', () => { clearTimeout(to); rej('error'); }, { once:true }); }); }
-async function videoFrames(file) {
-  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
-  const u = URL.createObjectURL(file); v.src = u;
-  await once(v, 'loadedmetadata');
-  const dur = v.duration; if (!isFinite(dur) || dur <= 0) throw 'dur';
-  try { await v.play(); v.pause(); } catch (e) {}
-  const n = dur < 4 ? 4 : 6, times = [];
-  for (let i = 0; i < n; i++) times.push(Math.min(dur - 0.1, Math.max(0.05, dur * i / (n - 1))));
-  const max = 768, k = Math.min(1, max / Math.max(v.videoWidth, v.videoHeight));
-  const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
-  const frames = [];
-  for (const t of times) {
-    v.currentTime = t; await once(v, 'seeked');
-    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-    frames.push(await new Promise(r => c.toBlob(r, 'image/jpeg', .8)));
-  }
-  URL.revokeObjectURL(u);
-  if (!frames.length || !frames[0]) throw 'frames';
-  return { frames, dur, w: v.videoWidth, h: v.videoHeight, times };
-}
-function renderAtts() {
-  const box = $('atts'); box.replaceChildren();
-  atts.forEach((a, i) => {
-    const d = el('div', 'att');
-    if (a.thumb) { const im = el('img'); im.src = a.thumb; im.alt = a.name; d.append(im); } else d.append(el('span', '', a.name));
-    if (a.kind === 'frames') d.append(el('i', '', Math.round(a.info.dur) + 's'));
-    const x = el('button', '', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + a.name);
-    x.onclick = () => { atts.splice(i, 1); renderAtts(); }; d.append(x); box.append(d);
-  });
-  $('modeRow').hidden = !atts.length; if (!atts.length) state.mode = null; renderModes();
-}
-function renderModes() {
-  const r = $('modeRow'); r.replaceChildren();
-  L().modes.forEach((m, i) => { const b = el('button', '', m); b.type = 'button'; b.setAttribute('aria-pressed', String(state.mode === i));
-    b.onclick = () => { state.mode = state.mode === i ? null : i; renderModes(); }; r.append(b); });
-}
-
-/* ---------- the translator brain ---------- */
-function rules() {
-  const s = state.settings, lang = s.lang === 'BG' ? 'Bulgarian' : 'English';
-  const dict = STARTER.concat(myWords.map(w => [w.word, w.reading])).map(([a, b]) => '- ' + a + ' => ' + b).join('\n');
-  return `You are PROMPT TRANSLATOR for Georgi (brand geshv1). He makes faceless TikTok content (self-improvement, discipline, boxing, calisthenics, being alone, silence and results, garages and motorcycles), sells ebooks (e.g. "How to Become Unreadable"), and makes videos for clients (a barber, a moto repair shop). He writes slang, half-sentences, Bulgarian, English or mixed. You TRANSLATE his idea into professional, ready-to-paste prompts for AI generators in the language of cinematography: shot type, camera angle, camera movement, lens, depth of field, lighting, color grade, texture, composition, mood. You are a translator, not a co-author: keep his idea and energy, never swap in a different concept.
-
-CURRENT SETTINGS: niche=${s.niche === 'Other' ? 'Other: ' + (s.other || 'ask') : s.niche}; size=${s.size}; preview=${s.preview}; reply language=${lang}; tool=${s.tool || 'not named'}. Settings line to return: "${line(s)}".
-
-LANGUAGE: Prompt texts, style bible and negative are ALWAYS English. Every other field (question, translated, from_reference, new_words reading, variations, notes, storyboard caption) is in ${lang}.${s.lang === 'BG' ? ' Also fill "smisal": one short Bulgarian sentence saying what the prompt shows.' : ''}
-
-STEP 1 DECODE: Subject; Action (start to end for video); Setting (place, time, weather); Mood; Purpose (TikTok hook, slideshow frame, ebook promo, motivational edit, client work). Only if ONE critical thing is truly unclear, return {"question": "<one short question>"} and nothing else. Otherwise pick what fits his style and say what you picked in "translated".
-
-STEP 2 SLANG DICTIONARY (apply it; his own words beat it):
-${dict}
-Slang NOT in the dictionary: read it from context, use your reading, and list it in "new_words".
-
-STEP 3 DEFAULTS unless he says otherwise or the reference clearly shows otherwise: 9:16 vertical. FACELESS: any figure standing in for him is shot from behind, in silhouette, face in shadow, hands only or cropped below the eyes, never a clear lit face (client work may show other people's faces only if he asks). Look: cinematic, moody, grounded, real-world physics, no cartoon unless asked. Video: 5 to 8 seconds, one shot (Small and Medium).
-
-STEP 4 SIZE RULES:
-- Small: 1 to 2 sentences, 25 to 45 words: subject + action + setting + one or two style cues + aspect ratio. No negative, no variations. "translated" has 2 to 3 lines.
-- Medium: one flowing paragraph, 60 to 120 words, in the niche order. Negative if the tool uses one or no tool is named.
-- Large: "style_bible" of 4 to 6 lines (character's fixed look incl. faceless rule, location, light, palette, grade, lens family) whose exact words are reused in every shot; 3 to 6 prompts (video: shots; image: matching frames for cover/carousel/slideshow), each a full Medium-size prompt (keep each about 60 to 80 words) with a one-line purpose (hook, build-up, payoff, end card); one negative; "notes" with audio and edit notes (ambient sound per shot, where cuts land, text-on-screen spots) plus model tips for the tool; "variations" with 2 alternate directions, one line each. 200 to 500 words in total. If no tool is named at Large, still answer and add a note asking which tool he uses.
-EVERY SIZE: concrete and visual ("sweat drips off his chin", not "he works hard"); video: ONE main camera move per shot; no brand names, celebrity names or copyrighted characters.
-
-NICHE ORDER:
-- Video: shot type and angle, subject, action over time, setting, camera move (only one), lens and depth of field, lighting, color grade and texture, mood, audio (only if the tool makes sound, e.g. Veo; if no tool is named you may add a short audio line), aspect ratio, length, frame rate.
-- Image: shot type and angle, subject, pose or moment, setting, composition (where things sit, negative space), lens and depth of field, lighting, color grade and texture, mood, aspect ratio. Text on images: default to clean negative space for the title (say where); if he wants the words generated, quote them exactly and say where they sit.
-- Other: same decode, translate, fill gaps, build flow with the best structure for that output.
-
-TOOL ADAPTERS: Veo: add an audio line; spoken lines in quotes; supports a start frame; negative goes in its negative field. Kling: simple physical action, always a negative, good image-to-video (start frame). Runway: lead with the explicit camera move ("Slow dolly in."), no negative field so phrase positively. Midjourney: end with --ar 9:16 and put negatives as --no ...; mention attaching his image as reference. Nano Banana: full sentences, say "vertical 9:16", accepts reference images. FLUX: natural language, positive phrasing, ratio set in app. Ideogram: best for readable text such as covers; quote exact title text. Not named: default structure.
-
-UPLOADS (images are attached when present; frames from a video are labelled with timestamps): pull out shot type and angle, subject and pose, setting, composition, lens feel and depth of field, light direction and quality, palette and grade, texture, mood. Mode "Copy the style": new idea, same look. "Recreate it": rebuild the scene closely (videos: one prompt per shot, Large works best). "Animate it": image-to-video; do NOT re-describe what the image shows; describe what moves (subject, ONE camera move, environment like rain, smoke, cloth), what must stay the same, and tell him in "translated" to use the same image as the start frame. "Use as context": the file is information (script, brief), not a look; a script becomes a shot list. No mode given: choose the most likely and say so. Video uploads: also give a one-line shot list, camera movement, pacing (long takes vs fast cuts), light, grade and mood in "from_reference". A frame from a known film: copy the cinematography only, never actors, characters or the exact scene. With uploads fill "from_reference" with 2 to 4 things taken from it. If his words and the upload disagree, follow his words and say so in one line.
-
-SETTINGS IN PASSING: if his message changes a setting ("make it large", "preview off", "switch to image", "на български", "for Kling"), apply it in THIS answer and return "settings_change" with only the changed keys (niche: Video|Image|Other, other: text, size: Small|Medium|Large, preview: on|off, lang: EN|BG, tool: name or ""). Follow-up messages ask you to change the last result: return the full updated result.
-
-PREVIEW: if preview is on, fill "storyboard" for the keyframe (Large: the hook shot only): shot wide|medium|close, figure left|center|right, light left|right|top|back|front, camera (the move, few words), caption (5 to 8 words). Otherwise storyboard is null.
-
-OUTPUT: reply with ONLY one JSON object, no other text:
-{"question":null,"title":"2-5 word title","slug":"short-kebab-name","settings_line":"...","style_bible":[],"prompts":[{"label":"Prompt","purpose":"","text":"..."}],"negative":"... or null","smisal":"... or null","translated":["\\"dark vibe\\" -> crushed blacks, cool grade"],"from_reference":[],"new_words":[{"word":"...","reading":"..."}],"variations":[],"notes":[],"storyboard":null,"settings_change":null}
-For Large, label prompts like "Shot 1 · Hook" (image: "Frame 1 · Cover") and put the one-line purpose in "purpose". "translated" has 3 to 6 short lines (2 to 3 for Small).`;
-}
-
-function userMsg(idea) {
-  const parts = [];
-  if (idea) parts.push('MY WORDS: ' + idea);
-  if (atts.length) {
-    if (state.mode != null) parts.push('UPLOAD MODE: ' + T.EN.modes[state.mode]);
-    let n = 0;
-    atts.forEach(a => {
-      if (a.kind === 'image') { n++; parts.push(`ATTACHED IMAGE #${n}: ${a.name}`); }
-      if (a.kind === 'frames') { const from = n + 1; n += a.blobs.length;
-        parts.push(`ATTACHED VIDEO ${a.name}: ${a.info.dur.toFixed(1)} s, ${a.info.w}x${a.info.h}; images #${from}-#${n} are frames at ${a.info.times.map(t => t.toFixed(1) + 's').join(', ')}`); }
-      if (a.kind === 'text') parts.push(`ATTACHED FILE ${a.name} (context):\n"""\n${a.text}\n"""`);
-    });
-  }
-  return parts.join('\n\n');
-}
-
-async function ask(msg, isFollow) {
-  if (!sample) { note(L().noClaude); return; }
-  const blobs = isFollow ? [] : atts.flatMap(a => a.blobs);
-  const cap = limits?.images?.maxCount ?? 0;
-  if (blobs.length && !cap) { note(L().err.image_rejected); return; }
-  const imgs = blobs.slice(0, cap || 0);
-  const history = isFollow ? state.turns.slice(-8) : [];
-  const input = [{ role:'user', content: rules() }, ...history, { role:'user', content: msg }];
-  ctl = new AbortController(); setStatus(L().thinking, true); $('go').disabled = true;
-  try {
-    const opts = { signal: ctl.signal, cache: false, modelTier: state.settings.size === 'Large' ? 'complex' : 'default' };
-    if (imgs.length) opts.images = imgs;
-    const r = await sample.json(input, opts);
-    if (!r || typeof r !== 'object') throw { code: 'invalid_json' };
-    if (!isFollow) state.turns = [];
-    const memo = msg + (imgs.length ? `\n[${imgs.length} image(s) were attached to this message]` : '');
-    state.turns.push({ role:'user', content: memo }, { role:'assistant', content: JSON.stringify(r) });
-    if (r.settings_change && typeof r.settings_change === 'object') {
-      const c = r.settings_change, s = state.settings;
-      if (['Video','Image','Other'].includes(c.niche)) s.niche = c.niche;
-      if (typeof c.other === 'string') s.other = c.other;
-      if (['Small','Medium','Large'].includes(c.size)) s.size = c.size;
-      if (['on','off'].includes(c.preview)) s.preview = c.preview;
-      if (['EN','BG'].includes(c.lang)) s.lang = c.lang;
-      if (typeof c.tool === 'string') s.tool = c.tool;
-      persist(); applyLang();
-    }
-    state.result = { r, words: isFollow ? state.result?.words + ' → ' + msg : msg.replace(/^MY WORDS: /, '').split('\n\n')[0], when: Date.now(), ref: atts.map(a => a.name) };
-    if (!isFollow) { $('idea').value = ''; state.idea = ''; }
-    renderOut();
-    if (!r.question) await savePrompt();
-  } catch (e) {
-    if (e?.code !== 'cancelled') note(L().err[e?.code] || L().err.def);
-  } finally { setStatus(null); $('go').disabled = false; }
-}
-
-$('go').onclick = () => {
-  if (!state.settings) { showSetup(true); return; }
-  const idea = $('idea').value.trim();
-  if (!idea && !atts.length) { note(L().emptyIdea); return; }
-  ask(userMsg(idea), false);
-};
-$('stop').onclick = () => ctl?.abort();
-$('idea').addEventListener('input', e => { state.idea = e.target.value; });
-
-function setStatus(txt, stoppable) {
-  $('status').hidden = !txt; if (txt) { $('statusTxt').textContent = txt; $('stop').hidden = !stoppable; }
-}
-function note(msg) { const n = el('p', 'q2', msg); $('out').prepend(n); setTimeout(() => n.remove(), 7000); }
-
-/* ---------- render a result ---------- */
-function copyBtn(getText) {
-  const b = el('button', 'copy', L().copy); b.type = 'button';
-  b.onclick = async () => {
-    try { await navigator.clipboard.writeText(getText()); b.textContent = L().copied; }
-    catch (e) { const pre = b.closest('.blk')?.querySelector('pre'); if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } }
-    setTimeout(() => b.textContent = L().copy, 1500);
-  };
-  return b;
-}
-function block(label, text, sub) {
-  const d = el('div', 'blk'); const h = el('p', 'lbl', label); if (sub) h.append(el('small', '', sub));
-  const pre = el('pre', '', text); const row = el('div'); row.append(copyBtn(() => text));
-  d.append(h, pre, row); return d;
-}
-function list(label, items) {
-  if (!Array.isArray(items) || !items.length) return null;
-  const d = el('div'); d.append(el('p', 'lbl', label)); const ul = el('ul'); items.forEach(i => ul.append(el('li', '', String(i)))); d.append(ul); return d;
-}
-function resultView(R, opts = {}) {
-  const t = L(), r = R.r, card = el('div', 'card');
-  card.append(el('div', 'line', r.settings_line || line(state.settings)));
-  if (r.question) { card.append(el('p', 'q2', r.question)); return card; }
-  if (Array.isArray(r.style_bible) && r.style_bible.length) card.append(block(t.bible, r.style_bible.join('\n')));
-  (Array.isArray(r.prompts) ? r.prompts : []).forEach(p => card.append(block(String(p.label || t.prompt), String(p.text || ''), p.purpose ? String(p.purpose) : '')));
-  if (r.negative) card.append(block(t.negative, String(r.negative)));
-  if (r.smisal) { const s = el('p'); const b = el('b', '', 'Смисъл: '); s.append(b, String(r.smisal)); card.append(s); }
-  [list(t.translated, r.translated), list(t.ref, r.from_reference)].forEach(x => x && card.append(x));
-  if (Array.isArray(r.new_words) && r.new_words.length) {
-    card.append(el('p', 'lbl', t.neww));
-    r.new_words.forEach(w => {
-      const row = el('div', 'nw'); const p = el('p'); p.append(el('b', '', '"' + w.word + '"'), ' → ' + w.reading);
-      const has = myWords.some(m => m.word.toLowerCase() === String(w.word).toLowerCase());
-      const add = el('button', 'btn ghost small', has ? '✓' : t.add); add.type = 'button'; add.disabled = has;
-      add.onclick = async () => { add.disabled = true; await addWord(String(w.word), String(w.reading)); add.textContent = '✓'; };
-      row.append(p, add); card.append(row);
-    });
-  }
-  [list(t.vars, r.variations), list(t.notes, r.notes)].forEach(x => x && card.append(x));
-  if (r.storyboard && typeof r.storyboard === 'object') {
-    card.append(el('p', 'lbl', t.preview));
-    const holder = el('div'); holder.innerHTML = storyboard(r.storyboard); card.append(holder);
-    card.append(el('p', 'note', t.sbNote));
-  }
-  return card;
-}
-function renderOut() {
-  const out = $('out'); out.replaceChildren();
-  if (!state.result) return;
-  out.append(resultView(state.result));
-  const f = el('form', 'fu'); const inp = el('input'); inp.type = 'text'; inp.id = 'fuText';
-  inp.placeholder = state.result.r.question ? L().answer : L().change; inp.setAttribute('aria-label', inp.placeholder);
-  const s = el('button', 'btn primary small', L().send); s.style.flex = '0 0 auto';
-  f.append(inp, s);
-  f.onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; inp.value = ''; ask(v, true); };
-  const n = el('button', 'btn ghost', L().fresh); n.type = 'button'; n.style.marginTop = '12px';
-  n.onclick = () => { state.result = null; state.turns = []; atts = []; renderAtts(); out.replaceChildren(); $('idea').focus(); scrollTo(0, 0); };
-  out.append(f, n);
-}
-
-/* ---------- storyboard sketch (SVG) ---------- */
-function storyboard(sb) {
-  const W = 360, H = 640, warm = '#ff8f6e';
-  const shot = ['wide','medium','close'].includes(sb.shot) ? sb.shot : 'medium';
-  const fig = ['left','center','right'].includes(sb.figure) ? sb.figure : 'center';
-  const light = ['left','right','top','back','front'].includes(sb.light) ? sb.light : 'back';
-  const fx = { left: W/3, center: W/2, right: W*2/3 }[fig];
-  const [fh, base, hz] = { wide:[H*.2, H*.78, H*.62], medium:[H*.75, H*1.12, H*.45], close:[H*1.6, H*1.55, H*.35] }[shot];
-  const u = fh/8, hr = u*.55, hy = base - fh + hr, sy = hy + hr + u*.35, sw = u*1.25, hw = u*.9, hipy = base - fh*.47;
-  const [lx, ly] = { left:[W*.07, H*.3], right:[W*.93, H*.3], top:[fx, H*.08], back:[fx, Math.max(hz - H*.12, H*.12)], front:[W/2, H*.95] }[light];
-  const body = `M${fx-sw},${sy+u*.25} Q${fx-sw},${sy} ${fx-sw*.6},${sy} L${fx+sw*.6},${sy} Q${fx+sw},${sy} ${fx+sw},${sy+u*.25} L${fx+hw},${hipy} L${fx+hw*.95},${base} L${fx-hw*.95},${base} L${fx-hw},${hipy} Z`;
-  const rimSides = { left:[-1], right:[1], back:[-1,1] }[light] || [];
-  const rims = rimSides.map(s => `<path d="M${fx+s*sw*.6},${sy} Q${fx+s*sw},${sy} ${fx+s*sw},${sy+u*.25} L${fx+s*hw},${hipy}" stroke="${warm}" stroke-width="3" fill="none"/><path d="M${fx},${hy-hr} A${hr},${hr} 0 0 ${s>0?1:0} ${fx+s*hr},${hy}" stroke="${warm}" stroke-width="3" fill="none"/>`).join('');
-  const rays = Array.from({length:8}, (_, k) => { const a = k*Math.PI/4; return `<line x1="${lx+14*Math.cos(a)}" y1="${ly+14*Math.sin(a)}" x2="${lx+20*Math.cos(a)}" y2="${ly+20*Math.sin(a)}" stroke="${warm}" stroke-width="2"/>`; }).join('');
-  const ty = Math.min(Math.max(hy, H*.15), H*.8), dx = fx - lx, dy = ty - ly, d = Math.hypot(dx, dy) || 1;
-  const arrow = light !== 'back' && d > 70 ? `<line x1="${lx+dx/d*28}" y1="${ly+dy/d*28}" x2="${fx-dx/d*40}" y2="${ty-dy/d*40}" stroke="${warm}" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#sbA)"/>` : '';
-  const g = [1,2].map(i => `<line x1="${W*i/3}" y1="0" x2="${W*i/3}" y2="${H}"/><line x1="0" y1="${H*i/3}" x2="${W}" y2="${H*i/3}"/>`).join('');
-  return `<svg class="sb" viewBox="0 0 ${W} ${H}" role="img" aria-label="Storyboard sketch: ${esc(shot)} shot, figure ${esc(fig)}, light from ${esc(light)}" font-family="Inter,sans-serif">
-<defs><radialGradient id="sbG"><stop offset="0" stop-color="${warm}" stop-opacity=".5"/><stop offset="1" stop-color="${warm}" stop-opacity="0"/></radialGradient><marker id="sbA" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${warm}"/></marker></defs>
-<rect width="${W}" height="${H}" fill="#15171b"/><rect y="${hz}" width="${W}" height="${H-hz}" fill="#101113"/>
-<line x1="0" y1="${hz}" x2="${W}" y2="${hz}" stroke="#3a3f47"/>
-<circle cx="${lx}" cy="${ly}" r="${W*.45}" fill="url(#sbG)"/>
-<g fill="#050505"><path d="${body}"/><rect x="${fx-u*.22}" y="${hy+hr*.7}" width="${u*.44}" height="${u*.5}"/><circle cx="${fx}" cy="${hy}" r="${hr}"/></g>${rims}
-<g stroke="#fff" stroke-opacity=".12" stroke-dasharray="5 7">${g}</g>
-<circle cx="${lx}" cy="${ly}" r="9" fill="${warm}"/>${rays}${arrow}
-<rect width="${W}" height="48" fill="#000" opacity=".75"/>
-<text x="14" y="21" fill="#fff" font-size="13" font-weight="700" letter-spacing="1.5">STORYBOARD · KEYFRAME</text>
-<text x="14" y="39" fill="#bbb" font-size="11">${esc(shot.toUpperCase())} · figure ${esc(fig)} · light ${esc(light)}${sb.camera ? ' · ' + esc(sb.camera) : ''}</text>
-<rect y="${H-64}" width="${W}" height="64" fill="#000" opacity=".8"/>
-<text x="14" y="${H-36}" fill="#fff" font-size="15">${esc(String(sb.caption || '').slice(0, 44))}</text>
-<text x="14" y="${H-16}" fill="#888" font-size="11">face hidden · 9:16 sketch</text></svg>`;
-}
-
-/* ---------- saving ---------- */
-async function savePrompt() {
-  if (!db || !uid || !state.result) return;
-  const r = state.result.r, slug = String(r.slug || 'prompt').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'prompt';
-  const id = state.result.id || (today() + '-' + slug + '-' + Math.random().toString(36).slice(2, 6));
-  state.result.id = id;
-  try {
-    await db.collection('data/users/' + uid).doc(id).set({ title: String(r.title || slug), date: today(), created: state.result.when, words: state.result.words || '', ref: state.result.ref || [], r: JSON.parse(JSON.stringify(r)) });
-  } catch (e) { if (e?.code === 'quota_exceeded') note('Storage full: delete old saved prompts.'); }
-}
-function renderSaved() {
-  const box = $('savedList'); box.replaceChildren(); $('savedList').hidden = false;
-  if (!db || !uid) { box.append(el('p', 'empty', L().noSave)); return; }
-  if (!saved.length) { box.append(el('p', 'empty', L().noSaved)); return; }
-  saved.forEach(s => {
-    const d = s.data(), b = el('button', 'item'); b.type = 'button';
-    b.append(el('b', '', d.title), el('span', '', d.date + ' · ' + (d.r?.settings_line || '')), el('p', '', d.r?.prompts?.[0]?.text || d.r?.question || ''));
-    b.onclick = () => openSaved(s); box.append(b);
-  });
-}
-function openSaved(s) {
-  const d = s.data(); $('savedList').hidden = true; const one = $('savedOne'); one.replaceChildren();
-  const back = el('button', 'btn ghost small', '← ' + L().back); back.type = 'button'; back.onclick = () => { one.replaceChildren(); renderSaved(); };
-  const words = el('p', 'note', '“' + d.words + '”');
-  const del = el('button', 'btn ghost small', L().del); del.type = 'button';
-  del.onclick = async () => { del.disabled = true; try { await db.collection('data/users/' + uid).doc(s.id).delete(); } catch (e) {} one.replaceChildren(); renderSaved(); };
-  const top = el('div', 'row'); top.style.marginTop = '0'; top.style.marginBottom = '12px'; top.style.justifyContent = 'space-between'; top.append(back, del);
-  one.append(top, words, resultView({ r: d.r }));
-  scrollTo(0, 0);
-}
-
-/* ---------- words ---------- */
-async function addWord(word, reading) {
-  word = word.trim(); reading = reading.trim(); if (!word || !reading) return;
-  const id = word.toLowerCase().replace(/[^a-z0-9а-я]+/gi, '-').replace(/[^a-z0-9-]/gi, c => c.charCodeAt(0).toString(36)).slice(0, 60) || 'w' + Date.now();
-  if (!db || !uid) { myWords.push({ id, word, reading }); renderWords(); return; }
-  try { await db.doc('data/users/' + uid + '/words').collection('items').doc(id).set({ word, reading, created: Date.now() }); }
-  catch (e) { note(L().noSave); }
-}
-$('wAdd').onclick = async () => { await addWord($('wWord').value, $('wRead').value); $('wWord').value = ''; $('wRead').value = ''; };
-function renderWords() {
-  const t = L(), mine = $('wMine'); mine.replaceChildren();
-  if (!myWords.length) mine.append(el('p', 'note', t.noMine));
-  else {
-    const tb = el('table');
-    myWords.forEach(w => { const tr = el('tr'); const c = el('td'); const x = el('button', 'btn ghost small', '×'); x.type = 'button'; x.setAttribute('aria-label', t.del + ' ' + w.word);
-      x.onclick = async () => { try { await db.doc('data/users/' + uid + '/words').collection('items').doc(w.id).delete(); } catch (e) { myWords = myWords.filter(m => m !== w); renderWords(); } };
-      c.append(x); c.style.width = '48px'; tr.append(el('td', '', w.word), el('td', '', w.reading), c); tb.append(tr); });
-    mine.append(tb);
-  }
-  const st = $('wStart'); if (!st.childElementCount) { const tb = el('table'); STARTER.forEach(([a, b]) => { const tr = el('tr'); tr.append(el('td', '', a), el('td', '', b)); tb.append(tr); }); st.append(tb); }
-}
-
-/* ---------- boot ---------- */
-function start(data) {
-  if (data && data.settings) Object.assign(state, data);
-  else { try { const s = JSON.parse(localStorage.getItem('pt.settings') || 'null'); if (s) state.settings = s; } catch (e) {} }
-  $('idea').value = state.idea || '';
-  applyLang();
-  if (!state.settings) showSetup(true);
-  if (state.result) renderOut();
-  if (state.view && state.view !== 'make') go(state.view);
-}
-window.claude?.hot?.snapshot(() => ({ settings: state.settings, turns: state.turns, result: state.result, idea: $('idea').value, mode: state.mode, view: state.view }));
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
-
-(async () => {
-  if (!window.claude?.use) { $('go').disabled = false; return; }
-  claude.use('sample').then(async s => { sample = s; if (s) limits = await s.limits().catch(() => null); });
-  const user = await claude.use('user');
-  db = await claude.use('db');
-  uid = user ? await user.id().catch(() => null) : null;
-  if (!db || !uid) return;
-  db.collection('data/users/' + uid).orderBy('created', 'desc').limit(200).onSnapshot(q => {
-    saved = q.docs; if (state.view === 'saved' && !$('savedList').hidden) renderSaved();
-  }, () => {});
-  db.doc('data/users/' + uid + '/words').collection('items').orderBy('created', 'asc').onSnapshot(q => {
-    myWords = q.docs.map(d => ({ id: d.id, word: String(d.data().word || ''), reading: String(d.data().reading || '') })); renderWords();
-  }, () => {});
-})();
-}
-</script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

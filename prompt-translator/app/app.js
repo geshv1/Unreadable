@@ -1,0 +1,667 @@
+// Prompt Translator — interface. Business rules live in logic.js, text in i18n.js.
+import {
+  MAX_IDEA, NICHES, SIZES, MODES, toolsFor, normalizeSettings, withNiche, applySettingsChange, previewAvailable,
+  validateIdea, STARTER, wordId, EXAMPLES, buildRules, buildUserMessage, normalizeResult, slugify, localDate,
+  resultToText, matchesQuery, storyboardSVG,
+} from './logic.js';
+import { translator } from './i18n.js';
+
+const $ = id => document.getElementById(id);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
+  return e;
+};
+const ICON = {
+  Video: '<path d="M3 7.5A1.5 1.5 0 014.5 6h10A1.5 1.5 0 0116 7.5v9a1.5 1.5 0 01-1.5 1.5h-10A1.5 1.5 0 013 16.5z"/><path d="M16 10.5l5-3v9l-5-3"/>',
+  Image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  Other: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+  Small: '<path d="M8 12h8"/>', Medium: '<path d="M6 9h12M6 15h12"/>', Large: '<path d="M5 6h14M5 12h14M5 18h14"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0014.5 4h-9A1.5 1.5 0 004 5.5v9A1.5 1.5 0 005.5 16H8"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', edit: '<path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5z"/>',
+  redo: '<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', back: '<path d="M15 5l-7 7 7 7"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>', send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
+};
+const icon = (name, cls = 'ic') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', cls); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = ICON[name]; return s; };
+const btn = (variant, label, onclick, iconName, extra = {}) => h('button', { class: 'btn ' + variant, type: 'button', onclick, ...extra }, iconName ? icon(iconName) : null, h('span', { text: label }));
+
+/* ================= state ================= */
+const store = (() => { try { return window.localStorage; } catch { return null; } })();
+const loadSettings = () => { try { return normalizeSettings(JSON.parse(store?.getItem('pt.settings') || 'null')); } catch { return normalizeSettings(null); } };
+const state = {
+  settings: loadSettings(),
+  idea: '', mode: 'auto', view: 'create',
+  turns: [],          // conversation (text only) for refinements
+  current: null,      // {id, r, words, settings, created, saveState}
+  lastReq: null,      // {msg, history, isFollow}
+};
+let t = translator(state.settings.lang);
+let atts = [];        // {kind, name, blobs, thumb, count, dur, w, h, times, text}
+let sample = null, sampleChecked = false, limits = null, db = null, uid = null;
+let savedDocs = [], savedStatus = 'loading', myWords = [], wordsStatus = 'loading';
+let busy = false, ctl = null, tick = null, detailId = null;
+
+const persist = () => { try { store?.setItem('pt.settings', JSON.stringify(state.settings)); } catch {} };
+
+/* ================= toast + dialog ================= */
+let toastTimer;
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200); }
+function ask(message, { input = null, okLabel = t('confirm'), danger = false } = {}) {
+  const d = $('dlg');
+  $('dlgMsg').textContent = message;
+  $('dlgField').hidden = !input;
+  if (input) { $('dlgLabel').textContent = input.label; $('dlgInput').value = input.value || ''; }
+  $('dlgCancel').textContent = t('cancel'); $('dlgOk').textContent = okLabel;
+  $('dlgOk').classList.toggle('danger', danger);
+  return new Promise(res => {
+    d.addEventListener('close', () => res(d.returnValue === 'ok' ? (input ? $('dlgInput').value.trim() : true) : null), { once: true });
+    d.returnValue = ''; d.showModal();
+    (input ? $('dlgInput') : $('dlgCancel')).focus();
+  });
+}
+
+/* ================= static text + controls ================= */
+function applyText() {
+  document.documentElement.lang = state.settings.lang === 'BG' ? 'bg' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
+  document.querySelector(`.lang input[value=${state.settings.lang}]`).checked = true;
+}
+
+function radioCard(name, value, title, desc, checked, iconName) {
+  return h('label', { class: 'card' },
+    h('input', { type: 'radio', name, value, checked }),
+    icon(iconName),
+    h('b', { text: title }), desc ? h('small', { text: desc }) : null,
+    h('span', { class: 'tick', 'aria-hidden': 'true' }, icon('check', '')));
+}
+
+function renderControls() {
+  const s = state.settings;
+  $('cats').replaceChildren(...NICHES.map(n => radioCard('niche', n, t('cat_' + n), t('catDesc_' + n), s.niche === n, n)));
+  $('sizes').replaceChildren(...SIZES.map(z => radioCard('size', z, t('size_' + z), t('sizeDesc_' + z), s.size === z, z)));
+  $('otherWrap').hidden = s.niche !== 'Other';
+  $('other').value = s.other;
+  // tool select: only tools that fit the category
+  const tools = toolsFor(s.niche);
+  $('toolWrap').hidden = !tools.length;
+  $('tool').replaceChildren(h('option', { value: '', text: t('toolAny') }), ...tools.map(x => h('option', { value: x.id, text: x.id + ' — ' + t('tool_' + x.id) })));
+  $('tool').value = s.tool;
+  $('toolHelp').textContent = tools.length ? t('toolHelp') : t('toolNA');
+  const pv = previewAvailable(s);
+  $('preview').checked = pv && s.preview; $('preview').disabled = !pv;
+  $('previewHelp').textContent = pv ? t('previewHelp') : t('previewNA');
+  $('faceless').checked = s.faceless; $('faceless').disabled = s.niche === 'Other';
+  renderExamples(); renderModes(); updateCount();
+}
+
+function renderExamples() {
+  const list = EXAMPLES[state.settings.niche][state.settings.lang];
+  $('idea').placeholder = list[0];
+  $('examples').replaceChildren(...list.map(x => h('button', { class: 'chip', type: 'button', text: x, onclick: () => { $('idea').value = x; onIdeaInput(); $('idea').focus(); } })));
+  $('examplesWrap').hidden = !!$('idea').value.trim();
+}
+
+function renderModes() {
+  $('modes').hidden = !atts.length;
+  $('modeChips').replaceChildren(...MODES.map(m => h('label', {}, h('input', { type: 'radio', name: 'mode', value: m, checked: state.mode === m }), h('span', { text: t('mode_' + m) }))));
+}
+
+function setSettings(next) {
+  const ae = document.activeElement;
+  const refocus = ae?.type === 'radio' && ae.name && ae.name !== 'lang' ? `input[name="${ae.name}"][value="${CSS.escape(ae.value)}"]` : null;
+  state.settings = next; persist();
+  const langChanged = t !== null && translator(next.lang)('locale') !== t('locale');
+  t = translator(next.lang);
+  applyText(); renderControls();
+  if (langChanged) { renderAll(); }
+  if (refocus) document.querySelector(refocus)?.focus();
+}
+
+/* --- events on the form --- */
+$('cats').addEventListener('change', e => setSettings(withNiche(state.settings, e.target.value)));
+$('sizes').addEventListener('change', e => setSettings({ ...state.settings, size: e.target.value }));
+$('tool').addEventListener('change', e => setSettings({ ...state.settings, tool: e.target.value }));
+$('preview').addEventListener('change', e => setSettings({ ...state.settings, preview: e.target.checked }));
+$('faceless').addEventListener('change', e => setSettings({ ...state.settings, faceless: e.target.checked }));
+$('other').addEventListener('change', e => setSettings({ ...state.settings, other: e.target.value.trim().slice(0, 80) }));
+$('modeChips').addEventListener('change', e => { state.mode = e.target.value; });
+document.querySelectorAll('.lang input').forEach(r => r.addEventListener('change', e => setSettings({ ...state.settings, lang: e.target.value })));
+
+function updateCount() {
+  const n = $('idea').value.length;
+  const c = $('ideaCount');
+  c.textContent = n ? t('counter', { n, max: MAX_IDEA }) : '';
+  c.classList.toggle('over', n > MAX_IDEA);
+}
+function autosize() { const a = $('idea'); a.style.height = 'auto'; a.style.height = Math.min(a.scrollHeight + 2, innerHeight * .55) + 'px'; }
+function onIdeaInput() {
+  state.idea = $('idea').value; updateCount(); autosize();
+  $('examplesWrap').hidden = !!state.idea.trim();
+  if ($('idea').getAttribute('aria-invalid') === 'true' && !validateIdea(state.idea, atts.length)) setIdeaError(null);
+}
+$('idea').addEventListener('input', onIdeaInput);
+function setIdeaError(key) {
+  $('ideaErr').textContent = key ? t(key, { max: MAX_IDEA }) : '';
+  if (key) $('idea').setAttribute('aria-invalid', 'true'); else $('idea').removeAttribute('aria-invalid');
+}
+
+// Hide the bottom bar only while the on-screen keyboard is open, so it never sits on top of it.
+const vv = window.visualViewport;
+const kb = () => document.body.classList.toggle('typing', !!vv && innerHeight - vv.height > 150);
+vv?.addEventListener('resize', kb);
+
+/* ================= attachments ================= */
+$('attBtn').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if (!files.length) return;
+  $('attBtn').disabled = true; toast(t('readingFiles'));
+  for (const f of files) {
+    const isVideo = f.type.startsWith('video/') || /\.(mov|mp4|m4v|webm)$/i.test(f.name);
+    try {
+      if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) { toast(t('pdfNo')); continue; }
+      if (f.type.startsWith('image/')) { const b = await shrink(f); atts.push({ kind: 'image', name: f.name, blobs: [b], thumb: URL.createObjectURL(b), count: 1 }); }
+      else if (isVideo) { const v = await videoFrames(f); atts.push({ kind: 'frames', name: f.name, blobs: v.frames, thumb: URL.createObjectURL(v.frames[0]), count: v.frames.length, ...v }); }
+      else { const text = (await f.text()).slice(0, 8000); atts.push({ kind: 'text', name: f.name, blobs: [], text, count: 0 }); }
+    } catch { toast(isVideo ? t('videoFail', { name: f.name }) : t('imageFail', { name: f.name })); }
+  }
+  $('attBtn').disabled = false; renderAtts(); onIdeaInput();
+});
+function shrink(file, max = 1280) {
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => (b ? res(b) : rej(new Error('encode'))), 'image/jpeg', .85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('decode')); };
+    img.src = u;
+  });
+}
+const once = (target, ev, ms = 8000) => new Promise((res, rej) => {
+  const done = fn => x => { clearTimeout(to); target.removeEventListener(ev, ok); target.removeEventListener('error', bad); fn(x); };
+  const ok = done(res), bad = done(() => rej(new Error('media')));
+  const to = setTimeout(bad, ms);
+  target.addEventListener(ev, ok); target.addEventListener('error', bad);
+});
+async function videoFrames(file) {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
+  const u = URL.createObjectURL(file); v.src = u;
+  try {
+    await once(v, 'loadedmetadata');
+    const dur = v.duration; if (!isFinite(dur) || dur <= 0 || !v.videoWidth) throw new Error('meta');
+    try { await v.play(); v.pause(); } catch {}
+    const n = dur < 4 ? 4 : 6, times = Array.from({ length: n }, (_, i) => Math.min(dur - 0.1, Math.max(0.05, dur * i / (n - 1))));
+    const k = Math.min(1, 768 / Math.max(v.videoWidth, v.videoHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+    const frames = [];
+    for (const x of times) {
+      v.currentTime = x; await once(v, 'seeked');
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .8)); if (b) frames.push(b);
+    }
+    if (!frames.length) throw new Error('frames');
+    return { frames, dur, w: v.videoWidth, h: v.videoHeight, times };
+  } finally { URL.revokeObjectURL(u); v.removeAttribute('src'); v.load(); }
+}
+function renderAtts() {
+  $('atts').replaceChildren(...atts.map((a, i) => h('li', { class: 'att' },
+    a.thumb ? h('img', { src: a.thumb, alt: a.name }) : h('span', { text: a.name }),
+    a.kind === 'frames' ? h('span', { class: 'tag', text: Math.round(a.dur) + ' s' }) : null,
+    h('button', { class: 'x', type: 'button', 'aria-label': t('remove', { name: a.name }), onclick: () => { if (a.thumb) URL.revokeObjectURL(a.thumb); atts.splice(i, 1); renderAtts(); } }, icon('x', '')))));
+  if (!atts.length) state.mode = 'auto';
+  renderModes();
+}
+
+/* ================= generation ================= */
+const ERR = { rate_limited: 'err_rate_limited', refused: 'err_refused', invalid_json: 'err_invalid', invalid: 'err_invalid', empty_completion: 'err_invalid',
+  image_rejected: 'err_image_rejected', images_unavailable: 'err_image_rejected', not_granted: 'err_not_granted', sampling_disabled: 'noClaude',
+  not_declared: 'noClaude', capability_disabled: 'noClaude', capability_removed: 'noClaude', session_expired: 'err_session_expired', prompt_too_large: 'err_prompt_too_large' };
+const RETRYABLE = new Set(['stopped', 'rate_limited', 'invalid_json', 'invalid', 'empty_completion', 'upstream_error', 'refused', 'offline', 'generic', 'transform_error']);
+
+$('createBtn').addEventListener('click', () => {
+  if (busy) return;
+  const idea = $('idea').value;
+  const err = validateIdea(idea, atts.length);
+  setIdeaError(err);
+  if (err) { $('idea').focus(); return; }
+  const meta = atts.map(a => ({ kind: a.kind, name: a.name, count: a.count, dur: a.dur, w: a.w, h: a.h, times: a.times, text: a.text }));
+  const msg = buildUserMessage(idea, meta, state.mode);
+  run({ msg, history: [], isFollow: false, words: idea.trim() || atts.map(a => a.name).join(', '), images: atts.flatMap(a => a.blobs) });
+});
+$('stopBtn').addEventListener('click', () => ctl?.abort());
+
+function setBusy(on) {
+  busy = on;
+  $('createBtn').disabled = on;
+  document.querySelectorAll('[data-needs-idle]').forEach(b => { b.disabled = on; });
+  $('output').setAttribute('aria-busy', String(on));
+  $('status').hidden = !on;
+  clearInterval(tick);
+  if (on) {
+    const started = Date.now();
+    const upd = () => { $('statusTxt').textContent = t('working', { s: Math.round((Date.now() - started) / 1000) }); };
+    upd(); tick = setInterval(upd, 1000);
+  }
+}
+
+function showAlert(code) {
+  const box = $('alert'); box.replaceChildren();
+  if (!code) return;
+  const key = ERR[code] || (code === 'offline' ? 'offline' : code === 'stopped' ? 'stopped' : 'err_generic');
+  const row = h('div', { class: 'row' });
+  if (RETRYABLE.has(code) && state.lastReq) row.append(btn('primary sm', t('retry'), () => run(state.lastReq), 'redo', { 'data-needs-idle': true }));
+  row.append(btn('ghost sm', t('close'), () => box.replaceChildren()));
+  box.append(h('div', { class: 'alert', role: 'alert' }, h('p', { text: t(key) }), row));
+}
+
+async function getSample() {
+  if (!sampleChecked && window.claude?.use) {
+    sample = await window.claude.use('sample'); sampleChecked = true;
+    if (sample) limits = await sample.limits().catch(() => null);
+  }
+  return sample;
+}
+
+// req: {msg, history, isFollow, words, images, keepId}
+async function run(req) {
+  if (busy) return;
+  showAlert(null);
+  if (navigator.onLine === false) { state.lastReq = req; showAlert('offline'); return; }
+  const s = await getSample();
+  if (!s) { showAlert('not_declared'); return; }
+  let images = req.images || [];
+  const cap = limits?.images?.maxCount ?? 0;
+  if (images.length && !cap) { showAlert('images_unavailable'); return; }
+  if (images.length > cap) { toast(t('tooManyImages', { n: cap })); images = images.slice(0, cap); }
+  state.lastReq = req;
+  const input = [{ role: 'user', content: buildRules(state.settings, myWords, localDate()) }, ...req.history, { role: 'user', content: req.msg }];
+  ctl = new AbortController();
+  setBusy(true);
+  try {
+    const opts = { signal: ctl.signal, cache: false, modelTier: state.settings.size === 'Large' ? 'complex' : 'default' };
+    if (images.length) opts.images = images;
+    const raw = await s.json(input, opts);
+    const r = normalizeResult(raw);
+    if (!r) throw { code: 'invalid' };
+    if (r.settings_change) setSettings(applySettingsChange(state.settings, r.settings_change));
+    const memo = req.msg + (images.length ? `\n[${images.length} image(s) were attached to this message]` : '');
+    state.turns = [...req.history, { role: 'user', content: memo }, { role: 'assistant', content: JSON.stringify(r) }].slice(-10);
+    const keep = (req.isFollow || req.regen) && state.current;
+    state.current = {
+      id: keep ? state.current.id : null,
+      created: keep ? state.current.created : Date.now(),
+      words: req.regen && state.current ? state.current.words : req.isFollow ? (state.current?.words || '') + ' → ' + req.followText : req.words,
+      r, settings: { ...state.settings }, saveState: 'idle',
+    };
+    if (!req.isFollow && !req.regen) { $('idea').value = ''; onIdeaInput(); atts.forEach(a => a.thumb && URL.revokeObjectURL(a.thumb)); atts = []; renderAtts(); }
+    renderResult(true);
+    if (!r.question) await saveCurrent();
+  } catch (e) {
+    const code = e?.code || 'generic';
+    if (code === 'cancelled') showAlert('stopped');
+    else showAlert(code === 'upstream_error' ? 'generic' : code);
+  } finally { setBusy(false); }
+}
+
+function refine(text) {
+  const v = text.trim();
+  if (!v || busy || !state.current) return;
+  run({ msg: v, followText: v, history: state.turns, isFollow: true, images: [] });
+}
+function regenerate() {
+  const last = state.lastReq;
+  if (!last || busy) return;
+  run({ ...last, regen: true });
+}
+
+/* ================= saving ================= */
+async function saveCurrent() {
+  const cur = state.current; if (!cur || cur.r.question) return;
+  if (!db || !uid) { cur.saveState = 'off'; renderSaveChip(); return; }
+  cur.saveState = 'saving'; renderSaveChip();
+  const id = cur.id || localDate() + '-' + slugify(cur.r.slug) + '-' + Math.random().toString(36).slice(2, 6);
+  try {
+    await db.collection('data/users/' + uid).doc(id).set({
+      title: cur.r.title || cur.r.slug, date: localDate(new Date(cur.created)), created: cur.created, updated: Date.now(),
+      words: cur.words || '', settings: cur.settings, r: JSON.parse(JSON.stringify(cur.r)),
+    });
+    cur.id = id; cur.saveState = 'ok';
+  } catch (e) { cur.saveState = e?.code === 'quota_exceeded' ? 'full' : 'bad'; }
+  renderSaveChip();
+}
+function renderSaveChip() {
+  const el = document.querySelector('#result .savechip'); if (!el || !state.current) return;
+  const st = state.current.saveState;
+  el.className = 'savechip' + (st === 'ok' ? ' ok' : st === 'bad' || st === 'full' || st === 'off' ? ' bad' : '');
+  el.replaceChildren();
+  if (st === 'saving') el.append(t('saving'));
+  else if (st === 'ok') el.append(icon('check'), t('savedOk'));
+  else if (st === 'off') el.append(t('saveOff'));
+  else if (st === 'full') el.append(t('storageFull'));
+  else if (st === 'bad') el.append(t('saveFail'), ' ', btn('ghost sm', t('saveRetry'), saveCurrent));
+}
+
+/* ================= result view (shared by Create and Saved) ================= */
+async function copyText(text, button, selectEl) {
+  try {
+    await navigator.clipboard.writeText(text);
+    const span = button.querySelector('span'); const was = span.textContent;
+    span.textContent = t('copied'); button.firstChild.replaceWith(icon('check'));
+    setTimeout(() => { span.textContent = was; button.firstChild.replaceWith(icon('copy')); }, 1600);
+  } catch {
+    if (selectEl) { const rg = document.createRange(); rg.selectNodeContents(selectEl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); }
+    toast(t('copyFail'));
+  }
+}
+
+function tagsFor(s) {
+  if (!s) return null;
+  const items = [t('cat_' + s.niche) + (s.niche === 'Other' && s.other ? ': ' + s.other : ''), t('size_' + s.size)];
+  if (s.tool) items.push(s.tool);
+  if (s.preview && s.niche !== 'Other') items.push(t('preview_on'));
+  if (s.faceless && s.niche !== 'Other') items.push(t('faceless_on'));
+  items.push(s.lang === 'BG' ? 'БГ' : 'EN');
+  return h('ul', { class: 'tags', 'aria-label': t('usedSettings') }, items.map(x => h('li', { text: x })));
+}
+
+// rec: {r, settings, words?}; onEdit(i, newText) -> Promise<boolean>
+function resultView(rec, { live = false, onEdit } = {}) {
+  const r = rec.r;
+  const wrap = h('article', { class: 'result', 'aria-labelledby': 'resH' + (live ? 'L' : 'S') });
+  const head = h('div', { class: 'res-head' }, h('h2', { id: 'resH' + (live ? 'L' : 'S'), tabindex: '-1', text: r.question ? t('questionTitle') : (live ? t('resultTitle') : (r.title || t('resultTitle'))) }), tagsFor(rec.settings));
+  wrap.append(head);
+  if (r.question) {
+    wrap.append(h('p', { class: 'meaning', text: r.question }));
+    if (live) wrap.append(refineForm(t('answerLabel'), t('answerPh')));
+    return wrap;
+  }
+  if (r.style_bible.length) wrap.append(promptBlock(t('styleBible'), '', r.style_bible.join('\n'), null));
+  r.prompts.forEach((p, i) => wrap.append(promptBlock(r.prompts.length > 1 ? p.label : t('prompt'), p.purpose, p.text, onEdit ? txt => onEdit(i, txt) : null)));
+  if (r.negative) wrap.append(promptBlock(t('negative'), t('negHelp'), r.negative, null));
+  if (r.smisal) wrap.append(h('p', { class: 'meaning', lang: 'bg' }, h('b', { text: t('meaning') + ': ' }), r.smisal));
+  const list = (title, items) => items.length ? h('section', { class: 'sec' }, h('h3', { text: title }), h('ul', {}, items.map(x => h('li', { text: x })))) : null;
+  wrap.append(...[list(t('translated'), r.translated), list(t('fromRef'), r.from_reference)].filter(Boolean));
+  if (r.new_words.length) {
+    wrap.append(h('section', { class: 'sec' }, h('h3', { text: t('newWords') }), h('p', { class: 'help', text: t('newWordsHelp') }),
+      h('ul', { class: 'nw' }, r.new_words.map(w => {
+        const has = myWords.some(m => m.word.toLowerCase() === w.word.toLowerCase());
+        const b = btn('secondary sm', has ? t('added') : t('add'), async () => {
+          b.disabled = true;
+          const ok = await addWord(w.word, w.reading);
+          if (ok) { b.querySelector('span').textContent = t('added'); b.firstChild.replaceWith(icon('check')); } else b.disabled = false;
+        }, has ? 'check' : 'plus', { disabled: has });
+        return h('li', {}, h('p', {}, h('b', { text: '“' + w.word + '”' }), ' → ' + w.reading), b);
+      }))));
+  }
+  wrap.append(...[list(t('variations'), r.variations), list(t('notes'), r.notes)].filter(Boolean));
+  if (r.storyboard) {
+    const fig = h('figure', { class: 'sec', style: 'margin:0' }, h('h3', { text: t('previewLabel') }));
+    const holder = h('div'); holder.innerHTML = storyboardSVG(r.storyboard, t('previewLabel'), t('sketchFoot'));
+    fig.append(holder, h('figcaption', { class: 'help', text: t('sketchNote') }));
+    wrap.append(fig);
+  }
+  return wrap;
+}
+
+function promptBlock(label, purpose, text, onSave) {
+  const body = h('p', { class: 'ptext', text });
+  const head = h('div', { class: 'blk-head' }, h('h3', { text: label }), purpose ? h('p', { class: 'purpose', text: purpose }) : null);
+  const blk = h('section', { class: 'blk' }, head, body);
+  let current = text;
+  const copyB = btn('primary sm', t('copy'), () => copyText(current, copyB, body), 'copy', { 'aria-label': t('copy') + ': ' + label });
+  const actions = h('div', { class: 'blk-actions' }, copyB);
+  if (onSave) {
+    const editB = btn('ghost sm', t('edit'), () => {
+      const ta = h('textarea', { 'aria-label': t('editLabel', { label }) }); ta.value = current;
+      const saveB = btn('primary sm', t('save'), async () => {
+        const v = ta.value.trim(); if (!v) { ta.focus(); return; }
+        saveB.disabled = true;
+        const ok = await onSave(v);
+        if (ok === false) { saveB.disabled = false; toast(t('editFail')); return; }
+        current = v; body.textContent = v; ta.replaceWith(body); edRow.replaceWith(actions); toast(t('editedSaved')); editB.focus();
+      }, 'check');
+      const cancelB = btn('ghost sm', t('cancel'), () => { ta.replaceWith(body); edRow.replaceWith(actions); editB.focus(); });
+      const edRow = h('div', { class: 'blk-actions' }, saveB, cancelB);
+      body.replaceWith(ta); actions.replaceWith(edRow); ta.focus();
+    }, 'edit', { 'aria-label': t('edit') + ': ' + label });
+    actions.append(editB);
+  }
+  blk.append(actions);
+  return blk;
+}
+
+function refineForm(labelText, ph) {
+  const id = 'refine' + Math.random().toString(36).slice(2, 6);
+  const inp = h('input', { type: 'text', id, placeholder: ph, autocomplete: 'off', enterkeyhint: 'send' });
+  const send = h('button', { class: 'btn primary', type: 'submit', 'data-needs-idle': true, disabled: busy }, icon('send'), h('span', { text: t('send') }));
+  return h('form', { class: 'refine', onsubmit: e => { e.preventDefault(); const v = inp.value; if (!v.trim() || busy) return; inp.value = ''; refine(v); } },
+    h('label', { for: id, class: 'h4', text: labelText }), h('div', { class: 'row' }, inp, send));
+}
+
+async function editLivePrompt(i, text) {
+  const cur = state.current; if (!cur) return false;
+  cur.r.prompts[i].text = text;
+  // keep the conversation in step, so a refinement starts from the edited prompt
+  const last = state.turns[state.turns.length - 1];
+  if (last?.role === 'assistant') last.content = JSON.stringify(cur.r);
+  if (cur.id && db && uid) {
+    try { await db.collection('data/users/' + uid).doc(cur.id).update({ r: JSON.parse(JSON.stringify(cur.r)), updated: Date.now() }); }
+    catch { return false; }
+  }
+  return true;
+}
+
+function renderResult(focus) {
+  const box = $('result'); box.replaceChildren();
+  const cur = state.current;
+  if (!cur) {
+    if (matchMedia('(min-width: 960px)').matches) box.append(h('p', { class: 'empty-out', text: t('emptyOut') }));
+    return;
+  }
+  const view = resultView(cur, { live: true, onEdit: cur.r.question ? null : editLivePrompt });
+  if (!cur.r.question) {
+    const copyAll = btn('secondary sm', t('copyAll'), () => copyText(resultToText(cur.r, { styleBible: t('styleBible'), negative: t('negative') }), copyAll, null), 'copy');
+    view.append(refineForm(t('refineLabel'), t('refinePh')),
+      h('div', { class: 'res-actions' },
+        copyAll,
+        btn('ghost sm', t('regenerate'), regenerate, 'redo', { 'data-needs-idle': true, disabled: busy }),
+        btn('ghost sm', t('newPrompt'), newPrompt, 'plus'),
+        h('span', { class: 'savechip', role: 'status' })));
+  }
+  box.append(view);
+  renderSaveChip();
+  if (focus) view.querySelector('h2').focus();
+}
+
+function newPrompt() {
+  ctl?.abort();
+  state.current = null; state.turns = []; state.lastReq = null;
+  showAlert(null); renderResult(false);
+  scrollTo({ top: 0 }); $('idea').focus();
+}
+
+/* ================= Saved ================= */
+function savedRecords() { return savedDocs.map(d => ({ id: d.id, ...d.data() })); }
+function renderSaved() {
+  const q = $('savedSearch').value;
+  const st = $('savedState'), list = $('savedList');
+  list.replaceChildren(); st.className = 'state';
+  if (!db || !uid) { st.textContent = savedStatus === 'loading' ? t('loading') : t('noStore'); st.classList.add('block'); $('savedCount').textContent = ''; return; }
+  if (savedStatus === 'loading') { st.textContent = t('loading'); return; }
+  if (savedStatus === 'slow' && !savedDocs.length) { st.textContent = t('loadSlow'); return; }
+  if (savedStatus === 'error') { st.textContent = t('loadFail'); st.classList.add('block'); return; }
+  const recs = savedRecords();
+  $('savedCount').textContent = recs.length ? t('savedCount', { n: recs.length }) : '';
+  if (!recs.length) { st.textContent = t('savedEmpty'); st.classList.add('block'); return; }
+  const hits = recs.filter(d => matchesQuery(d, q));
+  if (!hits.length) { st.textContent = t('savedNoMatch', { q: q.trim() }); return; }
+  st.textContent = '';
+  const fmt = new Intl.DateTimeFormat(t('locale'), { day: 'numeric', month: 'short', year: 'numeric' });
+  list.append(...hits.map(d => {
+    const r = normalizeResult(d.r);
+    const meta = [fmt.format(new Date(d.created || Date.now())), d.settings ? t('cat_' + d.settings.niche) + ' · ' + t('size_' + d.settings.size) : ''].filter(Boolean).join(' · ');
+    return h('li', {}, h('button', { class: 'item', type: 'button', onclick: () => openSaved(d.id) },
+      h('b', { text: d.title || 'Prompt' }), h('span', { class: 'meta', text: meta }),
+      h('span', { class: 'snip', text: r?.prompts[0]?.text || '' })));
+  }));
+}
+$('savedSearch').addEventListener('input', renderSaved);
+
+function openSaved(id) {
+  const d = savedRecords().find(x => x.id === id); if (!d) return closeSaved();
+  const r = normalizeResult(d.r); if (!r) return closeSaved();
+  detailId = id;
+  $('savedListView').hidden = true; const box = $('savedDetail'); box.hidden = false;
+  const ref = db.collection('data/users/' + uid).doc(id);
+  const onEdit = async (i, text) => {
+    r.prompts[i].text = text;
+    try { await ref.update({ r: JSON.parse(JSON.stringify(r)), updated: Date.now() }); return true; } catch { return false; }
+  };
+  const fresh = () => savedRecords().find(x => x.id === id) || d;
+  const rename = async () => {
+    const name = await ask(t('rename'), { input: { label: t('nameLabel'), value: fresh().title }, okLabel: t('save') });
+    if (!name) return;
+    try { await ref.update({ title: name.slice(0, 80), updated: Date.now() }); box.querySelector('h2').textContent = name.slice(0, 80); }
+    catch { toast(t('editFail')); }
+  };
+  const del = async () => {
+    const ok = await ask(t('confirmDelete', { name: fresh().title }), { okLabel: t('delete'), danger: true });
+    if (!ok) return;
+    try { await ref.delete(); toast(t('deleted')); closeSaved(); } catch { toast(t('deleteFail')); }
+  };
+  const toCreate = () => {
+    state.current = { id, created: d.created, words: d.words, r, settings: d.settings ? { ...d.settings } : { ...state.settings }, saveState: 'ok' };
+    state.turns = [{ role: 'user', content: 'MY WORDS: ' + (d.words || '') }, { role: 'assistant', content: JSON.stringify(r) }];
+    state.lastReq = { msg: 'MY WORDS: ' + (d.words || ''), history: [], isFollow: false, words: d.words, images: [] };
+    if (d.settings) setSettings(normalizeSettings({ ...d.settings, lang: state.settings.lang }));
+    location.hash = 'create'; route(); renderResult(true);
+  };
+  const bar = h('div', { class: 'detail-bar' },
+    btn('ghost sm', t('back'), closeSaved, 'back'),
+    h('div', {}, btn('ghost sm', t('rename'), rename, 'edit'), btn('ghost sm danger', t('delete'), del, 'trash')));
+  box.replaceChildren(h('div', { class: 'detail' },
+    bar,
+    d.words ? h('p', { class: 'quote' }, h('b', { text: t('yourWords') + ': ' }), '“' + d.words + '”') : null,
+    resultView({ r, settings: d.settings }, { onEdit }),
+    btn('secondary', t('refineInCreate'), toCreate, 'redo')));
+  box.querySelector('h2').focus();
+}
+function closeSaved() {
+  detailId = null; $('savedDetail').hidden = true; $('savedDetail').replaceChildren(); $('savedListView').hidden = false; renderSaved();
+}
+
+/* ================= Words ================= */
+async function addWord(word, reading) {
+  word = word.trim(); reading = reading.trim();
+  if (!word || !reading) return false;
+  if (!db || !uid) { myWords.push({ id: wordId(word), word, reading }); renderWords(); toast(t('addedSession')); return true; }
+  try { await db.doc('data/users/' + uid + '/words').collection('items').doc(wordId(word)).set({ word, reading, created: Date.now() }); return true; }
+  catch { toast(t('addFail')); return false; }
+}
+$('wordForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const w = $('wWord').value.trim(), rd = $('wRead').value.trim();
+  const err = !w || !rd ? 'wordErr' : myWords.some(m => m.word.toLowerCase() === w.toLowerCase()) ? 'wordExists' : '';
+  $('wordErr').textContent = err ? t(err) : '';
+  if (err) { (!w ? $('wWord') : !rd ? $('wRead') : $('wWord')).focus(); return; }
+  if (await addWord(w, rd)) { $('wWord').value = ''; $('wRead').value = ''; $('wWord').focus(); }
+});
+$('wordSearch').addEventListener('input', renderWords);
+
+function renderWords() {
+  const q = $('wordSearch').value.trim().toLowerCase();
+  const hit = (...xs) => !q || xs.join(' ').toLowerCase().includes(q);
+  const st = $('wordsState'); st.className = 'state';
+  const mine = myWords.filter(w => hit(w.word, w.reading));
+  if (wordsStatus === 'loading' && db && uid) st.textContent = t('loading');
+  else if (!myWords.length) st.textContent = t('myWordsEmpty');
+  else if (!mine.length) st.textContent = t('noMatchWords', { q });
+  else st.textContent = '';
+  $('myWords').replaceChildren(...mine.map(w => h('li', {},
+    h('span', { class: 'w', text: w.word }), h('span', { class: 't', lang: 'en', text: w.reading }),
+    h('span', { class: 'acts' },
+      h('button', { class: 'btn ghost sm', type: 'button', 'aria-label': t('edit') + ': ' + w.word, onclick: () => editWord(w) }, icon('edit')),
+      h('button', { class: 'btn ghost sm danger', type: 'button', 'aria-label': t('delete') + ': ' + w.word, onclick: () => deleteWord(w) }, icon('trash'))))));
+  const lang = state.settings.lang;
+  const built = STARTER.filter(w => hit(w.say, w.terms, w.EN, w.BG));
+  $('builtWords').replaceChildren(...built.map(w => h('li', {},
+    h('span', { class: 'w', text: w.say }), h('span', { class: 't', lang: 'en', text: w.terms }), h('span', { class: 'p', text: t('plain') + ': ' + w[lang] }))));
+}
+async function editWord(w) {
+  const v = await ask(w.word, { input: { label: t('means'), value: w.reading }, okLabel: t('save') });
+  if (!v) return;
+  if (!db || !uid) { w.reading = v; renderWords(); return; }
+  try { await db.doc('data/users/' + uid + '/words').collection('items').doc(w.id).update({ reading: v }); } catch { toast(t('editFail')); }
+}
+async function deleteWord(w) {
+  if (!(await ask(t('wordDelConfirm', { w: w.word }), { okLabel: t('delete'), danger: true }))) return;
+  if (!db || !uid) { myWords = myWords.filter(m => m !== w); renderWords(); return; }
+  try { await db.doc('data/users/' + uid + '/words').collection('items').doc(w.id).delete(); } catch { toast(t('deleteFail')); }
+}
+
+/* ================= navigation ================= */
+const VIEWS = ['create', 'saved', 'words'];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'create';
+  state.view = v;
+  VIEWS.forEach(k => { $('v-' + k).hidden = k !== v; });
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'saved') { if (detailId) openSaved(detailId); else renderSaved(); }
+  if (v === 'words') renderWords();
+}
+addEventListener('hashchange', () => { if (location.hash === '#saved') detailId = null; route(); if (state.view !== 'create') scrollTo({ top: 0 }); });
+
+function renderAll() {
+  renderAtts(); renderResult(false);
+  const alertShown = $('alert').firstChild; if (alertShown) $('alert').replaceChildren();
+  if (state.view === 'saved') { if (detailId) openSaved(detailId); else renderSaved(); }
+  renderWords();
+}
+
+/* ================= boot ================= */
+function start(data) {
+  if (data && typeof data === 'object') {
+    if (data.settings) state.settings = normalizeSettings(data.settings);
+    if (typeof data.idea === 'string') state.idea = data.idea;
+    if (MODES.includes(data.mode)) state.mode = data.mode;
+    if (Array.isArray(data.turns)) state.turns = data.turns;
+    if (data.current?.r) { const r = normalizeResult(data.current.r); if (r) state.current = { ...data.current, r }; }
+  }
+  t = translator(state.settings.lang);
+  applyText(); renderControls();
+  $('idea').value = state.idea; onIdeaInput();
+  route(); renderAll();
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ settings: state.settings, idea: $('idea').value, mode: state.mode, turns: state.turns,
+  current: state.current ? { ...state.current, saveState: state.current.saveState === 'saving' ? 'idle' : state.current.saveState } : null }));
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+
+(async () => {
+  if (!window.claude?.use) { savedStatus = 'none'; wordsStatus = 'none'; renderSaved(); renderWords(); return; }
+  getSample();
+  const [user, d] = await Promise.all([window.claude.use('user'), window.claude.use('db')]);
+  db = d; uid = user ? await user.id().catch(() => null) : null;
+  if (!db || !uid) { db = null; savedStatus = 'none'; wordsStatus = 'none'; renderSaved(); renderWords(); return; }
+  const slow = setTimeout(() => { if (savedStatus === 'loading') { savedStatus = 'slow'; renderSaved(); } }, 10000);
+  db.collection('data/users/' + uid).orderBy('created', 'desc').limit(300).onSnapshot(q => {
+    savedDocs = q.docs.filter(x => x.data()?.r); if (!q.metadata.fromCache) { savedStatus = 'ready'; clearTimeout(slow); } else if (savedStatus === 'loading') savedStatus = 'ready';
+    if (state.view === 'saved') { if (detailId && !$('savedDetail').hidden) { if (!savedDocs.some(x => x.id === detailId)) closeSaved(); } else renderSaved(); }
+  }, () => { clearTimeout(slow); savedStatus = 'error'; renderSaved(); });
+  db.doc('data/users/' + uid + '/words').collection('items').orderBy('created', 'asc').onSnapshot(q => {
+    myWords = q.docs.map(x => ({ id: x.id, word: String(x.data().word || ''), reading: String(x.data().reading || '') }));
+    wordsStatus = 'ready'; renderWords();
+  }, () => { wordsStatus = 'error'; renderWords(); });
+})();

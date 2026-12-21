@@ -37,8 +37,13 @@ These APIs can cost money: check the provider's pricing before adding a key.
 
 ## Phone app
 
-`app/index.html` is the same translator as a phone app page (Claude artifact, private to Georgi):
-https://claude.ai/artifact/3qyuNhgAVzHPH91Udfx3LS — it asks Claude through the viewer's account, keeps saved
-prompts and his words in the artifact's private storage. If you change the rules in the skill files, update the
-`rules()` text and `STARTER` list in `app/index.html` to match, then update the artifact
-(slug 17090bc6-bf75-4053-8da4-0910c31630e7).
+`app/` is the same translator as a phone app page (Claude artifact, private to Georgi):
+https://claude.ai/artifact/3qyuNhgAVzHPH91Udfx3LS (slug 17090bc6-bf75-4053-8da4-0910c31630e7). It asks Claude
+through the viewer's account and keeps saved prompts and his words in the artifact's private storage.
+
+- `index.html` (markup), `styles.css` (design tokens, light/dark), `app.js` (screens and events),
+  `logic.js` (pure rules: settings, tools, prompt rules, answer checking), `i18n.js` (every EN/BG string).
+- If you change the rules in the skill files, update `buildRules()` and `STARTER` in `app/logic.js` to match.
+- Tests: `cd prompt-translator/app/tests && npm install && npm test` (unit + browser tests; the browser tests
+  use `fake-claude.js` as a stand-in for Claude and storage, so they never call the real service).
+- To update the artifact, publish `index.html`, `styles.css`, `app.js`, `logic.js` and `i18n.js` (never `tests/`).

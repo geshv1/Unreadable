@@ -10,3 +10,5 @@ edgebot/reports/*
 .superpowers/
 
 prompt-translator/uploads/frames/
+
+prompt-translator/app/tests/node_modules/

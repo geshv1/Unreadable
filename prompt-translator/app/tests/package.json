@@ -1,0 +1,11 @@
+{
+  "name": "prompt-translator-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test unit.test.mjs && node --test --test-concurrency=1 e2e.test.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2"
+  }
+}
