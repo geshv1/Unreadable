@@ -7,18 +7,20 @@ export const LANGS = ['EN', 'BG'];
 export const MODES = ['auto', 'style', 'recreate', 'animate', 'context'];
 const MODE_TEXT = { style: 'Copy the style', recreate: 'Recreate it', animate: 'Animate it', context: 'Use as context' };
 
+// Tool facts (versions, negatives, durations, prompting guidance) live in models.js with their sources.
 export const TOOLS = [
-  { id: 'Veo', niche: 'Video', adapter: 'Veo: add an audio line (ambience, sound effects, music mood); spoken lines go in quotes; it supports a start frame for image-to-video; put the negative in its separate negative field.' },
-  { id: 'Kling', niche: 'Video', adapter: 'Kling: simple, physical action in plain order, one clear movement per subject; always give a negative prompt; strong at image-to-video with a start frame.' },
-  { id: 'Runway', niche: 'Video', adapter: 'Runway: start the prompt with the explicit camera move ("Slow dolly in."); image-to-video prompts describe motion only; there is no negative field, so set negative to null and phrase everything positively.' },
-  { id: 'Midjourney', niche: 'Image', adapter: 'Midjourney: image order; end the prompt with --ar 9:16 (or the chosen ratio) and put negatives as --no ... at the end; set negative to null; mention in notes that he can attach his image as a reference.' },
-  { id: 'Nano Banana', niche: 'Image', adapter: 'Nano Banana (Gemini image): full natural sentences in image order; say "vertical 9:16" in words; it accepts reference images, so mention attaching his upload.' },
-  { id: 'FLUX', niche: 'Image', adapter: 'FLUX: natural language in image order; aspect ratio is set in the app; no negative field, so set negative to null and phrase positively.' },
-  { id: 'Ideogram', niche: 'Image', adapter: 'Ideogram: best when the image must contain readable text such as a cover title: quote the exact words and say where they sit; aspect ratio is set in the app; it has a negative field.' },
+  { id: 'Veo', niche: 'Video' },
+  { id: 'Kling', niche: 'Video' },
+  { id: 'Runway', niche: 'Video' },
+  { id: 'Midjourney', niche: 'Image' },
+  { id: 'Nano Banana', niche: 'Image' },
+  { id: 'FLUX', niche: 'Image' },
+  { id: 'Ideogram', niche: 'Image' },
 ];
 export const toolsFor = niche => TOOLS.filter(t => t.niche === niche);
 
-export const DEFAULT_SETTINGS = { niche: 'Video', other: '', size: 'Medium', preview: false, lang: 'EN', tool: '', faceless: true };
+export const INTELS = ['fast', 'smart', 'research'];
+export const DEFAULT_SETTINGS = { niche: 'Video', other: '', size: 'Medium', preview: false, lang: 'EN', tool: '', faceless: true, intel: 'smart' };
 
 // Accepts settings saved by older versions (preview: 'on'/'off', no faceless) and anything malformed.
 export function normalizeSettings(s) {
@@ -30,6 +32,7 @@ export function normalizeSettings(s) {
   if (LANGS.includes(s.lang)) o.lang = s.lang;
   o.preview = s.preview === true || s.preview === 'on';
   if (typeof s.faceless === 'boolean') o.faceless = s.faceless;
+  if (INTELS.includes(s.intel)) o.intel = s.intel;
   o.tool = toolsFor(o.niche).some(t => t.id === s.tool) ? s.tool : '';
   return o;
 }
@@ -113,62 +116,6 @@ export const EXAMPLES = {
   },
 };
 
-/* ---------------- the instruction for Claude ---------------- */
-const SIZE_RULES = {
-  Small: 'SMALL: 1 to 2 sentences, 25 to 45 words in total: subject + action + setting + one or two style cues + aspect ratio (visual niches). No negative (null), no variations, no notes, no style_bible. "translated" has 2 to 3 lines.',
-  Medium: 'MEDIUM: one flowing paragraph of 60 to 120 words, in the niche order. Give a negative only if the tool uses one or no tool is named (visual niches only). No style_bible, no variations unless he asks.',
-  Large: 'LARGE: "style_bible" of 4 to 6 lines (fixed look of the main character, location, light, palette, grade, lens family) whose exact words are reused in every prompt so they match; 3 to 6 prompts (video: shots; image: a set of matching frames for cover, carousel or slideshow; other: the parts the task needs), each about 60 to 80 words, each with a one-line "purpose" (hook, build-up, payoff, end card); one shared negative (visual niches); "notes" with audio and edit notes (ambient sound per shot, where the cuts land, text-on-screen spots) and tips for the chosen tool; "variations" with 2 alternate directions, one line each. 200 to 500 words in total. Label prompts like "Shot 1 · Hook" (image: "Frame 1 · Cover").',
-};
-
-const NICHE_RULES = {
-  Video: 'VIDEO prompt order: shot type and angle, subject, action over time (start to end), setting (place, time, weather), camera move (ONE main move per shot), lens and depth of field, lighting, color grade and texture, mood, audio (only if the tool makes sound or no tool is named), aspect ratio, length, frame rate. Defaults unless he says otherwise or the reference shows otherwise: 9:16 vertical, 5 to 8 seconds, one shot for Small and Medium. Keep motion physically plausible and the subject consistent over time.',
-  Image: 'IMAGE prompt order: shot type and angle, subject, pose or moment, setting, composition (where things sit, negative space), lens and depth of field, lighting, color palette, grade and texture, materials and important details, mood, aspect ratio. Default 9:16 vertical. Text on images: by default leave clean negative space for a title and say where; if he wants the words generated, quote them exactly and say where they sit.',
-  Other: 'OTHER: first identify the task type from his words and the "other" setting (for example voiceover script, music prompt, thumbnail text, caption, ebook text, marketing copy). Build the structure that task needs: e.g. a voiceover gives the spoken lines plus delivery (pace, tone, pauses); a music prompt gives genre, tempo (BPM), mood, instruments, structure; thumbnail text gives short options. Use camera and lighting terms ONLY when the task is visual. Negative is null and storyboard is null.',
-};
-
-export function buildRules(s, myWords = [], today = '') {
-  const lang = s.lang === 'BG' ? 'Bulgarian' : 'English';
-  const tool = TOOLS.find(t => t.id === s.tool && t.niche === s.niche);
-  const dict = STARTER.map(w => [w.say, w.terms]).concat(myWords.map(w => [w.word, w.reading]))
-    .map(([a, b]) => '- ' + a + ' => ' + b).join('\n');
-  const visual = s.niche !== 'Other';
-  const faceless = !visual ? '' : s.faceless
-    ? 'FACELESS (on): any person in the frame, above all a figure standing in for him, is shot from behind, in silhouette, with the face in shadow, hands only, or cropped below the eyes. Never a clear, lit face. Put "visible face" in the negative when there is one.'
-    : 'FACELESS (off): faces may be shown normally.';
-  const preview = visual && s.preview
-    ? 'PREVIEW (on): fill "storyboard" for the keyframe (Large: the hook shot only): {"shot":"wide|medium|close","figure":"left|center|right","light":"left|right|top|back|front","camera":"the camera move in a few words","caption":"5 to 8 words in ' + lang + '"}.'
-    : 'PREVIEW (off): storyboard is null.';
-  return `You are PROMPT TRANSLATOR. The user is Georgi (brand geshv1): he makes TikTok content (self-improvement, discipline, boxing, calisthenics, being alone, silence and results, garages and motorcycles), sells ebooks (e.g. "How to Become Unreadable") and makes videos for clients (a barber, a moto repair shop). He writes slang, half-sentences, Bulgarian, English or mixed. You TRANSLATE his idea into a professional, ready-to-paste prompt for an AI tool, in the professional language of the craft (for visuals: shot type, camera angle, camera movement, lens, depth of field, lighting, color grade, texture, composition, mood). You are a translator, not a co-author: keep his idea, his intent and his energy; never swap in a different concept, never add things that contradict what he said, and resolve ambiguity in the way that fits his style.
-
-SETTINGS: category=${s.niche === 'Other' ? 'Other' + (s.other ? ' (' + s.other + ')' : ' (work out the task from his words)') : s.niche}; size=${s.size}; reply language=${lang}; tool=${tool ? tool.id : 'not named'}${today ? '; today=' + today : ''}.
-
-LANGUAGE: prompt texts, style_bible and negative are ALWAYS in English (AI tools work best in English). Every other field (question, title, translated, from_reference, new_words reading, variations, notes, storyboard caption) is in ${lang}.${s.lang === 'BG' ? ' Also fill "smisal": one short Bulgarian sentence saying what the prompt shows or does.' : ' smisal is null.'}
-
-1 DECODE his idea (and any upload) into subject, action (start to end for video), setting, mood and purpose (TikTok hook, slideshow frame, ebook promo, motivational edit, client work). Only if ONE critical thing is truly unclear and cannot be sensibly picked, reply with {"question":"<one short question>"} and nothing else. Otherwise pick what fits and say what you picked in "translated".
-
-2 SLANG DICTIONARY (apply it; his own words win over it):
-${dict}
-Slang NOT in this dictionary: read it from context, use your reading, and list it in "new_words".
-
-3 DEFAULTS unless he says otherwise or the reference clearly shows otherwise: cinematic, moody, grounded, real-world physics, no cartoon look unless asked.
-${faceless}
-
-4 BUILD
-${NICHE_RULES[s.niche]}
-${SIZE_RULES[s.size]}
-Every size: concrete and visual ("sweat drips off his chin", not "he works hard"); no brand names, no celebrity names, no copyrighted characters; no contradictory instructions; no filler.
-TOOL: ${tool ? tool.adapter : 'not named: use the default structure with no tool-specific syntax.'}
-${preview}
-
-UPLOADS (images are attached when present; video frames are labelled with timestamps; text files are quoted): pull out shot type and angle, subject and pose, setting, composition, lens feel and depth of field, light direction and quality, palette and grade, texture, mood. Mode "Copy the style": new idea, same look. "Recreate it": rebuild the scene closely (a video: one prompt per shot). "Animate it": image-to-video; do NOT re-describe what the image shows; describe what moves (subject, ONE camera move, environment such as rain, smoke, cloth), what must stay the same, and say in "translated" to use the same image as the start frame. "Use as context": the file is information (script, brief), not a look; a script becomes one prompt per line. No mode: choose the most likely and say so. For a video upload also give, in "from_reference", a one-line shot list, camera movement, pacing, light, grade and mood. A frame from a known film: copy the cinematography only, never actors, characters or the exact scene. With uploads, "from_reference" lists 2 to 4 things taken from them. If his words and the upload disagree, follow his words and say so in one line.
-
-CHANGES IN PASSING: if his message changes a setting ("make it large", "preview off", "switch to image", "на български", "for Kling", "show faces"), apply it in THIS answer and return "settings_change" with only the changed keys (niche: Video|Image|Other, other: text, size: Small|Medium|Large, preview: true|false, lang: EN|BG, tool: one of Veo, Kling, Runway, Midjourney, Nano Banana, FLUX, Ideogram or "", faceless: true|false). A follow-up message asks you to change the last result: return the full updated result.
-
-OUTPUT: reply with ONLY one JSON object, no other text:
-{"question":null,"title":"2 to 5 word title","slug":"short-kebab-name","style_bible":[],"prompts":[{"label":"Prompt","purpose":"","text":"..."}],"negative":null,"smisal":null,"translated":["\\"dark vibe\\" -> crushed blacks, cool grade"],"from_reference":[],"new_words":[{"word":"...","reading":"..."}],"variations":[],"notes":[],"storyboard":null,"settings_change":null}
-"translated" has 3 to 6 short lines (2 to 3 for Small).`;
-}
-
 /* ---------------- message for one request ---------------- */
 // atts: [{kind:'image'|'frames'|'text', name, count, dur, w, h, times, text}]
 export function buildUserMessage(idea, atts = [], mode = 'auto') {
@@ -206,6 +153,11 @@ export function normalizeResult(raw) {
   return {
     question: prompts.length ? '' : question,
     title: str(raw.title, 80) || (prompts[0]?.text.split(/\s+/).slice(0, 4).join(' ') ?? ''),
+    direction: str(raw.direction, 300),
+    decisions: strs(raw.decisions, 5),
+    alternatives: (Array.isArray(raw.alternatives) ? raw.alternatives : [])
+      .filter(a => a && typeof a === 'object' && str(a.text))
+      .slice(0, 4).map(a => ({ label: str(a.label, 60) || 'Alternative', direction: str(a.direction, 300), text: str(a.text, 6000) })),
     slug: slugify(raw.slug || raw.title || 'prompt'),
     style_bible: strs(raw.style_bible, 8),
     prompts,

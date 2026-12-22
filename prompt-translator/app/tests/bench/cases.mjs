@@ -1,0 +1,25 @@
+// Benchmark cases: the 18 categories of the brief plus its acceptance tests A–F.
+// s = settings overrides; atts = attachment metadata (no real image is sent: see the report).
+export const CASES = [
+  { id: '01-simple-image', cat: 'Simple image request', idea: 'a cup of coffee on a wooden table, morning', s: { niche: 'Image' } },
+  { id: '02-product-photo', cat: 'Professional product photography', idea: "photo of my client's handmade leather wallet for his online shop", s: { niche: 'Image', tool: 'Nano Banana' } },
+  { id: '03-cinematic-video', cat: 'Cinematic video', idea: 'a lone boxer shadowboxing in an empty gym at night, like a movie', s: { tool: 'Veo' } },
+  { id: '04-i2v', cat: 'Image-to-video (Test B)', idea: 'Make this image move naturally', s: { tool: 'Runway' }, atts: [{ kind: 'image', name: 'photo.jpg' }], mode: 'auto' },
+  { id: '05-perfume-ad', cat: 'Commercial advertisement (Test C)', idea: 'Make an advertisement for this perfume: a heavy square bottle of smoky grey glass with a raw brass cap, woody unisex scent', s: { niche: 'Image' } },
+  { id: '06-fashion', cat: 'Fashion editorial', idea: 'streetwear lookbook, oversized black hoodie and cargo pants, on a city rooftop', s: { niche: 'Image', tool: 'Midjourney', faceless: false } },
+  { id: '07-architecture', cat: 'Architecture', idea: 'old soviet apartment block at dawn, beautiful but honest', s: { niche: 'Image', tool: 'FLUX' } },
+  { id: '08-portrait', cat: 'Portrait photography', idea: 'portrait of my barber client in his shop, confident, show his face', s: { niche: 'Image', tool: 'Nano Banana', faceless: false } },
+  { id: '09-social', cat: 'Social media content', idea: 'tiktok hook for my calisthenics page, muscle up at sunrise', s: { tool: 'Kling' } },
+  { id: '10-documentary', cat: 'Documentary realism', idea: 'real behind the scenes of a moto mechanic fixing a carburetor, nothing fancy', s: { tool: 'Veo' } },
+  { id: '11-animation', cat: 'Animation', idea: 'clay animation of a small motorcycle riding through a cardboard city', s: { tool: 'Kling' } },
+  { id: '12-multi-subject', cat: 'Complex multi-subject scene', idea: 'three friends repairing a bike in a garage while it rains outside, one passes a wrench to another, a dog sleeps by the open door', s: { tool: 'Veo' } },
+  { id: '13-research-trends', cat: 'Current research (Test D)', idea: 'Create a modern fashion video using current visual trends', s: {}, intel: 'research' },
+  { id: '14-model-runway', cat: 'Model-specific optimisation (Test E)', idea: 'Optimize this for Runway: a woman walks through a rainy night market, the camera follows her', s: { tool: 'Runway', faceless: false } },
+  { id: '15-ambiguous', cat: 'Ambiguous request', idea: 'make something for the shop', s: { niche: 'Image' } },
+  { id: '16-contradictory', cat: 'Contradictory instructions', idea: 'static shot but the camera flies around him, at night but with golden hour sun, a boxer wrapping his hands', s: { tool: 'Veo' } },
+  { id: '17-bulgarian', cat: 'Bulgarian-language request', idea: 'аз сам в гаража нощем, вали навън, да е яко', s: { tool: 'Kling', lang: 'BG' } },
+  { id: '18-tokyo', cat: 'English request (Test A)', idea: 'A woman walking through Tokyo at night.', s: { faceless: false } },
+  { id: '19-chef', cat: 'Natural human writing (Test F)', idea: 'A realistic video of a chef preparing pasta.', s: { tool: 'Veo', faceless: false } },
+  { id: '18-tokyo-fast', cat: 'English request, Fast mode', idea: 'A woman walking through Tokyo at night.', s: { faceless: false }, intel: 'fast' },
+  { id: '01-simple-image-fast', cat: 'Simple image, Fast mode', idea: 'a cup of coffee on a wooden table, morning', s: { niche: 'Image' }, intel: 'fast' },
+];

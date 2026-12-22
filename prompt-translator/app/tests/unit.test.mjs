@@ -67,30 +67,6 @@ test('validation: empty, attachment-only and too-long ideas', () => {
   assert.equal(L.validateIdea('garage at night', 0), null);
 });
 
-test('rules: only the chosen size, category and tool are described', () => {
-  const r = L.buildRules({ ...L.DEFAULT_SETTINGS, size: 'Small', tool: 'Runway' });
-  assert.match(r, /SMALL: 1 to 2 sentences/);
-  assert.doesNotMatch(r, /LARGE:/); assert.doesNotMatch(r, /MEDIUM:/);
-  assert.match(r, /VIDEO prompt order/); assert.doesNotMatch(r, /IMAGE prompt order/);
-  assert.match(r, /TOOL: Runway:/); assert.doesNotMatch(r, /Kling:/);
-  assert.match(r, /FACELESS \(on\)/); assert.match(r, /PREVIEW \(off\)/);
-});
-
-test('rules: image, large, preview on, Bulgarian, faces shown', () => {
-  const r = L.buildRules({ ...L.DEFAULT_SETTINGS, niche: 'Image', size: 'Large', preview: true, lang: 'BG', faceless: false, tool: 'Ideogram' }, [{ word: 'мазно', reading: 'smooth camera' }], '2026-12-21');
-  assert.match(r, /IMAGE prompt order/); assert.match(r, /LARGE: "style_bible"/);
-  assert.match(r, /PREVIEW \(on\)/); assert.match(r, /reply language=Bulgarian/); assert.match(r, /fill "smisal"/);
-  assert.match(r, /FACELESS \(off\)/); assert.match(r, /Ideogram:/); assert.match(r, /- мазно => smooth camera/);
-  assert.match(r, /today=2026-12-21/);
-});
-
-test('rules: Other tasks get no camera, faceless or preview instructions', () => {
-  const r = L.buildRules({ ...L.DEFAULT_SETTINGS, niche: 'Other', other: 'voiceover', preview: true, tool: 'Veo' });
-  assert.match(r, /category=Other \(voiceover\)/);
-  assert.match(r, /Use camera and lighting terms ONLY when the task is visual/);
-  assert.doesNotMatch(r, /FACELESS/); assert.match(r, /PREVIEW \(off\)/); assert.match(r, /tool=not named/);
-});
-
 test('user message: numbering of images, video frames, modes and text files', () => {
   const m = L.buildUserMessage(' garage ', [
     { kind: 'image', name: 'a.jpg' },

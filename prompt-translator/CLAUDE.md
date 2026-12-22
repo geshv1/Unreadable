@@ -41,9 +41,18 @@ These APIs can cost money: check the provider's pricing before adding a key.
 https://claude.ai/artifact/3qyuNhgAVzHPH91Udfx3LS (slug 17090bc6-bf75-4053-8da4-0910c31630e7). It asks Claude
 through the viewer's account and keeps saved prompts and his words in the artifact's private storage.
 
-- `index.html` (markup), `styles.css` (design tokens, light/dark), `app.js` (screens and events),
-  `logic.js` (pure rules: settings, tools, prompt rules, answer checking), `i18n.js` (every EN/BG string).
-- If you change the rules in the skill files, update `buildRules()` and `STARTER` in `app/logic.js` to match.
-- Tests: `cd prompt-translator/app/tests && npm install && npm test` (unit + browser tests; the browser tests
-  use `fake-claude.js` as a stand-in for Claude and storage, so they never call the real service).
-- To update the artifact, publish `index.html`, `styles.css`, `app.js`, `logic.js` and `i18n.js` (never `tests/`).
+- `index.html` (markup), `styles.css` (design tokens, light/dark), `app.js` (screens and events), `i18n.js`
+  (every EN/BG string), `logic.js` (settings, uploads, answer checking).
+- The intelligence: `engine.js` (plan → research → write → check → repair, refine operations), `validate.js`
+  (deterministic quality checks and tool-syntax fixes), `knowledge.js` (pro vocabulary and disciplines, retrieved
+  per request), `models.js` (dated, sourced facts per tool). Fast / Smart / Research modes; Research uses the
+  viewer's web search only when Claude offers it (`sample.limits().webSearch`), and keeps only claims backed by a
+  page the search returned.
+- If you change rules in the skill files, change `engine.js` to match. Tool facts live only in `models.js`:
+  after editing it run `cd app/tests && node models-md.mjs` to regenerate the skill's `models.md`.
+- Tests: `cd prompt-translator/app/tests && npm install && npm test` (unit, engine and browser tests; the browser
+  tests use `fake-claude.js` as a stand-in for Claude, web search and storage, so they never call the real service).
+- Benchmark (real model calls through headless Claude Code, costs a few dollars of usage): `cd app/tests/bench &&
+  node run.mjs [case ids]` then `node report.mjs`; results land in `results/<date>/report.md`.
+- To update the artifact, publish `index.html`, `styles.css`, `app.js`, `logic.js`, `i18n.js`, `engine.js`,
+  `validate.js`, `knowledge.js` and `models.js` (never `tests/`). The page declares `sample` with `webSearch`.

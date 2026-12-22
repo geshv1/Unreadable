@@ -28,21 +28,24 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-async function open({ device = 'iPhone 13', viewport, fake = true, theme } = {}) {
+async function open({ device = 'iPhone 13', viewport, fake = true, theme, init } = {}) {
   const ctx = await browser.newContext(viewport ? { viewport, hasTouch: true } : { ...devices[device] });
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base.slice(0, -1) });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  if (init) await page.addInitScript(init);
   if (fake) await page.addInitScript({ path: FAKE });
   await page.goto(base);
   if (theme) await page.evaluate(th => document.documentElement.setAttribute('data-theme', th), theme);
   await page.waitForSelector('#cats .card');
   return { page, ctx, errors };
 }
-const idle = (page, n) => page.waitForFunction(k => window.__fake.calls.length >= k && document.getElementById('output').getAttribute('aria-busy') === 'false', n);
-const calls = page => page.evaluate(() => window.__fake.calls);
+// counts compose calls (the ones that write the prompt); plan/research/repair calls are checked separately
+const idle = (page, n) => page.waitForFunction(k => window.__fake.calls.filter(c => c.kind === 'compose').length >= k && document.getElementById('output').getAttribute('aria-busy') === 'false', n);
+const calls = page => page.evaluate(() => window.__fake.calls.filter(c => c.kind === 'compose'));
+const allCalls = page => page.evaluate(() => window.__fake.calls);
 const savedDocs = page => page.evaluate(() => [...window.__fake.docs.entries()].filter(([p]) => p.split('/').length === 4).map(([p, d]) => ({ p, ...d })));
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
 
@@ -227,7 +230,8 @@ test('stop and offline: nothing is lost', async () => {
   await page.fill('#idea', 'slow one');
   await page.click('#createBtn');
   await page.waitForSelector('#status:not([hidden])');
-  assert.match(await page.textContent('#statusTxt'), /Writing your prompt/);
+  // the status names the stage: first the plan, then the writing
+  await page.waitForFunction(() => /Writing the prompt/.test(document.getElementById('statusTxt').textContent));
   await page.click('#stopBtn');
   await page.waitForSelector('#alert .alert');
   assert.match(await page.textContent('#alert'), /Stopped/);
@@ -324,7 +328,7 @@ test('words: add with validation, duplicate check, search, delete; new words fee
   await page.waitForSelector('#result .nw li button:disabled');
   await page.click('#result button:has-text("New prompt")');
   await page.fill('#idea', 'again'); await page.click('#createBtn');
-  await page.waitForFunction(() => window.__fake.calls.length === 2);
+  await idle(page, 2);
   const c = await calls(page);
   assert.match(c[1].input[0].content, /- мазно => smooth camera move/);
   assert.match(c[1].input[0].content, /- locked in tight => static camera/);
@@ -373,4 +377,123 @@ test('accessibility (axe, WCAG 2.2 AA): no serious issues on every screen, light
     await page.click('.tabs a[data-tab=words]'); await axe(page, theme + ' words');
     await ctx.close();
   }
+});
+
+/* ================= intelligence engine 3.0 ================= */
+const kinds = page => page.evaluate(() => window.__fake.calls.map(c => c.kind));
+const generate = async (page, idea, n) => { await page.fill('#idea', idea); await page.click('#createBtn'); await idle(page, n); };
+
+test('intelligence: Fast skips planning, Smart plans first, Research searches and shows dated, checked sources', async () => {
+  const { page, ctx, errors } = await open();
+  assert.equal(await page.inputValue('#intels input:checked'), 'smart', 'Smart is the default');
+  await generate(page, 'garage at night', 1);
+  assert.deepEqual(await kinds(page), ['plan', 'compose']);
+  await page.click('#result button:has-text("New prompt")');
+  await page.click('#intels label:has-text("Fast")');
+  assert.match(await page.textContent('#intelHelp'), /Writes straight away/);
+  await generate(page, 'garage at night', 2);
+  assert.deepEqual((await kinds(page)).slice(2), ['compose'], 'fast: one call');
+  await page.click('#result button:has-text("New prompt")');
+  await page.click('#intels label:has-text("Research")');
+  await generate(page, 'modern fashion video with current trends', 3);
+  const all = await page.evaluate(() => window.__fake.calls);
+  assert.deepEqual(all.slice(3).map(c => c.kind), ['plan', 'research', 'compose']);
+  assert.equal(all[4].webSearch, true);
+  await page.click('#result details.why summary');
+  const why = await page.textContent('#result details.why');
+  assert.match(why, /searched the web just now, 2 sources/);
+  assert.match(why, /Official guide: describe motion/);
+  assert.equal(await page.getAttribute('#result details.why a:has-text("Tool guide")', 'href'), 'https://help.example-tool.com/guide');
+  assert.match(why, /Flash-lit night portraits/); assert.match(why, /some evidence/);
+  assert.match(why, /1 claim\(s\) left out/); assert.doesNotMatch(why, /Invented claim/);
+  assert.match(why, /Research · plan/);
+  // the same request again is answered from the saved research
+  await page.click('#result button:has-text("New prompt")');
+  await generate(page, 'modern fashion video with current trends', 4);
+  assert.deepEqual((await kinds(page)).slice(6), ['plan', 'compose'], 'no second web search');
+  await page.click('#result details.why summary');
+  assert.match(await page.textContent('#result details.why'), /from a search saved on/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('intelligence: without web search Research is switched off and the page says why', async () => {
+  const { page, ctx } = await open({ init: () => { window.__noSearch = true; } });
+  await page.waitForFunction(() => document.querySelector('#intels input[value=research]')?.disabled === true);
+  assert.match(await page.textContent('#intelHelp'), /Web search isn.t available/);
+  await ctx.close();
+});
+
+test('plan question: an unclear request gets one question, nothing is written or saved', async () => {
+  const { page, ctx } = await open();
+  await page.fill('#idea', 'make something for the shop'); await page.click('#createBtn');
+  await page.waitForSelector('#result .result');
+  assert.match(await page.textContent('#result'), /Which shop: the barber or the moto shop\?/);
+  assert.deepEqual(await kinds(page), ['plan']);
+  assert.equal((await savedDocs(page)).length, 0);
+  await ctx.close();
+});
+
+test('quality check: a contradiction is repaired, tool syntax is fixed, and the check is reported', async () => {
+  const { page, ctx } = await open();
+  await page.evaluate(() => window.__fake.queue.push({ value: { title: 'Bad', prompts: [{ label: 'Prompt', text: 'Locked-off camera. The camera dollies in as he walks to the bag.' }] } }));
+  await page.fill('#idea', 'boxer in a gym'); await page.click('#createBtn');
+  await page.waitForFunction(() => window.__fake.calls.some(c => c.kind === 'repair') && document.getElementById('output').getAttribute('aria-busy') === 'false');
+  assert.doesNotMatch(await page.textContent('#result .ptext'), /Locked-off/);
+  await page.click('#result details.why summary');
+  assert.match(await page.textContent('#result details.why'), /found problems and they were fixed/);
+  // Midjourney: the separate negative becomes --no, and --ar is added
+  await page.click('#result button:has-text("New prompt")');
+  await page.click('#cats label:has-text("Image")');
+  await page.selectOption('#tool', 'Midjourney');
+  await generate(page, 'wallet on walnut', 2);
+  const text = await page.textContent('#result .ptext');
+  assert.match(text, /--no visible face, blurry, text, watermark --ar 9:16$/);
+  assert.equal(await page.locator('#result .blk h3:has-text("Negative")').count(), 0);
+  await ctx.close();
+});
+
+test('change it: operations, adapt to another tool and alternatives keep one saved record', async () => {
+  const { page, ctx, errors } = await open();
+  await generate(page, 'garage at night', 1);
+  await page.waitForSelector('#result .savechip.ok');
+  await page.click('#result .ops button:has-text("Shorter")');
+  await idle(page, 2);
+  let c = await calls(page);
+  assert.match(c[1].input.at(-1).content, /^REFINE THE LAST RESULT\. Make it shorter/);
+  assert.equal(c[1].input.length, 4, 'refines the existing conversation');
+  assert.match(await page.textContent('#result .ptext'), /^\[Make it shorter\]/);
+  assert.equal((await kinds(page)).filter(k => k === 'plan').length, 1, 'no new plan for a refinement');
+  // adapt to another tool
+  await page.selectOption('#adaptSel', 'Kling');
+  await page.click('#result .adapt button');
+  await idle(page, 3);
+  c = await calls(page);
+  assert.equal(await page.inputValue('#tool'), 'Kling');
+  assert.match(c[2].input[0].content, /TARGET TOOL: Kling/); assert.match(c[2].input.at(-1).content, /Adapt the result/);
+  // alternatives, then use one
+  await page.click('#result .ops button:has-text("3 alternatives")');
+  await idle(page, 4);
+  assert.equal(await page.locator('#result .alts .alt').count(), 2);
+  await page.click('#result .alts .alt >> nth=0 >> button:has-text("Use this")');
+  await page.waitForSelector('#result .savechip.ok');
+  assert.equal(await page.textContent('#result .blk .ptext'), 'Wide shot from behind as a man walks into a garage at dawn, cold daylight.');
+  assert.match(await page.textContent('#result .alts'), /Previous version/);
+  const docs = await savedDocs(page);
+  assert.equal(docs.length, 1, 'still one saved record');
+  assert.equal(docs[0].r.prompts[0].text, 'Wide shot from behind as a man walks into a garage at dawn, cold daylight.');
+  assert.ok(docs[0].meta && docs[0].meta.intel === 'smart', 'the explanation is saved with the prompt');
+  await page.click('#result details.why summary');
+  await axe(page, 'result with ops, alternatives and explanation open');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('words: the pro vocabulary is searchable and explains confusions', async () => {
+  const { page, ctx } = await open();
+  await page.click('.tabs a[data-tab=words]');
+  assert.ok(await page.locator('#proTerms li').count() >= 10);
+  await page.fill('#wordSearch', 'dolly');
+  assert.match(await page.textContent('#proTerms'), /Not a zoom/);
+  await ctx.close();
 });

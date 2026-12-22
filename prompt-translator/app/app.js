@@ -1,9 +1,11 @@
 // Prompt Translator — interface. Business rules live in logic.js, text in i18n.js.
 import {
-  MAX_IDEA, NICHES, SIZES, MODES, toolsFor, normalizeSettings, withNiche, applySettingsChange, previewAvailable,
-  validateIdea, STARTER, wordId, EXAMPLES, buildRules, buildUserMessage, normalizeResult, slugify, localDate,
+  MAX_IDEA, NICHES, SIZES, MODES, INTELS, toolsFor, normalizeSettings, withNiche, applySettingsChange, previewAvailable,
+  validateIdea, STARTER, wordId, EXAMPLES, buildUserMessage, normalizeResult, slugify, localDate,
   resultToText, matchesQuery, storyboardSVG,
 } from './logic.js';
+import { generate } from './engine.js';
+import { searchTerms, DOMAINS } from './knowledge.js';
 import { translator } from './i18n.js';
 
 const $ = id => document.getElementById(id);
@@ -29,6 +31,9 @@ const ICON = {
   redo: '<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>', plus: '<path d="M12 5v14M5 12h14"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', back: '<path d="M15 5l-7 7 7 7"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>', send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
+  fast: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+  smart: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>',
+  research: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
 };
 const icon = (name, cls = 'ic') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', cls); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = ICON[name]; return s; };
 const btn = (variant, label, onclick, iconName, extra = {}) => h('button', { class: 'btn ' + variant, type: 'button', onclick, ...extra }, iconName ? icon(iconName) : null, h('span', { text: label }));
@@ -76,9 +81,9 @@ function applyText() {
   document.querySelector(`.lang input[value=${state.settings.lang}]`).checked = true;
 }
 
-function radioCard(name, value, title, desc, checked, iconName) {
-  return h('label', { class: 'card' },
-    h('input', { type: 'radio', name, value, checked }),
+function radioCard(name, value, title, desc, checked, iconName, disabled = false) {
+  return h('label', { class: 'card' + (disabled ? ' off' : '') },
+    h('input', { type: 'radio', name, value, checked, disabled }),
     icon(iconName),
     h('b', { text: title }), desc ? h('small', { text: desc }) : null,
     h('span', { class: 'tick', 'aria-hidden': 'true' }, icon('check', '')));
@@ -88,6 +93,9 @@ function renderControls() {
   const s = state.settings;
   $('cats').replaceChildren(...NICHES.map(n => radioCard('niche', n, t('cat_' + n), t('catDesc_' + n), s.niche === n, n)));
   $('sizes').replaceChildren(...SIZES.map(z => radioCard('size', z, t('size_' + z), t('sizeDesc_' + z), s.size === z, z)));
+  const noSearch = limits && !limits.webSearch;
+  $('intels').replaceChildren(...INTELS.map(m => radioCard('intel', m, t('intel_' + m), t('intelDesc_' + m), s.intel === m, m, m === 'research' && noSearch)));
+  $('intelHelp').textContent = noSearch ? t('researchNA') : t('intelHelp_' + s.intel);
   $('otherWrap').hidden = s.niche !== 'Other';
   $('other').value = s.other;
   // tool select: only tools that fit the category
@@ -129,6 +137,7 @@ function setSettings(next) {
 /* --- events on the form --- */
 $('cats').addEventListener('change', e => setSettings(withNiche(state.settings, e.target.value)));
 $('sizes').addEventListener('change', e => setSettings({ ...state.settings, size: e.target.value }));
+$('intels').addEventListener('change', e => setSettings({ ...state.settings, intel: e.target.value }));
 $('tool').addEventListener('change', e => setSettings({ ...state.settings, tool: e.target.value }));
 $('preview').addEventListener('change', e => setSettings({ ...state.settings, preview: e.target.checked }));
 $('faceless').addEventListener('change', e => setSettings({ ...state.settings, faceless: e.target.checked }));
@@ -238,7 +247,7 @@ $('createBtn').addEventListener('click', () => {
   if (err) { $('idea').focus(); return; }
   const meta = atts.map(a => ({ kind: a.kind, name: a.name, count: a.count, dur: a.dur, w: a.w, h: a.h, times: a.times, text: a.text }));
   const msg = buildUserMessage(idea, meta, state.mode);
-  run({ msg, history: [], isFollow: false, words: idea.trim() || atts.map(a => a.name).join(', '), images: atts.flatMap(a => a.blobs) });
+  run({ msg, idea: idea.trim(), atts: meta, mode: state.mode, history: [], isFollow: false, words: idea.trim() || atts.map(a => a.name).join(', '), images: atts.flatMap(a => a.blobs) });
 });
 $('stopBtn').addEventListener('click', () => ctl?.abort());
 
@@ -251,10 +260,21 @@ function setBusy(on) {
   clearInterval(tick);
   if (on) {
     const started = Date.now();
-    const upd = () => { $('statusTxt').textContent = t('working', { s: Math.round((Date.now() - started) / 1000) }); };
+    stageKey = 'working';
+    const upd = () => { $('statusTxt').textContent = t(stageKey, { s: Math.round((Date.now() - started) / 1000), n: stageN }); };
+    updStatus = upd;
     upd(); tick = setInterval(upd, 1000);
   }
 }
+let stageKey = 'working', stageN = 0, updStatus = () => {};
+function onStage(st, info) { stageKey = 'stage_' + st; stageN = info?.n || 0; updStatus(); }
+
+// Research results are cached in his private storage so the same lookup is not repeated for days.
+const cacheId = k => k.replace(/[^a-z0-9-]+/gi, '-').slice(0, 140) || 'x';
+const researchCache = {
+  async get(k) { if (!db || !uid) return null; const sn = await db.collection('data/users/' + uid + '/research/items').doc(cacheId(k)).get(); return sn.exists ? JSON.parse(sn.data().json) : null; },
+  async set(k, v) { if (!db || !uid) return; await db.collection('data/users/' + uid + '/research/items').doc(cacheId(k)).set({ json: JSON.stringify(v), expires: v.expires }); },
+};
 
 function showAlert(code) {
   const box = $('alert'); box.replaceChildren();
@@ -269,7 +289,7 @@ function showAlert(code) {
 async function getSample() {
   if (!sampleChecked && window.claude?.use) {
     sample = await window.claude.use('sample'); sampleChecked = true;
-    if (sample) limits = await sample.limits().catch(() => null);
+    if (sample) { limits = await sample.limits().catch(() => null); renderControls(); }
   }
   return sample;
 }
@@ -286,15 +306,19 @@ async function run(req) {
   if (images.length && !cap) { showAlert('images_unavailable'); return; }
   if (images.length > cap) { toast(t('tooManyImages', { n: cap })); images = images.slice(0, cap); }
   state.lastReq = req;
-  const input = [{ role: 'user', content: buildRules(state.settings, myWords, localDate()) }, ...req.history, { role: 'user', content: req.msg }];
   ctl = new AbortController();
   setBusy(true);
   try {
-    const opts = { signal: ctl.signal, cache: false, modelTier: state.settings.size === 'Large' ? 'complex' : 'default' };
-    if (images.length) opts.images = images;
-    const raw = await s.json(input, opts);
-    const r = normalizeResult(raw);
-    if (!r) throw { code: 'invalid' };
+    const settings = state.settings;
+    const idea = req.idea ?? (state.current?.words || '');
+    const env = { sample: s, limits, cache: researchCache, now: () => Date.now(), signal: ctl.signal, onStage };
+    const out = await generate(env, {
+      settings, idea, atts: req.atts || [], mode: req.mode || 'auto', msg: req.msg, op: req.op, opExtra: req.opExtra, followText: req.followText,
+      attsText: (req.atts || []).map(a => a.kind + ' ' + a.name).join(', '), images, words: myWords, history: req.history || [], today: localDate(),
+      intel: settings.intel,
+      task: req.isFollow && state.current?.meta?.task ? state.current.meta.task : undefined,
+    });
+    const r = out.r;
     if (r.settings_change) setSettings(applySettingsChange(state.settings, r.settings_change));
     const memo = req.msg + (images.length ? `\n[${images.length} image(s) were attached to this message]` : '');
     state.turns = [...req.history, { role: 'user', content: memo }, { role: 'assistant', content: JSON.stringify(r) }].slice(-10);
@@ -303,7 +327,7 @@ async function run(req) {
       id: keep ? state.current.id : null,
       created: keep ? state.current.created : Date.now(),
       words: req.regen && state.current ? state.current.words : req.isFollow ? (state.current?.words || '') + ' → ' + req.followText : req.words,
-      r, settings: { ...state.settings }, saveState: 'idle',
+      r, settings: { ...state.settings }, saveState: 'idle', meta: out.meta,
     };
     if (!req.isFollow && !req.regen) { $('idea').value = ''; onIdeaInput(); atts.forEach(a => a.thumb && URL.revokeObjectURL(a.thumb)); atts = []; renderAtts(); }
     renderResult(true);
@@ -319,6 +343,27 @@ function refine(text) {
   const v = text.trim();
   if (!v || busy || !state.current) return;
   run({ msg: v, followText: v, history: state.turns, isFollow: true, images: [] });
+}
+// Targeted operations on the current result (see OPS in engine.js).
+function runOp(op, label, extra = '') {
+  if (busy || !state.current) return;
+  run({ op, opExtra: extra, msg: label, followText: label, history: state.turns, isFollow: true, images: [] });
+}
+function adaptTo(tool) {
+  if (!tool || busy || !state.current) return;
+  setSettings({ ...state.settings, tool });
+  runOp('adapt', t('adaptTo') + ' ' + tool);
+}
+async function useAlternative(i) {
+  const cur = state.current; if (!cur) return;
+  const alt = cur.r.alternatives[i]; const main = cur.r.prompts[0];
+  cur.r.prompts[0] = { ...main, text: alt.text };
+  cur.r.alternatives[i] = { label: t('previousVersion'), direction: cur.r.direction || '', text: main.text };
+  if (alt.direction) cur.r.direction = alt.direction;
+  const last = state.turns[state.turns.length - 1];
+  if (last?.role === 'assistant') last.content = JSON.stringify(cur.r);
+  renderResult(true);
+  await saveCurrent();
 }
 function regenerate() {
   const last = state.lastReq;
@@ -336,6 +381,7 @@ async function saveCurrent() {
     await db.collection('data/users/' + uid).doc(id).set({
       title: cur.r.title || cur.r.slug, date: localDate(new Date(cur.created)), created: cur.created, updated: Date.now(),
       words: cur.words || '', settings: cur.settings, r: JSON.parse(JSON.stringify(cur.r)),
+      meta: cur.meta ? JSON.parse(JSON.stringify(cur.meta)) : null,
     });
     cur.id = id; cur.saveState = 'ok';
   } catch (e) { cur.saveState = e?.code === 'quota_exceeded' ? 'full' : 'bad'; }
@@ -387,10 +433,22 @@ function resultView(rec, { live = false, onEdit } = {}) {
     if (live) wrap.append(refineForm(t('answerLabel'), t('answerPh')));
     return wrap;
   }
+  if (r.direction) wrap.append(h('p', { class: 'direction' }, h('b', { text: t('direction') + ': ' }), r.direction));
   if (r.style_bible.length) wrap.append(promptBlock(t('styleBible'), '', r.style_bible.join('\n'), null));
   r.prompts.forEach((p, i) => wrap.append(promptBlock(r.prompts.length > 1 ? p.label : t('prompt'), p.purpose, p.text, onEdit ? txt => onEdit(i, txt) : null)));
   if (r.negative) wrap.append(promptBlock(t('negative'), t('negHelp'), r.negative, null));
   if (r.smisal) wrap.append(h('p', { class: 'meaning', lang: 'bg' }, h('b', { text: t('meaning') + ': ' }), r.smisal));
+  if (r.alternatives?.length) {
+    wrap.append(h('section', { class: 'sec alts' }, h('h3', { text: t('alternatives') }),
+      ...r.alternatives.map((a, i) => {
+        const body = h('p', { class: 'ptext', text: a.text });
+        const cp = btn('secondary sm', t('copy'), () => copyText(a.text, cp, body), 'copy', { 'aria-label': t('copy') + ': ' + a.label });
+        return h('div', { class: 'alt' }, h('h4', { text: a.label }), a.direction ? h('p', { class: 'purpose', text: a.direction }) : null, body,
+          h('div', { class: 'blk-actions' }, cp, live ? btn('ghost sm', t('useThis'), () => useAlternative(i), 'check', { 'data-needs-idle': true, disabled: busy }) : null));
+      })));
+  }
+  const why = whyPanel(r, rec.meta);
+  if (why) wrap.append(why);
   const list = (title, items) => items.length ? h('section', { class: 'sec' }, h('h3', { text: title }), h('ul', {}, items.map(x => h('li', { text: x })))) : null;
   wrap.append(...[list(t('translated'), r.translated), list(t('fromRef'), r.from_reference)].filter(Boolean));
   if (r.new_words.length) {
@@ -413,6 +471,44 @@ function resultView(rec, { live = false, onEdit } = {}) {
     wrap.append(fig);
   }
   return wrap;
+}
+
+const safeLink = (url, text) => (/^https:\/\//.test(url) ? h('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: text || url }) : h('span', { text: text || url }));
+const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? String(iso || '') : new Intl.DateTimeFormat(t('locale'), { day: 'numeric', month: 'short', year: 'numeric' }).format(d); };
+
+// "Why this works": compact explanation of the decisions, the tool facts, the research and the check.
+function whyPanel(r, meta) {
+  if (!meta && !r.decisions?.length) return null;
+  const parts = [];
+  if (r.decisions?.length) parts.push(h('div', {}, h('h4', { text: t('whyDecisions') }), h('ul', {}, r.decisions.map(x => h('li', { text: x })))));
+  if (meta?.plan?.objective) parts.push(h('p', {}, h('b', { text: t('whyObjective') + ': ' }), meta.plan.objective));
+  if (meta?.tool) parts.push(h('p', {}, h('b', { text: t('whyTool') + ': ' }), meta.tool.current + ' · ' + t('checkedOn', { d: fmtDate(meta.tool.verified) }) + ' · ',
+    ...meta.tool.sources.flatMap((x, i) => [i ? ', ' : '', safeLink(x.url, x.title)])));
+  const rs = meta?.research;
+  if (rs && rs.status !== 'none') {
+    const head = h('p', {}, h('b', { text: t('whyResearch') + ': ' }), t('research_' + rs.status, { n: rs.sources?.length || 0, d: rs.topics?.[0]?.retrievedAt ? fmtDate(rs.topics[0].retrievedAt) : '' }));
+    const box = h('div', { class: 'research' }, head);
+    if (rs.findings?.length) box.append(h('ul', {}, rs.findings.map(f => h('li', {}, h('span', { class: 'kind k-' + f.kind, text: t('kind_' + f.kind) }), ' ', f.point, ' ',
+      h('span', { class: 'src' }, '(', safeLink(f.url, f.title || new URL(f.url).hostname), f.date ? ', ' + f.date : '', ')')))));
+    if (rs.trends?.length) box.append(h('h4', { text: t('whyTrends') }), h('ul', {}, rs.trends.map(x => h('li', {}, h('b', { text: x.name }), ': ' + x.description + ' ',
+      h('span', { class: 'src' }, '(' + t('conf_' + x.confidence) + ', ' + t('seenOn', { d: fmtDate(x.verified) }) + ', ', safeLink(x.url, x.title || new URL(x.url).hostname), ')')))));
+    if (rs.conflicts?.length) box.append(h('p', { class: 'help' }, h('b', { text: t('whyConflicts') + ': ' }), rs.conflicts.join(' · ')));
+    if (rs.dropped) box.append(h('p', { class: 'help', text: t('droppedClaims', { n: rs.dropped }) }));
+    parts.push(box);
+  }
+  if (meta?.checks) {
+    const left = meta.checks.filter(x => x.sev !== 'info');
+    const info = meta.checks.filter(x => x.sev === 'info');
+    parts.push(h('div', {}, h('h4', { text: t('whyCheck') }),
+      h('p', { class: 'help', text: (meta.repaired ? t('checkRepaired') + ' ' : '') + (left.length ? t('checkLeft', { n: left.length }) : t('checkClean')) }),
+      left.length || info.length ? h('ul', {}, [...left, ...info].map(x => h('li', { text: x.msg }))) : null));
+  }
+  if (meta?.timings) {
+    const tm = meta.timings; const sec = ms => (ms / 1000).toFixed(1) + ' s';
+    parts.push(h('p', { class: 'help timing', text: t('intel_' + meta.intel) + ' · ' + ['plan', 'research', 'write', 'repair'].filter(k => tm[k] != null).map(k => t('t_' + k) + ' ' + sec(tm[k])).join(' · ') + ' · ' + t('t_total') + ' ' + sec(tm.total) }));
+  }
+  if (!parts.length) return null;
+  return h('details', { class: 'sec why' }, h('summary', { text: t('whyTitle') }), ...parts);
 }
 
 function promptBlock(label, purpose, text, onSave) {
@@ -473,7 +569,14 @@ function renderResult(focus) {
   const view = resultView(cur, { live: true, onEdit: cur.r.question ? null : editLivePrompt });
   if (!cur.r.question) {
     const copyAll = btn('secondary sm', t('copyAll'), () => copyText(resultToText(cur.r, { styleBible: t('styleBible'), negative: t('negative') }), copyAll, null), 'copy');
-    view.append(refineForm(t('refineLabel'), t('refinePh')),
+    const tools = toolsFor(cur.settings?.niche || state.settings.niche).filter(x => x.id !== (cur.settings?.tool || ''));
+    const adaptSel = h('select', { id: 'adaptSel', 'aria-label': t('adaptTo') }, h('option', { value: '', text: t('adaptPick') }), ...tools.map(x => h('option', { value: x.id, text: x.id })));
+    const ops = ['shorter', 'longer', 'realistic', 'natural', 'creative', 'cinematic', 'premium', 'viral', 'direction', 'alternatives'];
+    view.append(
+      h('section', { class: 'ops', 'aria-labelledby': 'opsH' }, h('h3', { id: 'opsH', class: 'h4', text: t('opsTitle') }),
+        h('div', { class: 'chips' }, ops.map(op => h('button', { class: 'chip', type: 'button', 'data-needs-idle': true, disabled: busy, text: t('op_' + op), onclick: () => runOp(op, t('op_' + op)) }))),
+        tools.length ? h('div', { class: 'row adapt' }, adaptSel, btn('secondary sm', t('adaptGo'), () => adaptTo(adaptSel.value), 'redo', { 'data-needs-idle': true, disabled: busy })) : null),
+      refineForm(t('refineLabel'), t('refinePh')),
       h('div', { class: 'res-actions' },
         copyAll,
         btn('ghost sm', t('regenerate'), regenerate, 'redo', { 'data-needs-idle': true, disabled: busy }),
@@ -542,9 +645,9 @@ function openSaved(id) {
     try { await ref.delete(); toast(t('deleted')); closeSaved(); } catch { toast(t('deleteFail')); }
   };
   const toCreate = () => {
-    state.current = { id, created: d.created, words: d.words, r, settings: d.settings ? { ...d.settings } : { ...state.settings }, saveState: 'ok' };
+    state.current = { id, created: d.created, words: d.words, r, settings: d.settings ? { ...d.settings } : { ...state.settings }, saveState: 'ok', meta: d.meta || null };
     state.turns = [{ role: 'user', content: 'MY WORDS: ' + (d.words || '') }, { role: 'assistant', content: JSON.stringify(r) }];
-    state.lastReq = { msg: 'MY WORDS: ' + (d.words || ''), history: [], isFollow: false, words: d.words, images: [] };
+    state.lastReq = { msg: 'MY WORDS: ' + (d.words || ''), idea: d.words || '', history: [], isFollow: false, words: d.words, images: [] };
     if (d.settings) setSettings(normalizeSettings({ ...d.settings, lang: state.settings.lang }));
     location.hash = 'create'; route(); renderResult(true);
   };
@@ -554,7 +657,7 @@ function openSaved(id) {
   box.replaceChildren(h('div', { class: 'detail' },
     bar,
     d.words ? h('p', { class: 'quote' }, h('b', { text: t('yourWords') + ': ' }), '“' + d.words + '”') : null,
-    resultView({ r, settings: d.settings }, { onEdit }),
+    resultView({ r, settings: d.settings, meta: d.meta }, { onEdit }),
     btn('secondary', t('refineInCreate'), toCreate, 'redo')));
   box.querySelector('h2').focus();
 }
@@ -598,6 +701,12 @@ function renderWords() {
   const built = STARTER.filter(w => hit(w.say, w.terms, w.EN, w.BG));
   $('builtWords').replaceChildren(...built.map(w => h('li', {},
     h('span', { class: 'w', text: w.say }), h('span', { class: 't', lang: 'en', text: w.terms }), h('span', { class: 'p', text: t('plain') + ': ' + w[lang] }))));
+  const pro = searchTerms(q).slice(0, q ? 40 : 12);
+  $('proTerms').replaceChildren(...pro.map(x => h('li', { lang: 'en' },
+    h('span', { class: 'w', text: x.t }), h('span', { class: 'd', text: DOMAINS[x.d] }), h('span', { class: 't', text: x.def }),
+    h('span', { class: 'p', text: x.use + (x.not ? ' ' + x.not : '') }))));
+  if (!q) $('proTerms').append(h('li', { class: 'more', lang: state.settings.lang === 'BG' ? 'bg' : 'en', text: t('proMore') }));
+  else if (!pro.length) $('proTerms').append(h('li', { class: 'more', text: t('noMatchWords', { q }) }));
 }
 async function editWord(w) {
   const v = await ask(w.word, { input: { label: t('means'), value: w.reading }, okLabel: t('save') });

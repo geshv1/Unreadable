@@ -276,3 +276,33 @@ dialog form { display: grid; gap: var(--s4); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .spinner { border-top-color: var(--line-strong); border-right-color: var(--accent); }
 }
+
+/* ---------- intelligence engine 3.0 ---------- */
+.card.off { opacity: .55; cursor: not-allowed; }
+.card.off input { cursor: not-allowed; }
+.direction { font-size: var(--fs-body); line-height: 1.5; }
+.direction b { font-weight: 650; }
+.ops { display: grid; gap: var(--s3); }
+.ops .chip { font-size: 14px; min-height: 40px; }
+.ops .chip:disabled { opacity: .5; cursor: not-allowed; }
+.adapt { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+.adapt select { flex: 1 1 200px; min-height: 44px; width: auto; }
+.alts { display: grid; gap: var(--s4); }
+.alt { display: grid; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.alt h4 { font-size: var(--fs-h4); font-weight: 650; }
+.why { border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--s4); background: var(--surface-2); }
+.why summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; list-style-position: inside; }
+.why[open] { padding-bottom: var(--s4); }
+.why > * + * { margin-top: var(--s3); }
+.why h4 { font-size: var(--fs-help); font-weight: 650; margin-bottom: var(--s1); }
+.why ul { padding-left: 1.1em; display: grid; gap: 6px; font-size: var(--fs-help); line-height: 1.45; }
+.why p { font-size: var(--fs-help); line-height: 1.45; overflow-wrap: anywhere; }
+.why a { color: var(--accent); text-underline-offset: 2px; overflow-wrap: anywhere; }
+.why .src { color: var(--ink-2); }
+.why .timing { font-variant-numeric: tabular-nums; }
+.kind { display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 1px 7px; border-radius: var(--r-full); background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-2); }
+.kind.k-official { border-color: var(--ok); color: var(--ok); }
+.terms li { display: grid; gap: 2px; }
+.terms .d { font-size: 12px; font-weight: 650; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
+.terms .more { color: var(--ink-2); font-size: var(--fs-help); }
+.alt .purpose { font-size: var(--fs-help); color: var(--ink-2); }
