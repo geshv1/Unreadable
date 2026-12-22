@@ -346,10 +346,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 .cardsheet p{margin:0;font-size:14.5px;line-height:1.45;color:var(--soft);text-align:center;max-width:320px;text-wrap:balance}
 .cardsheet .btn{width:100%}
 @keyframes cardfade{from{opacity:0}to{opacity:1}}
-#bv .qbar{background:var(--surface);border-bottom:1px solid var(--line)}
-#bv .qbar a{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;padding:11px 22px;font-size:14px;line-height:1.4;text-decoration:none;color:var(--soft);text-align:center}
-#bv .qbar a b{color:var(--ink);font-weight:600}
-#bv .qbar .go{color:var(--red-soft);font-weight:600;white-space:nowrap}
 #bv section{padding:104px 0;border-top:1px solid var(--line);position:relative}
 #bv .head{max-width:720px;margin-bottom:40px}
 #bv .hero{position:relative;padding:64px 0 84px;overflow:hidden}
@@ -1063,9 +1059,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 <!-- ===== BOOK VIEW: opens on this same page (./#book) ===== -->
 <div class="view" id="bv">
 <div class="backbar" hidden><a href="./#quiz" id="bvBack">← Back</a></div>
-<div class="qbar" id="qbar" hidden>
-  <a href="#how"><span class="txt"></span><span class="go">See it ↓</span></a>
-</div>
 
 
 <!-- QUIZ RESULT: shown first when he arrives from the quiz (book.html?type=..).
@@ -1483,6 +1476,7 @@ function show(name){
   toQuiz();
 }
 function store(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
+try { localStorage.removeItem("gType"); } catch(e){}   // older versions saved the type; it is no longer kept
 
 
 function render(){
@@ -1522,7 +1516,6 @@ function choose(type, btn){
 function finish(){
   done = true;
   const { winner } = score(picks);
-  store("gType", winner);
   store("gPicks", JSON.stringify(picks));
   lastType = winner;
   track("quiz-finish", { type: TYPES[winner].name });
@@ -1892,26 +1885,12 @@ document.addEventListener("click", e => {
 window.addEventListener("popstate", () => go(new URL(location.href), false));
 
 /* Quiz result at the top of the book view.
-   Straight from the quiz (?type=..): his type, his fix and the way to his own page.
-   Came back later with a type saved from an earlier quiz: a slim "You're a ..." banner instead. */
+   Only straight from the quiz (?type=..). The type is not remembered: a later visit opens the normal home page. */
 function showResult(q, plain){
   let t = q.get("type"), fresh = !!RESULTS[t];
-  if (plain) { $("you").hidden = true; $("qbar").hidden = true; return; }
-  if (!fresh) { try { t = localStorage.getItem("gType"); } catch(e) { t = null; } }
+  $("you").hidden = true;
+  if (plain || !fresh) return;
   const R = RESULTS[t];
-  $("you").hidden = true; $("qbar").hidden = true;
-  if (!R) return;
-
-  if (!fresh) {
-    $("qbar").hidden = false;
-    const bar = document.querySelector("#qbar a");
-    bar.href = "./?type=" + t + "#you";
-    document.querySelector("#qbar .go").textContent = "Your result →";
-    const txt = document.querySelector("#qbar .txt");
-    txt.textContent = "You're " + R.a + " ";
-    const b = document.createElement("b"); b.textContent = R.name + "."; txt.append(b);
-    return;
-  }
 
   $("youPre").textContent = "You're " + R.a;
   $("youName").textContent = R.name + ".";
