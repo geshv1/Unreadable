@@ -33,6 +33,8 @@ const ICON = {
   x: '<path d="M6 6l12 12M18 6L6 18"/>', send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
   fast: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
   smart: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>',
+  mic: '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
   research: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
 };
 const icon = (name, cls = 'ic') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', cls); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = ICON[name]; return s; };
@@ -79,6 +81,7 @@ function applyText() {
   document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
   document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
   document.querySelector(`.lang input[value=${state.settings.lang}]`).checked = true;
+  renderMic();
 }
 
 function radioCard(name, value, title, desc, checked, iconName, disabled = false) {
@@ -239,8 +242,9 @@ const ERR = { rate_limited: 'err_rate_limited', refused: 'err_refused', invalid_
   not_declared: 'noClaude', capability_disabled: 'noClaude', capability_removed: 'noClaude', session_expired: 'err_session_expired', prompt_too_large: 'err_prompt_too_large' };
 const RETRYABLE = new Set(['stopped', 'rate_limited', 'invalid_json', 'invalid', 'empty_completion', 'upstream_error', 'refused', 'offline', 'generic', 'transform_error']);
 
-$('createBtn').addEventListener('click', () => {
+$('createBtn').addEventListener('click', async () => {
   if (busy) return;
+  if (voiceOn()) await stopVoice(); // keep the last words that were still arriving
   const idea = $('idea').value;
   const err = validateIdea(idea, atts.length);
   setIdeaError(err);
@@ -254,6 +258,7 @@ $('stopBtn').addEventListener('click', () => ctl?.abort());
 function setBusy(on) {
   busy = on;
   $('createBtn').disabled = on;
+  if (on && voiceOn()) stopVoice();
   document.querySelectorAll('[data-needs-idle]').forEach(b => { b.disabled = on; });
   $('output').setAttribute('aria-busy', String(on));
   $('status').hidden = !on;
@@ -720,6 +725,108 @@ async function deleteWord(w) {
   try { await db.doc('data/users/' + uid + '/words').collection('items').doc(w.id).delete(); } catch { toast(t('deleteFail')); }
 }
 
+/* ================= voice input ================= */
+// Claude's own dictation where the platform offers it (Chromium browsers, the desktop app); otherwise the browser's
+// speech recognition (Safari on iPhone). Neither runs inside the Claude mobile apps: there the button stays hidden and
+// the help text points to the keyboard's microphone. Only words reach the page, and only into the idea box.
+let dict = null, voiceMode = null, voiceState = 'idle', rec = null, langFallback = false;
+const voiceOn = () => voiceState !== 'idle';
+const voiceLang = () => (state.settings.lang === 'BG' ? 'bg' : 'en');
+const voiceLangName = () => t(state.settings.lang === 'BG' ? 'voiceLangBG' : 'voiceLangEN');
+function insertSpoken(text, fromDictation) {
+  const a = $('idea'); let add = String(text || '');
+  if (!add.trim()) return;
+  if (!a.value.trim()) add = add.trimStart();
+  else if (!fromDictation && !/\s$/.test(a.value) && !/^\s/.test(add)) add = ' ' + add;
+  a.value += add; onIdeaInput();
+}
+function showPartial(text) { const p = $('micLive'); p.textContent = text || ''; p.hidden = !text; }
+function voiceMsg(key) { $('micStatus').textContent = key ? t(key, { lang: voiceLangName() }) : ''; }
+function renderMic() {
+  const b = $('micBtn');
+  $('voice').hidden = !voiceMode;
+  $('ideaHelp').textContent = t(voiceMode ? 'ideaHelpVoice' : 'ideaHelp');
+  if (!voiceMode) return;
+  const on = voiceOn();
+  b.replaceChildren(icon(on ? 'stop' : 'mic'), h('span', { text: t(on ? 'voiceStop' : 'voiceBtn') }));
+  b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on);
+  b.disabled = busy;
+}
+function setVoiceState(s, reason) {
+  voiceState = s;
+  if (s === 'idle') {
+    showPartial('');
+    // a normal stop says nothing; a refusal or failure says what happened, and typing always still works
+    const quiet = ['stopped', 'viewer_stopped', 'hidden', 'time_limit', 'dismissed'];
+    const keys = { not_granted: 'voiceDenied', rate_limited: 'voiceBusy', no_speech: 'voiceNoSpeech' };
+    voiceMsg(!reason || quiet.includes(reason) ? null : keys[reason] || 'voiceError');
+  } else voiceMsg(s === 'starting' ? 'voiceStarting' : s === 'finishing' ? null : 'voiceListening');
+  renderMic();
+}
+function noVoiceHere() { voiceMode = null; voiceState = 'idle'; showPartial(''); renderMic(); toast(t('voiceNA')); }
+
+async function initVoice() {
+  if (window.claude?.use) { try { dict = await window.claude.use('dictation'); } catch { dict = null; } }
+  if (dict) {
+    voiceMode = 'dictation';
+    dict.onPartial(({ text }) => showPartial(text));
+    dict.onFinal(({ text }) => { showPartial(''); insertSpoken(text, true); });
+    dict.onState(({ state: s, reason }) => {
+      if (s === 'idle' && reason === 'unavailable') { if (!langFallback) { langFallback = true; setVoiceState('idle'); voiceMsg('voiceLangNA'); } else { dict = null; voiceMode = speechCtor() ? 'speech' : null; setVoiceState('idle'); if (!voiceMode) toast(t('voiceNA')); } return; }
+      setVoiceState(s, reason);
+    });
+  } else voiceMode = speechCtor() ? 'speech' : null;
+  renderMic();
+}
+const speechCtor = () => window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+function startSpeech() {
+  const R = speechCtor(); if (!R) return noVoiceHere();
+  rec = new R();
+  rec.lang = voiceLang() === 'bg' ? 'bg-BG' : 'en-US';
+  rec.interimResults = true; rec.continuous = true;
+  let failed = null;
+  rec.onstart = () => setVoiceState('listening');
+  rec.onresult = e => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i];
+      if (r.isFinal) insertSpoken(r[0].transcript, false); else interim += r[0].transcript;
+    }
+    showPartial(interim);
+  };
+  rec.onerror = e => { failed = e.error; };
+  rec.onend = () => {
+    rec = null;
+    if (failed === 'not-allowed' || failed === 'service-not-allowed' || failed === 'audio-capture') {
+      // the Claude apps and blocked microphones end here: say so once and fall back to typing
+      if (failed === 'audio-capture' || voiceState === 'starting') return noVoiceHere();
+      return setVoiceState('idle', 'not_granted');
+    }
+    setVoiceState('idle', failed === 'no-speech' ? 'no_speech' : failed && failed !== 'aborted' ? 'upstream_error' : 'stopped');
+  };
+  setVoiceState('starting');
+  try { rec.start(); } catch { rec = null; noVoiceHere(); }
+}
+function stopVoice() {
+  if (voiceMode === 'dictation' && dict) return dict.stop().catch(() => {});
+  if (rec) return new Promise(res => { const r = rec; const done = r.onend; r.onend = ev => { done?.(ev); res(); }; try { r.stop(); } catch { res(); } });
+  return Promise.resolve();
+}
+$('micBtn').addEventListener('click', () => {
+  if (voiceOn()) { stopVoice(); return; }
+  voiceMsg(null);
+  if (voiceMode === 'dictation' && dict) {
+    // start() must run straight from the tap, before anything is awaited
+    dict.start(langFallback ? undefined : { language: voiceLang() }).catch(e => {
+      if (e?.code === 'unavailable' || e?.code === 'stopped') return; // handled by onState
+      if (e?.code === 'no_gesture') return voiceMsg('voiceError');
+      setVoiceState('idle', e?.code || 'upstream_error');
+    });
+  } else startSpeech();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && rec) stopVoice(); });
+
 /* ================= navigation ================= */
 const VIEWS = ['create', 'saved', 'words'];
 function route() {
@@ -729,6 +836,7 @@ function route() {
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'saved') { if (detailId) openSaved(detailId); else renderSaved(); }
   if (v === 'words') renderWords();
+  if (v !== 'create' && voiceOn()) stopVoice();
 }
 addEventListener('hashchange', () => { if (location.hash === '#saved') detailId = null; route(); if (state.view !== 'create') scrollTo({ top: 0 }); });
 
@@ -760,7 +868,7 @@ if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
 
 (async () => {
   if (!window.claude?.use) { savedStatus = 'none'; wordsStatus = 'none'; renderSaved(); renderWords(); return; }
-  getSample();
+  getSample(); initVoice();
   const [user, d] = await Promise.all([window.claude.use('user'), window.claude.use('db')]);
   db = d; uid = user ? await user.id().catch(() => null) : null;
   if (!db || !uid) { db = null; savedStatus = 'none'; wordsStatus = 'none'; renderSaved(); renderWords(); return; }

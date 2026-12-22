@@ -55,4 +55,6 @@ through the viewer's account and keeps saved prompts and his words in the artifa
 - Benchmark (real model calls through headless Claude Code, costs a few dollars of usage): `cd app/tests/bench &&
   node run.mjs [case ids]` then `node report.mjs`; results land in `results/<date>/report.md`.
 - To update the artifact, publish `index.html`, `styles.css`, `app.js`, `logic.js`, `i18n.js`, `engine.js`,
-  `validate.js`, `knowledge.js` and `models.js` (never `tests/`). The page declares `sample` with `webSearch`.
+  `validate.js`, `knowledge.js` and `models.js` (never `tests/`). The page declares `sample` (with `webSearch`),
+  `db`, `user`, `ui`, and `dictation` + `speech` for the Speak button (Claude dictation in Chrome/desktop, the
+  browser's own speech recognition in Safari; neither works inside the Claude mobile apps, where the keyboard mic is the way).

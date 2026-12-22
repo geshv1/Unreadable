@@ -497,3 +497,93 @@ test('words: the pro vocabulary is searchable and explains confusions', async ()
   assert.match(await page.textContent('#proTerms'), /Not a zoom/);
   await ctx.close();
 });
+
+/* ================= voice input ================= */
+test('voice: Claude dictation fills the idea live, in the app language, and Create keeps the last words', async () => {
+  const { page, ctx, errors } = await open();
+  await page.waitForSelector('#voice:not([hidden])');
+  assert.match(await page.textContent('#ideaHelp'), /tap Speak and say it/);
+  assert.equal(await page.textContent('#micBtn'), 'Speak');
+  await page.click('#micBtn');
+  await page.waitForSelector('#micBtn[aria-pressed=true]');
+  assert.equal(await page.textContent('#micBtn'), 'Stop', 'tapping again while it starts cancels');
+  await page.waitForFunction(() => /Listening in English/.test(document.getElementById('micStatus').textContent));
+  assert.deepEqual(await page.evaluate(() => window.__fake.dictStarts), [{ language: 'en' }]);
+  await page.evaluate(() => window.__fake.say('garage at', false));
+  assert.equal(await page.textContent('#micLive'), 'garage at');
+  await page.evaluate(() => window.__fake.say(' garage at night'));
+  assert.equal(await page.inputValue('#idea'), 'garage at night', 'leading space dropped in an empty box');
+  assert.ok(await page.isHidden('#micLive'));
+  await page.evaluate(() => window.__fake.say(' slow push in'));
+  assert.equal(await page.inputValue('#idea'), 'garage at night slow push in');
+  assert.match(await page.textContent('#ideaCount'), /28/);
+  await axe(page, 'listening');
+  // tapping Create while listening waits for the words still arriving, then sends them
+  await page.evaluate(() => { window.__fake.dictPending = ' and rain'; });
+  await page.click('#createBtn');
+  await idle(page, 1);
+  assert.match((await calls(page))[0].input.at(-1).content, /garage at night slow push in and rain/);
+  assert.equal(await page.getAttribute('#micBtn', 'aria-pressed'), 'false');
+  assert.equal(await page.textContent('#micStatus'), '');
+  // Bulgarian: the button, help and listening language follow the EN/БГ switch
+  await page.click('#result button:has-text("New prompt")');
+  await page.click('.lang label:has-text("БГ")');
+  assert.equal(await page.textContent('#micBtn'), 'Говори');
+  await page.click('#micBtn');
+  await page.waitForFunction(() => /Слушам на български/.test(document.getElementById('micStatus').textContent));
+  assert.deepEqual((await page.evaluate(() => window.__fake.dictStarts)).at(-1), { language: 'bg' });
+  await page.click('#micBtn');
+  await page.waitForSelector('#micBtn[aria-pressed=false]');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('voice: a refused microphone or an unsupported language is explained, and typing still works', async () => {
+  let { page, ctx } = await open({ init: () => { window.__dictDeny = true; } });
+  await page.waitForSelector('#voice:not([hidden])');
+  await page.click('#micBtn');
+  await page.waitForFunction(() => /isn’t allowed/.test(document.getElementById('micStatus').textContent));
+  assert.equal(await page.getAttribute('#micBtn', 'aria-pressed'), 'false');
+  await page.fill('#idea', 'typed instead');
+  assert.equal(await page.inputValue('#idea'), 'typed instead');
+  await ctx.close();
+  ({ page, ctx } = await open({ init: () => { window.__dictNoLang = true; } }));
+  await page.waitForSelector('#voice:not([hidden])');
+  await page.click('#micBtn');
+  await page.waitForFunction(() => /in English isn’t available/.test(document.getElementById('micStatus').textContent));
+  await page.click('#micBtn');
+  await page.waitForSelector('#micBtn[aria-pressed=true]');
+  assert.deepEqual(await page.evaluate(() => window.__fake.dictStarts), [{ language: 'en' }, null], 'second try uses the device language');
+  await ctx.close();
+});
+
+test('voice: browser speech recognition is the fallback (Safari); the Claude apps fall back to the keyboard mic', async () => {
+  let { page, ctx, errors } = await open({ init: () => { window.__noDictation = true; window.__speech = 'ok'; } });
+  await page.waitForSelector('#voice:not([hidden])');
+  await page.click('#micBtn');
+  await page.waitForSelector('#micBtn[aria-pressed=true]');
+  assert.equal(await page.evaluate(() => window.__fake.recLang), 'en-US');
+  await page.evaluate(() => window.__fake.hear('boxer', false));
+  assert.equal(await page.textContent('#micLive'), 'boxer');
+  await page.evaluate(() => window.__fake.hear('boxer in the rain', true));
+  await page.evaluate(() => window.__fake.hear('from behind', true));
+  assert.equal(await page.inputValue('#idea'), 'boxer in the rain from behind');
+  await page.click('#micBtn');
+  await page.waitForSelector('#micBtn[aria-pressed=false]');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+  // inside the Claude apps recognition is refused: hide the button, point to the keyboard
+  ({ page, ctx } = await open({ init: () => { window.__noDictation = true; window.__speech = 'denied'; } }));
+  await page.waitForSelector('#voice:not([hidden])');
+  await page.click('#micBtn');
+  await page.waitForSelector('#voice[hidden]', { state: 'attached' });
+  assert.match(await page.textContent('#toast'), /Use the mic on your keyboard/);
+  assert.match(await page.textContent('#ideaHelp'), /mic on your keyboard/);
+  await ctx.close();
+  // nothing available at all: no button, keyboard hint
+  ({ page, ctx } = await open({ init: () => { window.__noDictation = true; window.__speech = 'none'; } }));
+  await page.waitForTimeout(300);
+  assert.ok(await page.isHidden('#voice'));
+  assert.match(await page.textContent('#ideaHelp'), /mic on your keyboard/);
+  await ctx.close();
+});

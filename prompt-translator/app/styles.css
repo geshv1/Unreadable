@@ -306,3 +306,13 @@ dialog form { display: grid; gap: var(--s4); }
 .terms .d { font-size: 12px; font-weight: 650; color: var(--ink-2); text-transform: uppercase; letter-spacing: .03em; }
 .terms .more { color: var(--ink-2); font-size: var(--fs-help); }
 .alt .purpose { font-size: var(--fs-help); color: var(--ink-2); }
+
+/* ---------- voice input ---------- */
+.voice { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s2); }
+.voice .mic.on { border-color: var(--danger); color: var(--danger); }
+.voice .mic.on .ic { animation: mic-pulse 1.4s ease-in-out infinite; }
+@keyframes mic-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .voice .mic.on .ic { animation: none; } }
+.mic-status { font-size: var(--fs-sm); color: var(--ink-2); margin: 0; flex: 1 1 12rem; }
+.mic-status:empty { display: none; }
+.partial { font-size: var(--fs-sm); color: var(--ink-2); font-style: italic; margin: var(--s2) 0 0; overflow-wrap: anywhere; }

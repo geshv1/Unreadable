@@ -39,6 +39,11 @@
         <label for="idea" class="lbl-lg" data-i18n="ideaLabel"></label>
         <p class="help" id="ideaHelp" data-i18n="ideaHelp"></p>
         <textarea id="idea" rows="4" aria-describedby="ideaHelp ideaErr ideaCount"></textarea>
+        <div class="voice" id="voice" hidden>
+          <button type="button" class="btn ghost sm mic" id="micBtn" data-needs-idle aria-pressed="false" aria-describedby="micStatus"></button>
+          <p class="mic-status" id="micStatus" role="status"></p>
+        </div>
+        <p class="partial" id="micLive" aria-hidden="true" hidden></p>
         <div class="under">
           <p class="err" id="ideaErr" role="alert"></p>
           <p class="count" id="ideaCount" aria-live="off"></p>

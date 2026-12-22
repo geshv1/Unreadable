@@ -2,6 +2,9 @@
 // Mimics the parts of window.claude the app uses: sample (text with webSearch, json, limits), db (collections, docs,
 // onSnapshot), user. Every call is logged in window.__fake.calls with its kind: plan | compose | repair | research.
 // window.__fake.queue items {kind?, error?, value?, delay?} apply to the next call of that kind (default compose).
+// Voice: use('dictation') is a scripted stand-in (window.__fake.say(text, final), .dictStarts, .dictPending) unless
+// window.__noDictation is set; then window.__speech = 'ok' | 'denied' | 'none' picks a fake browser SpeechRecognition
+// (window.__fake.hear(text, final)), one that refuses like the Claude apps, or none at all.
 (() => {
   const calls = []; const queue = [];
   const docs = new Map(); const listeners = new Set();
@@ -97,6 +100,50 @@
   sample.limits = async () => ({ maxPromptBytes: 262144, webSearch: !window.__noSearch, images: { maxCount: 4, maxInputBytes: 2e7, mediaTypes: ['image/jpeg', 'image/png'] } });
   sample.json = (input, opts = {}) => call(input, opts, kind => (kind === 'plan' ? planAnswer(input) : defaultAnswer(input)));
   const user = { id: async () => 'u1', isOwner: async () => true };
-  window.__fake = { calls, queue, docs, db };
-  window.claude = { use: async name => (name === 'sample' ? sample : name === 'db' ? db : name === 'user' ? user : null) };
+  window.__fake = { calls, queue, docs, db, dictStarts: [], dictPending: '' };
+
+  // ---- Claude dictation ----
+  const hp = [], hf = [], hs = []; let dstate = 'idle';
+  const emit = (list, v) => list.forEach(f => f(v));
+  const setS = (st, reason) => { dstate = st; emit(hs, reason ? { state: st, reason } : { state: st }); };
+  const dictation = Object.freeze({
+    start(opts) {
+      window.__fake.dictStarts.push(opts ?? null);
+      if (dstate !== 'idle') return Promise.resolve();
+      setS('starting');
+      if (window.__dictDeny) { setS('idle', 'not_granted'); return Promise.reject({ code: 'not_granted', message: 'test' }); }
+      if (window.__dictNoLang && opts?.language) { setS('idle', 'unavailable'); return Promise.reject({ code: 'unavailable', message: 'test' }); }
+      return new Promise(res => setTimeout(() => { setS('listening'); res(); }, 30));
+    },
+    async stop() {
+      if (dstate === 'idle') return;
+      setS('finishing');
+      await new Promise(r => setTimeout(r, 60));
+      if (window.__fake.dictPending) { emit(hp, { text: '' }); emit(hf, { text: window.__fake.dictPending }); window.__fake.dictPending = ''; }
+      setS('idle', 'stopped');
+    },
+    active: () => dstate !== 'idle',
+    onPartial: f => { hp.push(f); return () => {}; },
+    onFinal: f => { hf.push(f); return () => {}; },
+    onState: f => { hs.push(f); if (dstate !== 'idle') f({ state: dstate }); return () => {}; },
+  });
+  window.__fake.say = (text, final = true) => { if (final) { emit(hp, { text: '' }); emit(hf, { text }); } else emit(hp, { text }); };
+
+  // ---- browser speech recognition (only when Claude dictation is absent) ----
+  if (window.__noDictation) {
+    if (window.__speech === 'ok' || window.__speech === 'denied') {
+      window.webkitSpeechRecognition = class {
+        constructor() { window.__fake.rec = this; }
+        start() {
+          window.__fake.recLang = this.lang;
+          setTimeout(() => { if (window.__speech === 'denied') { this.onerror?.({ error: 'not-allowed' }); this.onend?.(); } else this.onstart?.(); }, 20);
+        }
+        stop() { setTimeout(() => this.onend?.(), 20); }
+        abort() { this.stop(); }
+      };
+      window.SpeechRecognition = window.webkitSpeechRecognition;
+      window.__fake.hear = (text, isFinal) => window.__fake.rec.onresult({ resultIndex: 0, results: [Object.assign([{ transcript: text }], { isFinal })] });
+    } else { window.webkitSpeechRecognition = undefined; window.SpeechRecognition = undefined; }
+  }
+  window.claude = { use: async name => (name === 'sample' ? sample : name === 'db' ? db : name === 'user' ? user : name === 'dictation' && !window.__noDictation ? dictation : null) };
 })();
