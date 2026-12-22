@@ -85,7 +85,7 @@ window.I18N_PACK={lang:"fr",t:{
 580:"La prochaine étape, c'est devenir quelqu'un qui n'a pas besoin de le cacher.",
 581:"Mental. Combat. Corps. Un livre qu'on travaille, pas seulement qu'on lit.",
 582:"Commencer le travail",
-583:"How to Become Unreadable, le livre",
+583:"Easy to Control, le livre",
 584:"Tu as dit oui alors que tu pensais non.",
 585:"Tout le monde est reparti content.",
 586:"Sauf toi.",

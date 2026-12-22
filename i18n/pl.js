@@ -85,7 +85,7 @@ window.I18N_PACK={lang:"pl",t:{
 580:"Następny krok to stać się kimś, kto nie musi tego ukrywać.",
 581:"Umysł. Walka. Ciało. Książka, nad którą pracujesz, a nie tylko ją czytasz.",
 582:"Zacznij pracę",
-583:"How to Become Unreadable, książka",
+583:"Easy to Control, książka",
 584:"Powiedziałeś „tak”, kiedy myślałeś „nie”.",
 585:"Wszyscy wyszli zadowoleni.",
 586:"Oprócz ciebie.",

@@ -85,7 +85,7 @@ window.I18N_PACK={lang:"es",t:{
 580:"El siguiente paso es convertirte en alguien que no tenga que esconderlo.",
 581:"Mente. Pelea. Cuerpo. Un libro que trabajas, no solo lees.",
 582:"Empieza el trabajo",
-583:"How to Become Unreadable, el libro",
+583:"Easy to Control, el libro",
 584:"Dijiste que sí cuando querías decir que no.",
 585:"Todos se fueron contentos.",
 586:"Menos tú.",

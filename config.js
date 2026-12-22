@@ -1,12 +1,12 @@
 /* ===== SITE SETTINGS: the only file you need to edit =====
    Both pages (the book page and the quiz) read these lines. */
 
-// Gumroad product link, e.g. "https://geshv1.gumroad.com/l/unreadable".
+// Gumroad product link, e.g. "https://geshv1.gumroad.com/l/easy-to-control".
 // When filled in, every "Get the book" button opens the checkout in a pop-up on the page.
 window.GUMROAD_URL = "";
 
 // Checkout link: every "Get the book" button goes here (used while GUMROAD_URL is empty).
-// Payhip product page (sales page) for Unreadable, so people see the offer before paying.
+// Payhip product page (sales page) for Easy to Control, so people see the offer before paying.
 // Direct checkout instead: "https://payhip.com/buy?link=fPu7S"
 window.BUY_URL = "https://payhip.com/b/fPu7S";
 

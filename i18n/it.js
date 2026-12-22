@@ -85,7 +85,7 @@ window.I18N_PACK={lang:"it",t:{
 580:"Il passo successivo è diventare qualcuno che non ha bisogno di nasconderlo.",
 581:"Mente. Lotta. Corpo. Un libro su cui lavori, non solo da leggere.",
 582:"Inizia il lavoro",
-583:"How to Become Unreadable, il libro",
+583:"Easy to Control, il libro",
 584:"Hai detto sì quando intendevi no.",
 585:"Tutti se ne sono andati contenti.",
 586:"Tranne te.",

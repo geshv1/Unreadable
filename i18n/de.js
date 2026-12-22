@@ -85,7 +85,7 @@ window.I18N_PACK={lang:"de",t:{
 580:"Der nächste Schritt: jemand zu werden, der es nicht verstecken muss.",
 581:"Kopf. Kampf. Körper. Ein Buch, das du durcharbeitest, nicht nur liest.",
 582:"Fang mit der Arbeit an",
-583:"How to Become Unreadable, das Buch",
+583:"Easy to Control, das Buch",
 584:"Du hast Ja gesagt, als du Nein gemeint hast.",
 585:"Alle gingen zufrieden.",
 586:"Außer dir.",

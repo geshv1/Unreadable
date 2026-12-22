@@ -85,7 +85,7 @@ window.I18N_PACK={lang:"tr",t:{
 580:"Sıradaki adım, bunu saklamak zorunda olmayan biri olmak.",
 581:"Zihin. Dövüş. Beden. Sadece okunan değil, üzerinde çalışılan bir kitap.",
 582:"Çalışmaya başla",
-583:"How to Become Unreadable, kitap",
+583:"Easy to Control, kitap",
 584:"Hayır demek isterken evet dedin.",
 585:"Herkes mutlu ayrıldı.",
 586:"Sen hariç.",
