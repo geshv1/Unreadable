@@ -1002,6 +1002,173 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .yt .o-s{margin-top:14px;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:16px;color:var(--silver-hi)}
 #bv .yt .offer-r{border-color:var(--acc-m)}
 #bv .yt .share-i{color:var(--acc)}
+/* =====================================================================
+   THE MERGE: the first site's voice + the later site's calm.
+   1. The turn: plain words upright and white, the word that turns the sentence italic and crimson (.r)
+   2. Labels, menu and buttons: wide-tracked capitals; the open page sits in a crimson pill
+   3. The ropes: the three crimson lines of the book cover (a ring's ropes), the page's one ornament
+   4. One accent, crimson. Silver for numbers. (Each quiz type keeps its own colour on its result.)
+   ===================================================================== */
+:root{
+  --red:#96182a; --red-soft:#d6434f; --glow:rgba(150,24,42,.38); --crimson:#96182a;
+  --turn:"Instrument Serif","Playfair Display",Georgia,serif;
+  --ropes:linear-gradient(var(--red-soft),var(--red-soft)) 0 0/100% 1px no-repeat,linear-gradient(var(--red-soft),var(--red-soft)) 0 50%/100% 1px no-repeat,linear-gradient(var(--red-soft),var(--red-soft)) 0 100%/100% 1px no-repeat;
+  --hair:#1d1d22;
+}
+html[lang=bg]{--turn:"Playfair Display",Georgia,serif}   /* Instrument Serif has no Cyrillic */
+
+/* 1 · the turn */
+.r,#bv .r,#home .quizsec h2 .r,#quiz h2 .r{background:none;padding:0;color:var(--red-soft);font-family:var(--turn);font-style:italic;font-size:1.1em;line-height:.95;letter-spacing:-.012em;text-shadow:0 0 34px var(--glow)}
+html[lang=bg] .r,html[lang=bg] #bv .r{font-size:1em}
+#bv h2.three span.r{display:block}
+
+/* 2 · menu, labels, buttons */
+.top{background:rgba(3,3,4,.88);border-bottom-color:transparent}
+.nav{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.nav .home{font-size:12px}
+.nav a::before{display:block;content:"";position:absolute;inset:-9px -14px;border:1px solid transparent;border-radius:999px}
+.nav a[aria-current]::after{display:none}
+.nav a[aria-current],.nav a[aria-current]:hover{color:var(--red-soft)}
+.nav a[aria-current]::before{border-color:var(--red-soft);box-shadow:0 0 20px -8px var(--red-soft)}
+#bv .eyebrow,.page .eyebrow,#results .eyebrow,#bv .yt .eyebrow{display:flex!important;align-items:center;justify-content:flex-start;gap:12px;margin:0 0 16px;font-size:11px!important;font-weight:500;letter-spacing:.26em!important;text-transform:uppercase!important;color:var(--muted)}
+#bv .eyebrow b,.page .eyebrow b,#results .eyebrow b,#home .eyebrow b{color:var(--red-soft);font-weight:600;font-size:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important}
+#bv .eyebrow::after,.page .eyebrow::after,#results .eyebrow::after,#bv .yt .eyebrow::after{content:"";display:block!important;flex:0 0 24px;height:1px;background:#2b2b31}
+#bv .center .eyebrow{justify-content:center}
+#home .eyebrow{font-size:11px!important;letter-spacing:.26em!important;text-transform:uppercase!important}
+.page .sub{font-size:11px!important;letter-spacing:.26em!important;text-transform:uppercase!important;color:var(--muted)}
+.nums span,#bv .slim span,#bv .social .sp-n span{font-size:10.5px!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--muted)}
+#bv .sign small,.page .sign small{font-size:11px!important;letter-spacing:.26em!important;text-transform:uppercase!important;color:var(--red-soft)}
+.src{font-size:10.5px!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+.btn,#bv .btn,#bv .yt .offer-r .btn{gap:14px;font-size:13px!important;font-weight:600;letter-spacing:.2em!important;text-transform:uppercase!important;border-radius:999px;padding:20px 26px;color:#fff;background:linear-gradient(180deg,#a41c2f,#861425);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px -18px rgba(150,24,42,.85)}
+.btn:hover,#bv .btn:hover{background:linear-gradient(180deg,#b32036,#93172a)}
+.btn::after{content:"";flex:none;width:17px;height:9px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;transition:transform .25s}
+@media (hover:hover){.btn:hover::after{transform:translateX(4px)}}
+:root{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 9' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 4.5h15M12.5 1 16 4.5 12.5 8'/%3E%3C/svg%3E")}
+html:not([lang=en]) .btn,html:not([lang=en]) #bv .btn{letter-spacing:.12em!important}
+html:not([lang=en]) .top .nav{letter-spacing:.06em!important}
+#bv .hq-btn,#bv .close .hq-btn{gap:13px;padding:17px 26px 17px 22px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;border:0;background:linear-gradient(180deg,#a41c2f,#861425);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px -18px rgba(150,24,42,.85)}
+#bv .hq-btn:hover{background:linear-gradient(180deg,#b32036,#93172a)}
+#bv .hq .hq-meta,#bv .close .cl-meta{margin-top:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+#bv .hq .hq-meta b,#bv .close .cl-meta b{color:var(--red-soft);font-weight:600}
+.watch button{min-height:44px}
+
+/* one voice for the quiet lines */
+.pw-sub,#results .say,.page .pull,.clips figcaption,#bv .sign,.page .sign,#home .quote,#bv .yt .rating .q,#bv .social .sp-q p{font-family:var(--turn)!important;font-style:italic}
+#bv section{border-top-color:var(--hair)}
+
+/* opening */
+#bv .hero h1.wis .mark::after,#bv .close .cl-1 .mark::after{background:var(--hl)}
+#bv .hq .hq-q,#bv .close .cl-q{max-width:none}
+#bv .hq .hq-q .r,#bv .close .cl-q .r{display:block}
+@media (max-width:900px){#bv .hero-art{opacity:.95}}
+
+/* the book: the cover's own lettering, the cover lit from behind, the ropes running past it */
+#bv section.intro{overflow:hidden}
+#bv .intro .bk-t{max-width:none;margin:0}
+#bv .intro .bk-t .wordmark{display:block;font-size:clamp(56px,18.4vw,112px);letter-spacing:.004em}
+#bv .intro .bk-t small{display:block;margin-bottom:.16em;font-size:.385em;line-height:1;letter-spacing:.14em}
+#bv .intro .bk-t .o{-webkit-text-stroke:1.5px var(--red-soft)}
+#bv .intro .tagl{margin:14px 0 0;font-family:var(--turn);font-style:italic;font-size:clamp(28px,7.4vw,38px);line-height:1.1;color:var(--ink)}
+#bv .intro .lead{margin-top:18px}
+#bv .intro .stage3d{position:relative;background:none}
+#bv .intro .stage3d::before{content:"";position:absolute;left:50%;top:48%;width:720px;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(164,28,47,.55),rgba(150,24,42,.2) 42%,rgba(150,24,42,.05) 64%,transparent 80%);pointer-events:none}
+#bv .intro .ropes{position:absolute;left:50%;top:calc(68.5% - 47px);width:100vw;max-width:1500px;height:18px;transform:translateX(-50%) rotate(1.2deg);background:var(--ropes);opacity:.62;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);pointer-events:none}
+#bv .slim,#bv .intro .slim{border:1px solid var(--hair)!important;border-radius:18px;background:rgba(255,255,255,.012)}
+#bv .slim div+div{border-left-color:var(--hair)}
+#bv .slim div{padding:20px 4px 17px}
+#bv .slim b{font-size:clamp(34px,9.4vw,54px)}
+@media (max-width:900px){
+  #bv .intro .intro-copy{text-align:center}
+  #bv .intro .bk-t,#bv .intro .tagl,#bv .intro .lead{text-align:center}
+  #bv .intro .wrap{gap:0}
+  #bv .intro .tagl{order:1}
+  #bv .intro .lead{margin:16px auto 0;max-width:33ch}
+  #bv .intro .stage3d{margin:34px auto 0;padding-bottom:44px}
+  #bv .intro .slim{margin-top:14px}
+}
+
+/* four parts: number, label, title, one line */
+#bv .parts{border-top:1px solid var(--hair)}
+#bv .parts li{display:grid!important;grid-template-columns:clamp(74px,21vw,120px) 1fr;gap:clamp(10px,3vw,28px);align-items:start;padding:30px 0!important;border-bottom-color:var(--hair);overflow:visible}
+#bv .parts .n,#bv .parts li:nth-child(even) .n{position:static;font-size:clamp(66px,18vw,104px)!important;line-height:.86!important;-webkit-text-stroke:1.2px var(--red-soft)!important}
+#bv .parts li > div,#bv .parts li:nth-child(even) > div{max-width:none;margin:0;padding:3px 0 0}
+#bv .parts .k{display:block;margin:0 0 7px;font-size:10.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--red-soft)}
+#bv .parts h3{font-size:clamp(25px,6.6vw,34px)!important;margin:0 0 7px}
+
+/* look inside, story */
+#bv #pages{background:radial-gradient(80% 50% at 50% 0%,rgba(150,24,42,.16),transparent 72%),#050506!important}
+#bv .dots i.on{background:var(--red-soft)}
+#bv .story{background:radial-gradient(90% 50% at 50% 100%,rgba(150,24,42,.2),transparent 72%),#030304!important}
+#bv .story p.pull::before{width:64px;height:13px;margin-bottom:32px;background:var(--ropes);transform:rotate(2deg)}
+#bv .story p.pull .r{font-size:1.1em}
+
+/* proof: numbers and one real message, as it arrived */
+#bv .compare .lab.n{font-family:var(--turn);font-style:italic!important;color:var(--red-soft)!important;font-size:34px}
+.clips figcaption.now{color:var(--red-soft)}
+#bv .social{padding:0;border:0;border-radius:0}
+#bv .social .sp-q{max-width:360px;padding:15px 19px 14px;border:1px solid #232329;border-radius:22px 22px 22px 6px;background:#101013}
+#bv .social .sp-q p{font-size:22px;line-height:1.25}
+#bv .social .sp-q cite{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.dms .dm .av{display:block!important}
+.dms .dm .b,#results .dms .dm .b{padding:12px 16px!important;border:1px solid #232329!important;border-radius:20px 20px 20px 6px!important;background:#101013!important;font-family:var(--body);font-style:normal;font-size:15.5px;line-height:1.42;color:#dddcd8}
+.dms .src{margin-left:42px!important}
+#results .nums{border:1px solid var(--hair);border-radius:18px;background:rgba(255,255,255,.012)}
+#results .nums div+div{border-left:1px solid var(--hair)}
+#results .say{font-size:27px;line-height:1.2}
+.page .pull,.page .pull:last-of-type,#results .pull{border-left:2px solid var(--red-soft)!important;font-size:clamp(27px,7vw,34px);line-height:1.18}
+.page h2{line-height:1.04}
+.page .sign,#bv .sign{font-size:36px;line-height:1}
+
+/* the ticket */
+#bv .offer{background:radial-gradient(75% 46% at 50% 62%,rgba(150,24,42,.3),transparent 74%)}
+#bv .ticket{border-color:#26262c;border-radius:24px;background:linear-gradient(180deg,#0e0e11,#09090b)}
+#bv .ticket .tk-top{padding:26px 26px 0}
+#bv .ticket .tk-h{padding:0;margin-bottom:22px}
+#bv .ticket .tk-parts,#bv .ticket .tk-parts li{border-color:#1f1f25}
+#bv .seal{border-color:rgba(214,67,79,.5)!important;color:var(--red-soft)}
+#bv .ticket .pw-sub{margin:0;font-size:24px;line-height:1.18;color:var(--ink)}
+@media (max-width:560px){#bv .ticket .tk-top{padding:24px 20px 0}#bv .ticket .tk-parts{margin-left:20px;margin-right:20px}}
+#bv .faq details[open]{border-left:0;padding-left:0}
+#bv section.close{background:radial-gradient(70% 55% at 50% 100%,rgba(150,24,42,.26),transparent 72%)}
+
+/* the quiz */
+#home .quizsec{background:radial-gradient(75% 42% at 50% 46%,rgba(150,24,42,.2),transparent 75%),#020203!important}
+#home #qintro h2{font-size:clamp(40px,10.6vw,64px);line-height:1.02}
+#home #qintro h2 .r{display:block}
+#home .quote{font-size:23px;line-height:1.24;color:var(--ink)}
+#home .qtext{font-family:var(--serif)!important;font-style:normal!important;font-size:clamp(27px,7.2vw,44px);line-height:1.14;letter-spacing:-.012em}
+#round #lbl{font-size:11px;letter-spacing:.22em;color:var(--red-soft)}
+.ans{border-color:#222228;border-radius:16px}
+.ans.picked{border-color:var(--red-soft);background:linear-gradient(90deg,rgba(150,24,42,.38),rgba(150,24,42,.12));box-shadow:0 0 0 1px var(--red-soft) inset,0 14px 34px -20px var(--red-soft)}
+@media (hover:hover){.ans:not(.picked):hover{border-color:#4a4a53;background:rgba(255,255,255,.03)}}
+
+/* the result: the type's name is the turn, in the type's own colour */
+#bv .yt .cap .name,#bv .yt .cap .name.r{display:table;background:none;color:var(--acc,var(--red-soft));font-size:clamp(76px,21vw,140px);line-height:.9;letter-spacing:-.02em;padding:0 .06em .04em 0;text-shadow:0 0 44px var(--acc-m,var(--glow))}
+html[lang=bg] #bv .yt .cap .name{font-size:clamp(60px,16vw,120px)}
+#bv .yt .eyebrow b{color:var(--acc)}
+#bv .yt .dh h3{letter-spacing:.2em}
+#bv .yt .o-t{font-size:inherit;margin-top:18px}
+#bv .yt .o-t .wordmark{display:inline-block;font-size:clamp(40px,11.6vw,54px);text-align:left}
+#bv .yt .o-t small{display:block;margin-bottom:.16em;font-size:.385em;line-height:1;letter-spacing:.14em}
+#bv .yt .o-t .o{-webkit-text-stroke:1.2px var(--red-soft)}
+#bv .yt .own-go{border-radius:14px}
+
+#bv .compare .lab.n{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 22px rgba(0,0,0,.9)}
+#bv .ticket .tp img{box-shadow:0 0 0 1px rgba(200,204,210,.2),0 14px 28px -10px #000}
+#bv .proof .bridge{font-family:var(--turn)!important;font-style:italic;font-size:25px;line-height:1.2;color:var(--ink)}
+#bv .intro .slim{position:relative;z-index:1;background:#070709}
+#bv #faq .head{max-width:820px;margin-left:auto;margin-right:auto}
+@media (min-width:901px){#bv .intro .ropes{top:calc(68.5% - 45px);height:23px;-webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 34%,#000 54%,transparent 64%);mask-image:linear-gradient(90deg,transparent 18%,#000 34%,#000 54%,transparent 64%)}}
+@media (max-width:360px){.nums span,#bv .slim span{font-size:9.5px!important;letter-spacing:.02em!important}}
+
+footer{position:relative;border-top:0;padding-top:44px}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:var(--ropes);opacity:.34;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+@media (max-width:520px){
+  .nav,.nav .home{font-size:11px;letter-spacing:.08em}
+  .top .wrap{padding:12px 18px 10px!important;row-gap:12px!important}
+  .nav{padding:4px 10px 6px!important}
+  .nav a::before{inset:-8px -10px}
+}
 </style>
 </head>
 <body>
@@ -1111,7 +1278,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
       <div class="offer-r ln" id="youOffer">
         <p class="o-l"><span>You just said it here.</span><span>The next step is becoming someone who doesn't have to hide it.</span></p>
         <img class="o-c" src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
-        <h3 class="o-t">How to Become Unreadable</h3>
+        <h3 class="o-t"><span class="sr">How to Become Unreadable</span><span class="wordmark" aria-hidden="true" data-notr><small>HOW TO BECOME</small>UN<span class="o">READ</span>ABLE</span></h3>
         <ul class="o-chips">
           <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/><path d="M9.2 9.5h5.6l1.2 6.5H8l1.2-6.5Z"/><path d="M6 20.5h12l-1-4.5H7l-1 4.5Z"/></svg><b>Mind</b><span>Read people.</span></li>
           <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5A5.5 5.5 0 0 1 12.5 4H15a4.5 4.5 0 0 1 4.5 4.5V13a5 5 0 0 1-5 5H10l-3-3V9.5Z"/><path d="M8 18v3h7.5v-3M15.5 9.5h-4a2 2 0 0 0 0 4H14"/></svg><b>Fight</b><span>Stay calm under pressure.</span></li>
@@ -1146,7 +1313,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
     <div class="hero-copy">
       <h1 class="wis">Work in <span class="mark">silence.</span></h1>
       <div class="hq">
-        <p class="hq-q">Who are you when no one's watching?</p>
+        <p class="hq-q">Who are you when <span class="r">no one's watching?</span></p>
         <a class="hq-btn" href="./#quiz" data-umami-event="hero-quiz"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1.2a2.6 2.6 0 0 1 1.6 4.65c1.1.5 1.9 1.4 1.9 2.4H4.5c0-1 .8-1.9 1.9-2.4A2.6 2.6 0 0 1 8 1.2ZM5.6 8.3h4.8l1 5.4H4.6l1-5.4ZM3 14.6h10l.9 2.2H2.1l.9-2.2Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Find your type</span></a>
         <p class="hq-meta"><b>Free</b> · 2 minutes</p>
       </div>
@@ -1159,10 +1326,12 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 <section class="intro" id="intro">
   <div class="wrap">
     <div class="stage3d" aria-hidden="true">
+      <span class="ropes"></span>
       <div class="book3d"><img src="cover.jpg" alt="" width="643" height="1040" loading="lazy" decoding="async"></div>
     </div>
     <div class="intro-copy">
-      <h2 class="bk-t">How to Become Unreadable</h2>
+      <h2 class="bk-t"><span class="sr">How to Become Unreadable</span><span class="wordmark" aria-hidden="true" data-notr><small>HOW TO BECOME</small>UN<span class="o">READ</span>ABLE</span></h2>
+      <p class="tagl">Read them. Stay unreadable.</p>
       <p class="lead">Learn to see what people are doing, keep your calm when they push, and build a body that backs it up.</p>
       <div class="slim">
         <div><b>58</b><span>pages</span></div>
@@ -1182,10 +1351,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
       <h2 class="three"><span>Read them.</span> <span>Stay calm.</span> <span class="r">Back it up.</span></h2>
     </div>
     <ul class="parts">
-      <li><span class="n">00</span><div><h3>The Code</h3><p>Five rules I live by, each with the real story behind it. Read one a day, then sign your own.</p></div></li>
-      <li><span class="n">01</span><div><h3>The Mind Game</h3><p>The moves people use to steer you, and the calm words that stop them.</p></div></li>
-      <li><span class="n">02</span><div><h3>The Fighter's Mind</h3><p>Fear, ego and composure, from the ring. So you stop giving the reaction they want.</p></div></li>
-      <li><span class="n">03</span><div><h3>The Calisthenics Blueprint</h3><p>36 bodyweight workouts. A test on day one and in week twelve. No gym.</p></div></li>
+      <li><span class="n">00</span><div><span class="k">Rules</span><h3>The Code</h3><p>Five rules I live by, each with the real story behind it. Read one a day, then sign your own.</p></div></li>
+      <li><span class="n">01</span><div><span class="k">Mind</span><h3>The Mind Game</h3><p>The moves people use to steer you, and the calm words that stop them.</p></div></li>
+      <li><span class="n">02</span><div><span class="k">Pressure</span><h3>The Fighter's Mind</h3><p>Fear, ego and composure, from the ring. So you stop giving the reaction they want.</p></div></li>
+      <li><span class="n">03</span><div><span class="k">Body</span><h3>The Calisthenics Blueprint</h3><p>36 bodyweight workouts. A test on day one and in week twelve. No gym.</p></div></li>
     </ul>
   </div>
 </section>
@@ -1253,7 +1422,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
       <blockquote class="sp-q"><p>Great story, bro. Good luck. You will succeed, it's only a matter of time</p><cite>A follower · via DM</cite></blockquote>
     </div>
     <div class="ticket">
-      <h3 class="tk-h">Get instant access</h3>
+      <div class="tk-top"><div class="eyebrow"><b>Your copy</b></div>
+      <h3 class="tk-h">Get instant access</h3></div>
       <div class="tp"><img src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
         <div><div class="wordmark nm" aria-hidden="true"><small>HOW TO BECOME</small><span>UN<span class="o">READ</span>ABLE</span></div><div class="sb">58-page interactive PDF</div></div></div>
       <ul class="tk-parts">
@@ -1292,7 +1462,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 <section class="close" id="close">
   <div class="wrap">
     <p class="cl-1">Work in <span class="mark">silence.</span></p>
-    <p class="cl-q">Who are you when no one's watching?</p>
+    <p class="cl-q">Who are you when <span class="r">no one's watching?</span></p>
     <a class="hq-btn" href="./#quiz" data-umami-event="close-quiz"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1.2a2.6 2.6 0 0 1 1.6 4.65c1.1.5 1.9 1.4 1.9 2.4H4.5c0-1 .8-1.9 1.9-2.4A2.6 2.6 0 0 1 8 1.2ZM5.6 8.3h4.8l1 5.4H4.6l1-5.4ZM3 14.6h10l.9 2.2H2.1l.9-2.2Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Find your type</span></a>
     <p class="cl-meta"><b>Free</b> · 2 minutes</p>
   </div>
