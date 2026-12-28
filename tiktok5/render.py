@@ -13,7 +13,7 @@ DUR = 47.1
 B = dict(pull=s_(9) - .10, carry=s_(18) - .08, pay=s_(27) - .06, coin=13.30, icarus=15.62, down=s_(56) - .14, grid=s_(64) - .10,
          lantern=s_(71) - .16, hands=s_(84) - .14, ice=s_(90) - .05, fake=s_(91) + .62, nap=s_(93) + .52, chas=s_(101) - .10,
          book=s_(105) - .12, quiz=s_(114) - .10, dark=s_(126) - .02)
-SNAP = s_(89) + .10
+SNAP = s_(89) + .34
 IMPACTS += [(s_(0), 22), (s_(1), 7), (s_(12), 12), (s_(17), 14), (s_(19), 12), (s_(23), 9), (s_(26), 14), (s_(28), 10), (s_(31), 8), (s_(37), 18), (s_(49), 20),
             (s_(55), 16), (s_(64), 14), (s_(66), 12), (26.16, 9), (26.36, 9), (26.56, 11), (s_(83), 12), (SNAP, 30), (s_(91), 18), (s_(93), 16), (s_(96), 14),
             (s_(101), 16), (s_(104), 24), (s_(105), 8), (s_(113), 18), (s_(117), 10)]
@@ -482,7 +482,7 @@ def main():
         for i in range(a, b): p.stdin.write(frame(i / FPS).tobytes())
         p.stdin.close(); p.wait(); print("part", k, "done", b - a)
     elif c == "join":
-        n = int(sys.argv[2]); open(f"{chk}/l.txt", "w").write("".join(f"file 'part{k:02d}.mkv'\n" for k in range(n)))
+        ks = sys.argv[2].split(","); ks = range(int(ks[0])) if len(ks) == 1 else map(int, ks); open(f"{chk}/l.txt", "w").write("".join(f"file 'part{k:02d}.mkv'\n" for k in ks))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", f"{chk}/l.txt", "-i", f"{HERE}/audio_mix.wav", "-map", "0:v", "-map", "1:a", "-vf", "scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709" if False else "null", "-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-crf", "20", "-maxrate", "11M", "-bufsize", "22M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", str(DUR), "-movflags", "+faststart", f"{HERE}/final_4x3.mp4"], check=True); print("joined")
 
 

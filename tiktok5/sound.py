@@ -5,7 +5,7 @@ from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, fftconvolve
 HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000; DUR = 47.1; N = int(DUR * SR)
 W = json.load(open(f"{HERE}/vo_words.json")); s = lambda i: W[i]["start"]; rng = np.random.default_rng(4)
-SNAP = s(89) + .10; BOOK = s(105) - .12; QUIZ = s(114) - .10; DARK = s(126) - .02
+SNAP = s(89) + .34; BOOK = s(105) - .12; QUIZ = s(114) - .10; DARK = s(126) - .02
 tt = lambda d: np.arange(int(d * SR)) / SR
 def flt(x, lo=None, hi=None, o=2):
     if lo: x = sosfilt(butter(o, lo, "highpass", fs=SR, output="sos"), x)
@@ -94,7 +94,7 @@ H_(s(28), .4); H_(s(31), .45); e = tt(1.0); put(fx, flt(np.sin(2 * np.pi * 3100 
 riser(14.9, 15.6, .20); whoosh(15.6, .5, .26, (500, 5000), (0, 0)); whoosh(16.1, .7, .16, (3000, 500)); B_(s(49), .7); twang(s(49), 65, .5); creak(s(49) + .1, .6, .24, 90); H_(s(52), .35)
 e = tt(1.3); put(fx, (np.sin(2 * np.pi * (520 * e - 160 * e * e)) * .12 + sweep(nz(1.3), 3500, 350, 2) * .10) * np.sin(np.pi * e / 1.3) ** .7, 17.4, .55, .2, .5)
 for k in range(4): H_(s(55) + .02 + .1 * k - .1, .34 - .03 * k)
-splash(18.72, .60, 1.8); B_(18.74, .6); e = tt(3); 
+splash(18.62, .42, 1.8); B_(18.62, .45); e = tt(3); 
 for k in range(46): f = rng.uniform(260, 900); q = tt(.09); put(fx, np.sin(2 * np.pi * (f * q + f * 5 * q * q)) * np.sin(np.pi * q / .09), 19.3 + 2.3 * rng.random(), .05, rng.uniform(-.8, .8), .4)
 B_(s(61), .6); whoosh(21.95, .7, .26, (300, 2600)); H_(s(64), .5); B_(s(66), .6); whoosh(22.72, .4, .16)
 for k in range(12): put(fx, tick(), 21.8 + k * .09, .30, rng.uniform(-.7, .7))
