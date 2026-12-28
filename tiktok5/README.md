@@ -6,7 +6,7 @@
 How it is made:
 - `engine.py`: motion engine (cut-out figures, depth, living water, rope, particles, animated type)
 - `render.py`: the 15 scenes and the transitions between them, timed to `vo_words.json`
-- `sound.py`: original music and sound effects, synthesised, timed to the same words
+- `sound.py`: sound effects, synthesised, timed to the same words (music is switched off: `MUSIC = False`)
 - `voiceover_elevenlabs.mp3` / `voiceover.wav`: narration (`voice.py` adds the pauses)
 - `images/`, `cut/`: paintings, clean backgrounds, cut-outs, depth maps. Rights in `images/sources.json`
 

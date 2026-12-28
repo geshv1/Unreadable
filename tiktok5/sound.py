@@ -68,6 +68,9 @@ C0 = s(96); b2 = (BOOK + .12 - C0) / 6; score(C0, 6, b2, [Dm, Bb], 3); b3 = (QUI
 i = int(DARK * SR); p = pad([HZ(n) for n in (38, 50, 53, 57)], DUR - DARK, 700, .3); music[i:i + len(p)] += p * .30
 for k in range(4): put(music, kick(), DARK + .1 + k * .78, .55); put(music, kick(), DARK + .32 + k * .78, .34)
 
+MUSIC = False   # the user wants voice + sound effects only; True brings the score back
+if not MUSIC: music[:] = 0; send[:] = 0; bell = lambda f, d=2.2: np.zeros(int(d * SR))   # no beat, chords or melodic bells
+
 # ---- effects
 def whoosh(t, d=.55, g=.30, f=(300, 3800), pan=(-.7, .7)):
     x = sweep(nz(d), f[0], f[1], 1.6); u = np.linspace(0, 1, len(x)); x *= np.sin(np.pi * u ** 1.4) ** 2; x /= abs(x).max() + 1e-9; a = pan[0] + (pan[1] - pan[0]) * u; i = int((t - d * .6) * SR)
