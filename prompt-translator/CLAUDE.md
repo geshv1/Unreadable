@@ -45,7 +45,8 @@ through the viewer's account and keeps saved prompts and his words in the artifa
   (every EN/BG string), `logic.js` (settings, uploads, answer checking).
 - The intelligence: `engine.js` (plan → research → write → check → repair, refine operations), `validate.js`
   (deterministic quality checks and tool-syntax fixes), `knowledge.js` (pro vocabulary and disciplines, retrieved
-  per request), `models.js` (dated, sourced facts per tool). Fast / Smart / Research modes; Research uses the
+  per request), `models.js` (dated, sourced facts per tool), `human.js` (the reverse direction, AI → Human: AI text
+  or a prompt into everyday words, in four styles, with its own check for leftover AI words). Fast / Smart / Research modes; Research uses the
   viewer's web search only when Claude offers it (`sample.limits().webSearch`), and keeps only claims backed by a
   page the search returned.
 - If you change rules in the skill files, change `engine.js` to match. Tool facts live only in `models.js`:
@@ -55,6 +56,6 @@ through the viewer's account and keeps saved prompts and his words in the artifa
 - Benchmark (real model calls through headless Claude Code, costs a few dollars of usage): `cd app/tests/bench &&
   node run.mjs [case ids]` then `node report.mjs`; results land in `results/<date>/report.md`.
 - To update the artifact, publish `index.html`, `styles.css`, `app.js`, `logic.js`, `i18n.js`, `engine.js`,
-  `validate.js`, `knowledge.js` and `models.js` (never `tests/`). The page declares `sample` (with `webSearch`),
+  `validate.js`, `knowledge.js`, `models.js` and `human.js` (never `tests/`). The page declares `sample` (with `webSearch`),
   `db`, `user`, `ui`, and `dictation` + `speech` for the Speak button (Claude dictation in Chrome/desktop, the
   browser's own speech recognition in Safari; neither works inside the Claude mobile apps, where the keyboard mic is the way).

@@ -316,3 +316,7 @@ dialog form { display: grid; gap: var(--s4); }
 .mic-status { font-size: var(--fs-sm); color: var(--ink-2); margin: 0; flex: 1 1 12rem; }
 .mic-status:empty { display: none; }
 .partial { font-size: var(--fs-sm); color: var(--ink-2); font-style: italic; margin: var(--s2) 0 0; overflow-wrap: anywhere; }
+
+/* ---------- AI → Human ---------- */
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form[data-dir=prompt] .h-only, .form[data-dir=human] .p-only { display: none; }

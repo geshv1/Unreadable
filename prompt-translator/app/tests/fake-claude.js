@@ -1,6 +1,7 @@
 // TEST DOUBLE ONLY. Injected by e2e.test.mjs with page.addInitScript; never loaded by the app.
 // Mimics the parts of window.claude the app uses: sample (text with webSearch, json, limits), db (collections, docs,
-// onSnapshot), user. Every call is logged in window.__fake.calls with its kind: plan | compose | repair | research.
+// onSnapshot), user. Every call is logged in window.__fake.calls with its kind: plan | compose | repair | research |
+// human | humanRepair (AI → Human).
 // window.__fake.queue items {kind?, error?, value?, delay?} apply to the next call of that kind (default compose).
 // Voice: use('dictation') is a scripted stand-in (window.__fake.say(text, final), .dictStarts, .dictPending) unless
 // window.__noDictation is set; then window.__speech = 'ok' | 'denied' | 'none' picks a fake browser SpeechRecognition
@@ -80,7 +81,14 @@
   });
   const kindOf = input => typeof input === 'string'
     ? (input.startsWith('You are the planning stage') ? 'plan' : 'research')
-    : (/A check of your previous answer/.test(input[0].content) ? 'repair' : 'compose');
+    : input[0].content.startsWith('You are HUMANIZER') ? (/still sounds like AI/.test(input.at(-1).content) ? 'humanRepair' : 'human')
+      : (/A check of your previous answer/.test(input[0].content) ? 'repair' : 'compose');
+  const humanAnswer = input => {
+    const last = input.at(-1).content;
+    const change = last.match(/^CHANGE THE LAST VERSION[.:] ?(Make it (\w+)|.{0,30})/);
+    return { title: 'Guy in the alley', text: (change ? '[' + (change[2] || change[1]).trim() + '] ' : '') + "There's a guy in a black hoodie walking down a wet alley at night. The camera stays low and follows him.",
+      translated: ['low-angle tracking shot → camera stays low and follows him', '--ar 9:16 → phone size'] };
+  };
   const take = kind => { const i = queue.findIndex(q => (q.kind || 'compose') === kind); return i < 0 ? null : queue.splice(i, 1)[0]; };
   const call = (input, opts, make) => new Promise((resolve, reject) => {
     const kind = kindOf(input);
@@ -98,7 +106,7 @@
     return call(input, opts, () => researchAnswer());
   };
   sample.limits = async () => ({ maxPromptBytes: 262144, webSearch: !window.__noSearch, images: { maxCount: 4, maxInputBytes: 2e7, mediaTypes: ['image/jpeg', 'image/png'] } });
-  sample.json = (input, opts = {}) => call(input, opts, kind => (kind === 'plan' ? planAnswer(input) : defaultAnswer(input)));
+  sample.json = (input, opts = {}) => call(input, opts, kind => (kind === 'plan' ? planAnswer(input) : kind === 'human' || kind === 'humanRepair' ? humanAnswer(input) : defaultAnswer(input)));
   const user = { id: async () => 'u1', isOwner: async () => true };
   window.__fake = { calls, queue, docs, db, dictStarts: [], dictPending: '' };
 

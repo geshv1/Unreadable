@@ -20,7 +20,11 @@ export const TOOLS = [
 export const toolsFor = niche => TOOLS.filter(t => t.niche === niche);
 
 export const INTELS = ['fast', 'smart', 'research'];
-export const DEFAULT_SETTINGS = { niche: 'Video', other: '', size: 'Medium', preview: false, lang: 'EN', tool: '', faceless: true, intel: 'smart' };
+// dir: 'prompt' = idea → AI prompt; 'human' = AI text or prompt → everyday human words (see human.js)
+export const DIRS = ['prompt', 'human'];
+export const HUMAN_STYLES = ['everyday', 'slang', 'thoughts', 'command'];
+export const HUMAN_LANGS = ['same', 'EN', 'BG'];
+export const DEFAULT_SETTINGS = { niche: 'Video', other: '', size: 'Medium', preview: false, lang: 'EN', tool: '', faceless: true, intel: 'smart', dir: 'prompt', hstyle: 'everyday', hlang: 'same' };
 
 // Accepts settings saved by older versions (preview: 'on'/'off', no faceless) and anything malformed.
 export function normalizeSettings(s) {
@@ -33,6 +37,9 @@ export function normalizeSettings(s) {
   o.preview = s.preview === true || s.preview === 'on';
   if (typeof s.faceless === 'boolean') o.faceless = s.faceless;
   if (INTELS.includes(s.intel)) o.intel = s.intel;
+  if (DIRS.includes(s.dir)) o.dir = s.dir;
+  if (HUMAN_STYLES.includes(s.hstyle)) o.hstyle = s.hstyle;
+  if (HUMAN_LANGS.includes(s.hlang)) o.hlang = s.hlang;
   o.tool = toolsFor(o.niche).some(t => t.id === s.tool) ? s.tool : '';
   return o;
 }
@@ -113,6 +120,15 @@ export const EXAMPLES = {
   Other: {
     EN: ['voiceover for a 20 second discipline video, calm and heavy', 'music for a night drive edit, dark slow beat', 'thumbnail text for a boxing edit, 3 words max'],
     BG: ['глас зад кадър за 20-секундно видео за дисциплина, спокойно и тежко', 'музика за нощно каране, тъмен бавен ритъм', 'текст за корица на бокс видео, до 3 думи'],
+  },
+  // AI → Human: typical AI-sounding text to try
+  Human: {
+    EN: ['Low-angle tracking shot of a faceless man in a black hoodie walking through a rain-soaked alley at night, neon reflections, shallow depth of field, cinematic color grading --ar 9:16 --no text',
+      'Elevate your morning routine with our meticulously crafted coffee blend, a seamless fusion of bold flavor and smooth finish.',
+      "It's important to note that consistency is the cornerstone of personal growth. By embracing discipline, you can unlock your full potential."],
+    BG: ['Кинематографичен кадър отдолу на безлик мъж в черен суичър, който върви по мокра улица нощем, неонови отражения, плитка дълбочина на рязкост, 9:16',
+      'Издигнете сутрешния си ритуал с нашата прецизно създадена смес кафе – безпроблемно съчетание на наситен вкус и мек финал.',
+      'Важно е да се отбележи, че постоянството е крайъгълният камък на личностното развитие.'],
   },
 };
 

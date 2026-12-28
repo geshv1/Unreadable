@@ -1,10 +1,11 @@
 // Prompt Translator — interface. Business rules live in logic.js, text in i18n.js.
 import {
-  MAX_IDEA, NICHES, SIZES, MODES, INTELS, toolsFor, normalizeSettings, withNiche, applySettingsChange, previewAvailable,
+  MAX_IDEA, NICHES, SIZES, MODES, INTELS, DIRS, HUMAN_STYLES, HUMAN_LANGS, toolsFor, normalizeSettings, withNiche, applySettingsChange, previewAvailable,
   validateIdea, STARTER, wordId, EXAMPLES, buildUserMessage, normalizeResult, slugify, localDate,
   resultToText, matchesQuery, storyboardSVG,
 } from './logic.js';
 import { generate } from './engine.js';
+import { humanize, HUMAN_OPS } from './human.js';
 import { searchTerms, DOMAINS } from './knowledge.js';
 import { translator } from './i18n.js';
 
@@ -33,6 +34,12 @@ const ICON = {
   x: '<path d="M6 6l12 12M18 6L6 18"/>', send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
   fast: '<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
   smart: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/>',
+  prompt: '<path d="M4 7h10M4 12h7M4 17h5"/><path d="M15 14l3 3 4-6"/>',
+  human: '<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  everyday: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 007 0M9 9.5h.01M15 9.5h.01"/>',
+  slang: '<path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 01-8 0c0-1.5.6-2.6 1.5-3.5.2 1.6 1 2.4 2 2.5-.5-2.5-.3-5 .5-7.5z"/>',
+  thoughts: '<path d="M7 15a4 4 0 01-.5-8 5 5 0 019.6-.8A3.5 3.5 0 1117 15z"/><circle cx="8" cy="19" r="1.2"/><circle cx="5" cy="21.5" r=".7"/>',
+  command: '<path d="M5 12h12M13 7l5 5-5 5"/>',
   mic: '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
   stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
   research: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
@@ -94,6 +101,15 @@ function radioCard(name, value, title, desc, checked, iconName, disabled = false
 
 function renderControls() {
   const s = state.settings;
+  const human = s.dir === 'human';
+  $('form').dataset.dir = s.dir;
+  $('dirs').replaceChildren(...DIRS.map(d => radioCard('dir', d, t('dir_' + d), t('dirDesc_' + d), s.dir === d, d)));
+  $('hstyles').replaceChildren(...HUMAN_STYLES.map(x => radioCard('hstyle', x, t('hs_' + x), t('hsDesc_' + x), s.hstyle === x, x)));
+  $('hlang').replaceChildren(...HUMAN_LANGS.map(x => h('option', { value: x, text: t('hl_' + x) })));
+  $('hlang').value = s.hlang;
+  $('tagline').textContent = t(human ? 'taglineH' : 'tagline');
+  $('ideaLabel').textContent = t(human ? 'ideaLabelH' : 'ideaLabel');
+  $('createTxt').textContent = t(human ? 'createH' : 'create');
   $('cats').replaceChildren(...NICHES.map(n => radioCard('niche', n, t('cat_' + n), t('catDesc_' + n), s.niche === n, n)));
   $('sizes').replaceChildren(...SIZES.map(z => radioCard('size', z, t('size_' + z), t('sizeDesc_' + z), s.size === z, z)));
   const noSearch = limits && !limits.webSearch;
@@ -115,7 +131,7 @@ function renderControls() {
 }
 
 function renderExamples() {
-  const list = EXAMPLES[state.settings.niche][state.settings.lang];
+  const list = EXAMPLES[state.settings.dir === 'human' ? 'Human' : state.settings.niche][state.settings.lang];
   $('idea').placeholder = list[0];
   $('examples').replaceChildren(...list.map(x => h('button', { class: 'chip', type: 'button', text: x, onclick: () => { $('idea').value = x; onIdeaInput(); $('idea').focus(); } })));
   $('examplesWrap').hidden = !!$('idea').value.trim();
@@ -140,6 +156,9 @@ function setSettings(next) {
 /* --- events on the form --- */
 $('cats').addEventListener('change', e => setSettings(withNiche(state.settings, e.target.value)));
 $('sizes').addEventListener('change', e => setSettings({ ...state.settings, size: e.target.value }));
+$('dirs').addEventListener('change', e => { setSettings({ ...state.settings, dir: e.target.value }); setIdeaError(null); });
+$('hstyles').addEventListener('change', e => setSettings({ ...state.settings, hstyle: e.target.value }));
+$('hlang').addEventListener('change', e => setSettings({ ...state.settings, hlang: e.target.value }));
 $('intels').addEventListener('change', e => setSettings({ ...state.settings, intel: e.target.value }));
 $('tool').addEventListener('change', e => setSettings({ ...state.settings, tool: e.target.value }));
 $('preview').addEventListener('change', e => setSettings({ ...state.settings, preview: e.target.checked }));
@@ -246,6 +265,14 @@ $('createBtn').addEventListener('click', async () => {
   if (busy) return;
   if (voiceOn()) await stopVoice(); // keep the last words that were still arriving
   const idea = $('idea').value;
+  if (state.settings.dir === 'human') {
+    // AI → Human: only the pasted text counts; attachments belong to the prompt direction
+    const err = validateIdea(idea, 0);
+    setIdeaError(err === 'errEmpty' ? 'errEmptyH' : err);
+    if (err) { $('idea').focus(); return; }
+    run({ human: true, msg: idea.trim(), idea: idea.trim(), history: [], isFollow: false, words: idea.trim(), images: [] });
+    return;
+  }
   const err = validateIdea(idea, atts.length);
   setIdeaError(err);
   if (err) { $('idea').focus(); return; }
@@ -306,7 +333,8 @@ async function run(req) {
   if (navigator.onLine === false) { state.lastReq = req; showAlert('offline'); return; }
   const s = await getSample();
   if (!s) { showAlert('not_declared'); return; }
-  let images = req.images || [];
+  const human = req.human ?? (req.isFollow && state.current?.settings?.dir === 'human');
+  let images = human ? [] : req.images || [];
   const cap = limits?.images?.maxCount ?? 0;
   if (images.length && !cap) { showAlert('images_unavailable'); return; }
   if (images.length > cap) { toast(t('tooManyImages', { n: cap })); images = images.slice(0, cap); }
@@ -317,7 +345,10 @@ async function run(req) {
     const settings = state.settings;
     const idea = req.idea ?? (state.current?.words || '');
     const env = { sample: s, limits, cache: researchCache, now: () => Date.now(), signal: ctl.signal, onStage };
-    const out = await generate(env, {
+    const out = human ? await humanize({ ...env, onStage: st => onStage(st === 'write' ? 'human' : st) }, {
+      settings: req.isFollow && state.current?.settings ? { ...state.current.settings, hstyle: settings.hstyle, hlang: settings.hlang } : settings,
+      text: req.isFollow ? req.followText : req.msg, op: req.op, history: req.history || [], labels: { human: t('humanVersion') },
+    }) : await generate(env, {
       settings, idea, atts: req.atts || [], mode: req.mode || 'auto', msg: req.msg, op: req.op, opExtra: req.opExtra, followText: req.followText,
       attsText: (req.atts || []).map(a => a.kind + ' ' + a.name).join(', '), images, words: myWords, history: req.history || [], today: localDate(),
       intel: settings.intel,
@@ -326,13 +357,13 @@ async function run(req) {
     const r = out.r;
     if (r.settings_change) setSettings(applySettingsChange(state.settings, r.settings_change));
     const memo = req.msg + (images.length ? `\n[${images.length} image(s) were attached to this message]` : '');
-    state.turns = [...req.history, { role: 'user', content: memo }, { role: 'assistant', content: JSON.stringify(r) }].slice(-10);
+    state.turns = [...req.history, { role: 'user', content: human && !req.isFollow ? 'TEXT TO SAY LIKE A HUMAN:\n' + memo : memo }, { role: 'assistant', content: out.memo || JSON.stringify(r) }].slice(-10);
     const keep = (req.isFollow || req.regen) && state.current;
     state.current = {
       id: keep ? state.current.id : null,
       created: keep ? state.current.created : Date.now(),
       words: req.regen && state.current ? state.current.words : req.isFollow ? (state.current?.words || '') + ' → ' + req.followText : req.words,
-      r, settings: { ...state.settings }, saveState: 'idle', meta: out.meta,
+      r, settings: { ...state.settings, dir: human ? 'human' : 'prompt' }, saveState: 'idle', meta: out.meta,
     };
     if (!req.isFollow && !req.regen) { $('idea').value = ''; onIdeaInput(); atts.forEach(a => a.thumb && URL.revokeObjectURL(a.thumb)); atts = []; renderAtts(); }
     renderResult(true);
@@ -419,6 +450,7 @@ async function copyText(text, button, selectEl) {
 
 function tagsFor(s) {
   if (!s) return null;
+  if (s.dir === 'human') return h('ul', { class: 'tags', 'aria-label': t('usedSettings') }, [t('dir_human'), t('hs_' + s.hstyle), t('hl_' + s.hlang)].map(x => h('li', { text: x })));
   const items = [t('cat_' + s.niche) + (s.niche === 'Other' && s.other ? ': ' + s.other : ''), t('size_' + s.size)];
   if (s.tool) items.push(s.tool);
   if (s.preview && s.niche !== 'Other') items.push(t('preview_on'));
@@ -431,7 +463,7 @@ function tagsFor(s) {
 function resultView(rec, { live = false, onEdit } = {}) {
   const r = rec.r;
   const wrap = h('article', { class: 'result', 'aria-labelledby': 'resH' + (live ? 'L' : 'S') });
-  const head = h('div', { class: 'res-head' }, h('h2', { id: 'resH' + (live ? 'L' : 'S'), tabindex: '-1', text: r.question ? t('questionTitle') : (live ? t('resultTitle') : (r.title || t('resultTitle'))) }), tagsFor(rec.settings));
+  const head = h('div', { class: 'res-head' }, h('h2', { id: 'resH' + (live ? 'L' : 'S'), tabindex: '-1', text: r.question ? t('questionTitle') : (live ? t(rec.settings?.dir === 'human' ? 'resultTitleH' : 'resultTitle') : (r.title || t('resultTitle'))) }), tagsFor(rec.settings));
   wrap.append(head);
   if (r.question) {
     wrap.append(h('p', { class: 'meaning', text: r.question }));
@@ -440,7 +472,8 @@ function resultView(rec, { live = false, onEdit } = {}) {
   }
   if (r.direction) wrap.append(h('p', { class: 'direction' }, h('b', { text: t('direction') + ': ' }), r.direction));
   if (r.style_bible.length) wrap.append(promptBlock(t('styleBible'), '', r.style_bible.join('\n'), null));
-  r.prompts.forEach((p, i) => wrap.append(promptBlock(r.prompts.length > 1 ? p.label : t('prompt'), p.purpose, p.text, onEdit ? txt => onEdit(i, txt) : null)));
+  const human = rec.settings?.dir === 'human';
+  r.prompts.forEach((p, i) => wrap.append(promptBlock(human ? t('humanVersion') : r.prompts.length > 1 ? p.label : t('prompt'), p.purpose, p.text, onEdit ? txt => onEdit(i, txt) : null)));
   if (r.negative) wrap.append(promptBlock(t('negative'), t('negHelp'), r.negative, null));
   if (r.smisal) wrap.append(h('p', { class: 'meaning', lang: 'bg' }, h('b', { text: t('meaning') + ': ' }), r.smisal));
   if (r.alternatives?.length) {
@@ -510,7 +543,7 @@ function whyPanel(r, meta) {
   }
   if (meta?.timings) {
     const tm = meta.timings; const sec = ms => (ms / 1000).toFixed(1) + ' s';
-    parts.push(h('p', { class: 'help timing', text: t('intel_' + meta.intel) + ' · ' + ['plan', 'research', 'write', 'repair'].filter(k => tm[k] != null).map(k => t('t_' + k) + ' ' + sec(tm[k])).join(' · ') + ' · ' + t('t_total') + ' ' + sec(tm.total) }));
+    parts.push(h('p', { class: 'help timing', text: (meta.kind === 'human' ? t('dir_human') : t('intel_' + meta.intel)) + ' · ' + ['plan', 'research', 'write', 'repair'].filter(k => tm[k] != null).map(k => t('t_' + k) + ' ' + sec(tm[k])).join(' · ') + ' · ' + t('t_total') + ' ' + sec(tm.total) }));
   }
   if (!parts.length) return null;
   return h('details', { class: 'sec why' }, h('summary', { text: t('whyTitle') }), ...parts);
@@ -576,16 +609,18 @@ function renderResult(focus) {
     const copyAll = btn('secondary sm', t('copyAll'), () => copyText(resultToText(cur.r, { styleBible: t('styleBible'), negative: t('negative') }), copyAll, null), 'copy');
     const tools = toolsFor(cur.settings?.niche || state.settings.niche).filter(x => x.id !== (cur.settings?.tool || ''));
     const adaptSel = h('select', { id: 'adaptSel', 'aria-label': t('adaptTo') }, h('option', { value: '', text: t('adaptPick') }), ...tools.map(x => h('option', { value: x.id, text: x.id })));
-    const ops = ['shorter', 'longer', 'realistic', 'natural', 'creative', 'cinematic', 'premium', 'viral', 'direction', 'alternatives'];
+    const isHuman = cur.settings?.dir === 'human';
+    if (isHuman) tools.length = 0; // no "adapt to a tool" for human words
+    const ops = isHuman ? HUMAN_OPS.map(o => 'h_' + o) : ['shorter', 'longer', 'realistic', 'natural', 'creative', 'cinematic', 'premium', 'viral', 'direction', 'alternatives'];
     view.append(
       h('section', { class: 'ops', 'aria-labelledby': 'opsH' }, h('h3', { id: 'opsH', class: 'h4', text: t('opsTitle') }),
-        h('div', { class: 'chips' }, ops.map(op => h('button', { class: 'chip', type: 'button', 'data-needs-idle': true, disabled: busy, text: t('op_' + op), onclick: () => runOp(op, t('op_' + op)) }))),
+        h('div', { class: 'chips' }, ops.map(op => h('button', { class: 'chip', type: 'button', 'data-needs-idle': true, disabled: busy, text: t('op_' + op), onclick: () => runOp(op.replace(/^h_/, ''), t('op_' + op)) }))),
         tools.length ? h('div', { class: 'row adapt' }, adaptSel, btn('secondary sm', t('adaptGo'), () => adaptTo(adaptSel.value), 'redo', { 'data-needs-idle': true, disabled: busy })) : null),
       refineForm(t('refineLabel'), t('refinePh')),
       h('div', { class: 'res-actions' },
         copyAll,
         btn('ghost sm', t('regenerate'), regenerate, 'redo', { 'data-needs-idle': true, disabled: busy }),
-        btn('ghost sm', t('newPrompt'), newPrompt, 'plus'),
+        btn('ghost sm', t(isHuman ? 'newH' : 'newPrompt'), newPrompt, 'plus'),
         h('span', { class: 'savechip', role: 'status' })));
   }
   box.append(view);
@@ -745,7 +780,8 @@ function voiceMsg(key) { $('micStatus').textContent = key ? t(key, { lang: voice
 function renderMic() {
   const b = $('micBtn');
   $('voice').hidden = !voiceMode;
-  $('ideaHelp').textContent = t(voiceMode ? 'ideaHelpVoice' : 'ideaHelp');
+  const hk = state.settings.dir === 'human' ? 'ideaHelpH' : 'ideaHelp';
+  $('ideaHelp').textContent = t(voiceMode ? hk + 'Voice' : hk);
   if (!voiceMode) return;
   const on = voiceOn();
   b.replaceChildren(icon(on ? 'stop' : 'mic'), h('span', { text: t(on ? 'voiceStop' : 'voiceBtn') }));

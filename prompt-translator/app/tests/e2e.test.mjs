@@ -40,6 +40,8 @@ async function open({ device = 'iPhone 13', viewport, fake = true, theme, init }
   await page.goto(base);
   if (theme) await page.evaluate(th => document.documentElement.setAttribute('data-theme', th), theme);
   await page.waitForSelector('#cats .card');
+  // a theme switch fades colours for 0.16 s: measure the settled page, not a frame in the middle of the fade
+  if (theme) await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running'));
   return { page, ctx, errors };
 }
 // counts compose calls (the ones that write the prompt); plan/research/repair calls are checked separately
@@ -585,5 +587,94 @@ test('voice: browser speech recognition is the fallback (Safari); the Claude app
   await page.waitForTimeout(300);
   assert.ok(await page.isHidden('#voice'));
   assert.match(await page.textContent('#ideaHelp'), /mic on your keyboard/);
+  await ctx.close();
+});
+
+/* ================= AI → Human ================= */
+const humanCalls = page => page.evaluate(() => window.__fake.calls.filter(c => c.kind === 'human' || c.kind === 'humanRepair'));
+const humanIdle = (page, n) => page.waitForFunction(k => window.__fake.calls.filter(c => c.kind === 'human').length >= k && document.getElementById('output').getAttribute('aria-busy') === 'false', n);
+
+test('AI → Human: switch, options, plain-words result, quick changes, saved, and back to prompts', async () => {
+  const { page, ctx, errors } = await open();
+  assert.equal(await page.inputValue('#dirs input:checked'), 'prompt', 'prompts stay the default');
+  await page.click('#dirs label:has-text("AI → Human")');
+  assert.equal(await page.getAttribute('#form', 'data-dir'), 'human');
+  assert.equal(await page.textContent('#ideaLabel'), 'AI text or prompt');
+  assert.equal(await page.textContent('#createTxt'), 'Make it human');
+  for (const sel of ['#cats', '#attBtn', '#sizes', '#tool', '#intels']) assert.ok(await page.isHidden(sel), sel + ' hidden');
+  assert.equal(await page.locator('#hstyles .card').count(), 4);
+  assert.equal(await page.inputValue('#hstyles input:checked'), 'everyday');
+  assert.equal(await page.inputValue('#hlang'), 'same');
+  assert.match(await page.textContent('#examples'), /Elevate your morning routine/);
+  // empty: a message that fits this direction
+  await page.click('#createBtn');
+  assert.match(await page.textContent('#ideaErr'), /Paste some AI text/);
+  // pick slang + Bulgarian, paste a prompt
+  await page.click('#hstyles label:has-text("Slang")');
+  await page.selectOption('#hlang', 'BG');
+  await page.click('#examples .chip >> nth=0');
+  await page.click('#createBtn');
+  await humanIdle(page, 1);
+  const c = (await humanCalls(page))[0];
+  assert.match(c.input[0].content, /SLANG: loose street talk/);
+  assert.match(c.input[0].content, /Write the result in Bulgarian/);
+  assert.match(c.input.at(-1).content, /TEXT TO SAY LIKE A HUMAN:\n"{3}\nLow-angle tracking shot/);
+  assert.equal((await calls(page)).length, 0, 'no prompt-writing call');
+  assert.equal(await page.textContent('#result .blk h3'), 'In human words');
+  assert.equal(await page.textContent('#result h2'), 'Said like a human');
+  assert.match(await page.textContent('#result .ptext'), /^There's a guy in a black hoodie/);
+  assert.match(await page.textContent('#result'), /low-angle tracking shot → camera stays low/);
+  assert.deepEqual(await page.$$eval('#result .tags li', l => l.map(x => x.textContent)), ['AI → Human', 'Slang', 'Bulgarian']);
+  assert.equal(await page.locator('#result .adapt').count(), 0, 'no adapt-to-tool for human words');
+  await page.waitForSelector('#result .savechip.ok');
+  // quick change keeps the conversation
+  await page.click('#result .ops button:has-text("More slang")');
+  await humanIdle(page, 2);
+  const c2 = (await humanCalls(page))[1];
+  assert.match(c2.input.at(-1).content, /^CHANGE THE LAST VERSION\. Make it more slangy/);
+  assert.match(c2.input.at(-3).content, /^TEXT TO SAY LIKE A HUMAN:/);
+  assert.match(await page.textContent('#result .ptext'), /^\[more\]/);
+  // free-text change
+  await page.fill('#result .refine input', 'say it to my mum');
+  await page.press('#result .refine input', 'Enter');
+  await humanIdle(page, 3);
+  assert.match((await humanCalls(page))[2].input.at(-1).content, /^CHANGE THE LAST VERSION: say it to my mum/);
+  await page.waitForSelector('#result .savechip.ok');
+  const docs = await savedDocs(page);
+  assert.equal(docs.length, 1);
+  assert.equal(docs[0].settings.dir, 'human'); assert.equal(docs[0].meta.kind, 'human');
+  await page.click('#result details.why summary');
+  assert.match(await page.textContent('#result details.why'), /AI → Human ·/);
+  await axe(page, 'AI → Human result');
+  // Saved shows it with its tags
+  await page.click('.tabs a[data-tab=saved]');
+  await page.click('#savedList .item');
+  assert.match(await page.textContent('#savedDetail .tags'), /AI → Human/);
+  // back to prompts: the usual form returns
+  await page.click('.tabs a[data-tab=create]');
+  await page.click('#result button:has-text("New text")');
+  await page.click('#dirs label:has-text("Idea → Prompt")');
+  assert.ok(await page.isVisible('#cats')); assert.ok(await page.isHidden('#hstyles'));
+  assert.equal(await page.textContent('#createTxt'), 'Create prompt');
+  await generate(page, 'garage at night', 1);
+  assert.equal(await page.textContent('#result .blk h3'), 'Prompt');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('AI → Human: leftover AI words are repaired once; Bulgarian interface', async () => {
+  const { page, ctx } = await open();
+  await page.click('.lang label:has-text("БГ")');
+  await page.click('#dirs label:has-text("AI → Човешки")');
+  assert.equal(await page.textContent('#createTxt'), 'Направи го човешко');
+  assert.match(await page.textContent('#examples'), /Издигнете сутрешния си ритуал/);
+  await page.evaluate(() => window.__fake.queue.push({ kind: 'human', value: { title: 'x', text: 'A stunning, cinematic alley with shallow depth of field.' } }));
+  await page.fill('#idea', 'Cinematic low-angle shot, shallow depth of field');
+  await page.click('#createBtn');
+  await page.waitForFunction(() => window.__fake.calls.some(c => c.kind === 'humanRepair') && document.getElementById('output').getAttribute('aria-busy') === 'false');
+  const rep = (await humanCalls(page)).find(c => c.kind === 'humanRepair');
+  assert.match(rep.input.at(-1).content, /stunning/);
+  assert.doesNotMatch(await page.textContent('#result .ptext'), /stunning/);
+  assert.equal(await page.textContent('#result .blk h3'), 'С човешки думи');
   await ctx.close();
 });
