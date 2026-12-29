@@ -1,0 +1,75 @@
+{
+ "note": "All photos come from the PD12M public-domain / CC0 image set. Clean plates (_bg, limb), cut-outs and colour grading are our own edits. cover.jpg is the user's own book cover.",
+ "bulls": {
+  "what": "Two bulls fighting",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/c3ab2a07-051b-53d2-95cb-a5e2d224f7f9.jpeg"
+ },
+ "chimp": {
+  "what": "Screaming chimpanzee (black and white)",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/3ea0fd45-f89b-5799-b686-78a0595be3e1.jpeg"
+ },
+ "lion": {
+  "what": "Roaring lion",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/dd3a8b15-9e87-5c44-8ae9-ebb7c0aef6bd.jpeg"
+ },
+ "hurricane": {
+  "what": "Hurricane from space (US Naval Research Laboratory satellite image; contrast enhanced)",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/b0f6f2d6-f6c6-5f43-99a2-32720866dd77.png"
+ },
+ "bulbs": {
+  "what": "Hanging light bulbs",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/13204dcb-da8d-54ab-b5f9-42293bf81b3b.jpeg"
+ },
+ "bulb1": {
+  "what": "Filament bulb",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/e415138c-8290-561b-aec3-49a912d05662.jpeg"
+ },
+ "donkey": {
+  "what": "Donkey close-up",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/64e8feb5-cb56-5c96-96f0-af1de0b21d16.jpeg"
+ },
+ "chess": {
+  "what": "King and pawns",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/8c7cceba-6a41-5b4e-8b7d-ed0a186a6419.jpeg"
+ },
+ "pigeon": {
+  "what": "Pigeon on a railing",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/0bd4d596-749f-5168-a1d4-08d8275dd3a7.jpeg"
+ },
+ "eye": {
+  "what": "Ape eye close-up",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/38886016-fe7b-548a-bfa6-7779de9e5021.jpeg"
+ },
+ "neb9": {
+  "what": "Pleiades star cluster",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/09f0ca36-10d4-5f43-8010-456630878b62.jpeg"
+ },
+ "neb8": {
+  "what": "Nebula",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/21b592fe-a435-5f86-b411-33a147ac16ac.jpeg"
+ },
+ "astro": {
+  "what": "Untethered spacewalk above Earth (NASA, 1984)",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/b5e217f9-4356-5aed-a6b3-11db0f39b764.jpeg"
+ },
+ "ecl": {
+  "what": "Total solar eclipse",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/a08c10a0-c669-5139-9983-d1c5576d39f9.jpeg"
+ },
+ "boom": {
+  "what": "Mushroom cloud, US nuclear test",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/23a39f76-1b1b-5c80-b8d4-dfb90a353ea2.jpeg"
+ },
+ "earth6": {
+  "what": "Full Earth",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/ecaff6a9-cb0a-5694-b406-49d3498928fd.jpeg"
+ },
+ "gem": {
+  "what": "Gemini capsule",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/86d5041f-b79c-5e11-8e45-1e32d62f20a1.jpeg"
+ },
+ "mer": {
+  "what": "Capsule, similar type",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/3eece7ac-0c17-5a15-b366-04690fde0b3d.jpeg"
+ }
+}

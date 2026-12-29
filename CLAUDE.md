@@ -61,6 +61,9 @@ sets `placed` and `placed_odds`.
   single figures, empty rooms, flat landscapes). Every picture must be intense, energetic, emotional or carry a
   deep symbolic meaning, and be high-detail, high-resolution painting (dramatic light, action, faces with real
   emotion, storms, battles, fire). If the library has nothing that fits a line, search for a better image.
+- No background music by default (user request): voice + sound effects only. Vary the picture topics (user request): not only
+  medieval/old paintings but also real photos of animals, storms, space, objects. Keep the animation and transition style of
+  `tiktok5/` and `tiktok6/` (cut-outs, words woven into pictures, no static seconds). PD12M is a good source of free photos.
 - Real-photo library (GESHV1 brand research, Dec 2026): `photo-library/` (302 public-domain photos in 8 categories,
   iconic references, Mixkit footage, quote matching, top 50). Rights are per entry; copyrighted references are links only.
 - Narration source: `content/book_lines.md` holds the user's own book lines, grouped by theme. Build new videos
