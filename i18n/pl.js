@@ -26,7 +26,7 @@ window.I18N_PACK={lang:"pl",t:{
 711:"Zapisałeś to. *Większość nigdy tego nie robi.*",
 712:"Dajesz ludziom to, czego potrzebują, zanim poproszą.",
 713:"To, czego ty potrzebujesz, zwykle zostaje niewypowiedziane. Aż do teraz.",
-714:"Miałeś idealną ripostę.",
+714:"Miałeś idealną ripostę. *Trzy godziny później.*",
 715:"*Trzy godziny później.* Pod prysznicem.",
 716:"Już w siebie wątpisz. Więc ich pewność wygrywa.",
 717:"Ktoś, kto milknie, gdy inni działają.",

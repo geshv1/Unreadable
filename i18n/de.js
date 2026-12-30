@@ -26,7 +26,7 @@ window.I18N_PACK={lang:"de",t:{
 711:"Du hast es aufgeschrieben. *Die meisten tun das nie.*",
 712:"Du gibst Menschen, was sie brauchen, bevor sie fragen.",
 713:"Was du brauchst, bleibt meist ungesagt. Bis jetzt.",
-714:"Du hattest die perfekte Antwort.",
+714:"Du hattest die perfekte Antwort. *Drei Stunden später.*",
 715:"*Drei Stunden später.* Unter der Dusche.",
 716:"Du zweifelst schon an dir. Also gewinnt ihre Sicherheit.",
 717:"Jemand, der still wird, während andere handeln.",

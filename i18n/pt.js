@@ -26,7 +26,7 @@ window.I18N_PACK={lang:"pt",t:{
 711:"Você escreveu. *A maioria nunca faz isso.*",
 712:"Você dá às pessoas o que elas precisam antes de pedirem.",
 713:"O que você precisa costuma ficar sem ser dito. Até agora.",
-714:"Você tinha a resposta perfeita.",
+714:"Você tinha a resposta perfeita. *Três horas depois.*",
 715:"*Três horas depois.* No banho.",
 716:"Você já duvida de si. Então a certeza deles vence.",
 717:"Alguém que fica quieto enquanto os outros agem.",

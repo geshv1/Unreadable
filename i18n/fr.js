@@ -26,7 +26,7 @@ window.I18N_PACK={lang:"fr",t:{
 711:"Tu l'as écrit. *La plupart ne le font jamais.*",
 712:"Tu donnes aux gens ce dont ils ont besoin avant qu'ils demandent.",
 713:"Ce dont tu as besoin reste souvent non dit. Jusqu'à maintenant.",
-714:"Tu avais la réplique parfaite.",
+714:"Tu avais la réplique parfaite. *Trois heures plus tard.*",
 715:"*Trois heures plus tard.* Sous la douche.",
 716:"Tu doutes déjà de toi. Alors leur assurance gagne.",
 717:"Quelqu'un qui se tait pendant que les autres avancent.",

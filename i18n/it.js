@@ -26,7 +26,7 @@ window.I18N_PACK={lang:"it",t:{
 711:"L'hai scritto. *La maggior parte non lo fa mai.*",
 712:"Dai alle persone ciò di cui hanno bisogno prima che lo chiedano.",
 713:"Quello di cui hai bisogno tu di solito resta non detto. Fino ad ora.",
-714:"Avevi la risposta perfetta.",
+714:"Avevi la risposta perfetta. *Tre ore dopo.*",
 715:"*Tre ore dopo.* Sotto la doccia.",
 716:"Dubiti già di te. Così vince la loro sicurezza.",
 717:"Qualcuno che si zittisce mentre gli altri si muovono.",

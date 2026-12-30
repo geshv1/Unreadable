@@ -26,7 +26,7 @@ window.I18N_PACK={lang:"tr",t:{
 711:"Yazdın. *Çoğu insan bunu hiç yapmaz.*",
 712:"İnsanlara ihtiyaç duyduklarını daha istemeden verirsin.",
 713:"Senin ihtiyacın genelde söylenmeden kalır. Şimdiye kadar.",
-714:"Mükemmel cevabın vardı.",
+714:"Mükemmel cevabın vardı. *Üç saat sonra.*",
 715:"*Üç saat sonra.* Duşta.",
 716:"Zaten kendinden şüphe ediyorsun. O yüzden onların emin hali kazanıyor.",
 717:"Başkaları harekete geçerken susan biri.",

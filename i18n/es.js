@@ -26,7 +26,7 @@ window.I18N_PACK={lang:"es",t:{
 711:"Lo escribiste. *La mayoría nunca lo hace.*",
 712:"Le das a la gente lo que necesita antes de que lo pida.",
 713:"Lo que tú necesitas suele quedarse sin decir. Hasta ahora.",
-714:"Tenías la respuesta perfecta.",
+714:"Tenías la respuesta perfecta. *Tres horas después.*",
 715:"*Tres horas después.* En la ducha.",
 716:"Ya dudas de ti. Así que su seguridad gana.",
 717:"Alguien que se calla mientras los demás se mueven.",
