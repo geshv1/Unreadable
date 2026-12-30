@@ -77,4 +77,6 @@ sets `placed` and `placed_odds`.
 - CTA facts (from the site, don't invent others): free 2-minute quiz "Who are you when no one's watching?"
   at geshv1.com, with four results (Nice Guy, Overthinker, Hothead, Dreamer); the book is *How to Become Unreadable*.
 - No AI voices (user, Dec 2026: "sounds robotic, just forget it"). Use the clip's own sound or none.
-- Caption style for his own clips: `clips/tyson/README.md` (lowercase book serif, one big key word, red pen stroke on max three words). Minimal changes to his edit; must look hand-made in CapCut, not AI.
+- Caption style for his own clips: `clips/tyson/README.md`, version 2 (user: soft serif font and thin red line were too weak). Hard condensed
+  capitals, words switch between left and right side, a different animation per key word, intense red highlights. Keep his cuts, words and
+  timing; must look hand-made in CapCut, not AI.
