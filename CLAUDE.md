@@ -64,6 +64,8 @@ sets `placed` and `placed_odds`.
 - No background music by default (user request): voice + sound effects only. Vary the picture topics (user request): not only
   medieval/old paintings but also real photos of animals, storms, space, objects. Keep the animation and transition style of
   `tiktok5/` and `tiktok6/` (cut-outs, words woven into pictures, no static seconds). PD12M is a good source of free photos.
+- Hook (user request): start immediately, first word "Stop", with the big stacked words fully on screen from frame 0
+  (examples: `tiktok5/` STOP HELPING PEOPLE, `tiktok7/` STOP CHASING IT). Big words must never be hidden behind the picture.
 - Real-photo library (GESHV1 brand research, Dec 2026): `photo-library/` (302 public-domain photos in 8 categories,
   iconic references, Mixkit footage, quote matching, top 50). Rights are per entry; copyrighted references are links only.
 - Narration source: `content/book_lines.md` holds the user's own book lines, grouped by theme. Build new videos
