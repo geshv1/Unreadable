@@ -82,5 +82,7 @@ sets `placed` and `placed_odds`.
   timing; must look hand-made in CapCut, not AI.
 - Brand look for his own videos (user, Dec 2026: darker, cinematic, "like in the cinema", never grainy, unclear, cheap or like other motivational
   pages): the "Lights off" device in `tiktok8/README.md`. Quiz call to action inside the first 15 s: quiet confidence, active, only site facts.
-- Caption weight for the brand look (user, Dec 2026: heavy version was "too bulked up and too big"): `tiktok8/` version 2, condensed capitals in
-  SemiBold, moderate size, gentle entrances, red words without slabs. Not the Black weight, not a soft serif.
+- Caption design for the brand look (user, Dec 2026: Black weight "too bulked up and too big", plain SemiBold "just plain, not eye-catching"): `tiktok8/`
+  version 3. Slim condensed capitals for hard words + large flowing Playfair italic for the emotional key word + small wide capitals; letters lit
+  from above with a passing light. Red only on key words, no slabs except the web address.
+- Sound effects quiet (user: "more silent"): about -23.5 LUFS, peaks around -7.5 dBFS when there is no voice or music (`tiktok8/sound.py`).
