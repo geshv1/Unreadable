@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js?v=3"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=33"></script>
+<script src="i18n.js?v=34"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -977,11 +977,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .yt .said-l p{font-size:clamp(19.5px,5.2vw,22px);color:var(--ink)}
 #bv .yt .said-l p + p{margin-top:10px}
 #bv .yt .said-l p:last-child{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--silver-hi)}
-#bv .yt .o-chips{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0;padding:0}
-#bv .yt .o-chips li{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border:1px solid #1f1f24;border-radius:14px;background:rgba(255,255,255,.015)}
-#bv .yt .o-chips svg{width:24px;height:24px;color:var(--acc);stroke-width:1.6}
-#bv .yt .o-chips b{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
-#bv .yt .o-chips span{font-size:12px;line-height:1.35;color:var(--soft);text-align:center;text-wrap:balance}
 #bv .yt .offer-r{border-color:var(--acc-m)}
 #bv .yt .share-i{color:var(--acc)}
 /* =====================================================================
@@ -1162,17 +1157,22 @@ html[lang=de] #bv .yt .first p{font-size:clamp(20px,6vw,34px)}
 #bv .yt .o-h mark{padding:0;background:none;color:var(--acc);font-family:var(--turn);font-style:italic;font-size:1.1em;line-height:.95}
 html[lang=bg] #bv .yt .o-h mark{font-size:1em}
 #bv .yt .o-d{margin:16px auto 0;max-width:36ch;font-size:16px;line-height:1.55;color:var(--soft);text-wrap:pretty}
-#bv .yt .o-k{margin:30px 0 0;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;line-height:1.6;color:var(--muted);text-wrap:balance}
-#bv .yt .o-pages{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid #1f1f25;text-align:left}
-#bv .yt .o-pages li{display:grid;grid-template-columns:52px 1fr;align-items:center;min-height:54px;padding:8px 0;box-sizing:border-box;border-bottom:1px solid #1f1f25}
-#bv .yt .o-pages i{font-family:var(--brand);font-style:normal;font-size:27px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--silver-lo)}
-#bv .yt .o-pages b{font-family:var(--serif);font-weight:400;font-size:18.5px;line-height:1.2;color:var(--soft)}
-#bv .yt .o-pages li:last-child i{-webkit-text-stroke-color:var(--acc)}
-#bv .yt .o-pages li:last-child b{color:var(--ink)}
-#bv .yt .o-chips{gap:0;margin:22px 0 0}
-#bv .yt .o-chips li{justify-content:flex-start;padding:4px 8px;border:0;border-radius:0;background:none}
-#bv .yt .o-chips li + li{border-left:1px solid #1f1f25}
 html[lang=de] #bv .yt .offer-r .btn{letter-spacing:.06em!important;gap:10px}
+#bv .yt .o-e{margin:0 0 14px;font-size:10.5px;font-weight:600;letter-spacing:.2em;line-height:1.6;text-transform:uppercase;color:var(--red-soft);text-wrap:balance}
+#bv .yt .o-k{margin:34px 0 0;padding-top:24px;border-top:1px solid #1f1f25;font-family:var(--serif);font-size:20px;line-height:1.25;color:var(--ink);text-wrap:balance}
+#bv .yt .o-parts{list-style:none;display:grid;gap:22px;margin:24px 0 0;padding:0;text-align:left}
+#bv .yt .o-parts li{display:grid;grid-template-columns:42px 1fr;gap:15px;align-items:start}
+#bv .yt .o-parts svg{width:42px;height:42px;padding:10px;box-sizing:border-box;border-radius:50%;background:var(--acc-a);color:var(--acc);stroke-width:1.6}
+#bv .yt .o-parts b{font-size:10.5px;font-weight:600;letter-spacing:.18em;line-height:1.5;text-transform:uppercase;color:var(--muted)}
+#bv .yt .o-parts p{margin:4px 0 0;font-size:16.5px;line-height:1.42;color:var(--ink);text-wrap:pretty}
+#bv .yt .o-parts .bonus{padding:16px 14px;margin-top:4px;border:1px dashed #2f2f36;border-radius:16px}
+#bv .yt .o-parts .bonus em{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:999px;background:rgba(214,67,79,.16);font-size:10px;font-weight:600;font-style:normal;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;color:#e8747e;vertical-align:1px}
+#bv .yt .o-parts .bonus p{font-size:15px;color:var(--soft)}
+#bv .yt .o-parts .bonus svg{background:rgba(255,255,255,.04);color:var(--silver)}
+#bv .yt .o-h mark{display:inline-block}
+#bv .yt .o-h.two mark{display:block}
+#bv .yt .o-end{margin:26px auto 4px;max-width:32ch;font-family:var(--turn);font-style:italic;font-size:21px;line-height:1.28;color:var(--silver-hi);text-wrap:balance}
+html[lang=bg] #bv .yt .o-end{font-size:18px}
 #bv .yt .offer-r .fine{margin:6px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
 @media (min-width:700px){#bv .yt .offer-r{padding:0 40px 32px}#bv .yt .o-stage{margin:0 -40px}}
 
@@ -1292,18 +1292,21 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;bac
     </div>
 
     <!-- E · the book, always the last thing on the page (before and after the unlock).
-         The headline, the sentence and the page numbers belong to the type: RESULTS[..].book and .pages -->
+         The headline, the text and the three lines belong to the type: RESULTS[..].book and .parts.
+         The mind comes first; the training is the bonus -->
     <div class="offer-r ln" id="youOffer">
       <div class="o-stage" aria-hidden="true"><span class="ropes"></span><div class="book3d"><img src="cover.jpg" alt="" width="643" height="1040" loading="lazy" decoding="async"></div></div>
+      <p class="o-e">A stronger mind. A calmer you.</p>
       <h3 class="o-h" id="youBookH"></h3>
       <p class="o-d" id="youBookD"></p>
-      <p class="o-k">The pages where you'll find yourself</p>
-      <ol class="o-pages" id="youPages"></ol>
-      <ul class="o-chips">
-        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/><path d="M9.2 9.5h5.6l1.2 6.5H8l1.2-6.5Z"/><path d="M6 20.5h12l-1-4.5H7l-1 4.5Z"/></svg><b>Mind</b><span>Read people.</span></li>
-        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5A5.5 5.5 0 0 1 12.5 4H15a4.5 4.5 0 0 1 4.5 4.5V13a5 5 0 0 1-5 5H10l-3-3V9.5Z"/><path d="M8 18v3h7.5v-3M15.5 9.5h-4a2 2 0 0 0 0 4H14"/></svg><b>Fight</b><span>Stay calm under pressure.</span></li>
-        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M6 5v16M18 5v16"/><path d="M10.3 5v4.3M13.7 5v4.3"/><circle cx="12" cy="11.4" r="1.6"/><path d="M12 13v4.2M10 21l2-3.8 2 3.8"/></svg><b>Body</b><span>Get stronger in 12 weeks.</span></li>
+      <p class="o-k">What the whole book does for you</p>
+      <ul class="o-parts">
+        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4"/><path d="M9.5 11.5h6M9.5 15h2"/><path d="m13 17.5 1.5 1.5 2.5-3"/></svg><div><b>Rules</b><p id="youPart0"></p></div></li>
+        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/><path d="M9.2 9.5h5.6l1.2 6.5H8l1.2-6.5Z"/><path d="M6 20.5h12l-1-4.5H7l-1 4.5Z"/></svg><div><b>Mind</b><p id="youPart1"></p></div></li>
+        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5A5.5 5.5 0 0 1 12.5 4H15a4.5 4.5 0 0 1 4.5 4.5V13a5 5 0 0 1-5 5H10l-3-3V9.5Z"/><path d="M8 18v3h7.5v-3M15.5 9.5h-4a2 2 0 0 0 0 4H14"/></svg><div><b>Pressure</b><p id="youPart2"></p></div></li>
+        <li class="bonus"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M6 5v16M18 5v16"/><path d="M10.3 5v4.3M13.7 5v4.3"/><circle cx="12" cy="11.4" r="1.6"/><path d="M12 13v4.2M10 21l2-3.8 2 3.8"/></svg><div><b>Body</b><em>Bonus</em><p>And a stronger body to go with it: 36 workouts, 12 weeks, no gym.</p></div></li>
       </ul>
+      <p class="o-end">You start by choosing your type. In week 12 you come back and write down what has changed.</p>
       <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Start the work</a>
       <p class="o-pw"><span class="pw-sub">Pay what you want</span></p>
       <p class="fine">Paid on Payhip. 14-day refund.</p>
@@ -1351,7 +1354,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;bac
     <div class="intro-copy">
       <h2 class="bk-t"><span class="sr">How to Become Unreadable</span><span class="wordmark" aria-hidden="true" data-notr><small>HOW TO BECOME</small>UN<span class="o">READ</span>ABLE</span></h2>
       <p class="tagl">Read them. Stay unreadable.</p>
-      <p class="lead">Learn to recognise what people are really doing, keep your composure when they push, and build a body that stands behind it.</p>
+      <p class="lead">Learn to see what people are really doing, stay calm when they push you, and build a body as strong as your mind.</p>
       <div class="slim">
         <div><b>58</b><span>pages</span></div>
         <div><b>11</b><span>moves</span></div>
@@ -1370,9 +1373,9 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;bac
       <h2 class="three"><span>Read them.</span> <span>Stay calm.</span> <span class="r">Back it up.</span></h2>
     </div>
     <ul class="parts">
-      <li><span class="n">00</span><div><span class="k">Rules</span><h3>The Code</h3><p>Five principles I live by, each with the true story behind it. Read one a day, then sign your own.</p></div></li>
-      <li><span class="n">01</span><div><span class="k">Mind</span><h3>The Mind Game</h3><p>The tactics people use to steer you, and the composed answers that disarm them.</p></div></li>
-      <li><span class="n">02</span><div><span class="k">Pressure</span><h3>The Fighter's Mind</h3><p>Fear, ego and composure, learned in the ring. So the reaction they're waiting for never comes.</p></div></li>
+      <li><span class="n">00</span><div><span class="k">Rules</span><h3>The Code</h3><p>Five rules I live by, each with the real story behind it. Read one a day, then sign your own.</p></div></li>
+      <li><span class="n">01</span><div><span class="k">Mind</span><h3>The Mind Game</h3><p>How people try to control you, and the calm answers that stop them.</p></div></li>
+      <li><span class="n">02</span><div><span class="k">Pressure</span><h3>The Fighter's Mind</h3><p>Fear, ego and self-control. What the ring taught me about staying calm.</p></div></li>
       <li><span class="n">03</span><div><span class="k">Body</span><h3>The Calisthenics Blueprint</h3><p>36 bodyweight workouts. A test on day one and in week twelve. No gym.</p></div></li>
     </ul>
   </div>
@@ -1900,18 +1903,17 @@ if (GUMROAD_URL) {
    Flow: the type and its line from page 7 of the book → a reflection, not a verdict → the pattern,
    its strength, blind spot, how it shows under pressure, what's used on it, what it costs, where it can go,
    and one thing to try this week (free, useful without the book) → where the book picks it up. ===== */
-const P7 = [7, "Which one are you?", "Your type, and the one thing you want to be different in 12 weeks."];
-const P20 = [20, "What they use on your type", "What you'll hear, why it works on you, and your move."];
 const RESULTS = {
   ng: {
     name: "Nice Guy", a: "a", page: "nice-guy.html",
-    book: ["Kindness deserves *a spine.*", "The book shows you how to refuse without an explanation, and how to hold that line when they push."],
+    book: ["Stay kind. *Stop being used.*", "You help everyone, then wonder who would do the same for you. From the first page to the last, this book teaches you to stay good without losing yourself."],
+    parts: ["Remember that nobody is above you.", "Notice when someone uses your guilt. Say no, and stay calm.", "Be honest, even when you're afraid to disappoint someone."],
     first: ["You said yes. *You meant no.*"],
-    tiles: ["Approval feels safer to you than honesty.", "Someone agreeable enough to be taken for granted.", "Your time, your plans, and a quiet resentment you never mention."],
+    tiles: ["Being liked feels safer than being honest.", "Someone who's always there, so they stopped noticing.", "Your time, your plans, and the anger you keep to yourself."],
     from: "You'd rather lose yourself than lose their approval. So you give before anyone asks.",
     seen: "Someone who always says yes. They know it, and they count on it.",
     said: {
-      a: ["You show up for everyone. Before they even ask.", "When it was your turn, you *didn't ask.* And nobody noticed.", "Being indispensable isn't the same as being known."],
+      a: ["You show up for everyone. Before they even ask.", "When it was your turn, you *didn't ask.* And nobody noticed.", "Being needed isn't the same as being known."],
       b: ["“Fine” saved them an awkward moment.", "It *cost you the truth.*", "People feel safe around you. Do you feel safe around them?"],
       c: ["Leaving would've made it awkward. So you stayed.", "You kept giving. They *got used to it.* So did you.", "You kept the peace, and paid for it in silence."],
       own: ["You wrote it down. *Most people never do.*", "You give people what they need before they ask.", "What you need usually stays unsaid. Until now."]
@@ -1925,20 +1927,20 @@ const RESULTS = {
     cost: "Your time, your plans and the respect you're owed, given away one yes at a time.",
     potential: "Kindness with a spine. People trust your yes, because you can say no.",
     adjust: "Say no once without giving a reason. Then compare what you feared with what actually happened.",
-    hear: "I thought you were a real friend.",
-    pages: [P7, P20, [23, "Saying no", "A real no is short. How to say it, and how to hold it."]]
+    hear: "I thought you were a real friend."
   },
   ot: {
     name: "Overthinker", a: "an", page: "overthinker.html",
-    book: ["Insight means little *without movement.*", "The book gives your judgement a deadline: pause, decide, and move while the moment is still yours."],
+    book: ["Trust yourself. *Then move.*", "You see everything, and still doubt what you saw. From the first page to the last, this book teaches you to calm your mind and act while it still matters."],
+    parts: ["Let go of what you can't change.", "Trust what you saw. Decide in seconds, not in days.", "When your head gets loud, breathe, and take only the next step."],
     first: ["You had the perfect reply. *Three hours later.*"],
-    tiles: ["You distrust your own judgement, so anyone certain can overrule it.", "Someone who falls silent while others decide.", "Opportunities you analysed until they expired."],
+    tiles: ["You don't trust your own judgement, so you believe whoever sounds sure.", "Someone who goes quiet while others decide.", "Chances you thought about until they were gone."],
     from: "You already doubt yourself. So you wait for a certainty that rarely comes.",
     seen: "Someone who goes quiet while others move. A confident voice can rewrite what you saw.",
     said: {
-      a: ["You saw it coming. You *read the silence.*", "You still didn't say it. Now it plays on repeat, word for word.", "Understanding something doesn't make it hurt any less."],
+      a: ["You saw it coming. You *read the silence.*", "You still didn't say it. Now it plays on repeat, word for word.", "Understanding it doesn't make it hurt less."],
       b: ["The real answer was ready. You *chose the safe one.*", "“Fine” took one second. You've been replaying the rest ever since.", "You see what others miss. Who sees you?"],
-      c: ["Every reason to go. Every reason to stay. *You weighed them all.*", "While you weighed, the moment passed.", "Indecision is a decision too. Time simply makes it for you."],
+      c: ["Every reason to go. Every reason to stay. *You weighed them all.*", "While you weighed, the moment passed.", "Not deciding is a decision too. Time just makes it for you."],
       own: ["You wrote it. For someone who *weighs every word*, that's not small.", "Most of what you think never leaves your head.", "This one did."]
     },
     tag: "Sees every move. Makes none.",
@@ -1950,20 +1952,20 @@ const RESULTS = {
     cost: "The chances you replayed instead of took.",
     potential: "Insight with action. You see the move early, and make it in time.",
     adjust: "Give your next decision a deadline. When it comes, choose with what you know. Three seconds, not three days.",
-    hear: "Are you sure? That's not how it happened.",
-    pages: [P7, P20, [24, "Think, then move", "Six steps to stay one move ahead. Pause, yes. Then move."]]
+    hear: "Are you sure? That's not how it happened."
   },
   hh: {
     name: "Hothead", a: "a", page: "hothead.html",
-    book: ["Composure is *the stronger reaction.*", "The book teaches you to recognise the bait, and to answer only when the answer serves you."],
+    book: ["Stay calm. *Keep your power.*", "You know how it feels to regret something you said in anger. From the first page to the last, this book teaches you to stay calm, so nobody else decides how you react."],
+    parts: ["Save your energy for what really matters.", "Notice when someone wants you to snap. Don't give them that.", "Let go of the need to win every argument."],
     first: ["One comment. *That's all it took.*"],
-    tiles: ["Your pride answers before your judgement arrives.", "Someone formidable, and remarkably easy to provoke.", "Conflicts that were never worth your composure."],
+    tiles: ["Your pride answers before you've had time to think.", "Someone strong, but easy to provoke.", "Fights that weren't worth your peace of mind."],
     from: "Your pride answers before your brain does. When something feels unfair, you answer fast, in the open.",
     seen: "Someone strong, and easy to control. Your reaction is their remote control.",
     said: {
-      a: ["You protect your people. You always show up.", "When nobody showed up for you, it probably came out as anger. *Anger is easier to show than need.*", "They saw the fire, never what it was protecting."],
-      b: ["You don't show weakness. So *“fine” was the only answer* you allowed.", "Maybe the rest came out later. At the wrong person, over something small.", "They admired the strength, and never asked what it concealed."],
-      c: ["You fight for everyone. *You didn't fight for this.*", "The hard fight wasn't loud. It was walking away.", "So you stayed, and the anger went looking for somewhere else to live."],
+      a: ["You protect your people. You always show up.", "When nobody showed up for you, it probably came out as anger. *Anger is easier to show than need.*", "They saw the fire, but not what it was protecting."],
+      b: ["You don't show weakness. So *“fine” was the only answer* you allowed.", "Maybe the rest came out later. At the wrong person, over something small.", "They admired your strength, and never asked what was behind it."],
+      c: ["You fight for everyone. *You didn't fight for this.*", "The hard fight wasn't loud. It was walking away.", "So you stayed, and the anger had to find another way out."],
       own: ["You wrote it down *instead of reacting.*", "Some things never come out as words. They come out as fire.", "This one came out as a sentence."]
     },
     tag: "Strong. And easy to control.",
@@ -1975,18 +1977,18 @@ const RESULTS = {
     cost: "Fights you didn't need, and people who learn which button to press.",
     potential: "Courage with control. Harder to provoke, and the fire stays yours.",
     adjust: "Before you answer, ask: who wins if I react? If it's them, let it pass.",
-    hear: "What, you scared?",
-    pages: [P7, P20, [24, "Think, then move", "Six steps to stay one move ahead. The first one is your whole game."]]
+    hear: "What, you scared?"
   },
   dr: {
     name: "Dreamer", a: "a", page: "dreamer.html",
-    book: ["A vision survives only *as a routine.*", "The book replaces the perfect beginning with twelve ordinary weeks, and a place to record your progress."],
+    book: ["Finish *what you start.*", "You're not lazy. You're tired of starting over. From the first page to the last, this book teaches you to keep going on the days you don't feel like it."],
+    parts: ["Talk about it less. Do a little of it every day.", "Don't let compliments and big promises decide for you.", "Keep the promises you make to yourself."],
     first: ["New plan on Monday. *Gone by Wednesday.*"],
-    tiles: ["You're devoted to the vision, and impatient with the work.", "Grand intentions, renewed every Monday.", "Months of beginnings that never became anything else."],
+    tiles: ["You love the idea more than the work behind it.", "Big plans, and new ones every Monday.", "Months of new starts, and very little finished."],
     from: "You love the vision more than the work. New plans give you energy. The slow middle is where it fades.",
     seen: "Big plans, every Monday. Someone easy to win over with flattery and big promises.",
     said: {
-      a: ["Looking ahead is easier than *looking back.*", "Somewhere between the new plans, you needed someone. You moved on before you felt it.", "Every fresh start carried it along with you, unopened."],
+      a: ["Looking ahead is easier than *looking back.*", "Somewhere between the new plans, you needed someone. You moved on before you felt it.", "Every new start carried it along with you."],
       b: ["“Fine” is easy when you're already thinking about *what's next.*", "Next week. Next plan. Next version of you.", "The person you plan to become is still waiting for the one you are now."],
       c: ["You stayed because you could see *what it could become.*", "You keep believing when others stop. That's your strength. It's also what kept you there.", "Some of the big promises were your own."],
       own: ["You wrote it down. Not a plan. Not a fresh start. *Just true.*", "You live a step ahead, in what could be.", "Today, it got said."]
@@ -2000,8 +2002,7 @@ const RESULTS = {
     cost: "Months of new beginnings, while the person you plan to become stays a plan.",
     potential: "Vision with routine. You build what others only talk about.",
     adjust: "Missed a day? Don't start over. Pick up exactly where you stopped.",
-    hear: "With your talent, this is easy money.",
-    pages: [P7, P20, [36, "Discipline", "Discipline isn't for the good days. How to show up on the others."]]
+    hear: "With your talent, this is easy money."
   }
 };
 
@@ -2091,12 +2092,9 @@ function showResult(q, plain){
   setRich($("youSeen"), R.tiles[1]);
   setRich($("youCost"), R.tiles[2]);
   setRich($("youBookH"), R.book[0]);
+  $("youBookH").classList.toggle("two", /\. \*/.test(R.book[0]));   // two sentences = two lines, in every language
   setRich($("youBookD"), R.book[1]);
-  $("youPages").textContent = "";
-  R.pages.forEach(([n, title]) => {            // the pages of the book about this type
-    const li = document.createElement("li"), i = document.createElement("i"), b = document.createElement("b");
-    i.textContent = n; b.textContent = title; li.append(i, b); $("youPages").append(li);
-  });
+  R.parts.forEach((s, i) => setRich($("youPart" + i), s));      // what each part of the book does for this type
   $("youBuy").setAttribute("data-umami-event-type", R.name);
   if ($("rateBox")) { $("rateBox").hidden = true; $("rateOpen").setAttribute("aria-expanded", "false"); }
   $("you").hidden = false;
