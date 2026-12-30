@@ -59,7 +59,27 @@
 "Every new start carried it along with you.",
 "Learn to see what people are really doing, stay calm when they push you, and build a body as strong as your mind.",
 "How people try to control you, and the calm answers that stop them.",
-"Fear, ego and self-control. What the ring taught me about staying calm."
+"Fear, ego and self-control. What the ring taught me about staying calm.",
+"Nobody is above you.",
+"No long story. No five reasons.",
+"Even if it disappoints someone.",
+"Save yourself for what matters.",
+"Three seconds, not three days.",
+"Breathe out first. Then take one step.",
+"Not every comment needs an answer.",
+"Ask who wins if you react.",
+"Being right feels good for a minute.",
+"Even when it's boring.",
+"Ask what it costs first.",
+"Especially to yourself.",
+"Whatever you do, someone will comment. So I stopped trying to keep everyone happy.",
+"I wasn't confident. I second-⁠guessed what I said and what I did.",
+"My ego has cost me in more places than the ring.",
+"For years, I talked about what I would do more than I actually did it.",
+"GESHV1, page 12 of the book",
+"GESHV1, page 6 of the book",
+"GESHV1, page 39 of the book",
+"GESHV1, page 14 of the book"
 ];
 
   var INDEX = {};

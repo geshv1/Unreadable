@@ -1161,10 +1161,16 @@ html[lang=de] #bv .yt .offer-r .btn{letter-spacing:.06em!important;gap:10px}
 #bv .yt .o-e{margin:0 0 14px;font-size:10.5px;font-weight:600;letter-spacing:.2em;line-height:1.6;text-transform:uppercase;color:var(--red-soft);text-wrap:balance}
 #bv .yt .o-h mark{display:inline-block}
 #bv .yt .o-parts{list-style:none;margin:30px 0 0;padding:0;text-align:left;border-top:1px solid #1f1f25}
-#bv .yt .o-parts li{display:flex;align-items:center;gap:16px;padding:15px 2px;border-bottom:1px solid #1f1f25;font-family:var(--serif);font-size:19px;line-height:1.25;color:var(--ink)}
+#bv .yt .o-parts li{display:flex;align-items:center;gap:16px;padding:15px 2px;border-bottom:1px solid #1f1f25}
+#bv .yt .o-parts b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.25;color:var(--ink)}
+#bv .yt .o-parts span{display:block;margin-top:3px;font-size:14.5px;line-height:1.4;color:var(--muted);text-wrap:balance}
 #bv .yt .o-parts svg{flex:none;width:21px;height:21px;color:var(--acc);stroke-width:1.6}
 #bv .yt .o-d,#bv .yt .o-bonus{text-wrap:balance}
-#bv .yt .o-bonus{margin:18px 0 26px;font-size:14px;line-height:1.45;color:var(--muted)}
+#bv .yt .o-bonus{margin:16px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+#bv .yt .o-say{margin:32px 0 30px;padding:0;border:0}
+#bv .yt .o-say q{display:block;margin:0 auto;max-width:30ch;font-family:var(--turn);font-style:italic;font-size:22px;line-height:1.3;color:var(--silver-hi);text-wrap:balance}
+html[lang=bg] #bv .yt .o-say q{font-size:19px}
+#bv .yt .o-say cite{display:block;margin-top:12px;font-style:normal;font-size:12.5px;line-height:1.4;color:var(--muted)}
 #bv .yt .o-h.two mark{display:block}
 #bv .yt .offer-r .fine{margin:6px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
 @media (min-width:700px){#bv .yt .offer-r{padding:0 40px 32px}#bv .yt .o-stage{margin:0 -40px}}
@@ -1293,11 +1299,12 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;bac
       <h3 class="o-h" id="youBookH"></h3>
       <p class="o-d" id="youBookD"></p>
       <ul class="o-parts">
-        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4"/><path d="M9.5 11.5h6M9.5 15h2"/><path d="m13 17.5 1.5 1.5 2.5-3"/></svg><span id="youPart0"></span></li>
-        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/><path d="M9.2 9.5h5.6l1.2 6.5H8l1.2-6.5Z"/><path d="M6 20.5h12l-1-4.5H7l-1 4.5Z"/></svg><span id="youPart1"></span></li>
-        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5A5.5 5.5 0 0 1 12.5 4H15a4.5 4.5 0 0 1 4.5 4.5V13a5 5 0 0 1-5 5H10l-3-3V9.5Z"/><path d="M8 18v3h7.5v-3M15.5 9.5h-4a2 2 0 0 0 0 4H14"/></svg><span id="youPart2"></span></li>
+        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v4h4"/><path d="M9.5 11.5h6M9.5 15h2"/><path d="m13 17.5 1.5 1.5 2.5-3"/></svg><div><b id="youPart0"></b><span id="youSub0"></span></div></li>
+        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/><path d="M9.2 9.5h5.6l1.2 6.5H8l1.2-6.5Z"/><path d="M6 20.5h12l-1-4.5H7l-1 4.5Z"/></svg><div><b id="youPart1"></b><span id="youSub1"></span></div></li>
+        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5A5.5 5.5 0 0 1 12.5 4H15a4.5 4.5 0 0 1 4.5 4.5V13a5 5 0 0 1-5 5H10l-3-3V9.5Z"/><path d="M8 18v3h7.5v-3M15.5 9.5h-4a2 2 0 0 0 0 4H14"/></svg><div><b id="youPart2"></b><span id="youSub2"></span></div></li>
       </ul>
       <p class="o-bonus">Bonus: 36 workouts, no gym.</p>
+      <blockquote class="o-say"><q id="youSay"></q><cite id="youSayBy"></cite></blockquote>
       <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Start the work</a>
       <p class="o-pw"><span class="pw-sub">Pay what you want</span></p>
       <p class="fine">Paid on Payhip. 14-day refund.</p>
@@ -1898,7 +1905,8 @@ const RESULTS = {
   ng: {
     name: "Nice Guy", a: "a", page: "nice-guy.html",
     book: ["Stay kind. *Stop being used.*", "You're there for everyone. This whole book teaches you to be there for yourself too."],
-    parts: ["Know your worth.", "Say no calmly.", "Be honest."],
+    parts: [["Know your worth.", "Nobody is above you."], ["Say no calmly.", "No long story. No five reasons."], ["Be honest.", "Even if it disappoints someone."]],
+    say: ["Whatever you do, someone will comment. So I stopped trying to keep everyone happy.", "GESHV1, page 12 of the book"],
     first: ["You said yes. *You meant no.*"],
     tiles: ["Being liked feels safer than being honest.", "Someone who's always there, so they stopped noticing.", "Your time, your plans, and the anger you keep to yourself."],
     from: "You'd rather lose yourself than lose their approval. So you give before anyone asks.",
@@ -1923,7 +1931,8 @@ const RESULTS = {
   ot: {
     name: "Overthinker", a: "an", page: "overthinker.html",
     book: ["Trust yourself. *Then move.*", "You already see everything. This whole book teaches you to act on it."],
-    parts: ["Learn to let go.", "Decide faster.", "Quiet your mind."],
+    parts: [["Learn to let go.", "Save yourself for what matters."], ["Decide faster.", "Three seconds, not three days."], ["Quiet your mind.", "Breathe out first. Then take one step."]],
+    say: ["I wasn't confident. I second-⁠guessed what I said and what I did.", "GESHV1, page 6 of the book"],
     first: ["You had the perfect reply. *Three hours later.*"],
     tiles: ["You don't trust your own judgement, so you believe whoever sounds sure.", "Someone who goes quiet while others decide.", "Chances you thought about until they were gone."],
     from: "You already doubt yourself. So you wait for a certainty that rarely comes.",
@@ -1948,7 +1957,8 @@ const RESULTS = {
   hh: {
     name: "Hothead", a: "a", page: "hothead.html",
     book: ["Stay calm. *Keep your power.*", "One word can set you off. This whole book teaches you to choose your reaction."],
-    parts: ["Save your energy.", "Spot the provocation.", "Let go of your ego."],
+    parts: [["Save your energy.", "Not every comment needs an answer."], ["Spot the provocation.", "Ask who wins if you react."], ["Let go of your ego.", "Being right feels good for a minute."]],
+    say: ["My ego has cost me in more places than the ring.", "GESHV1, page 39 of the book"],
     first: ["One comment. *That's all it took.*"],
     tiles: ["Your pride answers before you've had time to think.", "Someone strong, but easy to provoke.", "Fights that weren't worth your peace of mind."],
     from: "Your pride answers before your brain does. When something feels unfair, you answer fast, in the open.",
@@ -1973,7 +1983,8 @@ const RESULTS = {
   dr: {
     name: "Dreamer", a: "a", page: "dreamer.html",
     book: ["Finish *what you start.*", "You're tired of starting over. This whole book teaches you to keep going."],
-    parts: ["Do a little every day.", "Don't fall for big promises.", "Keep your word."],
+    parts: [["Do a little every day.", "Even when it's boring."], ["Don't fall for big promises.", "Ask what it costs first."], ["Keep your word.", "Especially to yourself."]],
+    say: ["For years, I talked about what I would do more than I actually did it.", "GESHV1, page 14 of the book"],
     first: ["New plan on Monday. *Gone by Wednesday.*"],
     tiles: ["You love the idea more than the work behind it.", "Big plans, and new ones every Monday.", "Months of new starts, and very little finished."],
     from: "You love the vision more than the work. New plans give you energy. The slow middle is where it fades.",
@@ -2085,7 +2096,8 @@ function showResult(q, plain){
   setRich($("youBookH"), R.book[0]);
   $("youBookH").classList.toggle("two", /\. \*/.test(R.book[0]));   // two sentences = two lines, in every language
   setRich($("youBookD"), R.book[1]);
-  R.parts.forEach((s, i) => setRich($("youPart" + i), s));      // what each part of the book does for this type
+  R.parts.forEach((s, i) => { setRich($("youPart" + i), s[0]); setRich($("youSub" + i), s[1]); });   // what the book teaches this type
+  setRich($("youSay"), R.say[0]); setRich($("youSayBy"), R.say[1]);      // word for word from that page of the book
   $("youBuy").setAttribute("data-umami-event-type", R.name);
   if ($("rateBox")) { $("rateBox").hidden = true; $("rateOpen").setAttribute("aria-expanded", "false"); }
   $("you").hidden = false;
