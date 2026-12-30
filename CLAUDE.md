@@ -76,3 +76,5 @@ sets `placed` and `placed_odds`.
   on their meaning and quote them word for word; never reword them or add outside quotes (no Tyson, no sayings).
 - CTA facts (from the site, don't invent others): free 2-minute quiz "Who are you when no one's watching?"
   at geshv1.com, with four results (Nice Guy, Overthinker, Hothead, Dreamer); the book is *How to Become Unreadable*.
+- No AI voices (user, Dec 2026: "sounds robotic, just forget it"). Use the clip's own sound or none.
+- Caption style for his own clips: `clips/tyson/README.md` (lowercase book serif, one big key word, red pen stroke on max three words). Minimal changes to his edit; must look hand-made in CapCut, not AI.
