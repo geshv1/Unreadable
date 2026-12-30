@@ -10,7 +10,7 @@ import subprocess, sys
 from fxlib import *
 from fxlib import _cc, _h
 
-DUR = 64.0
+DUR = round(s_(183) + 1.6, 1)
 B = dict(road=s_(3) - .10, dog=s_(6) - .12, love=s_(11) - .14, money=s_(19) - .14, sleep=s_(28) - .14, wide=s_(38) - .06, hand=s_(40) - .14, lion=s_(50) - .14,
          gor=s_(61) - .16, jelly=s_(70) - .06, law=s_(77) - .16, sun=s_(84) - .12, whale=s_(100) - .14, dand=s_(112) - .14, think=s_(119) - .14, act=s_(128) - .10,
          body=s_(134) - .14, mind=s_(137) - .10, life=s_(140) - .10, still=s_(148) - .20, book=s_(158) - .16, quiz=s_(168) - .16, dark=s_(180) - .08)
@@ -53,7 +53,7 @@ def mask(name, m=None): return tex(name, 1, m or name + "_a")
 
 # ---------------------------------------------------------------- 1 STOP
 def hookpath(t):
-    fx, fy = flit(t, 0, .8); return tuple(np.add(keys(t, [(-.2, (980, 900)), (.10, (960, 800)), (.42, (610, 640)), (.75, (700, 800)), (1.02, (640, 900)), (1.36, (560, 850)), (1.62, (1650, 300))], io), (fx, fy)))
+    t = t * 1.7 / s_(3); fx, fy = flit(t, 0, .8); return tuple(np.add(keys(t, [(-.2, (980, 900)), (.10, (960, 800)), (.42, (610, 640)), (.75, (700, 800)), (1.02, (640, 900)), (1.36, (560, 850)), (1.62, (1650, 300))], io), (fx, fy)))
 def s1(t):
     hit = .12; z = keys(t, [(0, .74), (.16, .66), (1.75, .60)], eo); M = cam(t, 1100, 930, z, -1.2 + 1.2 * t); a = plate(tex("tigpaw_bg"), M, wob=(2.2, 1250, 1800, t), gain=1.05); a = cool(a, None, 1.05); lunge = -70 * (1 - eo(t / .14)) + 16 * math.sin(t * 5); q = t - hit
     big(a, I3, "STOP", 370, 232, 398, t, -.5, IVORY, "slam", None, .03, letter=buzz(14))

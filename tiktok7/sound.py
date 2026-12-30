@@ -3,8 +3,7 @@ import json, os, subprocess
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, fftconvolve
-HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000; DUR = 64.0; N = int(DUR * SR)
-W = json.load(open(f"{HERE}/vo_words.json")); s = lambda i: W[i]["start"]; rng = np.random.default_rng(5)
+HERE = os.path.dirname(os.path.abspath(__file__)); SR = 48000; W = json.load(open(f"{HERE}/vo_words.json")); s = lambda i: W[i]["start"]; DUR = round(s(183) + 1.6, 1); N = int(DUR * SR); rng = np.random.default_rng(5)
 tt = lambda d: np.arange(int(d * SR)) / SR
 def flt(x, lo=None, hi=None, o=2):
     if lo: x = sosfilt(butter(o, lo, "highpass", fs=SR, output="sos"), x)
@@ -69,11 +68,11 @@ AF = .05    # loud hits land just behind the word so it stays clear
 # (STOP, GRAVITY, the whale). No sound for ordinary words, small movements or the butterfly.
 def beat2(t, g=.3): put(fx, hit(.5), t, g, 0, .35); put(fx, hit(.5), t + .21, g * .6, 0, .35)
 # one very faint air under everything so the gaps breathe instead of dropping dead: cooler before GRAVITY, warmer after
-air(0, 30.4, 90, 650, .040, 0, 1.0); air(30.0, DUR, 60, 380, .045, 0, 1.0)
+air(0, s(84) + .1, 90, 650, .040, 0, 1.0); air(s(84) - .3, DUR, 60, 380, .045, 0, 1.0)
 # 1 STOP: one hit and the paw in the water
 B_(.06, .75); splash(.13, .42, 1.1); H_(s(2) + AF, .28)
 # 2 it runs
-whoosh(1.62, .5, .20, (300, 3200), (-.8, .8)); H_(s(8) + AF, .36)
+whoosh(s(3) - .08, .5, .20, (300, 3200), (-.8, .8)); H_(s(8) + AF, .36)
 # 3 love: a heartbeat that is gone at "nobody"
 beat2(s(14) + .02, .30); beat2(s(14) + .66, .22)
 # 4 money: the coin, always one step ahead
@@ -89,18 +88,18 @@ for k in range(3): put(fx, hit(.7), s(60) + AF + .24 * k, .46 * .45 ** k, .4 * (
 # 8 the calm one: nothing. The jellyfish sets the pace
 for k in range(2): put(fx, hit(.6), s(76) + .46 * k, .24 - .07 * k, 0, .5)
 # 9 the pull, 10 GRAVITY
-riser(29.25, s(84) - .10, .19); B_(s(84) + .03, .95); q = tt(1.8); put(fx, flt(nz(1.8), 30, 380) * np.exp(-q * 1.8), s(84), .38, 0, .3); air(30.2, 37.0, 40, 150, .13, 0, 1.2)
-H_(s(94) + AF, .42); whoosh(35.9, 1.1, .15, (250, 2400), (-.8, .8))
+riser(s(84) - 1.04, s(84) - .10, .19); B_(s(84) + .03, .95); q = tt(1.8); put(fx, flt(nz(1.8), 30, 380) * np.exp(-q * 1.8), s(84), .38, 0, .3); air(s(84) - .1, s(100) - .17, 40, 150, .13, 0, 1.2)
+H_(s(94) + AF, .42); whoosh(s(96) + .5, 1.1, .15, (250, 2400), (-.8, .8))
 # 11 a quiet sea, then the whale
-q = tt(2.2); put(fx, flt(nz(2.2), 200, 1800) * np.sin(np.pi * q / 2.2) ** 2, 37.0, .075, .1, .2); B_(s(109), .80); splash(s(109) - .04, .72, 1.8)
+q = tt(2.2); put(fx, flt(nz(2.2), 200, 1800) * np.sin(np.pi * q / 2.2) ** 2, s(100) - .17, .075, .1, .2); B_(s(109), .80); splash(s(109) - .04, .72, 1.8)
 # 12 the wish blows away, 13 act
-whoosh(s(118) + .42, .7, .17, (500, 4200), (-.3, .8)); B_(s(129) + AF, .60); air(s(129), 46.7, 900, 5000, .028, 0, .3)
+whoosh(s(118) + .42, .7, .17, (500, 4200), (-.3, .8)); B_(s(129) + AF, .60); air(s(129), s(134) - .1, 900, 5000, .028, 0, .3)
 # 14 three bricks
 for i, g in ((136, .34), (139, .38), (142, .42)): H_(s(i) + AF, g); knock(s(i) + .05, .13)
 # 15 the butterfly lands: one soft note
 tone_(s(155) + .06, 1.7, 294, 294, .045, .06); tone_(s(155) + .12, 1.6, 440, 440, .030, .06)
 # 16 the book, 17 the quiz, the eye
-whoosh(55.4, .6, .12, (300, 2200), (0, 0)); H_(s(167) + AF, .42); whoosh(59.05, .45, .13, (300, 2600)); H_(s(170) + AF, .28); beat2(61.80, .20); beat2(62.62, .17); H_(s(183) + .40, .24)
+whoosh(s(158) - .03, .6, .12, (300, 2200), (0, 0)); H_(s(167) + AF, .42); whoosh(s(168) - .13, .45, .13, (300, 2600)); H_(s(170) + AF, .28); beat2(s(180) + .06, .20); beat2(s(180) + .88, .17); H_(s(183) + .40, .24)
 
 # ---- shape: reverb, ducking under the voice, loudness
 t = np.arange(N) / SR

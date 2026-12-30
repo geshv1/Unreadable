@@ -68,6 +68,8 @@ sets `placed` and `placed_odds`.
   (examples: `tiktok5/` STOP HELPING PEOPLE, `tiktok7/` STOP CHASING IT). Big words must never be hidden behind the picture.
 - Sound effects: few and only where something really happens in the story (user feedback: "trying too much"). About one sound
   every 2 seconds at most, 2-3 big moments, quiet gaps with a very faint air bed. No sound per word or small movement. Model: `tiktok7/sound.py`.
+- Voice (user feedback): not a calm storyteller. Emotional, expressive and energetic, but mature (no shouting hype man). Direct the
+  emotion per line with eleven_v4 tags; see `tiktok7/README.md`. Free monthly credits only.
 - Real-photo library (GESHV1 brand research, Dec 2026): `photo-library/` (302 public-domain photos in 8 categories,
   iconic references, Mixkit footage, quote matching, top 50). Rights are per entry; copyrighted references are links only.
 - Narration source: `content/book_lines.md` holds the user's own book lines, grouped by theme. Build new videos

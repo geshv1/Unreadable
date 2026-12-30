@@ -2,921 +2,921 @@
 {
 "w": " Stop",
 "start": 0.0,
-"end": 0.5
+"end": 0.38
 },
 {
 "w": " chasing",
-"start": 0.5,
-"end": 0.98
+"start": 0.38,
+"end": 0.86
 },
 {
 "w": " it!",
-"start": 0.98,
-"end": 1.3
+"start": 0.86,
+"end": 1.16
 },
 {
 "w": " It",
-"start": 1.74,
-"end": 1.84
+"start": 1.48,
+"end": 1.62
 },
 {
 "w": " only",
-"start": 1.84,
-"end": 2.1
+"start": 1.62,
+"end": 1.92
 },
 {
 "w": " runs",
-"start": 2.1,
-"end": 2.62
+"start": 1.92,
+"end": 2.3
 },
 {
 "w": " because",
-"start": 2.62,
-"end": 3.3
+"start": 2.3,
+"end": 2.62
 },
 {
 "w": " you're",
-"start": 3.3,
-"end": 3.8
+"start": 2.62,
+"end": 2.92
 },
 {
 "w": " running",
-"start": 3.8,
-"end": 4.02
+"start": 2.92,
+"end": 3.14
 },
 {
 "w": " after",
-"start": 4.02,
-"end": 4.36
+"start": 3.14,
+"end": 3.56
 },
 {
 "w": " it.",
-"start": 4.36,
-"end": 4.72
+"start": 3.56,
+"end": 3.84
 },
 {
 "w": " You",
-"start": 5.26,
-"end": 5.34
+"start": 4.18,
+"end": 4.32
 },
 {
 "w": " look",
-"start": 5.34,
-"end": 5.54
+"start": 4.32,
+"end": 4.58
 },
 {
 "w": " for",
-"start": 5.54,
-"end": 5.78
+"start": 4.58,
+"end": 4.8
 },
 {
 "w": " love",
-"start": 5.78,
-"end": 6.16
+"start": 4.8,
+"end": 5.08
 },
 {
 "w": " and",
-"start": 6.16,
-"end": 6.8
+"start": 5.08,
+"end": 5.44
 },
 {
 "w": " you",
-"start": 6.8,
-"end": 6.94
+"start": 5.44,
+"end": 5.6
 },
 {
 "w": " find",
-"start": 6.94,
-"end": 7.2
+"start": 5.6,
+"end": 5.88
 },
 {
 "w": " nobody.",
-"start": 7.2,
-"end": 7.74
+"start": 5.88,
+"end": 6.42
 },
 {
 "w": " You",
-"start": 8.4,
-"end": 8.46
+"start": 6.84,
+"end": 7.04
 },
 {
 "w": " chase",
-"start": 8.46,
-"end": 8.76
+"start": 7.04,
+"end": 7.32
 },
 {
 "w": " money",
-"start": 8.76,
-"end": 9.18
+"start": 7.32,
+"end": 7.68
 },
 {
 "w": " and",
-"start": 9.18,
-"end": 9.66
+"start": 7.68,
+"end": 7.96
 },
 {
 "w": " it",
-"start": 9.66,
-"end": 9.8
+"start": 7.96,
+"end": 8.12
 },
 {
 "w": " stays",
-"start": 9.8,
-"end": 10.1
+"start": 8.12,
+"end": 8.32
 },
 {
 "w": " one",
-"start": 10.1,
-"end": 10.42
+"start": 8.32,
+"end": 8.64
 },
 {
 "w": " step",
-"start": 10.42,
-"end": 10.72
+"start": 8.64,
+"end": 8.88
 },
 {
 "w": " ahead.",
-"start": 10.72,
-"end": 11.14
+"start": 8.88,
+"end": 9.24
 },
 {
 "w": " You",
-"start": 11.68,
-"end": 11.76
+"start": 9.64,
+"end": 9.76
 },
 {
 "w": " try",
-"start": 11.76,
-"end": 12.02
+"start": 9.76,
+"end": 10.02
 },
 {
 "w": " so",
-"start": 12.02,
-"end": 12.42
+"start": 10.02,
+"end": 10.44
 },
 {
 "w": " hard",
-"start": 12.42,
-"end": 12.74
+"start": 10.44,
+"end": 10.68
 },
 {
 "w": " to",
-"start": 12.74,
-"end": 13.0
+"start": 10.68,
+"end": 10.92
 },
 {
 "w": " sleep",
-"start": 13.0,
-"end": 13.36
+"start": 10.92,
+"end": 11.18
 },
 {
 "w": " and",
-"start": 13.36,
-"end": 13.86
+"start": 11.18,
+"end": 11.56
 },
 {
 "w": " you",
-"start": 13.86,
-"end": 13.98
+"start": 11.56,
+"end": 11.68
 },
 {
 "w": " lie",
-"start": 13.98,
-"end": 14.22
+"start": 11.68,
+"end": 11.96
 },
 {
 "w": " there,",
-"start": 14.22,
-"end": 14.64
+"start": 11.96,
+"end": 12.32
 },
 {
 "w": " wide",
-"start": 14.74,
-"end": 15.06
+"start": 12.58,
+"end": 12.82
 },
 {
 "w": " awake.",
-"start": 15.06,
-"end": 15.4
+"start": 12.82,
+"end": 13.14
 },
 {
 "w": " The",
-"start": 16.04,
-"end": 16.18
+"start": 13.62,
+"end": 13.8
 },
 {
 "w": " tighter",
-"start": 16.18,
-"end": 16.44
+"start": 13.8,
+"end": 14.08
 },
 {
 "w": " you",
-"start": 16.44,
-"end": 16.68
+"start": 14.08,
+"end": 14.3
 },
 {
 "w": " hold",
-"start": 16.68,
-"end": 16.96
+"start": 14.3,
+"end": 14.56
 },
 {
 "w": " it,",
-"start": 16.96,
-"end": 17.24
+"start": 14.56,
+"end": 14.72
 },
 {
 "w": " the",
-"start": 17.48,
-"end": 17.6
+"start": 14.88,
+"end": 14.96
 },
 {
 "w": " faster",
-"start": 17.6,
-"end": 18.06
+"start": 14.96,
+"end": 15.44
 },
 {
 "w": " it",
-"start": 18.06,
-"end": 18.26
+"start": 15.44,
+"end": 15.62
 },
 {
 "w": " slips",
-"start": 18.26,
-"end": 18.48
+"start": 15.62,
+"end": 15.84
 },
 {
 "w": " away.",
-"start": 18.48,
-"end": 18.94
+"start": 15.84,
+"end": 16.26
 },
 {
 "w": " Because",
-"start": 19.34,
-"end": 19.6
+"start": 16.68,
+"end": 16.9
 },
 {
 "w": " when",
-"start": 19.6,
-"end": 19.8
+"start": 16.9,
+"end": 17.12
 },
 {
 "w": " you",
-"start": 19.8,
-"end": 19.98
+"start": 17.12,
+"end": 17.26
 },
 {
 "w": " chase",
-"start": 19.98,
-"end": 20.26
+"start": 17.26,
+"end": 17.58
 },
 {
 "w": " something,",
-"start": 20.26,
-"end": 20.7
+"start": 17.58,
+"end": 18.0
 },
 {
 "w": " you're",
-"start": 20.96,
-"end": 21.38
+"start": 18.4,
+"end": 18.74
 },
 {
 "w": " telling",
-"start": 21.38,
-"end": 21.58
+"start": 18.74,
+"end": 18.94
 },
 {
 "w": " it",
-"start": 21.58,
-"end": 21.8
+"start": 18.94,
+"end": 19.14
 },
 {
 "w": " that",
-"start": 21.8,
-"end": 21.94
+"start": 19.14,
+"end": 19.28
 },
 {
 "w": " you're",
-"start": 21.94,
-"end": 22.24
+"start": 19.28,
+"end": 19.6
 },
 {
 "w": " empty.",
-"start": 22.24,
-"end": 22.54
+"start": 19.6,
+"end": 19.92
 },
 {
 "w": " The",
-"start": 23.16,
-"end": 23.32
+"start": 21.48,
+"end": 21.7
 },
 {
 "w": " person",
-"start": 23.32,
-"end": 23.62
+"start": 21.7,
+"end": 22.02
 },
 {
 "w": " who",
-"start": 23.62,
-"end": 23.8
+"start": 22.02,
+"end": 22.18
 },
 {
 "w": " needs",
-"start": 23.8,
-"end": 24.08
+"start": 22.18,
+"end": 22.4
 },
 {
 "w": " the",
-"start": 24.08,
-"end": 24.3
+"start": 22.4,
+"end": 22.62
 },
 {
 "w": " conversation",
-"start": 24.3,
-"end": 24.84
+"start": 22.62,
+"end": 23.14
 },
 {
 "w": " less",
-"start": 24.84,
-"end": 25.34
+"start": 23.14,
+"end": 23.56
 },
 {
 "w": " holds",
-"start": 25.34,
-"end": 25.84
+"start": 23.56,
+"end": 24.12
 },
 {
 "w": " it",
-"start": 25.84,
-"end": 26.14
+"start": 24.12,
+"end": 24.44
 },
 {
 "w": " and",
-"start": 26.14,
-"end": 26.46
+"start": 24.44,
+"end": 24.9
 },
 {
 "w": " the",
-"start": 26.46,
-"end": 26.62
+"start": 24.9,
+"end": 25.1
 },
 {
 "w": " calm",
-"start": 26.62,
-"end": 26.88
+"start": 25.1,
+"end": 25.32
 },
 {
 "w": " one",
-"start": 26.88,
-"end": 27.18
+"start": 25.32,
+"end": 25.58
 },
 {
 "w": " sets",
-"start": 27.18,
-"end": 27.42
+"start": 25.58,
+"end": 25.8
 },
 {
 "w": " the",
-"start": 27.42,
-"end": 27.66
+"start": 25.8,
+"end": 26.04
 },
 {
 "w": " pace.",
-"start": 27.66,
-"end": 27.96
+"start": 26.04,
+"end": 26.36
 },
 {
 "w": " So",
-"start": 28.38,
-"end": 28.64
+"start": 26.82,
+"end": 27.0
 },
 {
 "w": " here's",
-"start": 28.64,
-"end": 28.94
+"start": 27.0,
+"end": 27.36
 },
 {
 "w": " the",
-"start": 28.94,
-"end": 29.12
+"start": 27.36,
+"end": 27.6
 },
 {
 "w": " real",
-"start": 29.12,
-"end": 29.42
+"start": 27.6,
+"end": 27.88
 },
 {
 "w": " law",
-"start": 29.42,
-"end": 29.68
+"start": 27.88,
+"end": 28.1
 },
 {
 "w": " of",
-"start": 29.68,
-"end": 29.86
+"start": 28.1,
+"end": 28.28
 },
 {
 "w": " attraction.",
-"start": 29.86,
-"end": 30.34
+"start": 28.28,
+"end": 28.74
 },
 {
 "w": " Gravity.",
-"start": 30.98,
-"end": 31.4
+"start": 28.74,
+"end": 29.72
 },
 {
 "w": " The",
-"start": 32.06,
-"end": 32.22
+"start": 30.38,
+"end": 30.48
 },
 {
 "w": " sun",
-"start": 32.22,
-"end": 32.46
+"start": 30.48,
+"end": 30.78
 },
 {
 "w": " never",
-"start": 32.46,
-"end": 32.84
+"start": 30.78,
+"end": 31.16
 },
 {
 "w": " chased",
-"start": 32.84,
-"end": 33.26
+"start": 31.16,
+"end": 31.5
 },
 {
 "w": " a",
-"start": 33.26,
-"end": 33.58
+"start": 31.5,
+"end": 31.86
 },
 {
 "w": " single",
-"start": 33.58,
-"end": 33.86
+"start": 31.86,
+"end": 32.18
 },
 {
 "w": " planet.",
-"start": 33.86,
-"end": 34.3
+"start": 32.18,
+"end": 32.62
 },
 {
 "w": " It",
-"start": 34.76,
-"end": 34.88
+"start": 33.02,
+"end": 33.16
 },
 {
 "w": " just",
-"start": 34.88,
-"end": 35.06
+"start": 33.16,
+"end": 33.36
 },
 {
 "w": " burned",
-"start": 35.06,
-"end": 35.56
+"start": 33.36,
+"end": 33.92
 },
 {
 "w": " and",
-"start": 35.56,
-"end": 36.08
+"start": 33.92,
+"end": 34.4
 },
 {
 "w": " everything",
-"start": 36.08,
-"end": 36.58
+"start": 34.4,
+"end": 34.92
 },
 {
 "w": " came",
-"start": 36.58,
-"end": 36.92
+"start": 34.92,
+"end": 35.22
 },
 {
 "w": " to",
-"start": 36.92,
-"end": 37.16
+"start": 35.22,
+"end": 35.46
 },
 {
 "w": " it.",
-"start": 37.16,
-"end": 37.44
+"start": 35.46,
+"end": 35.82
 },
 {
 "w": " The",
-"start": 37.88,
-"end": 38.02
+"start": 36.26,
+"end": 36.4
 },
 {
 "w": " less",
-"start": 38.02,
-"end": 38.22
+"start": 36.4,
+"end": 36.6
 },
 {
 "w": " you",
-"start": 38.22,
-"end": 38.44
+"start": 36.6,
+"end": 36.82
 },
 {
 "w": " search",
-"start": 38.44,
-"end": 38.7
+"start": 36.82,
+"end": 37.06
 },
 {
 "w": " for",
-"start": 38.7,
-"end": 38.98
+"start": 37.06,
+"end": 37.3
 },
 {
 "w": " it,",
-"start": 38.98,
-"end": 39.26
+"start": 37.3,
+"end": 37.48
 },
 {
 "w": " the",
-"start": 39.44,
-"end": 39.56
+"start": 37.7,
+"end": 37.9
 },
 {
 "w": " more",
-"start": 39.56,
-"end": 39.86
+"start": 37.9,
+"end": 38.18
 },
 {
 "w": " it",
-"start": 39.86,
-"end": 40.04
+"start": 38.18,
+"end": 38.34
 },
 {
 "w": " comes",
-"start": 40.04,
-"end": 40.3
+"start": 38.34,
+"end": 38.56
 },
 {
 "w": " to",
-"start": 40.3,
-"end": 40.54
+"start": 38.56,
+"end": 38.82
 },
 {
 "w": " you.",
-"start": 40.54,
-"end": 40.92
+"start": 38.82,
+"end": 39.14
 },
 {
 "w": " But",
-"start": 41.32,
-"end": 41.46
+"start": 39.44,
+"end": 39.6
 },
 {
 "w": " don't",
-"start": 41.46,
-"end": 41.64
+"start": 39.6,
+"end": 39.8
 },
 {
 "w": " just",
-"start": 41.64,
-"end": 41.84
+"start": 39.8,
+"end": 40.02
 },
 {
 "w": " sit",
-"start": 41.84,
-"end": 42.06
+"start": 40.02,
+"end": 40.26
 },
 {
 "w": " there",
-"start": 42.06,
-"end": 42.28
+"start": 40.26,
+"end": 40.5
 },
 {
 "w": " and",
-"start": 42.28,
-"end": 42.54
+"start": 40.5,
+"end": 40.74
 },
 {
 "w": " wish.",
-"start": 42.54,
-"end": 42.78
+"start": 40.74,
+"end": 41.0
 },
 {
 "w": " You",
-"start": 43.2,
-"end": 43.32
+"start": 41.38,
+"end": 41.52
 },
 {
 "w": " don't",
-"start": 43.32,
-"end": 43.56
+"start": 41.52,
+"end": 41.78
 },
 {
 "w": " think",
-"start": 43.56,
-"end": 43.82
+"start": 41.78,
+"end": 42.0
 },
 {
 "w": " your",
-"start": 43.82,
-"end": 44.02
+"start": 42.0,
+"end": 42.16
 },
 {
 "w": " way",
-"start": 44.02,
-"end": 44.18
+"start": 42.16,
+"end": 42.34
 },
 {
 "w": " into",
-"start": 44.18,
-"end": 44.42
+"start": 42.34,
+"end": 42.56
 },
 {
 "w": " a",
-"start": 44.42,
-"end": 44.58
+"start": 42.56,
+"end": 42.7
 },
 {
 "w": " new",
-"start": 44.58,
-"end": 44.74
+"start": 42.7,
+"end": 42.84
 },
 {
 "w": " identity.",
-"start": 44.74,
-"end": 45.18
+"start": 42.84,
+"end": 43.3
 },
 {
 "w": " You",
-"start": 45.5,
-"end": 45.66
+"start": 43.56,
+"end": 43.74
 },
 {
 "w": " act",
-"start": 45.66,
-"end": 46.02
+"start": 43.74,
+"end": 44.12
 },
 {
 "w": " your",
-"start": 46.02,
-"end": 46.26
+"start": 44.12,
+"end": 44.32
 },
 {
 "w": " way",
-"start": 46.26,
-"end": 46.4
+"start": 44.32,
+"end": 44.48
 },
 {
 "w": " into",
-"start": 46.4,
-"end": 46.7
+"start": 44.48,
+"end": 44.76
 },
 {
 "w": " it.",
+"start": 44.76,
+"end": 45.0
+},
+{
+"w": " Build",
+"start": 45.4,
+"end": 45.58
+},
+{
+"w": " your",
+"start": 45.58,
+"end": 45.84
+},
+{
+"w": " body.",
+"start": 45.84,
+"end": 46.18
+},
+{
+"w": " Build",
+"start": 46.56,
+"end": 46.7
+},
+{
+"w": " your",
 "start": 46.7,
 "end": 46.96
 },
 {
-"w": " Build",
-"start": 47.38,
-"end": 47.56
-},
-{
-"w": " your",
-"start": 47.56,
-"end": 47.84
-},
-{
-"w": " body.",
-"start": 47.84,
-"end": 48.16
-},
-{
-"w": " Build",
-"start": 48.56,
-"end": 48.68
-},
-{
-"w": " your",
-"start": 48.68,
-"end": 48.98
-},
-{
 "w": " mind.",
-"start": 48.98,
-"end": 49.3
+"start": 46.96,
+"end": 47.34
 },
 {
 "w": " Build",
-"start": 49.74,
-"end": 49.9
+"start": 47.7,
+"end": 47.86
 },
 {
 "w": " a",
-"start": 49.9,
-"end": 50.1
+"start": 47.86,
+"end": 48.04
 },
 {
 "w": " life",
-"start": 50.1,
-"end": 50.3
+"start": 48.04,
+"end": 48.22
 },
 {
 "w": " you",
-"start": 50.3,
-"end": 50.5
+"start": 48.22,
+"end": 48.42
 },
 {
 "w": " don't",
-"start": 50.5,
-"end": 50.84
+"start": 48.42,
+"end": 48.78
 },
 {
 "w": " need",
-"start": 50.84,
-"end": 51.04
+"start": 48.78,
+"end": 48.96
 },
 {
 "w": " saving",
-"start": 51.04,
-"end": 51.42
+"start": 48.96,
+"end": 49.34
 },
 {
 "w": " from.",
-"start": 51.42,
-"end": 51.86
+"start": 49.34,
+"end": 49.74
 },
 {
 "w": " And",
-"start": 52.36,
-"end": 52.54
+"start": 50.14,
+"end": 50.36
 },
 {
 "w": " one",
-"start": 52.54,
-"end": 52.72
+"start": 50.36,
+"end": 50.54
 },
 {
 "w": " day,",
-"start": 52.72,
-"end": 53.02
+"start": 50.54,
+"end": 50.84
 },
 {
 "w": " you",
-"start": 53.56,
-"end": 53.66
+"start": 51.26,
+"end": 51.42
 },
 {
 "w": " stop",
-"start": 53.66,
-"end": 53.96
+"start": 51.42,
+"end": 51.68
 },
 {
 "w": " looking",
-"start": 53.96,
-"end": 54.34
+"start": 51.68,
+"end": 52.08
 },
 {
 "w": " and",
-"start": 54.34,
-"end": 54.96
+"start": 52.08,
+"end": 52.74
 },
 {
 "w": " there",
-"start": 54.96,
-"end": 55.18
+"start": 52.74,
+"end": 53.0
 },
 {
 "w": " it",
-"start": 55.18,
-"end": 55.32
+"start": 53.0,
+"end": 53.14
 },
 {
 "w": " is.",
-"start": 55.32,
-"end": 55.72
+"start": 53.14,
+"end": 53.54
 },
 {
 "w": " The",
-"start": 55.72,
-"end": 56.24
+"start": 53.94,
+"end": 54.14
 },
 {
 "w": " rest",
-"start": 56.24,
-"end": 56.48
+"start": 54.14,
+"end": 54.36
 },
 {
 "w": " is",
-"start": 56.48,
-"end": 56.7
+"start": 54.36,
+"end": 54.52
 },
 {
 "w": " in",
-"start": 56.7,
-"end": 56.84
+"start": 54.52,
+"end": 54.66
 },
 {
 "w": " my",
-"start": 56.84,
-"end": 57.0
+"start": 54.66,
+"end": 54.84
 },
 {
 "w": " book,",
-"start": 57.0,
-"end": 57.3
+"start": 54.84,
+"end": 55.1
 },
 {
 "w": " How",
-"start": 57.66,
-"end": 57.72
+"start": 55.4,
+"end": 55.46
 },
 {
 "w": " to",
-"start": 57.72,
-"end": 57.86
+"start": 55.46,
+"end": 55.6
 },
 {
 "w": " Become",
-"start": 57.86,
-"end": 58.2
+"start": 55.6,
+"end": 55.92
 },
 {
 "w": " Unreadable.",
-"start": 58.2,
-"end": 58.84
+"start": 55.92,
+"end": 56.46
 },
 {
 "w": " And",
-"start": 59.3,
-"end": 59.42
+"start": 56.46,
+"end": 57.1
 },
 {
 "w": " the",
-"start": 59.42,
-"end": 59.52
+"start": 57.1,
+"end": 57.24
 },
 {
 "w": " free",
-"start": 59.52,
-"end": 59.68
+"start": 57.24,
+"end": 57.38
 },
 {
 "w": " quiz",
-"start": 59.68,
-"end": 59.98
+"start": 57.38,
+"end": 57.62
 },
 {
 "w": " in",
-"start": 59.98,
-"end": 60.14
+"start": 57.62,
+"end": 57.78
 },
 {
 "w": " my",
-"start": 60.14,
-"end": 60.34
+"start": 57.78,
+"end": 57.94
 },
 {
 "w": " bio",
-"start": 60.34,
-"end": 60.66
+"start": 57.94,
+"end": 58.24
 },
 {
 "w": " shows",
-"start": 60.66,
-"end": 61.04
+"start": 58.24,
+"end": 58.6
 },
 {
 "w": " you",
-"start": 61.04,
-"end": 61.26
+"start": 58.6,
+"end": 58.8
 },
 {
 "w": " who",
-"start": 61.26,
-"end": 61.4
+"start": 58.8,
+"end": 58.96
 },
 {
 "w": " you",
-"start": 61.4,
-"end": 61.58
+"start": 58.96,
+"end": 59.16
 },
 {
 "w": " are",
-"start": 61.58,
-"end": 61.86
+"start": 59.16,
+"end": 59.38
 },
 {
 "w": " when",
-"start": 61.86,
-"end": 62.08
+"start": 59.38,
+"end": 59.6
 },
 {
 "w": " no",
-"start": 62.08,
-"end": 62.28
+"start": 59.6,
+"end": 59.84
 },
 {
 "w": " one's",
-"start": 62.28,
-"end": 62.56
+"start": 59.84,
+"end": 60.12
 },
 {
 "w": " watching.",
-"start": 62.56,
-"end": 62.86
+"start": 60.12,
+"end": 60.42
 }
 ]
