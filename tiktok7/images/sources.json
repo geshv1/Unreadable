@@ -1,0 +1,122 @@
+{
+ "note": "All photos come from the PD12M public-domain / CC0 image set. Clean plates (_bg), cut-outs (cut/) and colour grading are our own edits. cover.jpg is the user's own book cover.",
+ "tigpaw": {
+  "what": "Tiger striking at the water",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/3ffe205d-9b1d-5d9e-839a-20c1d0424c3c.jpeg"
+ },
+ "tiglie": {
+  "what": "Tiger lying down, looking at the camera",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/8930cce2-4b8b-5f2f-9ae9-6e6f476c0c44.jpeg"
+ },
+ "dogrun": {
+  "what": "Dog running through water",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/9a2f157d-e7ee-5af7-b528-455d7ddf697b.jpeg"
+ },
+ "milky": {
+  "what": "Person with a head torch under the Milky Way",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/fa2830b2-5175-59af-b5f8-47bc4a6e314b.jpeg"
+ },
+ "coins": {
+  "what": "Old coins",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/5061f586-6138-5840-a906-5102b4af6c65.jpeg"
+ },
+ "coin1": {
+  "what": "Gold coin",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/a46ec421-b255-5aed-ae14-524778cac5fa.jpeg"
+ },
+ "coin2": {
+  "what": "Gold coin",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/41faddfd-56ab-5229-8b3c-4ae09734ea77.jpeg"
+ },
+ "owlshut": {
+  "what": "Owl with closed eyes",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/f20a3f7b-0897-5705-858d-8fe2fa501714.jpeg"
+ },
+ "owlopen": {
+  "what": "Owl with orange eyes",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/a8a9901a-fd88-552f-a263-d4b80f07472a.jpeg"
+ },
+ "owlred": {
+  "what": "Owl's eye close up",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/4d8f563d-d158-5d67-bce0-24543d070e5d.jpeg"
+ },
+ "hand": {
+  "what": "Hand with splashing water",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/77145796-c8da-5c2b-97bd-347fe624bb6b.jpeg"
+ },
+ "lioness": {
+  "what": "Lioness with open mouth",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/055c7d01-270c-5e61-a479-b3dfef45c344.jpeg"
+ },
+ "gor7": {
+  "what": "Gorilla portrait",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/21b75ae6-0562-5c84-a712-16d7f738cff6.jpeg"
+ },
+ "gor3": {
+  "what": "Gorilla with its hand on its head",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/9e263627-d0bc-5cf3-a70f-3318c05a8b07.jpeg"
+ },
+ "jelly": {
+  "what": "Jellyfish",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/f3a07ce3-15ff-5994-8458-034f78ec964b.jpeg"
+ },
+ "gal": {
+  "what": "Spiral galaxy illustration",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/5e4eb34f-76bf-5a59-9bc2-c19525dab49c.png"
+ },
+ "whale": {
+  "what": "Humpback whale breaching",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/6933ac96-96c7-5f6a-8536-699ebf752eb7.jpeg"
+ },
+ "dand": {
+  "what": "Dandelion seeds",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/79577933-db13-5ef1-9b0d-712d78753633.jpeg"
+ },
+ "spin": {
+  "what": "Steel wool light painting",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/86113be5-8d6b-5748-9793-c1bd602e13fc.jpeg"
+ },
+ "lift": {
+  "what": "Man lifting a barbell (logo on the shirt removed)",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/9e54740e-5e22-517b-92eb-6c9a69a91849.jpeg"
+ },
+ "lib": {
+  "what": "Old library",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/d13e0108-3fc7-5725-9944-3f7d5fd33c48.jpeg"
+ },
+ "aur": {
+  "what": "Northern lights",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/89aad7e1-a716-56ff-8a9e-d8dba1ada94c.jpeg"
+ },
+ "road": {
+  "what": "Light trails on a road at night",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/d55251dd-5ac7-523e-8cca-849e722522db.jpeg"
+ },
+ "bfly": {
+  "what": "Orange butterfly",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/137ebb09-9776-58d1-9227-21d47f94d582.jpeg"
+ },
+ "sun": {
+  "what": "The Sun",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/0630ba46-5cd4-5d48-9925-153e185b1831.png"
+ },
+ "mars": {
+  "what": "Mars",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/e9280b60-7f9b-5803-9161-56208582fa07.png"
+ },
+ "moon": {
+  "what": "Full Moon",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/b1a9833a-8a3c-5f17-a110-a41a62efb94e.jpeg"
+ },
+ "earth6": {
+  "what": "Full Earth",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/ecaff6a9-cb0a-5694-b406-49d3498928fd.jpeg"
+ },
+ "jup, sat": {
+  "what": "Jupiter and Saturn, cut from one picture of the planets",
+  "file": "https://pd12m.s3.us-west-2.amazonaws.com/images/23d917be-2533-5d09-898f-567c661b9a33.jpeg"
+ },
+ "cover": {
+  "what": "The user's own book cover"
+ }
+}
