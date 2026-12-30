@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#030304">
 <script src="config.js?v=3"></script>
 <script src="router.js?v=3"></script>
-<script src="i18n.js?v=32"></script>
+<script src="i18n.js?v=33"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -937,12 +937,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .yt .said + .deep{margin-top:26px}
 #bv .yt .close-l{margin:28px 0 0;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(19px,5vw,22px);line-height:1.38;color:var(--silver-hi);text-wrap:balance}
 #bv .yt .offer-r{margin-top:30px;padding:28px 22px 22px;border:1px solid #1c1c21;border-radius:22px;background:linear-gradient(180deg,#0c0c0f,#08080a);box-shadow:0 40px 90px -50px var(--glow);text-align:center}
-#bv .yt .o-l{margin:0;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(20px,5.3vw,24px);line-height:1.34;color:var(--ink);text-wrap:balance}
-#bv .yt .o-l span{display:block}
-#bv .yt .o-l span + span{margin-top:6px;color:var(--silver-hi)}
-#bv .yt .o-c{width:92px;height:auto;margin:22px auto 0;border-radius:3px 6px 6px 3px;border:1px solid #1f1f24;box-shadow:0 24px 50px -20px rgba(0,0,0,.95),0 0 60px -24px var(--glow)}
-#bv .yt .o-t{margin:16px 0 0;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(26px,7vw,34px);line-height:1.1;color:var(--ink)}
-#bv .yt .o-s{margin:8px auto 0;max-width:340px;font-size:15px;line-height:1.5;color:var(--soft);text-wrap:balance}
 #bv .yt .offer-r .btn{display:flex;width:100%;margin-top:20px;font-size:14px;padding:19px 18px;min-height:52px;letter-spacing:.18em;text-align:center}
 #bv .yt .o-pw{margin:12px 0 0}
 #bv .yt .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
@@ -953,7 +947,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .yt .said-l p,#bv .yt .first p,#bv .yt .dt{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){#bv .yt .ln{opacity:1;transform:none;transition:none}#bv .yt .dt{transition:none}}
 /* brand fixes: what the book is, in one line; why the body belongs */
-#bv .yt .o-d{margin:10px auto 0;max-width:330px;font-size:13.5px;line-height:1.5;color:var(--muted);text-wrap:balance}
 #bv .proof .lead.bridge{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(19px,5vw,22px);line-height:1.38;color:var(--ink);margin-bottom:6px}
 /* ===== Result, visual pass: each type has its own colour and object; one highlighted phrase per line;
    the deeper result as three cards; the book's three parts as icons ===== */
@@ -989,7 +982,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 #bv .yt .o-chips svg{width:24px;height:24px;color:var(--acc);stroke-width:1.6}
 #bv .yt .o-chips b{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 #bv .yt .o-chips span{font-size:12px;line-height:1.35;color:var(--soft);text-align:center;text-wrap:balance}
-#bv .yt .o-s{margin-top:14px;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:16px;color:var(--silver-hi)}
 #bv .yt .offer-r{border-color:var(--acc-m)}
 #bv .yt .share-i{color:var(--acc)}
 /* =====================================================================
@@ -1137,10 +1129,6 @@ html:not([lang=en]) .top .nav{letter-spacing:.06em!important}
 html[lang=bg] #bv .yt .cap .name{font-size:clamp(60px,16vw,120px)}
 #bv .yt .eyebrow b{color:var(--acc)}
 #bv .yt .dh h3{letter-spacing:.2em}
-#bv .yt .o-t{font-size:inherit;margin-top:18px}
-#bv .yt .o-t .wordmark{display:inline-block;font-size:clamp(40px,11.6vw,54px);text-align:left}
-#bv .yt .o-t small{display:block;margin-bottom:.16em;font-size:.385em;line-height:1;letter-spacing:.14em}
-#bv .yt .o-t .o{-webkit-text-stroke:1.2px var(--red-soft)}
 #bv .yt .own-go{border-radius:14px}
 
 #bv .compare .lab.n{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 22px rgba(0,0,0,.9)}
@@ -1163,6 +1151,30 @@ html[lang=de] #bv .yt .first p{font-size:clamp(20px,6vw,34px)}
 /* the lock sits on the edge of the last card, never on a heading */
 #bv .yt .lockpill{top:auto;bottom:0;transform:translate(-50%,50%)}
 #bv .yt .deep.locked{margin-bottom:46px}
+
+/* the book, at the end of every result: the cover on the ropes, one line for this type, its pages */
+#bv .yt .offer-r{position:relative;margin-top:44px;padding:0 22px 24px;overflow:hidden;border-color:#26262c;border-radius:24px;background:radial-gradient(90% 300px at 50% 60px,rgba(150,24,42,.36),transparent 74%),linear-gradient(180deg,#0e0e11,#09090b)}
+#bv .yt .o-stage{position:relative;display:grid;place-items:center;margin:0 -22px;padding:34px 0 30px;perspective:1200px}
+#bv .yt .o-stage .book3d{width:136px}
+#bv .yt .o-stage .book3d img{box-shadow:14px 16px 30px -10px rgba(0,0,0,.95),-1px 0 0 rgba(238,240,243,.2)}
+#bv .yt .o-stage .ropes{position:absolute;left:0;right:0;top:calc(34px + 136px * 1.617 * .625);height:11px;transform:rotate(1.2deg);background:var(--ropes);opacity:.6;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+#bv .yt .o-h{position:relative;z-index:2;margin:0;font-family:var(--serif);font-style:normal;font-weight:400;font-size:clamp(24px,7.9vw,40px);line-height:1.08;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+#bv .yt .o-h mark{padding:0;background:none;color:var(--acc);font-family:var(--turn);font-style:italic;font-size:1.1em;line-height:.95}
+html[lang=bg] #bv .yt .o-h mark{font-size:1em}
+#bv .yt .o-d{margin:16px auto 0;max-width:36ch;font-size:16px;line-height:1.55;color:var(--soft);text-wrap:pretty}
+#bv .yt .o-k{margin:30px 0 0;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;line-height:1.6;color:var(--muted);text-wrap:balance}
+#bv .yt .o-pages{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid #1f1f25;text-align:left}
+#bv .yt .o-pages li{display:grid;grid-template-columns:52px 1fr;align-items:center;min-height:54px;padding:8px 0;box-sizing:border-box;border-bottom:1px solid #1f1f25}
+#bv .yt .o-pages i{font-family:var(--brand);font-style:normal;font-size:27px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--silver-lo)}
+#bv .yt .o-pages b{font-family:var(--serif);font-weight:400;font-size:18.5px;line-height:1.2;color:var(--soft)}
+#bv .yt .o-pages li:last-child i{-webkit-text-stroke-color:var(--acc)}
+#bv .yt .o-pages li:last-child b{color:var(--ink)}
+#bv .yt .o-chips{gap:0;margin:22px 0 0}
+#bv .yt .o-chips li{justify-content:flex-start;padding:4px 8px;border:0;border-radius:0;background:none}
+#bv .yt .o-chips li + li{border-left:1px solid #1f1f25}
+html[lang=de] #bv .yt .offer-r .btn{letter-spacing:.06em!important;gap:10px}
+#bv .yt .offer-r .fine{margin:6px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
+@media (min-width:700px){#bv .yt .offer-r{padding:0 40px 32px}#bv .yt .o-stage{margin:0 -40px}}
 
 footer{position:relative;border-top:0;padding-top:44px}
 footer::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:var(--ropes);opacity:.34;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
@@ -1274,22 +1286,27 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;bac
       </div>
     </div>
 
-    <!-- E · after the unlock: one closing line from page 7, then the offer (the only main button) -->
+    <!-- after the unlock: one closing line from page 7 -->
     <div class="after" id="youAfter" hidden>
       <p class="close-l ln">Your type isn't who you are. It's the habit that's been running you.</p>
-      <div class="offer-r ln" id="youOffer">
-        <p class="o-l"><span>You just said it here.</span><span>The next step is becoming someone who doesn't have to hide it.</span></p>
-        <img class="o-c" src="cover.jpg" alt="How to Become Unreadable, the book" width="643" height="1040" loading="lazy" decoding="async">
-        <h3 class="o-t"><span class="sr">How to Become Unreadable</span><span class="wordmark" aria-hidden="true" data-notr><small>HOW TO BECOME</small>UN<span class="o">READ</span>ABLE</span></h3>
-        <ul class="o-chips">
-          <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/><path d="M9.2 9.5h5.6l1.2 6.5H8l1.2-6.5Z"/><path d="M6 20.5h12l-1-4.5H7l-1 4.5Z"/></svg><b>Mind</b><span>Read people.</span></li>
-          <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5A5.5 5.5 0 0 1 12.5 4H15a4.5 4.5 0 0 1 4.5 4.5V13a5 5 0 0 1-5 5H10l-3-3V9.5Z"/><path d="M8 18v3h7.5v-3M15.5 9.5h-4a2 2 0 0 0 0 4H14"/></svg><b>Fight</b><span>Stay calm under pressure.</span></li>
-          <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M6 5v16M18 5v16"/><path d="M10.3 5v4.3M13.7 5v4.3"/><circle cx="12" cy="11.4" r="1.6"/><path d="M12 13v4.2M10 21l2-3.8 2 3.8"/></svg><b>Body</b><span>Get stronger in 12 weeks.</span></li>
-        </ul>
-        <p class="o-s">A book you work through, not just read.</p>
-        <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Start the work</a>
-        <p class="o-pw"><span class="pw-sub">Pay what you want</span></p>
-      </div>
+    </div>
+
+    <!-- E · the book, always the last thing on the page (before and after the unlock).
+         The headline, the sentence and the page numbers belong to the type: RESULTS[..].book and .pages -->
+    <div class="offer-r ln" id="youOffer">
+      <div class="o-stage" aria-hidden="true"><span class="ropes"></span><div class="book3d"><img src="cover.jpg" alt="" width="643" height="1040" loading="lazy" decoding="async"></div></div>
+      <h3 class="o-h" id="youBookH"></h3>
+      <p class="o-d" id="youBookD"></p>
+      <p class="o-k">The pages where you'll find yourself</p>
+      <ol class="o-pages" id="youPages"></ol>
+      <ul class="o-chips">
+        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/><path d="M9.2 9.5h5.6l1.2 6.5H8l1.2-6.5Z"/><path d="M6 20.5h12l-1-4.5H7l-1 4.5Z"/></svg><b>Mind</b><span>Read people.</span></li>
+        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5A5.5 5.5 0 0 1 12.5 4H15a4.5 4.5 0 0 1 4.5 4.5V13a5 5 0 0 1-5 5H10l-3-3V9.5Z"/><path d="M8 18v3h7.5v-3M15.5 9.5h-4a2 2 0 0 0 0 4H14"/></svg><b>Fight</b><span>Stay calm under pressure.</span></li>
+        <li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M6 5v16M18 5v16"/><path d="M10.3 5v4.3M13.7 5v4.3"/><circle cx="12" cy="11.4" r="1.6"/><path d="M12 13v4.2M10 21l2-3.8 2 3.8"/></svg><b>Body</b><span>Get stronger in 12 weeks.</span></li>
+      </ul>
+      <a class="btn buy" href="#offer" id="youBuy" data-umami-event="buy-click" data-umami-event-spot="result">Start the work</a>
+      <p class="o-pw"><span class="pw-sub">Pay what you want</span></p>
+      <p class="fine">Paid on Payhip. 14-day refund.</p>
     </div>
 
     <p class="refl-fine">A reflection from your 10 answers, not a diagnosis or a validated test.</p>
@@ -1334,7 +1351,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;bac
     <div class="intro-copy">
       <h2 class="bk-t"><span class="sr">How to Become Unreadable</span><span class="wordmark" aria-hidden="true" data-notr><small>HOW TO BECOME</small>UN<span class="o">READ</span>ABLE</span></h2>
       <p class="tagl">Read them. Stay unreadable.</p>
-      <p class="lead">Learn to see what people are doing, keep your calm when they push, and build a body that backs it up.</p>
+      <p class="lead">Learn to recognise what people are really doing, keep your composure when they push, and build a body that stands behind it.</p>
       <div class="slim">
         <div><b>58</b><span>pages</span></div>
         <div><b>11</b><span>moves</span></div>
@@ -1353,9 +1370,9 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:13px;bac
       <h2 class="three"><span>Read them.</span> <span>Stay calm.</span> <span class="r">Back it up.</span></h2>
     </div>
     <ul class="parts">
-      <li><span class="n">00</span><div><span class="k">Rules</span><h3>The Code</h3><p>Five rules I live by, each with the real story behind it. Read one a day, then sign your own.</p></div></li>
-      <li><span class="n">01</span><div><span class="k">Mind</span><h3>The Mind Game</h3><p>The moves people use to steer you, and the calm words that stop them.</p></div></li>
-      <li><span class="n">02</span><div><span class="k">Pressure</span><h3>The Fighter's Mind</h3><p>Fear, ego and composure, from the ring. So you stop giving the reaction they want.</p></div></li>
+      <li><span class="n">00</span><div><span class="k">Rules</span><h3>The Code</h3><p>Five principles I live by, each with the true story behind it. Read one a day, then sign your own.</p></div></li>
+      <li><span class="n">01</span><div><span class="k">Mind</span><h3>The Mind Game</h3><p>The tactics people use to steer you, and the composed answers that disarm them.</p></div></li>
+      <li><span class="n">02</span><div><span class="k">Pressure</span><h3>The Fighter's Mind</h3><p>Fear, ego and composure, learned in the ring. So the reaction they're waiting for never comes.</p></div></li>
       <li><span class="n">03</span><div><span class="k">Body</span><h3>The Calisthenics Blueprint</h3><p>36 bodyweight workouts. A test on day one and in week twelve. No gym.</p></div></li>
     </ul>
   </div>
@@ -1888,14 +1905,15 @@ const P20 = [20, "What they use on your type", "What you'll hear, why it works o
 const RESULTS = {
   ng: {
     name: "Nice Guy", a: "a", page: "nice-guy.html",
+    book: ["Kindness deserves *a spine.*", "The book shows you how to refuse without an explanation, and how to hold that line when they push."],
     first: ["You said yes. *You meant no.*"],
-    tiles: ["You'd rather lose yourself than lose their approval.", "Someone who always says yes.", "Your time, your plans, your respect. One yes at a time."],
+    tiles: ["Approval feels safer to you than honesty.", "Someone agreeable enough to be taken for granted.", "Your time, your plans, and a quiet resentment you never mention."],
     from: "You'd rather lose yourself than lose their approval. So you give before anyone asks.",
     seen: "Someone who always says yes. They know it, and they count on it.",
     said: {
-      a: ["You show up for everyone. Before they even ask.", "When it was your turn, you *didn't ask.* And nobody noticed.", "Being there for everyone isn't the same as being seen."],
+      a: ["You show up for everyone. Before they even ask.", "When it was your turn, you *didn't ask.* And nobody noticed.", "Being indispensable isn't the same as being known."],
       b: ["“Fine” saved them an awkward moment.", "It *cost you the truth.*", "People feel safe around you. Do you feel safe around them?"],
-      c: ["Leaving would've made it awkward. So you stayed.", "You kept giving. They *got used to it.* So did you.", "You're still waiting for someone to ask what you want."],
+      c: ["Leaving would've made it awkward. So you stayed.", "You kept giving. They *got used to it.* So did you.", "You kept the peace, and paid for it in silence."],
       own: ["You wrote it down. *Most people never do.*", "You give people what they need before they ask.", "What you need usually stays unsaid. Until now."]
     },
     tag: "Liked by everyone. Respected by no one.",
@@ -1912,14 +1930,15 @@ const RESULTS = {
   },
   ot: {
     name: "Overthinker", a: "an", page: "overthinker.html",
+    book: ["Insight means little *without movement.*", "The book gives your judgement a deadline: pause, decide, and move while the moment is still yours."],
     first: ["You had the perfect reply. *Three hours later.*"],
-    tiles: ["You already doubt yourself. So their certainty wins.", "Someone who goes quiet while others move.", "The chances you replayed instead of took."],
+    tiles: ["You distrust your own judgement, so anyone certain can overrule it.", "Someone who falls silent while others decide.", "Opportunities you analysed until they expired."],
     from: "You already doubt yourself. So you wait for a certainty that rarely comes.",
     seen: "Someone who goes quiet while others move. A confident voice can rewrite what you saw.",
     said: {
-      a: ["You saw it coming. You *read the silence.*", "You still didn't say it. Now it plays on repeat, word for word.", "Seeing everything doesn't make it hurt less."],
+      a: ["You saw it coming. You *read the silence.*", "You still didn't say it. Now it plays on repeat, word for word.", "Understanding something doesn't make it hurt any less."],
       b: ["The real answer was ready. You *chose the safe one.*", "“Fine” took one second. You've been replaying the rest ever since.", "You see what others miss. Who sees you?"],
-      c: ["Every reason to go. Every reason to stay. *You weighed them all.*", "While you weighed, the moment passed.", "Not deciding was a decision too."],
+      c: ["Every reason to go. Every reason to stay. *You weighed them all.*", "While you weighed, the moment passed.", "Indecision is a decision too. Time simply makes it for you."],
       own: ["You wrote it. For someone who *weighs every word*, that's not small.", "Most of what you think never leaves your head.", "This one did."]
     },
     tag: "Sees every move. Makes none.",
@@ -1936,14 +1955,15 @@ const RESULTS = {
   },
   hh: {
     name: "Hothead", a: "a", page: "hothead.html",
+    book: ["Composure is *the stronger reaction.*", "The book teaches you to recognise the bait, and to answer only when the answer serves you."],
     first: ["One comment. *That's all it took.*"],
-    tiles: ["Your pride answers before your brain does.", "Someone strong, and easy to steer.", "Fights you didn't need."],
+    tiles: ["Your pride answers before your judgement arrives.", "Someone formidable, and remarkably easy to provoke.", "Conflicts that were never worth your composure."],
     from: "Your pride answers before your brain does. When something feels unfair, you answer fast, in the open.",
     seen: "Someone strong, and easy to control. Your reaction is their remote control.",
     said: {
-      a: ["You protect your people. You always show up.", "When nobody showed up for you, it probably came out as anger. *Anger is easier to show than need.*", "They saw the fire. Not what was under it."],
-      b: ["You don't show weakness. So *“fine” was the only answer* you allowed.", "Maybe the rest came out later. At the wrong person, over something small.", "They saw someone strong. That was the whole point."],
-      c: ["You fight for everyone. *You didn't fight for this.*", "The hard fight wasn't loud. It was walking away.", "So you stayed, and the anger had to go somewhere."],
+      a: ["You protect your people. You always show up.", "When nobody showed up for you, it probably came out as anger. *Anger is easier to show than need.*", "They saw the fire, never what it was protecting."],
+      b: ["You don't show weakness. So *“fine” was the only answer* you allowed.", "Maybe the rest came out later. At the wrong person, over something small.", "They admired the strength, and never asked what it concealed."],
+      c: ["You fight for everyone. *You didn't fight for this.*", "The hard fight wasn't loud. It was walking away.", "So you stayed, and the anger went looking for somewhere else to live."],
       own: ["You wrote it down *instead of reacting.*", "Some things never come out as words. They come out as fire.", "This one came out as a sentence."]
     },
     tag: "Strong. And easy to control.",
@@ -1960,12 +1980,13 @@ const RESULTS = {
   },
   dr: {
     name: "Dreamer", a: "a", page: "dreamer.html",
+    book: ["A vision survives only *as a routine.*", "The book replaces the perfect beginning with twelve ordinary weeks, and a place to record your progress."],
     first: ["New plan on Monday. *Gone by Wednesday.*"],
-    tiles: ["You love the vision more than the work.", "Big plans, every Monday.", "Months of new beginnings. The plan stays a plan."],
+    tiles: ["You're devoted to the vision, and impatient with the work.", "Grand intentions, renewed every Monday.", "Months of beginnings that never became anything else."],
     from: "You love the vision more than the work. New plans give you energy. The slow middle is where it fades.",
     seen: "Big plans, every Monday. Someone easy to win over with flattery and big promises.",
     said: {
-      a: ["Looking ahead is easier than *looking back.*", "Somewhere between the new plans, you needed someone. You moved on before you felt it.", "Every fresh start took it with you."],
+      a: ["Looking ahead is easier than *looking back.*", "Somewhere between the new plans, you needed someone. You moved on before you felt it.", "Every fresh start carried it along with you, unopened."],
       b: ["“Fine” is easy when you're already thinking about *what's next.*", "Next week. Next plan. Next version of you.", "The person you plan to become is still waiting for the one you are now."],
       c: ["You stayed because you could see *what it could become.*", "You keep believing when others stop. That's your strength. It's also what kept you there.", "Some of the big promises were your own."],
       own: ["You wrote it down. Not a plan. Not a fresh start. *Just true.*", "You live a step ahead, in what could be.", "Today, it got said."]
@@ -2069,6 +2090,13 @@ function showResult(q, plain){
   setRich($("youFrom"), R.tiles[0]);
   setRich($("youSeen"), R.tiles[1]);
   setRich($("youCost"), R.tiles[2]);
+  setRich($("youBookH"), R.book[0]);
+  setRich($("youBookD"), R.book[1]);
+  $("youPages").textContent = "";
+  R.pages.forEach(([n, title]) => {            // the pages of the book about this type
+    const li = document.createElement("li"), i = document.createElement("i"), b = document.createElement("b");
+    i.textContent = n; b.textContent = title; li.append(i, b); $("youPages").append(li);
+  });
   $("youBuy").setAttribute("data-umami-event-type", R.name);
   if ($("rateBox")) { $("rateBox").hidden = true; $("rateOpen").setAttribute("aria-expanded", "false"); }
   $("you").hidden = false;
@@ -2076,17 +2104,20 @@ function showResult(q, plain){
   storyStart(R, t);
   if (window.track) track("result-view", { type: R.name });
 
-  // Long names like Overthinker: shrink the caption until it fits the screen
-  const fit = () => {
+  requestAnimationFrame(fitName);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
+}
+// Long names like Overthinker: shrink the caption until it fits the screen.
+// Again whenever a font arrives late (slow connection) or the language changes.
+function fitName(){
     const el = $("youName");
+    if ($("you").hidden || !el.textContent) return;
     el.style.fontSize = "";
     let fs = parseFloat(getComputedStyle(el).fontSize);
     const over = () => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > el.parentElement.getBoundingClientRect().right + 1;
     while (over() && fs > 30) { fs -= 2; el.style.fontSize = fs + "px"; }
-  };
-  requestAnimationFrame(fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 }
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => fitName());
 
 /* ===== The result as a short story =====
    A: the first lines → B: the deeper result, blurred → C: one sentence unlocks it → D: that sentence and the
@@ -2124,7 +2155,7 @@ function drawType(t){
 }
 (function(){
   const prev = window.onLangChange;
-  window.onLangChange = function(l){ if (prev) try { prev(l); } catch (e) {} document.querySelectorAll("#you [data-src]").forEach(el => setRich(el, el.getAttribute("data-src"))); };
+  window.onLangChange = function(l){ if (prev) try { prev(l); } catch (e) {} document.querySelectorAll("#you [data-src]").forEach(el => setRich(el, el.getAttribute("data-src"))); requestAnimationFrame(fitName); };
 })();
 // one by one, about half a second apart (all at once with reduced motion); returns when the last one starts
 function fadeIn(els, start){
@@ -2159,7 +2190,7 @@ function storyStart(R, t){
   if (said && said.key === t) { opened(false); return; }       // came back to the same result in this visit
   said = null;
   $("youSaid").hidden = true; $("youAfter").hidden = true; $("youAsk").hidden = false;
-  fadeIn([...first, d, $("youAsk")], 250);
+  fadeIn([...first, d, $("youAsk"), $("youOffer")], 250);
 }
 
 function opened(animate){
@@ -2171,10 +2202,10 @@ function opened(animate){
   const lines = linesInto($("youLines"), R.said[said.o === "own" ? "own" : said.o]);
   $("youSaid").hidden = false; $("youAfter").hidden = false;
   const quote = document.querySelector("#youSaid .said-q");
-  const rest = [$("youDeep"), document.querySelector("#youAfter .close-l"), $("youOffer")];
+  const rest = [$("youDeep"), document.querySelector("#youAfter .close-l")];
   const top = [...document.querySelectorAll("#you .first .ln")];
   if (!animate || calm()) {
-    [...top, quote, ...lines, ...rest].forEach(el => el.classList.add("in"));
+    [...top, quote, ...lines, ...rest, $("youOffer")].forEach(el => el.classList.add("in"));
     clearBlur();
     if (animate) { $("youSaid").focus({ preventScroll: true }); $("youSaid").scrollIntoView({ block: "start" }); }
     return;
@@ -2182,7 +2213,7 @@ function opened(animate){
   clearFades();
   top.forEach(el => el.classList.add("in"));
   quote.classList.remove("in"); rest.forEach(el => el.classList.remove("in"));
-  $("youDeep").classList.add("in");
+  $("youDeep").classList.add("in"); $("youOffer").classList.add("in");
   $("youSaid").focus({ preventScroll: true });
   $("youSaid").scrollIntoView({ behavior: "smooth", block: "start" });
   const end = fadeIn([quote, ...lines], 350);
@@ -2220,7 +2251,7 @@ document.querySelectorAll("#youAsk .opt[data-o]").forEach(b => b.addEventListene
     const on = !you.hidden && !bv.hidden && bv.classList.contains("resonly");
     wrap.hidden = !on;
     if (!on) return;
-    const end = $("youAfter").hidden ? $("youAsk") : $("youBuy");
+    const end = $("youBuy");
     const top = you.getBoundingClientRect().top + scrollY;
     const stop = end.getBoundingClientRect().bottom + scrollY - innerHeight;
     const p = stop > top ? Math.min(1, Math.max(0, (scrollY - top) / (stop - top))) : 1;
