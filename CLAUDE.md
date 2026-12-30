@@ -80,3 +80,5 @@ sets `placed` and `placed_odds`.
 - Caption style for his own clips: `clips/tyson/README.md`, version 2 (user: soft serif font and thin red line were too weak). Hard condensed
   capitals, words switch between left and right side, a different animation per key word, intense red highlights. Keep his cuts, words and
   timing; must look hand-made in CapCut, not AI.
+- Brand look for his own videos (user, Dec 2026: darker, cinematic, "like in the cinema", never grainy, unclear, cheap or like other motivational
+  pages): the "Lights off" device in `tiktok8/README.md`. Quiz call to action inside the first 15 s: quiet confidence, active, only site facts.
