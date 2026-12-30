@@ -1,8 +1,8 @@
 """type engine: sprites with motion blur, slams, slides, falling letters (from clips/tyson)"""
 import cv2,numpy as np,subprocess,sys
 from PIL import Image,ImageDraw,ImageFont
-cv2.setNumThreads(1); W,H=1440,1080; KF,SF='f2/saira-extra-condensed.ttf','f2/archivo-black.ttf'
-WH,RD,BK=np.float32([244,240,232]),np.float32([196,20,34]),np.float32([12,11,13]); RG=np.random.default_rng(11)
+cv2.setNumThreads(1); W,H=1440,1080; KF,SF=(__import__('os').environ.get('KF') or 'f3/SairaExtraCondensed-SemiBold.ttf'),'f3/archivo-560.ttf'; K0,KS,ZMAX='f2/saira-extra-condensed.ttf',.76,262
+WH,RD,BK=np.float32([244,240,232]),np.float32([208,24,38]),np.float32([12,11,13]); RG=np.random.default_rng(11)
 WEAR=np.ones((1400,1800),np.float32)                               # clean type, no worn edges
 def wear(a): h,w=a.shape; y,x=RG.integers(0,1400-h),RG.integers(0,1800-w); return a*WEAR[y:y+h,x:x+w]
 def ink(t,font,z,tr=0,boxes=False):                            # text cut tight to its ink; '*' made big and centred
@@ -14,12 +14,14 @@ def ink(t,font,z,tr=0,boxes=False):                            # text cut tight 
         B.append((x,x+w)); x+=w+tr*S
     a=np.array(im); ys=np.where(a.any(1))[0]; xs=np.where(a.any(0))[0]; a=a[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1]; h,w=a.shape; a=cv2.resize(a,(w//S,h//S),interpolation=cv2.INTER_AREA).astype(np.float32)/255
     return (a,[((l-xs[0])/S,(r-xs[0])/S) for l,r in B]) if boxes else a
-def fit(t,w,font=KF): a=ink(t,font,200); return 200*w/a.shape[1]
+def fit(t,w,font=KF):                                           # softer version: size taken from the old heavy cut, then a good quarter smaller and never huge
+    if isinstance(w,tuple): return w[0]
+    return min(200*w/ink(t,K0,200).shape[1]*KS,ZMAX)
 class Sp:                                                       # one piece of type: alpha + colour (+ slab behind it)
     def __init__(s,a,col,slab=None,pad=(34,22),worn=True):
         a=wear(a) if worn else a
         if slab is not None:
-            h,w=a.shape; H2,W2=h+pad[1]*2,w+pad[0]*2; al=np.ones((H2,W2),np.float32); e=np.interp(np.arange(H2),np.arange(0,H2+9,9),RG.uniform(0,7,H2//9+2)[:len(np.arange(0,H2+9,9))])
+            h,w=a.shape; H2,W2=h+pad[1]*2,w+pad[0]*2; al=np.ones((H2,W2),np.float32); e=np.interp(np.arange(H2),np.arange(0,H2+9,9),RG.uniform(0,.01,H2//9+2)[:len(np.arange(0,H2+9,9))])
             for y in range(H2): al[y,:int(e[y])]=0; al[y,W2-int(e[::-1][y])-1:]=0
             im=np.empty((H2,W2,3),np.float32); im[:]=slab; m=np.zeros((H2,W2),np.float32); m[pad[1]:pad[1]+h,pad[0]:pad[0]+w]=a; im+=(col-im)*m[...,None]; s.a=wear(al); s.c=im
         else: s.a=a; s.c=np.empty(a.shape+(3,),np.float32); s.c[:]=col
@@ -45,7 +47,7 @@ def back(u,k=1.9): u=np.clip(u,0,1)-1; return u*u*((k+1)*u+k)+1
 def blur(fn,n,t0,fast=6): return [fn(n-.6*i/13) for i in range(14)] if n-t0<fast else [fn(n)]
 L=[]                                                            # (start,end,function(f,n))
 def add(a,b,fn): L.append((a,b,fn))
-def smalls(ws,x,y,end,right=False,z=50,col=WH):                 # small words: snap in one by one when spoken, alternating up / down
+def smalls(ws,x,y,end,right=False,z=43,col=WH):                 # small words: snap in one by one when spoken, alternating up / down
     t=' '.join(w for w,_ in ws); al,B=ink(t,SF,z,1.2,True); x0=x-al.shape[1] if right else x; i=0
     for j,(w,n0) in enumerate(ws):
         l=B[i][0]; r=B[i+len(w)-1][1]; i+=len(w)+1; l=max(int(l)-1,0); r=min(int(r)+2,al.shape[1]); s=Sp(al[:,l:r],col,worn=False); d=26 if j%2 else -26
@@ -53,8 +55,8 @@ def smalls(ws,x,y,end,right=False,z=50,col=WH):                 # small words: s
     return al.shape
 SHAKE=[]; FX={}
 def shake(n,amp,k=5): SHAKE.append((n,amp,k))
-hold=lambda n,n0,k=.0016: 1+k*(n-n0)
-def slam(t,x,y,w,n0,end,col=WH,right=False,rot=0,big=1.9,slab=None,pad=(34,22),jit=0,grow=.0016,sh=.55,cols={}):
+hold=lambda n,n0,k=.0006: 1+k*(n-n0)
+def slam(t,x,y,w,n0,end,col=WH,right=False,rot=0,big=1.35,slab=None,pad=(34,22),jit=0,grow=.0006,sh=.55,cols={}):
     s=Sp(ink(t,KF,fit(t,w)),col,slab,pad); alt={k:Sp(ink(t,KF,fit(t,w)),c,slab,pad) for k,c in cols.items()}; cx=x-s.w/2 if right else x+s.w/2; cy=y+s.h/2
     def pose(m,n):
         u=eo((m-n0+1)/4); k=(big+(1-big)*u)*hold(m,n0,grow); j=RG.normal(0,jit,2) if jit and n>n0+3 and n%2==0 else (0,0); return dict(x=cx+j[0],y=cy+j[1],s=k,r=rot*(1 if u>=1 else u*1.0),a=.35+.65*u)

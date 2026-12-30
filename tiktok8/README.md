@@ -14,3 +14,7 @@ Words: the user's own message; "Fear isn't a stop sign." is his book line.
 Build: download the clips in `sources.json` to `src/<id>.mp4` and sounds to `sfx/<id>.wav`; `python3 look.py r <shot names from edl.py>`;
 `calm.py` (removes the strobing of the stage lights); `film.py r <a> <b>` in parts of 90 frames; `sound.py 2.3`; join with ffmpeg. `chk.py` checks it.
 All clips are Mixkit *Free* licence (never use *Restricted* ones: personal use only).
+
+**Captions, version 2 (user: version 1 was "too bulked up and too big", wanted "a little softer").** Same condensed family in SemiBold instead of
+Black, about a quarter smaller with a size ceiling (`KS`, `ZMAX` in `type3.py`), small words in Archivo 560, softer entrances and shakes,
+no red slabs except behind geshv1.com. Still upright condensed capitals, not a soft serif.
