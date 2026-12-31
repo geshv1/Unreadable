@@ -86,3 +86,4 @@ sets `placed` and `placed_odds`.
   version 3. Slim condensed capitals for hard words + large flowing Playfair italic for the emotional key word + small wide capitals; letters lit
   from above with a passing light. Red only on key words, no slabs except the web address.
 - Sound effects quiet (user: "more silent"): about -23.5 LUFS, peaks around -7.5 dBFS when there is no voice or music (`tiktok8/sound.py`).
+- When he says "only edit this video, nothing else": picture grade and clean-up only (`clips/montage/cine.py`): no captions, sounds, zooms or transitions.
